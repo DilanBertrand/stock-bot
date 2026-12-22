@@ -4,3 +4,4 @@ node_modules/
 __pycache__/
 site/history.json
 site/news/
+site/logos/

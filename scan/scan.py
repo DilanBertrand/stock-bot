@@ -3,12 +3,14 @@
   python scan/scan.py full     prices and company figures (slow, once a day)
   python scan/scan.py prices   prices only, keeps the last company figures
 """
-import json, math, random, sys, time
+import io, json, math, random, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote, urlparse
 
 import yfinance as yf
+from PIL import Image, ImageOps
 
 HERE, WORK = Path(__file__).parent, Path("work")
 STOCKS = (HERE / "stocks.txt").read_text().split()
@@ -47,6 +49,7 @@ def company(ticker):
                 if info.get("financialCurrency") not in (None, info.get("currency")):
                     # Foreign accounts against a dollar share price: these ratios would mix currencies
                     out["EVToEBITDA"] = out["PriceToSalesRatioTTM"] = out["BookValue"] = None
+                out["Website"] = info.get("website")
                 quarter = info.get("mostRecentQuarter")
                 out["LatestQuarter"] = datetime.fromtimestamp(quarter, timezone.utc).strftime("%Y-%m-%d") if quarter else None
                 # Next earnings report. Yahoo gives a range, or marks the date, while it is only an estimate.
@@ -119,6 +122,43 @@ def collect_news(mode):
     path.write_text(json.dumps({**old, **got}))
 
 
+def logo(ticker, site):
+    """Save the company's site icon as a small grey picture. False when there is no usable one."""
+    host = urlparse(site or "").hostname
+    if not host:
+        return False
+    url = f"https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url={quote('https://' + host, safe='')}"
+    try:
+        with urllib.request.urlopen(url, timeout=15) as r:
+            icon = Image.open(io.BytesIO(r.read())).convert("RGBA")
+    except Exception:
+        return False
+    if min(icon.size) < 40:  # too small to look sharp
+        return False
+    flat = Image.new("RGBA", icon.size, "white")
+    flat.alpha_composite(icon)
+    grey = ImageOps.pad(flat.convert("L"), (96, 96), color=255)
+    low, high = grey.getextrema()
+    if high - low < 30:  # white on white, or an empty square
+        return False
+    ImageOps.autocontrast(grey).quantize(16).save(WORK / "logos" / f"{ticker}.png")
+    return True
+
+
+def collect_logos(companies):
+    """Fetch the logos we do not have yet. A company without one is tried again after a month."""
+    (WORK / "logos").mkdir(exist_ok=True)
+    path = WORK / "logos" / "none.json"
+    none = json.loads(path.read_text()) if path.exists() else {}
+    todo = [t for t in STOCKS if (companies.get(t) or {}).get("Website") and not (WORK / "logos" / f"{t}.png").exists() and time.time() - none.get(t, 0) > 30 * 86400]
+    with ThreadPoolExecutor(8) as pool:
+        for t, ok in zip(todo, pool.map(lambda t: logo(t, companies[t]["Website"]), todo)):
+            if not ok:
+                none[t] = int(time.time())
+    path.write_text(json.dumps(none))
+    print(f"logos: tried {len(todo)}, have {len(list((WORK / 'logos').glob('*.png')))}")
+
+
 def main(mode):
     WORK.mkdir(exist_ok=True)
     path = WORK / "raw.json"
@@ -157,6 +197,7 @@ def main(mode):
         "daily": {**{t: b for t, b in old.get("daily", {}).items() if t in names}, **daily},
     }))
     collect_news(mode)
+    collect_logos(companies)
 
 
 if __name__ == "__main__":
