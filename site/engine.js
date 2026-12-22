@@ -100,6 +100,22 @@ const Engine = (() => {
     if (s.risk === 'High') bad.push(`Swings a lot: a typical year moves it about ${(f.vol * 100).toFixed(0)}% either way.`);
     return { good, bad };
   }
+  // The one thing most likely to go wrong, in plain words. Most serious first, then what usually hurts its line of business.
+  const TYPICAL = { Energy: 'Its profit depends on oil and gas prices, which can fall quickly.', 'Financial Services': 'A recession or a sharp change in interest rates could cut its profit.', Technology: 'A rival product or a pullback in tech spending could slow it down.', Healthcare: 'A failed product, a lost patent or new price rules could hurt it.', 'Consumer Cyclical': 'People cut this kind of spending first when money is tight.', 'Consumer Defensive': 'Rising costs or shoppers switching to cheaper brands could squeeze it.', Industrials: 'Orders tend to drop when the economy slows.', 'Basic Materials': 'Its profit depends on raw material prices, which can fall quickly.', Utilities: 'Higher interest rates make its debt cost more and its dividend look less attractive.', 'Real Estate': 'Higher interest rates make its debt cost more and its buildings worth less.', 'Communication Services': 'Advertisers and subscribers can leave quickly when the economy slows.' };
+  function danger(f, s, med) {
+    const m = (med && (med[f.sec] || med.ALL)) || {}, n = v => Math.abs(v * 100).toFixed(0) + '%';
+    if (f.fund) return s.risk === 'High' ? `It swings a lot: about ${n(f.vol)} in a typical year.` : 'It falls when the market it follows falls.';
+    if (f.eps !== null && f.eps <= 0) return 'It is losing money, so it may need to borrow or sell more shares.';
+    if (f.eg > 2 && pos(f.pe) && f.pe < 12) return 'Profit has jumped so fast that it may be near a peak. If it drops back, the price could too.';
+    if (s.risk === 'High') return `It swings about ${n(f.vol)} in a typical year, so sharp drops are normal for it.`;
+    if (f.eg !== null && f.eg < -.1) return `Profit per share fell ${n(f.eg)} from a year ago. If that goes on, the price could follow.`;
+    if (f.rg !== null && f.rg <= -.005) return `Sales are ${n(f.rg) === '0%' ? 'slightly' : n(f.rg)} lower than a year ago. If that goes on, profit could follow.`;
+    if (s.up !== null && s.up < 0) return "It already trades above analysts' average target, so good news may be priced in.";
+    if (pos(f.pe) && m.pe && f.pe / m.pe > 1.2) return 'It costs more than similar companies, so one weak quarter could hit the price hard.';
+    if (f.px && f.ma200 && f.px < f.ma200 * .98) return 'The price has been falling, and it may not be done.';
+    if (f.nm !== null && f.nm < .05) return 'Profits are thin, so a small rise in costs could wipe them out.';
+    return TYPICAL[f.sec] || 'A weak market would likely pull it down too.';
+  }
   // What to do with a position. weight: share of the portfolio, 0 to 1, or null when unknown.
   function action(rating, weight) {
     const big = weight !== null && weight > .2, w = weight === null ? '' : Math.round(weight * 100) + '%';
@@ -113,6 +129,6 @@ const Engine = (() => {
   }
   // Facts plus a year of weekly closes, oldest first, for the small charts
   const pack = (f, bars) => ({ ...f, h: (bars || []).slice(0, 53).map(b => Number(b[1].toPrecision(5))).reverse() });
-  return { pack, facts, medians, score, reasons, action, closeAgo, WEIGHTS, num };
+  return { pack, facts, medians, score, reasons, danger, action, closeAgo, WEIGHTS, num };
 })();
 if (typeof module === 'object') module.exports = Engine;
