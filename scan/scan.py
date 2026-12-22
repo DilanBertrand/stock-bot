@@ -257,6 +257,16 @@ def past_falls(series):
     return {"from": days[0][0], "worst": biggest_fall(days), "named": named, "top": [top[0], round(top[1], 4)]}
 
 
+def wikidata(query):
+    try:
+        request = urllib.request.Request("https://query.wikidata.org/sparql?format=json&query=" + quote(query), headers={"User-Agent": "stock-bot-scan/1.0 (personal page)", "Accept": "application/json"})
+        with urllib.request.urlopen(request, timeout=90) as answer:
+            return json.load(answer)["results"]["bindings"]
+    except Exception as error:
+        print(f"wikidata: {type(error).__name__} {str(error)[:100]}")
+        return None
+
+
 def collect_starts(companies):
     """When each chief executive took over, from Wikidata. Used only where it names the same person as Yahoo and knows at least the month."""
     path = WORK / "starts.json"
@@ -264,12 +274,13 @@ def collect_starts(companies):
       ?company p:P414 ?listing. ?listing ps:P414 ?exchange; pq:P249 ?ticker. VALUES ?exchange { wd:Q13677 wd:Q82059 }
       ?company p:P169 ?job. ?job ps:P169 ?ceo; pqv:P580 ?when. ?when wikibase:timeValue ?start; wikibase:timePrecision ?precision.
       FILTER NOT EXISTS { ?job pq:P582 ?end } SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". } }"""
-    try:
-        request = urllib.request.Request("https://query.wikidata.org/sparql?format=json&query=" + quote(query), headers={"User-Agent": "stock-bot-scan/1.0 (personal page)", "Accept": "application/json"})
-        with urllib.request.urlopen(request, timeout=90) as answer:
-            rows = json.load(answer)["results"]["bindings"]
-    except Exception as error:
-        print(f"starts: {type(error).__name__} {str(error)[:100]}")
+    rows = None
+    for attempt in range(3):
+        rows = wikidata(query)
+        if rows is not None:
+            break
+        time.sleep(70)  # Wikidata sometimes allows only one question a minute
+    if rows is None:
         return
     family = lambda name: re.sub(r"[^a-z ]", "", re.sub(r",? (Jr|Sr|II|III|IV)\.?$", "", name).lower()).split()[-1:]
     out = {}
@@ -291,9 +302,10 @@ def collect_falls(mode):
     """Every stock once a day, because a split changes old prices, and on price runs only those we do not have yet."""
     path = WORK / "falls.json"
     old = json.loads(path.read_text()) if path.exists() else {}
-    names = [t for t in ["^GSPC", *STOCKS] if mode == "full" or t not in old]
-    got = {}
     starts = json.loads((WORK / "starts.json").read_text()) if (WORK / "starts.json").exists() else {}
+    names = [t for t in STOCKS if mode == "full" or t not in old or (t in starts and "boss" not in old[t])]
+    names = ["^GSPC", *names] if names or "^GSPC" not in old else []
+    got = {}
     for start in range(0, len(names), 50):
         part = names[start:start + 50]
         try:

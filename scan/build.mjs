@@ -34,6 +34,7 @@ for (const [t, bars] of Object.entries(raw.weekly)) {
   if (buys.length) row.ib = { n: new Set(buys.map(b => b[1])).size, v: buys.reduce((a, b) => a + b[3], 0), l: buys.slice(0, 6) };
   if (falls[t]?.worst) row.wf = falls[t].worst[0];  // the rest is in deep/, loaded with the stock
   if (!fund && c.Debt !== undefined) row.db = [c.Debt, c.Cash, c.Ebitda];
+  if (c?.Foreign) row.fx = 1;
   if (c?.Bosses?.length) row.bo = c.Bosses.join(' and ');
   if (c?.NextEarnings) { row.er = c.NextEarnings * 1000; row.ee = c.EarningsEstimated; }
   rows.push(row);
