@@ -10,6 +10,8 @@ const rows = [], skipped = [];
 const monday = (d => { d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); })(new Date(raw.daily.SPY[0][0]));
 const news = existsSync('work/news.json') ? JSON.parse(readFileSync('work/news.json')) : {};
 const insiders = existsSync('work/insiders.json') ? JSON.parse(readFileSync('work/insiders.json')) : {};
+const falls = existsSync('work/falls.json') ? JSON.parse(readFileSync('work/falls.json')) : {};
+const owners = existsSync('work/owners.json') ? JSON.parse(readFileSync('work/owners.json')) : {};
 for (const [t, bars] of Object.entries(raw.weekly)) {
   const c = raw.companies[t], fund = funds.has(t);
   const last = raw.daily[t]?.[0]?.[0] || bars[0][0];
@@ -29,11 +31,23 @@ for (const [t, bars] of Object.entries(raw.weekly)) {
   if (c?.Earnings?.length) { row.eh = c.Earnings; if (c.Foreign) row.ef = 1; }
   if (news[t]?.n && Date.now() - news[t].at < 26 * 36e5) Object.assign(row, { nn: news[t].n, np: news[t].pace || news[t].n });
   if (buys.length) row.ib = { n: new Set(buys.map(b => b[1])).size, v: buys.reduce((a, b) => a + b[3], 0), l: buys.slice(0, 6) };
+  if (falls[t]?.worst) row.wf = falls[t].worst[0];  // the rest is in deep/, loaded with the stock
   if (c?.NextEarnings) { row.er = c.NextEarnings * 1000; row.ee = c.EarningsEstimated; }
   rows.push(row);
 }
 rows.sort((a, b) => a.t < b.t ? -1 : 1);
 if (rows.filter(f => !f.fund).length < 300) throw new Error('Too few companies to publish');
+// ---- rivals: by hand from rivals.txt, otherwise the companies of the same industry closest in size
+const rivals = {}, known = new Map(rows.filter(f => !f.fund).map(f => [f.t, f]));
+for (const line of readFileSync('scan/rivals.txt', 'utf8').split('\n')) {
+  if (!line.trim() || line[0] === '#') continue;
+  const [one, rest] = line.includes(':') ? line.split(':') : [null, line], names = rest.trim().split(/\s+/);
+  if (one) rivals[one] = names; else for (const t of names) rivals[t] ||= names.filter(x => x !== t);
+}
+for (const f of known.values()) {
+  const near = [...known.values()].filter(x => x !== f && f.ind && x.ind === f.ind && x.cap && f.cap && x.t !== 'GOOG').sort((a, b) => Math.abs(Math.log(a.cap / f.cap)) - Math.abs(Math.log(b.cap / f.cap))).map(x => x.t);
+  const l = (rivals[f.t] || near).filter(t => known.has(t)).slice(0, 4); if (l.length) f.rv = l;
+}
 const med = Engine.medians(rows.filter(f => !f.fund));
 const mark = f => { const s = Engine.score(f, med); return [s.rating, s.total === null ? null : Math.round(s.total)]; };
 
@@ -79,6 +93,10 @@ for (const f of ['work/history.json', 'site/history.json']) writeFileSync(f, JSO
 // ---- headlines, one small file for each ticker so the app only loads the one it shows
 mkdirSync('site/news', { recursive: true });
 for (const [t, n] of Object.entries(read('work/news.json') || {})) writeFileSync(`site/news/${t}.json`, JSON.stringify({ at: n.at, items: n.items.filter(i => Date.now() - Date.parse(i.d) < 30 * 864e5) }));
+
+// ---- past crashes and owners, also one small file for each stock
+mkdirSync('site/deep', { recursive: true });
+for (const f of rows) if (!f.fund) writeFileSync(`site/deep/${f.t}.json`, JSON.stringify({ falls: falls[f.t], market: falls['^GSPC']?.named, owners: owners[f.t] }));
 
 const LOGOS = 'work/logos-4';
 // ---- logos, already small and grey. A row says whether it has one, so the app never asks for a missing picture.

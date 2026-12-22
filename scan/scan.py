@@ -211,6 +211,93 @@ def collect_insiders(mode):
     print(f"insiders: {len(got)} of {len(names)}, {len(some)} with buys", list(some.items())[:12])
 
 
+# Days on which the whole market fell. Each stock is measured by its own biggest fall inside the dates.
+CRASHES = [["Dot-com crash", "2000-03-01", "2002-10-31"], ["Financial crisis", "2007-10-01", "2009-03-31"], ["Covid crash", "2020-02-12", "2020-04-03"],
+           ["2022 bear market", "2021-11-15", "2022-12-30"], ["Tariff selloff", "2025-02-14", "2025-04-30"]]
+
+
+def biggest_fall(days, start="", end="9999"):
+    """[fall, day of the high, day of the low, first day back at that high or None] for the biggest fall between two dates."""
+    worst, top = None, None
+    for day, price in days:
+        if start <= day <= end:
+            if top is None or price >= top[1]:
+                top = (day, price)
+            fall = 1 - price / top[1]
+            if fall > 0 and (worst is None or fall > worst[0]):
+                worst = (fall, *top, day)
+    if not worst:
+        return None
+    fall, high_day, high, low_day = worst
+    back = next((day for day, price in days if day > low_day and price >= high), None)
+    return [round(fall, 4), high_day, low_day, back]
+
+
+def past_falls(series):
+    """What the app shows about earlier crashes, from every daily price Yahoo has (after splits, without dividends)."""
+    raw = [(d.strftime("%Y-%m-%d"), float(v)) for d, v in series.dropna().items() if v > 0]
+    # A single day far away from both of its neighbours is a typing error in old data, not a crash
+    days = [x for i, x in enumerate(raw) if not (0 < i < len(raw) - 1 and (max(raw[i - 1][1], raw[i + 1][1]) < x[1] * .6 or min(raw[i - 1][1], raw[i + 1][1]) > x[1] * 1.6))]
+    if len(days) < 250:
+        return {"from": days[0][0] if days else None}
+    named = [[name, *found] for name, start, end in CRASHES if days[0][0] <= start and (found := biggest_fall(days, start, end))]
+    top = max(days, key=lambda x: x[1])
+    return {"from": days[0][0], "worst": biggest_fall(days), "named": named, "top": [top[0], round(top[1], 4)]}
+
+
+def collect_falls(mode):
+    """Every stock once a day, because a split changes old prices, and on price runs only those we do not have yet."""
+    path = WORK / "falls.json"
+    old = json.loads(path.read_text()) if path.exists() else {}
+    names = [t for t in ["^GSPC", *STOCKS] if mode == "full" or t not in old]
+    got = {}
+    for start in range(0, len(names), 50):
+        part = names[start:start + 50]
+        try:
+            table = yf.download(part, period="max", interval="1d", auto_adjust=False, progress=False, threads=6, group_by="ticker")
+        except Exception as error:
+            print(f"falls: {type(error).__name__} {str(error)[:80]}")
+            continue
+        for t in part:
+            try:
+                series = table[t]["Close"].dropna()
+            except KeyError:
+                continue
+            if len(series):
+                got[t] = past_falls(series)
+        time.sleep(1)
+    path.write_text(json.dumps({**old, **got}))
+    print(f"falls: {len(got)} of {len(names)}", {t: got[t] for t in ("^GSPC", "AAPL", "NVDA", "KO", "GE", "ANT") if t in got})
+
+
+def owners(ticker):
+    """Shares held by the company's own people and by funds, and the biggest funds. None when Yahoo will not answer."""
+    try:
+        stock = yf.Ticker(ticker)
+        info = stock.info or {}
+        if not info.get("longName") and not info.get("shortName"):
+            return None
+        table = stock.institutional_holders
+        top = [] if table is None or table.empty else [[str(x["Holder"]), round(float(x["pctHeld"]), 4)] for x in table.to_dict("records") if clean(x.get("pctHeld"))]
+        return {"in": clean(info.get("heldPercentInsiders")), "fund": clean(info.get("heldPercentInstitutions")), "home": info.get("country"), "top": sorted(top, key=lambda x: -x[1])[:5]}
+    except Exception as error:
+        print(f"owners {ticker}: {type(error).__name__} {str(error)[:80]}")
+        return None
+
+
+def collect_owners(mode):
+    """Funds only report every three months, so the daily full scan renews the fifth with the oldest answer."""
+    path = WORK / "owners.json"
+    old = json.loads(path.read_text()) if path.exists() else {}
+    fresh = [t for t in STOCKS if t not in old]
+    names = fresh if mode != "full" else fresh + sorted((t for t in STOCKS if t in old), key=lambda t: old[t]["at"])[:len(STOCKS) // 5]
+    names = names if not old or mode == "full" else names[:60]
+    with ThreadPoolExecutor(4) as pool:
+        got = {t: {"at": int(time.time() * 1000), **o} for t, o in zip(names, pool.map(owners, names)) if o}
+    path.write_text(json.dumps({**old, **got}))
+    print(f"owners: {len(got)} of {len(names)}", {t: got[t] for t in ("AAPL", "WMT", "TSM", "TSLA", "SPCX") if t in got})
+
+
 SITES = {"GOOGL": "https://google.com", "GOOG": "https://google.com"}  # where the listed site is not the one people know
 
 
@@ -321,6 +408,8 @@ def main(mode):
     }))
     collect_news(mode)
     collect_insiders(mode)
+    collect_falls(mode)
+    collect_owners(mode)
     collect_ipos()
     collect_logos(companies)
 
