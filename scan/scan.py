@@ -3,7 +3,7 @@
   python scan/scan.py full     prices and company figures (slow, once a day)
   python scan/scan.py prices   prices only, keeps the last company figures
 """
-import io, json, math, random, sys, time, urllib.request
+import io, json, math, random, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -27,7 +27,7 @@ FIELDS = {
     "ReturnOnAssetsTTM": "returnOnAssets", "OperatingMarginTTM": "operatingMargins", "ProfitMargin": "profitMargins",
     "BookValue": "bookValue", "QuarterlyRevenueGrowthYOY": "revenueGrowth", "QuarterlyEarningsGrowthYOY": "earningsQuarterlyGrowth",
     "50DayMovingAverage": "fiftyDayAverage", "200DayMovingAverage": "twoHundredDayAverage", "52WeekHigh": "fiftyTwoWeekHigh",
-    "52WeekLow": "fiftyTwoWeekLow", "AnalystTargetPrice": "targetMeanPrice", "Beta": "beta",
+    "52WeekLow": "fiftyTwoWeekLow", "AnalystTargetPrice": "targetMeanPrice", "AnalystTargetLow": "targetLowPrice", "AnalystTargetHigh": "targetHighPrice", "Beta": "beta",
 }
 
 
@@ -37,11 +37,22 @@ def clean(v):
     return v
 
 
+def earnings_record(stock):
+    """[[quarter end, earnings per share, what analysts expected], ...] for the last four reports, newest first."""
+    try:
+        table = stock.earnings_history
+        rows = [[q.strftime("%Y-%m-%d"), clean(x.get("epsActual")), clean(x.get("epsEstimate"))] for q, x in table.iterrows()]
+        return sorted((x for x in rows if x[1] is not None and x[2] is not None), reverse=True)[:4]
+    except Exception:
+        return []
+
+
 def company(ticker):
     """Company figures for one ticker, or None when Yahoo will not give them."""
     for attempt in range(4):
         try:
-            info = yf.Ticker(ticker).info or {}
+            stock = yf.Ticker(ticker)
+            info = stock.info or {}
             if info.get("longName") or info.get("shortName"):
                 out = {ours: clean(info.get(theirs)) for ours, theirs in FIELDS.items()}
                 out["Name"] = out["Name"] or info.get("shortName")
@@ -60,6 +71,8 @@ def company(ticker):
                 out["EarningsEstimated"] = bool(info.get("isEarningsDateEstimate")) or start != end
                 # Yahoo rates 1 (strong buy) to 5 (sell). The engine wants 5 as best.
                 rec, count = clean(info.get("recommendationMean")), info.get("numberOfAnalystOpinions") or 0
+                out["Analysts"] = count
+                out["Earnings"] = earnings_record(stock) if ticker not in FUNDS else []
                 out["AnalystMix"] = round(6 - rec, 2) if rec and count >= 3 else None
                 return out
         except Exception as error:
@@ -96,31 +109,64 @@ def all_closes(tickers, **span):
 
 
 def headlines(ticker):
-    """Up to five recent headlines, newest first, or None when Yahoo will not answer."""
+    """Up to five recent headlines, newest first, and how many appeared in the last day. None when Yahoo will not answer."""
     try:
         out = []
-        for item in yf.Ticker(ticker).news or []:
+        for item in yf.Ticker(ticker).get_news(count=50) or []:
             c = item.get("content") or {}
             url = ((c.get("canonicalUrl") or c.get("clickThroughUrl")) or {}).get("url") or ""
             if c.get("title") and url.startswith("https://") and c.get("pubDate"):
                 out.append({"t": c["title"][:200], "u": url, "p": (c.get("provider") or {}).get("displayName") or "", "d": c["pubDate"]})
-        return sorted(out, key=lambda x: x["d"], reverse=True)[:5]
+        day_ago = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        out.sort(key=lambda x: x["d"], reverse=True)
+        return {"items": out[:5], "n": len({x["t"] for x in out if x["d"] > day_ago})}
     except Exception as error:
         print(f"news {ticker}: {type(error).__name__} {str(error)[:80]}")
         return None
 
 
 def collect_news(mode):
-    """All tickers once a day, then the 60 with the oldest news on every price run, so each is redone about every 100 minutes."""
+    """All tickers once a day, then on every price run the 25 most written about and the 60 with the oldest news."""
     path = WORK / "news.json"
     old = json.loads(path.read_text()) if path.exists() else {}
     names = sorted(STOCKS + FUNDS, key=lambda t: old.get(t, {}).get("at", 0))
-    if mode != "full":
-        names = names[:60]
+    if mode != "full" and any("n" in x for x in old.values()):
+        busy = sorted(STOCKS, key=lambda t: -old.get(t, {}).get("n", 0))[:25]
+        names = busy + [t for t in names if t not in busy][:60]
     with ThreadPoolExecutor(4) as pool:
-        got = {t: {"at": int(time.time() * 1000), "items": n} for t, n in zip(names, pool.map(headlines, names)) if n is not None}
+        got = {t: {"at": int(time.time() * 1000), **n} for t, n in zip(names, pool.map(headlines, names)) if n is not None}
     print(f"news: {len(got)} of {len(names)}, {sum(bool(v['items']) for v in got.values())} with headlines")
     path.write_text(json.dumps({**old, **got}))
+    print("most written about:", sorted(((v["n"], t) for t, v in got.items()), reverse=True)[:25])
+
+
+def collect_ipos():
+    """The well-known companies in ipos.json, with a listing date if Yahoo's calendar has one and the latest headline about each."""
+    listed, out = json.loads((HERE / "ipos.json").read_text()), []
+    try:
+        now = datetime.now(timezone.utc)
+        table = yf.Calendars().get_ipo_info_calendar(start=now - timedelta(days=30), end=now + timedelta(days=60), limit=100)
+        calendar = [(str(x.get("Company") or ""), t, x) for t, x in table.iterrows()]
+        print(f"ipo calendar: {len(calendar)}", [c[:2] for c in calendar[:8]])
+    except Exception as error:
+        calendar = []
+        print(f"ipo calendar: {type(error).__name__} {str(error)[:100]}")
+    for one in listed:
+        word = re.compile(rf"\b{re.escape(one['name'])}\b", re.I)
+        for company_name, ticker, x in calendar:
+            if word.match(company_name):
+                day = x.get("Date")
+                one.update({"t": str(ticker), "date": day.strftime("%Y-%m-%d") if hasattr(day, "strftime") and day == day else None})
+        try:
+            news = [n for n in yf.Search(f"{one['name']} IPO", max_results=1, news_count=20).news if word.search(n.get("title") or "") and re.search(r"\bIPO\b|public|list(ing|s)?\b|debut", n["title"], re.I) and str(n.get("link")).startswith("https://")]
+            if news:
+                n = max(news, key=lambda n: n.get("providerPublishTime") or 0)
+                one["news"] = {"t": n["title"][:200], "u": n["link"], "p": n.get("publisher") or "", "d": n.get("providerPublishTime")}
+        except Exception as error:
+            print(f"ipo {one['name']}: {type(error).__name__} {str(error)[:80]}")
+        out.append(one)
+    print("ipos:", [(o["name"], o.get("date"), (o.get("news") or {}).get("t")) for o in out])
+    (WORK / "ipos.json").write_text(json.dumps(out))
 
 
 def insider_buys(ticker):
@@ -263,6 +309,7 @@ def main(mode):
     }))
     collect_news(mode)
     collect_insiders(mode)
+    collect_ipos()
     collect_logos(companies)
 
 

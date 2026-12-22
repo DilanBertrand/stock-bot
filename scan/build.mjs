@@ -8,6 +8,7 @@ const short = v => typeof v === 'number' && !Number.isInteger(v) ? Number(v.toPr
 const rows = [], skipped = [];
 // This week's move: from the last close before Monday
 const monday = (d => { d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); })(new Date(raw.daily.SPY[0][0]));
+const news = existsSync('work/news.json') ? JSON.parse(readFileSync('work/news.json')) : {};
 const insiders = existsSync('work/insiders.json') ? JSON.parse(readFileSync('work/insiders.json')) : {};
 for (const [t, bars] of Object.entries(raw.weekly)) {
   const c = raw.companies[t], fund = funds.has(t);
@@ -24,6 +25,9 @@ for (const [t, bars] of Object.entries(raw.weekly)) {
   // Above the highest price of the past year, as it stood when the company figures were last read (before the market opened)
   if (c?.['52WeekHigh'] && day[0]?.[1] > c['52WeekHigh'] && raw.weekly[t].every(b => b[1] <= day[0][1])) row.nh = 1;
   const buys = (insiders[t]?.buys || []).filter(b => Date.now() - Date.parse(b[0]) < 90 * 864e5 && /director|officer|chief|president|counsel|chair/i.test(b[2]));  // the company's own people, not trusts
+  if (!fund && c.AnalystTargetLow && c.AnalystTargetHigh && c.Analysts >= 3) Object.assign(row, { tl: c.AnalystTargetLow, th: c.AnalystTargetHigh, tn: c.Analysts });
+  if (c?.Earnings?.length) row.eh = c.Earnings;
+  if (news[t]?.n && Date.now() - news[t].at < 26 * 36e5) row.nn = news[t].n;
   if (buys.length) row.ib = { n: new Set(buys.map(b => b[1])).size, v: buys.reduce((a, b) => a + b[3], 0), l: buys.slice(0, 6) };
   if (c?.NextEarnings) { row.er = c.NextEarnings * 1000; row.ee = c.EarningsEstimated; }
   rows.push(row);
@@ -87,7 +91,7 @@ const market = [['^GSPC', 'S&P 500', 'SPY'], ['^DJI', 'Dow', 'DIA'], ['^IXIC', '
 // Stamp the page with its version, so an open or saved copy can tell that a newer one is out
 const page = readFileSync('site/index.html', 'utf8'), version = createHash('sha256').update(page).update(readFileSync('site/engine.js')).digest('hex').slice(0, 12);
 writeFileSync('site/index.html', page.replaceAll('__VERSION__', version));
-writeFileSync('site/data.json', JSON.stringify({ version, at: raw.at, figures: raw.figures_at, since, monday, market, rows }));
+writeFileSync('site/data.json', JSON.stringify({ version, at: raw.at, figures: raw.figures_at, since, monday, market, ipos: existsSync('work/ipos.json') ? JSON.parse(readFileSync('work/ipos.json')) : [], rows }));
 console.log(`week from ${monday}: ${rows.filter(f => f.wk !== undefined).length} moves, new highs ${rows.filter(f => f.nh).map(f => f.t).join(' ')}, insiders ${rows.filter(f => f.ib).length}`);
 console.log(`ratings changed since ${since}: ${rows.filter(f => f.was && f.was[0] !== days[today][f.t][0]).length}`);
 console.log(`${rows.length} rows, skipped ${skipped.length}: ${skipped.join(' ')}`);
