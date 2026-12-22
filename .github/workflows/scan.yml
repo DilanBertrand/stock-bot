@@ -10,8 +10,7 @@ on:
         options: [full, prices]
         default: full
   schedule:
-    - cron: '23 10 * * 1-5'       # before the US market opens: everything
-    - cron: '4,14,24,34,44,54 13-21 * * 1-5'    # through the trading day, summer and winter time: prices
+    - cron: '23 10 * * 1-5'       # before the US market opens: everything. pace.yml handles the trading day
 permissions:
   contents: read
   pages: write
@@ -37,7 +36,7 @@ jobs:
       - name: Collect prices and figures
         run: python scan/scan.py "$MODE"
         env:
-          MODE: ${{ inputs.mode || (github.event.schedule == '23 10 * * 1-5' && 'full') || 'prices' }}
+          MODE: ${{ inputs.mode || (github.event_name == 'schedule' && 'full') || 'prices' }}
       - run: node scan/build.mjs
       - uses: actions/cache/save@v6
         with: { path: work, key: 'scan-${{ github.run_id }}-${{ github.run_attempt }}' }
@@ -55,5 +54,5 @@ jobs:
       - name: Keep the schedule on
         # GitHub switches schedules off after 60 days without a commit; enabling again resets that
         if: github.event_name == 'schedule'
-        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/scan.yml/enable"
+        run: for w in scan pace; do gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$w.yml/enable"; done
         env: { GH_TOKEN: '${{ github.token }}' }

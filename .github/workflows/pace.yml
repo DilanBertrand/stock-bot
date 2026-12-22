@@ -1,0 +1,34 @@
+# GitHub often skips or delays frequent schedules, so this job keeps time itself:
+# one start is enough to refresh prices every 10 minutes until the market closes.
+name: Keep prices fresh
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 13-20 * * 1-5'   # any one of these can start the day; extra ones just wait in line
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: pace
+  cancel-in-progress: false
+jobs:
+  pace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TZ: America/New_York
+        run: |
+          minute() { echo $(( 10#$(date +%H) * 60 + 10#$(date +%M) )); }
+          open=$((9 * 60 + 30)); close=$((16 * 60 + 15)); stop=$(( $(date +%s) + 340 * 60 ))
+          if [ "$(date +%u)" -gt 5 ] || [ "$(minute)" -ge $close ] || [ "$(minute)" -lt $((open - 90)) ]; then echo "Market closed"; exit 0; fi
+          while [ "$(minute)" -lt $open ]; do sleep 30; done
+          while [ "$(minute)" -lt $close ]; do
+            if [ "$(date +%s)" -ge $stop ]; then gh workflow run pace.yml -R "$GITHUB_REPOSITORY" --ref main; exit 0; fi   # jobs end after 6 hours, so hand over
+            # Company figures come from the early morning scan. Fetch them here when that one was skipped.
+            figures=$(curl -sf "https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/data.json?t=$(date +%s)" | jq '.figures // 0' || echo 0)
+            mode=prices; if [ $(( $(date +%s) - ${figures:-0} / 1000 )) -gt $((20 * 3600)) ]; then mode=full; fi
+            gh workflow run scan.yml -R "$GITHUB_REPOSITORY" --ref main -f mode=$mode && echo "$(date +%T) $mode" || echo "$(date +%T) could not start a scan"
+            sleep $(( 600 - $(date +%s) % 600 ))
+          done
