@@ -13,7 +13,7 @@ import yfinance as yf
 from PIL import Image, ImageOps
 
 HERE, WORK = Path(__file__).parent, Path("work")
-LOGOS = WORK / "logos-3"
+LOGOS = WORK / "logos-4"
 STOCKS = (HERE / "stocks.txt").read_text().split()
 FUNDS = (HERE / "funds.txt").read_text().split()
 
@@ -134,7 +134,7 @@ def blown_up(grey):
     return len(grey.getcolors(256)) > 8 and max(steps(grey), steps(grey.transpose(Image.Transpose.ROTATE_90))) <= 32
 
 
-def icon_at(url):
+def icon_at(url, least=40):
     """A sharp enough icon from this address, on white, or None."""
     try:
         request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -142,7 +142,7 @@ def icon_at(url):
             icon = Image.open(io.BytesIO(r.read(2_000_000))).convert("RGBA")
     except Exception:
         return None
-    if min(icon.size) < 40:
+    if min(icon.size) < least:
         return None
     flat = Image.new("RGBA", icon.size, "white")
     flat.alpha_composite(icon)
@@ -150,18 +150,20 @@ def icon_at(url):
     low, high = grey.getextrema()
     if high - low < 30 or blown_up(grey):
         return None
-    return grey
+    return ImageOps.autocontrast(grey)
 
 
 def logo(ticker, site):
     """Save the company's icon as a small grey picture that fits a circle. False when there is no usable one."""
     host = urlparse(SITES.get(ticker) or site or "").hostname
-    if not host:
+    if not host or ticker in ("MO", "PG", "LHX"):  # their sites only offer a blurred icon
         return False
     bare = host.removeprefix("www.")
-    grey = icon_at(f"https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url={quote('https://' + host, safe='')}")
+    found = f"https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url={quote('https://' + host, safe='')}"
+    grey = icon_at(found)
     for url in (f"https://www.{bare}/apple-touch-icon.png", f"https://{bare}/apple-touch-icon.png", f"https://icons.duckduckgo.com/ip3/{bare}.ico"):
         grey = grey or icon_at(url)
+    grey = grey or icon_at(found, 32)  # a little soft, but better than a letter
     if not grey:
         return False
     w, h = grey.size
