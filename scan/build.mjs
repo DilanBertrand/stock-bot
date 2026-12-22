@@ -1,5 +1,5 @@
 // Turns work/raw.json into site/data.json, the only file the app reads.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 const Engine = createRequire(import.meta.url)('../site/engine.js');
@@ -42,6 +42,32 @@ if (!before) {  // nothing saved yet: rate the previous session's prices with th
 }
 for (const f of rows) if (before[f.t]) f.was = before[f.t];
 writeFileSync(HISTORY, JSON.stringify(Object.fromEntries(Object.entries(days).sort().slice(-10))));
+// ---- score history: one real score a day, after a few weeks worked out from past prices so the chart does not start empty
+const read = f => { try { return JSON.parse(readFileSync(f)); } catch { return null; } };
+const past = [read('work/history.json'), read('work/published.json')].filter(h => h?.days?.length).sort((a, b) => b.days.length - a.days.length)[0];
+const history = past || { est: [], days: [], s: {} };
+if (!past) {  // week by week: that week's price and trend, with today's company figures scaled to that price
+  const weeks = [8, 7, 6, 5, 4, 3, 2, 1].filter(k => Engine.closeAgo(spy.slice(k), 364) !== null); history.est = weeks.map(k => spy[k][0]);
+  for (const f of rows) if (!f.fund) {
+    const bars = raw.weekly[f.t];
+    history.s[f.t] = [weeks.map(k => {
+      const b = bars.slice(k); if (b.length < 40 || b[0][0] !== spy[k][0]) return null;
+      const c = { ...raw.companies[f.t] }, shift = b[0][1] / f.px; for (const x of ['ForwardPE', 'TrailingPE', 'EVToEBITDA', 'PriceToSalesRatioTTM', 'PEGRatio']) if (c[x]) c[x] *= shift;
+      delete c['50DayMovingAverage']; delete c['200DayMovingAverage'];
+      return mark(Engine.facts(f.t, c, b, b[0][1], spy.slice(k)))[1];
+    }), []];
+  }
+}
+if (history.days.at(-1) !== today) { history.days.push(today); for (const t in history.s) history.s[t][1].push(null); }
+for (const f of rows) if (!f.fund) { const s = history.s[f.t] ||= [history.est.map(() => null), history.days.map(() => null)]; s[1][history.days.length - 1] = mark(f)[1]; }
+if (history.days.length > 180) { history.days.shift(); for (const t in history.s) history.s[t][1].shift(); }
+if (history.days.length > 60 && history.est.length) { history.est = []; for (const t in history.s) history.s[t][0] = []; }  // enough real days now
+for (const f of ['work/history.json', 'site/history.json']) writeFileSync(f, JSON.stringify(history));
+
+// ---- headlines, one small file for each ticker so the app only loads the one it shows
+mkdirSync('site/news', { recursive: true });
+for (const [t, n] of Object.entries(read('work/news.json') || {})) writeFileSync(`site/news/${t}.json`, JSON.stringify({ at: n.at, items: n.items.filter(i => Date.now() - Date.parse(i.d) < 30 * 864e5) }));
+
 // The market itself: level, move since the close before, and three months of closes, oldest first
 const market = [['^GSPC', 'S&P 500', 'SPY'], ['^DJI', 'Dow', 'DIA'], ['^IXIC', 'Nasdaq', 'QQQ']].filter(([k]) => raw.indexes?.[k]?.length > 1)
   .map(([k, name, fund]) => { const b = raw.indexes[k]; return { name, fund, px: b[0][1], cp: b[0][1] / b[1][1] - 1, day: b[0][0], h: b.map(x => Math.round(x[1])).reverse() }; });

@@ -91,6 +91,34 @@ def all_closes(tickers, **span):
     return out
 
 
+def headlines(ticker):
+    """Up to five recent headlines, newest first, or None when Yahoo will not answer."""
+    try:
+        out = []
+        for item in yf.Ticker(ticker).news or []:
+            c = item.get("content") or {}
+            url = ((c.get("canonicalUrl") or c.get("clickThroughUrl")) or {}).get("url") or ""
+            if c.get("title") and url.startswith("https://") and c.get("pubDate"):
+                out.append({"t": c["title"][:200], "u": url, "p": (c.get("provider") or {}).get("displayName") or "", "d": c["pubDate"]})
+        return sorted(out, key=lambda x: x["d"], reverse=True)[:5]
+    except Exception as error:
+        print(f"news {ticker}: {type(error).__name__} {str(error)[:80]}")
+        return None
+
+
+def collect_news(mode):
+    """All tickers once a day, then the 60 with the oldest news on every price run, so each is redone about every 100 minutes."""
+    path = WORK / "news.json"
+    old = json.loads(path.read_text()) if path.exists() else {}
+    names = sorted(STOCKS + FUNDS, key=lambda t: old.get(t, {}).get("at", 0))
+    if mode != "full":
+        names = names[:60]
+    with ThreadPoolExecutor(4) as pool:
+        got = {t: {"at": int(time.time() * 1000), "items": n} for t, n in zip(names, pool.map(headlines, names)) if n is not None}
+    print(f"news: {len(got)} of {len(names)}, {sum(bool(v['items']) for v in got.values())} with headlines")
+    path.write_text(json.dumps({**old, **got}))
+
+
 def main(mode):
     WORK.mkdir(exist_ok=True)
     path = WORK / "raw.json"
@@ -128,6 +156,7 @@ def main(mode):
         "weekly": {**{t: b for t, b in old.get("weekly", {}).items() if t in names}, **weekly},
         "daily": {**{t: b for t, b in old.get("daily", {}).items() if t in names}, **daily},
     }))
+    collect_news(mode)
 
 
 if __name__ == "__main__":

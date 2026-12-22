@@ -37,6 +37,8 @@ jobs:
         run: python scan/scan.py "$MODE"
         env:
           MODE: ${{ inputs.mode || (github.event_name == 'schedule' && 'full') || 'prices' }}
+      # The published score history is the backup copy, in case the cache was cleared
+      - run: curl -sf "https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/history.json" -o work/published.json || rm -f work/published.json
       - run: node scan/build.mjs
       - uses: actions/cache/save@v6
         with: { path: work, key: 'scan-${{ github.run_id }}-${{ github.run_attempt }}' }

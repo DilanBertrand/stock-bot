@@ -85,6 +85,8 @@ svg.plot{height:240px;touch-action:pan-y;cursor:crosshair}svg.shape{height:290px
 .lead{font-size:18px;line-height:1.4;font-weight:600;margin:4px 0 10px}
 svg.race{height:190px}.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}.key b{font-weight:800}
 @keyframes left{from{transform:translateX(26px)}}@keyframes right{from{transform:translateX(-26px)}}.from-left{animation:right .16s ease-out}.from-right{animation:left .16s ease-out}
+.news a{display:block;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600;line-height:1.35}.news span{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:2px}
+svg.past{height:130px}
 a{color:inherit}footer{margin:36px 0 10px;border-top:1px solid var(--line);padding-top:10px}
 </style></head><body>
 <header><button id="tape" aria-label="Pause or resume the moving price strip" hidden></button><div><h1>Stock bot</h1>
@@ -93,6 +95,7 @@ a{color:inherit}footer{margin:36px 0 10px;border-top:1px solid var(--line);paddi
 <div id="alert" class="note" role="status" hidden></div>
 <section id="v-picks" hidden><div class="panel"><div class="top"><h2>Top picks</h2><div id="arrows" hidden><button aria-label="Previous pick">←</button><button aria-label="Next pick">→</button></div></div><p class="soft small" id="scanline">Loading the latest scan.</p><div class="looks" id="looks" role="group" aria-label="Kind of pick"></div><p class="soft small" id="lookline" hidden></p><div id="hero" tabindex="-1"></div></div>
 <div id="changed"></div>
+<div id="dates"></div>
 <div id="wallbox" hidden><h3 style="border:0">The 100 largest at a glance</h3><p class="soft small">Strongest first. Solid tiles are buys, red ones are reduce or sell. Tap any tile.</p><div class="wall" id="wall"></div></div>
 <h3 id="rankhead">Full ranking</h3>
 <div class="grid"><label>Rank by<select id="style"><option value="total">Overall score</option><option value="value">Cheapest for what you get</option><option value="quality">Most profitable</option><option value="growth">Fastest growing</option><option value="trend">Strongest price trend</option><option value="weak">Weakest (stocks to avoid)</option></select></label>
@@ -173,7 +176,7 @@ function setScan(d) {
   scan = d; med = Engine.medians(d.rows); scanState = 'ready';
   const sel = $('sector'), keep = sel.value;
   sel.replaceChildren(el('option', { value: '' }, 'All sectors'), ...[...new Set(d.rows.map(f => f.sec).filter(Boolean))].sort().map(s => el('option', { value: s }, nice(s)))); sel.value = keep;
-  drawTop(); drawPicks(); drawFolio(); drawChanged(); if (view === 'stock' && current && !$('stock').contains(document.activeElement?.closest('input'))) openStock(current); if (view === 'compare') duel();
+  drawTop(); drawPicks(); drawFolio(); drawChanged(); drawDates(); if (view === 'stock' && current && !$('stock').contains(document.activeElement?.closest('input'))) openStock(current); if (view === 'compare') duel();
 }
 // Kinds of pick. Each one filters the ranking and puts what matters for it first.
 const good = x => ['Hold', 'Buy', 'Strong buy'].includes(x.s.rating), blend = k => x => x.s.parts[k] * .6 + x.s.total * .4;
@@ -262,6 +265,18 @@ function drawChanged() {
     ...mine.map(({ f, s }) => row(f.t, tag(s.rating), `Rating changed since ${dated(scan.since)}.`, 'Was ' + f.was[0].toLowerCase())),
     el('h3', {}, 'Big names'),
     ...names.map(t => { const f = store[t].f, s = rate(f); return row(t, move(f), `Rated ${s.rating.toLowerCase()}` + (changed(f, s) ? `, was ${f.was[0].toLowerCase()} on ${dated(scan.since)}` : ''), usd(f.px)); }));
+}
+// ---- dates that move the whole market. From federalreserve.gov (revised Nov 12, 2026) and bls.gov, checked Dec 22, 2026.
+const EVENTS = [
+  // The Fed's October 26-27 meeting is left out: it is about strategy and has no rate decision.
+  ...['2027-01-27', '2027-03-17', '2027-04-28', '2027-06-09', '2027-07-28', '2027-09-15', '2027-11-17'].map(d => [d, 'Fed rate decision', '2 PM ET', 'The Fed decides on interest rates. Lower rates usually lift stocks.']),
+  ...['2027-01-13', '2027-02-11', '2027-03-10', '2027-04-13', '2027-05-12', '2027-06-10', '2027-07-14', '2027-08-11', '2027-09-14', '2027-10-14', '2027-11-10', '2027-12-10'].map(d => [d, 'Inflation report', '8:30 AM ET', 'Shows how fast prices are rising. A higher number than expected often hurts stocks.']),
+].sort((a, b) => a[0] < b[0] ? -1 : 1);
+let allDates = false;
+function drawDates() {
+  const l = EVENTS.map(([d, ...e]) => ({ days: Math.round((Date.parse(d) - Date.parse(nyDay(Date.now()))) / DAY), d, e })).filter(x => x.days >= 0); if (!l.length) return $('dates').replaceChildren();
+  $('dates').replaceChildren(el('h3', {}, 'Dates to watch'), ...l.slice(0, allDates ? 99 : 3).map(({ days, d, e: [name, time, why] }) => el('div', { class: 'row' }, el('b', {}, name), el('span', { class: 'r' }, days <= 7 ? el('span', { class: 'tag up' }, days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : `In ${days} days`) : `In ${days} days`), el('span', { class: 'small' }, why), el('span', { class: 'r small soft' }, new Date(d + 'T12:00').toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }), el('br'), time))),
+    l.length > 3 ? el('div', { class: 'acts' }, el('button', { onclick: () => { allDates = !allDates; drawDates(); } }, allDates ? 'Show fewer' : `Show all ${l.length}`)) : '');
 }
 // ---- earnings dates
 const nyDay = t => new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
@@ -441,10 +456,11 @@ function drawStock(t, e) {
     h ? el('div', {}, el('h3', {}, 'Your position'), el('p', {}, h.a ? tag(h.a.act) : '', ' ', h.a?.why || ''), el('p', {}, `${h.shares.toLocaleString()} shares worth ${usd(h.val)}`, h.gain !== null ? el('span', {}, ', ', signed(h.gain, `${pct(h.gain)} on your cost of ${usd(h.cost)}`)) : '', '.'), el('div', { class: 'acts' }, el('button', { onclick: () => edit(h) }, 'Change'), removeButton(t))) : '',
     chart(e, h?.cost) || '',
     ...(f.fund ? [] : [el('h3', {}, 'How it scores'), shape(s.parts), el('p', { class: 'small soft' }, 'The solid shape is this stock. The dashed line is the middle company in the scan. Bigger is better.')]),
+    f.fund ? '' : pastBox(t),
     ...(r.good.length ? [el('h3', {}, 'For it'), el('ul', {}, r.good.map(x => el('li', {}, x)))] : []), el('h3', {}, 'What could go wrong'), el('p', {}, Engine.danger(f, s, med)), r.bad.length ? el('details', {}, el('summary', {}, `Everything against it (${r.bad.length})`), el('ul', {}, r.bad.map(x => el('li', {}, x)))) : '',
     el('div', { class: 'acts' }, el('button', { class: 'main', onclick: () => { $('c-a').value = t; $('c-b').value = ''; show('compare'); setTimeout(() => $('c-b').focus(), 60); } }, 'Compare'), el('button', { onclick: ev => share(f, s, ev.currentTarget) }, 'Share'), !h ? el('button', { onclick: () => { edit(null); $('h-t').value = t; show('holdings'); } }, 'I own this') : null),
     ...(f.fund ? [] : [el('h3', {}, 'Key numbers'), el('div', { class: 'figs' }, facts.map(([k, v]) => el('div', { class: 'small' }, k, el('b', { style: 'font-size:19px' }, v))))]),
-    el('h3', {}, 'Latest news'), el('p', {}, el('a', { href: `https://finance.yahoo.com/quote/${t}/news/`, target: '_blank', rel: 'noopener' }, `Read the news on ${t} at Yahoo Finance`)));
+    newsBox(t));
 }
 // ---- a picture of one stock to send to someone. It never includes what you own.
 async function share(f, s, button) {
@@ -464,6 +480,32 @@ async function share(f, s, button) {
   const blob = await new Promise(ok => c.toBlob(ok, 'image/png')), file = new File([blob], f.t + '.png', { type: 'image/png' });
   try { if (navigator.canShare?.({ files: [file] })) return await navigator.share({ files: [file] }); } catch (e) { if (e.name === 'AbortError') return; }
   const url = URL.createObjectURL(blob); el('a', { href: url, download: file.name }).click(); setTimeout(() => URL.revokeObjectURL(url), 1e4); button.textContent = 'Saved'; setTimeout(() => { button.textContent = 'Share'; }, 2000);
+}
+// ---- score history and headlines: loaded only when a stock is opened, into a box that is already on the page
+const files = {};
+const load = async name => { const k = name + scan.at; try { return await (files[k] ||= fetch(`${name}?m=${Math.floor(Date.now() / 6e5)}`).then(r => { if (!r.ok) throw 0; return r.json(); })); } catch { delete files[k]; return null; } };
+function pastBox(t) {
+  const box = el('div', {});
+  load('history.json').then(h => {
+    const s = h?.s[t]; if (!s) return; const [est, real] = s, pts = [...h.est.map((d, i) => [d, est[i], 0]), ...h.days.map((d, i) => [d, real[i], 1])].filter(p => p[1] !== null); if (pts.length < 2) return;
+    const svg = canvas(`Score went from ${pts[0][1]} to ${pts.at(-1)[1]}`, 'past'), mk = pen(svg), W = 400, H = 130, v = pts.map(p => p[1]), lo = Math.max(0, Math.min(...v) - 8), hi = Math.min(100, Math.max(...v) + 8), t0 = Date.parse(pts[0][0]), t1 = Date.parse(pts.at(-1)[0]);
+    const xy = p => `${((Date.parse(p[0]) - t0) / (t1 - t0) * (W - 6) + 3).toFixed(1)},${(6 + (hi - p[1]) / (hi - lo) * (H - 12)).toFixed(1)}`, first = pts.findIndex(p => p[2]), one = { fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3, 'vector-effect': 'non-scaling-stroke', 'stroke-linejoin': 'round' };
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none');
+    for (const g of [42, 60, 70]) if (g > lo && g < hi) { const y = 6 + (hi - g) / (hi - lo) * (H - 12); mk('line', { x1: 0, x2: W, y1: y, y2: y, stroke: 'var(--line)', 'vector-effect': 'non-scaling-stroke' }); }
+    mk('polyline', { points: pts.slice(0, first < 0 ? undefined : first + 1).map(xy).join(' '), ...one, 'stroke-dasharray': '6 5' }); if (first >= 0 && first < pts.length - 1) mk('polyline', { points: pts.slice(first).map(xy).join(' '), ...one });
+    const d = v.at(-1) - v[0], say = Math.abs(d) < 4 ? 'Holding steady' : d > 0 ? 'Improving' : 'Fading';
+    box.replaceChildren(el('h3', {}, 'Score history'), el('p', {}, el('b', {}, say + '. '), `It was ${v[0]} on ${dated(pts[0][0])} and is ${v.at(-1)} now.`), svg, h.est.length ? el('p', { class: 'soft small' }, `The dashed part is an estimate from past prices and today's company figures. Real daily scores start ${dated(h.days[0])}.`) : '');
+  });
+  return box;
+}
+function newsBox(t) {
+  const more = el('p', {}, el('a', { href: `https://finance.yahoo.com/quote/${t}/news/`, target: '_blank', rel: 'noopener' }, `More on ${t} at Yahoo Finance`)), list = el('div', { class: 'news' }, el('p', { class: 'soft small' }, 'Loading headlines.'));
+  load(`news/${t}.json`).then(n => {
+    const ago = d => { const h = (Date.now() - Date.parse(d)) / 36e5; return h < 1 ? 'Under an hour ago' : h < 24 ? `${Math.floor(h)} hour${h < 2 ? '' : 's'} ago` : new Date(d).toLocaleDateString([], { month: 'short', day: 'numeric' }); };
+    const l = (n?.items || []).filter(i => /^https:/.test(i.u));
+    list.replaceChildren(...(l.length ? l.map(i => el('a', { href: i.u, target: '_blank', rel: 'noopener' }, i.t, el('span', {}, [i.p, ago(i.d)].filter(Boolean).join(', ')))) : [el('p', { class: 'soft small' }, 'No recent headlines here.')]));
+  });
+  return el('div', {}, el('h3', {}, 'Latest news'), list, more);
 }
 function removeButton(t) {
   let armed = false; const b = el('button', { onclick: () => { if (!armed) { armed = true; b.textContent = 'Tap again to remove'; setTimeout(() => { armed = false; b.textContent = 'Remove'; }, 4000); return; } if (keep(holdings.filter(h => h.t !== t))) show('holdings'); } }, 'Remove'); return b;

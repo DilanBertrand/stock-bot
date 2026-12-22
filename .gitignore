@@ -2,3 +2,5 @@ work/
 site/data.json
 node_modules/
 __pycache__/
+site/history.json
+site/news/
