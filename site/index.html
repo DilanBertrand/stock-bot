@@ -628,6 +628,8 @@ function spots(f) {
 const SAME = [['It swings', 'Swings'], ['Profit has jumped', 'Profit has jumped'], ['Profit per share', 'Profit per share'], ['Sales are', 'Sales'], ['It already trades', 'Already trades'], ['It costs more', 'Costs'], ['It is losing', 'It lost'], ['The price has been', 'Trades']];
 const record = f => { const l = (f.eh || []).map(([q, real, want]) => ({ q, real, want, d: Math.round((real - want) * 100) })); return { l, won: l.filter(x => x.d > 0).length }; };
 function bullBear(f, s, r) {
+  if ((f.h?.length || 0) < 40) r = { good: r.good.filter(x => !/200 day/.test(x)), bad: r.bad.filter(x => !/200 day/.test(x)) };  // too new for a long trend
+  if (f.eps !== null && f.eps <= 0) r.bad = r.bad.filter(x => !x.startsWith('Thin'));
   const fear = Engine.danger(f, s, med), twin = SAME.find(([a]) => fear.startsWith(a))?.[1], e = record(f);
   const bull = [...r.good.slice(0, 3), ...(e.l.length > 3 && e.won === e.l.length ? ['Beat what analysts expected in each of its last 4 earnings reports.'] : []), ...(f.ib ? [`${buyers(f)} of its stock in the last 90 days.`.replace(/^\d/, c => ({ 1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five' })[c] || c)] : [])].slice(0, 4), bear = [fear, ...r.bad.filter(x => !twin || !x.startsWith(twin))].slice(0, 4);
   const side = (name, l) => el('div', { class: 'glass' }, el('h4', {}, name), ...(l.length ? l : ['Nothing stands out right now.']).map(x => el('p', {}, x)));
