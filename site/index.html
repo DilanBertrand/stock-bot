@@ -54,7 +54,7 @@ svg{display:block;width:100%;height:200px;margin:12px 0}svg text{font-size:13px;
 .panel{--ink:#fff;--bg:#000;--soft:#b4b4b4;--line:#444;--fill:#2b2b2b;--red:#ff3b57;--onred:#000;background:var(--panel);color:#fff;margin-inline:calc(50% - 50vw);padding:22px var(--wide)}
 .panel h2{margin-top:0}
 #tape{display:block;width:100%;min-height:44px;padding:0;border:0;background:var(--panel);color:#fff;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:600}
-#tape>span{display:inline-block;animation:slide 150s linear infinite}#tape>span{will-change:transform}#tape.still>span,#tape.off>span{animation-play-state:paused}
+#tape>span{display:inline-block;animation:slide var(--time,80s) linear infinite}#tape>span{will-change:transform}#tape.still>span,#tape.off>span{animation-play-state:paused}
 #tape i{font-style:normal;margin-right:26px}#tape em{font-style:normal;font-weight:400;color:#c4c4c4;margin-left:6px}#tape em.neg{color:#ff6076}
 @keyframes slide{to{transform:translateX(-50%)}}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}.top div{display:flex;gap:8px}.top button{width:44px;padding:0;font-size:20px;background:none;color:#fff;border-color:#777}
@@ -168,9 +168,9 @@ function drawTop() {
     const k = kind(s.rating), buy = s.total >= 60 && k === 'up', shade = buy ? 70 + Math.min(30, (s.total - 60) * 1.5) : 8 + Math.max(0, Math.min(30, (s.total - 42) * 1.4));
     return el('button', { onclick: () => go(f.t), 'aria-label': `${f.n}, ${s.rating}, score ${Math.round(s.total)}`, style: `animation-delay:${i * 7}ms;` + (k === 'down' ? 'background:var(--red);color:var(--onred)' : `background:color-mix(in srgb,var(--ink) ${shade.toFixed(0)}%,var(--bg));color:var(--${buy ? 'bg' : 'ink'})`) }, f.t);
   }));
-  const moves = scan.rows.filter(f => f.h?.length > 5).map(f => [f.t, f.h.at(-1) / f.h.at(-5) - 1]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 40);
-  $('tape').hidden = !moves.length;
-  const strip = () => [el('i', {}, 'Biggest moves over 4 weeks'), ...moves.map(([t, m]) => el('i', {}, t, el('em', m < 0 ? { class: 'neg' } : {}, pct(m))))];
+  const moves = [...scan.market.map(m => [m.name, m.cp]), ...[...FAMOUS, ...KNOWN].filter(t => store[t] && store[t].f.cp !== null).map(t => [t, store[t].f.cp])];
+  $('tape').hidden = !moves.length; $('tape').style.setProperty('--time', moves.length * 3.6 + 's');
+  const lead = scan.market[0] || quotes.SPY, strip = () => [el('i', {}, lead && session(lead) === 'today' ? 'Today' : 'Last session'), ...moves.map(([t, m]) => el('i', {}, t, el('em', m < 0 ? { class: 'neg' } : {}, pct(m, 2))))];
   $('tape').replaceChildren(el('span', { 'aria-hidden': 'true' }, strip(), strip()));
 }
 new IntersectionObserver(([e]) => $('tape').classList.toggle('off', !e.isIntersecting)).observe($('tape'));  // nothing moves off screen
@@ -202,6 +202,7 @@ const atPrice = w => { const px = store[w.t]?.f.px; return !!(w.buy && px && px 
 const dated = s => new Date(s + 'T12:00').toLocaleDateString([], { month: 'short', day: 'numeric' });
 const changed = (f, s) => f.was && f.was[0] !== s.rating && f.was[0] !== 'No data' && s.rating !== 'No data';
 const FAMOUS = ['NVDA', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'META', 'TSLA'];
+const KNOWN = ['NFLX', 'AMD', 'JPM', 'V', 'WMT', 'COST', 'KO', 'MCD', 'DIS', 'NKE', 'XOM', 'INTC', 'PLTR'];  // the moving strip shows these too
 // The market, the companies everyone follows, and news on your own stocks. Nothing about names you never chose.
 function drawChanged() {
   const box = $('changed'); if (!scan) return box.replaceChildren();
