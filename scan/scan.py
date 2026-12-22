@@ -5,7 +5,7 @@
 """
 import io, json, math, random, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote, urlparse
 
@@ -123,6 +123,36 @@ def collect_news(mode):
     path.write_text(json.dumps({**old, **got}))
 
 
+def insider_buys(ticker):
+    """Shares that directors and officers bought with their own money in the last 90 days, newest first. None when Yahoo will not answer."""
+    try:
+        table = yf.Ticker(ticker).insider_transactions
+        if table is None or table.empty:
+            return []
+        out = []
+        for x in table.to_dict("records"):
+            # Stock awards, options and gifts are not purchases. Under $10,000 is mostly automatic plans. Large outside owners are not the company's own people.
+            role, value, day = str(x.get("Position") or ""), clean(x.get("Value")) or 0, x["Start Date"]
+            if str(x.get("Text") or "").startswith("Purchase") and value >= 10_000 and "Beneficial Owner" not in role and time.time() - day.timestamp() < 90 * 86400:
+                out.append([day.strftime("%Y-%m-%d"), str(x.get("Insider") or "").title(), role, int(value)])
+        return sorted(out, reverse=True)
+    except Exception as error:
+        print(f"insiders {ticker}: {type(error).__name__} {str(error)[:80]}")
+        return None
+
+
+def collect_insiders(mode):
+    """All stocks once a day, and on price runs only those never answered yet, so a failed morning fills in by itself."""
+    path = WORK / "insiders.json"
+    old = json.loads(path.read_text()) if path.exists() else {}
+    names = STOCKS if mode == "full" or not old else [t for t in STOCKS if t not in old][:60]
+    with ThreadPoolExecutor(4) as pool:
+        got = {t: {"at": int(time.time() * 1000), "buys": b} for t, b in zip(names, pool.map(insider_buys, names)) if b is not None}
+    path.write_text(json.dumps({**old, **got}))
+    some = {t: g["buys"] for t, g in got.items() if g["buys"]}
+    print(f"insiders: {len(got)} of {len(names)}, {len(some)} with buys", list(some.items())[:12])
+
+
 SITES = {"GOOGL": "https://google.com", "GOOG": "https://google.com"}  # where the listed site is not the one people know
 
 
@@ -200,7 +230,11 @@ def main(mode):
     indexes = {**old.get("indexes", {}), **all_closes(INDEXES, period="3mo", interval="1d")}
     print("indexes:", {t: b[0] for t, b in indexes.items()})
     # The year of weekly prices only needs fetching once a day; its newest point follows today's price.
-    reuse = mode == "prices" and old.get("weekly_day") == today and all(t in old.get("weekly", {}) for t in daily)
+    # On a Monday, bars saved before the market opened still end with last week, so they are fetched again.
+    monday = datetime.fromisoformat(daily["SPY"][0][0]) if "SPY" in daily else datetime.now()
+    monday = (monday - timedelta(days=monday.weekday())).strftime("%Y-%m-%d")
+    current = old.get("weekly", {}).get("SPY", [[""]])[0][0] >= monday
+    reuse = mode == "prices" and old.get("weekly_day") == today and current and all(t in old.get("weekly", {}) for t in daily)
     weekly = old["weekly"] if reuse else all_closes(names, period="14mo", interval="1wk")
     for t in weekly:
         if t in daily:
@@ -228,6 +262,7 @@ def main(mode):
         "daily": {**{t: b for t, b in old.get("daily", {}).items() if t in names}, **daily},
     }))
     collect_news(mode)
+    collect_insiders(mode)
     collect_logos(companies)
 
 
