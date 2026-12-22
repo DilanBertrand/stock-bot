@@ -23,7 +23,7 @@ for (const [t, bars] of Object.entries(raw.weekly)) {
   const before = bars.find(b => b[0] < monday); if (before && day[0]?.[0] >= monday) row.wk = short(day[0][1] / before[1] - 1);
   // Above the highest price of the past year, as it stood when the company figures were last read (before the market opened)
   if (c?.['52WeekHigh'] && day[0]?.[1] > c['52WeekHigh'] && raw.weekly[t].every(b => b[1] <= day[0][1])) row.nh = 1;
-  const buys = (insiders[t]?.buys || []).filter(b => Date.now() - Date.parse(b[0]) < 90 * 864e5);
+  const buys = (insiders[t]?.buys || []).filter(b => Date.now() - Date.parse(b[0]) < 90 * 864e5 && /director|officer|chief|president|counsel|chair/i.test(b[2]));  // the company's own people, not trusts
   if (buys.length) row.ib = { n: new Set(buys.map(b => b[1])).size, v: buys.reduce((a, b) => a + b[3], 0), l: buys.slice(0, 6) };
   if (c?.NextEarnings) { row.er = c.NextEarnings * 1000; row.ee = c.EarningsEstimated; }
   rows.push(row);
