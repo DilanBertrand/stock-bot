@@ -29,8 +29,8 @@ button.text{border:0;padding:8px 0;text-decoration:underline;text-underline-offs
 .search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:12px 0 0}
 nav{position:fixed;transform:translateZ(0);inset:auto 0 0;z-index:5;padding:34px 16px max(26px,calc(env(safe-area-inset-bottom) + 10px));background:linear-gradient(transparent,var(--bg) 78%);pointer-events:none}
 nav div{max-width:440px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-nav a{display:flex;justify-content:center;align-items:center;gap:7px;height:50px;border-radius:25px;background:#000;color:#fff;border:1px solid light-dark(#000,#4d4d4d);text-decoration:none;font-weight:650;font-size:15px;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .15s,background .2s,color .2s}
-nav a:active{transform:scale(.94)}nav a[aria-current]{background:#fff;color:#000}nav svg{width:18px;height:18px;margin:0;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+nav a{display:flex;justify-content:center;align-items:center;gap:7px;height:50px;border-radius:25px;background:#000;color:#fff;border:1px solid light-dark(#000,#4d4d4d);text-decoration:none;font-weight:650;font-size:15px;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}nav a::after{content:'';position:absolute;inset:-14px -4px -18px}
+nav a[aria-current]{background:#fff;color:#000}nav svg{width:18px;height:18px;margin:0;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:350px){nav svg{display:none}}
 .back{margin:0 0 10px;color:#fff}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);padding:13px 0;font-weight:400;background:none}
@@ -63,7 +63,7 @@ svg{display:block;width:100%;height:200px;margin:12px 0}svg text{font-size:13px;
 .slide .n{display:flex;justify-content:space-between;align-items:start}.slide .t{font-size:44px}.slide .s{font-size:92px;letter-spacing:-.04em;line-height:.9;margin-top:10px}
 .slide .d{min-height:48px;margin:8px 0 0;font-size:15px;line-height:1.35}.slide svg{height:86px;margin:6px -16px 0;width:calc(100% + 32px)}
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:3px;margin:12px 0}
-.wall button{min-height:44px;padding:0;border:0;font-size:13px;font-weight:700;animation:pop .35s backwards}
+.wall button{min-height:44px;padding:0;border:0;font-size:13px;font-weight:700;}.wall.fresh button{animation:pop .35s backwards}
 @keyframes pop{from{opacity:0;transform:scale(.6)}}
 .row.pick{grid-template-columns:34px minmax(0,1fr) 74px auto;align-items:center;column-gap:10px}.pick .no{font-size:22px;font-stretch:112%;font-weight:800;color:var(--soft)}.pick svg{height:38px;margin:0}.pick .r{display:grid;justify-items:end;gap:3px}
 .ticks{display:grid;grid-template-columns:repeat(50,1fr);gap:2px;height:34px;margin:14px 0 4px}.ticks i{background:#444;transform-origin:bottom;animation:rise .4s backwards}.ticks i.on{background:#fff}.ticks.low i.on{background:var(--red)}
@@ -150,8 +150,10 @@ function setScan(d) {
   sel.replaceChildren(el('option', { value: '' }, 'All sectors'), ...[...new Set(d.rows.map(f => f.sec).filter(Boolean))].sort().map(s => el('option', { value: s }, nice(s)))); sel.value = keep;
   drawTop(); drawPicks(); drawFolio(); if (view === 'stock' && current) openStock(current); if (view === 'compare') duel();
 }
+let drawn = false;
 function drawTop() {
   const up = ranked(true).slice(0, 5), all = [...scan.rows].sort((a, b) => (b.cap || 0) - (a.cap || 0)).slice(0, 100).map(f => ({ f, s: rate(f) })).filter(x => x.s.total !== null).sort((a, b) => b.s.total - a.s.total);
+  if (!drawn) { drawn = true; $('wall').classList.add('fresh'); setTimeout(() => $('wall').classList.remove('fresh'), 1300); }  // the entrance plays once, not on every visit
   $('hero').replaceChildren(...up.map(({ f, s }) => el('button', { class: 'slide', onclick: () => go(f.t) }, el('span', { class: 'n' }, el('span', {}, el('span', { class: 'big t' }, f.t), el('br'), el('span', { class: 'soft small' }, f.n)), tag(s.rating)), el('span', { class: 'big s', style: 'display:block' }, String(Math.round(s.total))), el('span', { class: 'd', style: 'display:block' }, Engine.reasons(f, s, med).good[0] || ''), spark(f.h, true))));
   $('arrows').hidden = false; $('wallbox').hidden = false;
   $('wall').replaceChildren(...all.map(({ f, s }, i) => {
@@ -225,7 +227,7 @@ function readHoldings() { try { holdings = tidy(JSON.parse(localStorage.getItem(
 function keep(l) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { say('Not saved: this browser is blocking storage.'); return false; } readHoldings(); drawFolio(); return true; }
 $('b-c').onclick = async () => { try { await navigator.clipboard.writeText($('b-t').value); $('b-c').textContent = 'Copied'; setTimeout(() => { $('b-c').textContent = 'Copy'; }, 2000); } catch { $('b-t').select(); } };
 $('b-r').onclick = () => { let l; try { l = tidy(JSON.parse($('b-t').value)); } catch { l = []; } if (!l.length) return say('That text is not a saved backup.'); if (keep(l)) say(`Restored ${l.length} holdings.`); };
-function edit(h) { $('formtitle').textContent = h ? 'Change ' + h.t : 'Add a holding'; $('h-t').value = h?.t || ''; $('h-t').readOnly = !!h; $('h-s').value = h?.shares ?? ''; $('h-c').value = h?.cost ?? ''; $('h-x').hidden = !h; if (h) { location.hash = 'holdings'; setTimeout(() => $('h-s').focus(), 60); } }
+function edit(h) { $('formtitle').textContent = h ? 'Change ' + h.t : 'Add a holding'; $('h-t').value = h?.t || ''; $('h-t').readOnly = !!h; $('h-s').value = h?.shares ?? ''; $('h-c').value = h?.cost ?? ''; $('h-x').hidden = !h; if (h) { show('holdings'); setTimeout(() => $('h-s').focus(), 60); } }
 $('h-x').onclick = () => edit(null);
 $('add').onsubmit = ev => {
   ev.preventDefault();
@@ -290,12 +292,12 @@ function drawStock(t, e) {
     chart(e, h?.cost) || '',
     ...(f.fund ? [] : [el('h3', {}, 'How it scores'), shape(s.parts), el('p', { class: 'small soft' }, 'The solid shape is this stock. The dashed line is the middle company in the scan. Bigger is better.')]),
     ...(r.good.length ? [el('h3', {}, 'For it'), el('ul', {}, r.good.map(x => el('li', {}, x)))] : []), ...(r.bad.length ? [el('h3', {}, 'Against it'), el('ul', {}, r.bad.map(x => el('li', {}, x)))] : []),
-    el('div', { class: 'acts' }, el('button', { class: 'main', onclick: () => { $('c-a').value = t; $('c-b').value = ''; location.hash = 'compare'; setTimeout(() => $('c-b').focus(), 60); } }, 'Compare'), !h ? el('button', { onclick: () => { edit(null); $('h-t').value = t; location.hash = 'holdings'; } }, 'I own this') : null),
+    el('div', { class: 'acts' }, el('button', { class: 'main', onclick: () => { $('c-a').value = t; $('c-b').value = ''; show('compare'); setTimeout(() => $('c-b').focus(), 60); } }, 'Compare'), !h ? el('button', { onclick: () => { edit(null); $('h-t').value = t; show('holdings'); } }, 'I own this') : null),
     ...(f.fund ? [] : [el('h3', {}, 'Key numbers'), el('div', { class: 'figs' }, facts.map(([k, v]) => el('div', { class: 'small' }, k, el('b', { style: 'font-size:19px' }, v))))]),
     el('h3', {}, 'Latest news'), el('p', {}, el('a', { href: `https://finance.yahoo.com/quote/${t}/news/`, target: '_blank', rel: 'noopener' }, `Read the news on ${t} at Yahoo Finance`)));
 }
 function removeButton(t) {
-  let armed = false; const b = el('button', { onclick: () => { if (!armed) { armed = true; b.textContent = 'Tap again to remove'; setTimeout(() => { armed = false; b.textContent = 'Remove'; }, 4000); return; } if (keep(holdings.filter(h => h.t !== t))) location.hash = 'holdings'; } }, 'Remove'); return b;
+  let armed = false; const b = el('button', { onclick: () => { if (!armed) { armed = true; b.textContent = 'Tap again to remove'; setTimeout(() => { armed = false; b.textContent = 'Remove'; }, 4000); return; } if (keep(holdings.filter(h => h.t !== t))) show('holdings'); } }, 'Remove'); return b;
 }
 function openStock(t) {
   current = t;
@@ -317,7 +319,7 @@ function duel() {
 }
 $('versus').onsubmit = e => { e.preventDefault(); document.activeElement?.blur(); duel(); };
 // ---- moving around
-const go = t => { if (location.hash === '#s-' + t) route(); else location.hash = 's-' + t; };
+const go = t => show('s-' + t);
 // The tab a stock was opened from stays lit, and each tab keeps its scroll place
 let tab = 'picks', view = null; const places = {};
 function route() {
@@ -328,10 +330,20 @@ function route() {
   view = v; scrollTo(0, v === 'stock' ? 0 : places[v] || 0); if (v !== 'stock') current = null;
   if (v === 'stock') openStock(t); else if (v === 'holdings') drawFolio(); else if (v === 'compare') duel();
 }
-document.addEventListener('click', () => { if (view && view !== 'stock') places[view] = scrollY; }, true);
-document.querySelector('nav').onclick = e => { const a = e.target.closest('a'); if (a && a.getAttribute('href') === '#' + view) { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } };
-const backButton = () => el('button', { class: 'text back', onclick: () => { location.hash = tab; } }, '← Back to ' + { picks: 'picks', holdings: 'holdings', compare: 'compare' }[tab]);
-addEventListener('hashchange', route);
+history.scrollRestoration = 'manual';
+function show(h) {
+  if (view && view !== 'stock') places[view] = scrollY;
+  const root = document.documentElement; root.style.overflow = 'hidden'; requestAnimationFrame(() => { root.style.overflow = ''; });  // stops a page that is still gliding
+  if (location.hash !== '#' + h) history.pushState(null, '', '#' + h);
+  route();
+}
+// Tabs act when touched, not when the finger lifts: iOS drops the click while the page is still gliding
+let touched = 0;
+const press = a => { if (!a) return; const h = a.getAttribute('href').slice(1); if (h === view) scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); else show(h); };
+document.querySelector('nav').onpointerdown = e => { if (e.button) return; touched = Date.now(); document.activeElement?.blur(); press(e.target.closest('a')); };
+document.querySelector('nav').onclick = e => { e.preventDefault(); if (Date.now() - touched > 1000) press(e.target.closest('a')); };
+const backButton = () => el('button', { class: 'text back', onclick: () => { show(tab); } }, '← Back to ' + { picks: 'picks', holdings: 'holdings', compare: 'compare' }[tab]);
+addEventListener('popstate', route);
 $('find').onsubmit = e => { e.preventDefault(); const t = clean($('q').value); if (!okTicker(t)) return say('Type a US ticker symbol, such as AAPL or VOO.'); $('q').value = ''; $('q').blur(); go(t); };
 $('style').onchange = $('sector').onchange = () => { shown = 10; drawPicks(); };
 $('more').onclick = () => { shown += 20; drawPicks(); };
