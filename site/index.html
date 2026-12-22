@@ -77,6 +77,7 @@ svg.plot{height:240px;touch-action:pan-y;cursor:crosshair}svg.shape{height:290px
 .acts.watch{align-items:end}.watch label{flex:0 1 190px}
 .check{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:start}.check .tag{min-width:62px;text-align:center}
 .bars{display:grid;grid-template-columns:minmax(0,auto) minmax(60px,1fr) auto;gap:8px 12px;align-items:center;margin:16px 0;font-size:14px}.bars i{height:16px;background:var(--ink);min-width:2px}.bars i.over{background:var(--red)}
+.market{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 6px}.market button{display:block;text-align:left;padding:10px 0 0;font-weight:400;font-size:14px;border-color:var(--line);overflow:hidden}.market button>span{display:block;padding:0 10px}.market .big{font-size:21px;line-height:1.3}.market svg{height:34px;margin:6px 0 0}
 a{color:inherit}footer{margin:36px 0 10px;border-top:1px solid var(--line);padding-top:10px}
 </style></head><body>
 <header><button id="tape" aria-label="Pause or resume the moving price strip" hidden></button><div><h1>Stock bot</h1>
@@ -144,7 +145,7 @@ async function pull() {
       quotes[f.t] = { px: f.px, cp: f.cp ?? 0, ch: f.cp === null ? 0 : f.px - f.px / (1 + f.cp), day: f.day };
       const end = Date.parse(f.end); store[f.t] = { f, bars: f.h.map((p, i) => [new Date(end - (f.h.length - 1 - i) * 7 * DAY).toISOString().slice(0, 10), p]).reverse() };
     }
-    say(''); setScan({ at: d.at, figures: d.figures, since: d.since, rows: d.rows.filter(f => !f.fund) });
+    say(''); setScan({ at: d.at, figures: d.figures, since: d.since, market: d.market || [], rows: d.rows.filter(f => !f.fund) });
   } catch { if (!scan) { scanState = 'error'; drawPicks(); drawFolio(); } }
 }
 const session = q => { const now = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); return q.day === now ? 'today' : 'last session'; };
@@ -200,20 +201,22 @@ const watching = t => watch.find(w => w.t === t), owned = t => holdings.some(h =
 const atPrice = w => { const px = store[w.t]?.f.px; return !!(w.buy && px && px <= w.buy); };
 const dated = s => new Date(s + 'T12:00').toLocaleDateString([], { month: 'short', day: 'numeric' });
 const changed = (f, s) => f.was && f.was[0] !== s.rating && f.was[0] !== 'No data' && s.rating !== 'No data';
-let allChanged = false;
+const FAMOUS = ['NVDA', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'META', 'TSLA'];
+// The market, the companies everyone follows, and news on your own stocks. Nothing about names you never chose.
 function drawChanged() {
   const box = $('changed'); if (!scan) return box.replaceChildren();
-  const mine = t => owned(t) ? 2 : watching(t) ? 1 : 0, points = x => x.s.total - x.f.was[1];
-  const l = scan.since ? Object.values(store).map(({ f }) => ({ f, s: rate(f) })).filter(x => changed(x.f, x.s) && (!x.f.fund || mine(x.f.t))).sort((a, b) => mine(b.f.t) - mine(a.f.t) || Math.abs(points(b)) - Math.abs(points(a))) : [];
-  const hits = watch.filter(atPrice), show = allChanged ? l : l.slice(0, 5);
-  if (!scan.since && !hits.length) return box.replaceChildren();
-  const order = ['Sell', 'Reduce', 'Hold', 'Buy', 'Strong buy', 'Downtrend', 'Sideways', 'Uptrend'], up = l.filter(x => order.indexOf(x.s.rating) > order.indexOf(x.f.was[0])).length;
-  box.replaceChildren(el('h3', { style: 'border:0' }, 'What changed'),
-    scan.since ? el('p', { class: 'soft small' }, l.length ? `Ratings compared with ${dated(scan.since)}: ${up} went up, ${l.length - up} went down.${l.some(x => mine(x.f.t)) ? ' Yours are first.' : ''}` : `No ratings have changed since ${dated(scan.since)}.`) : '',
-    ...hits.map(w => el('button', { class: 'row', onclick: () => go(w.t) }, el('span', {}, el('b', {}, w.t), ' ', el('span', { class: 'soft' }, store[w.t].f.n)), el('span', { class: 'r' }, el('span', { class: 'tag up' }, 'At your price')), el('span', { class: 'small' }, `Now ${usd(store[w.t].f.px)}. You wanted ${usd(w.buy)} or less.`))),
-    ...show.map(({ f, s }) => el('button', { class: 'row', onclick: () => go(f.t) }, el('span', {}, el('b', {}, f.t), ' ', el('span', { class: 'soft' }, f.n)), el('span', { class: 'r' }, tag(s.rating)),
-      el('span', { class: 'small' }, ['', 'On your watchlist. ', 'You own this. '][mine(f.t)] + (f.fund ? '' : s.note || (f.was[1] === Math.round(s.total) ? `Score is still ${f.was[1]}, right at the edge.` : `Score went from ${f.was[1]} to ${Math.round(s.total)}.`))), el('span', { class: 'r small soft' }, 'Was ' + f.was[0].toLowerCase()))),
-    l.length > 5 ? el('div', { class: 'acts' }, el('button', { onclick: () => { allChanged = !allChanged; drawChanged(); } }, allChanged ? 'Show fewer' : `Show all ${l.length}`)) : '');
+  const row = (t, right, text, side) => el('button', { class: 'row', onclick: () => go(t) }, el('span', {}, el('b', {}, t), ' ', el('span', { class: 'soft' }, store[t].f.n)), el('span', { class: 'r' }, right), el('span', { class: 'small' }, text), el('span', { class: 'r small soft' }, side));
+  const hits = watch.filter(atPrice), mine = Object.values(store).map(({ f }) => ({ f, s: rate(f) })).filter(({ f, s }) => (owned(f.t) || watching(f.t)) && changed(f, s));
+  const names = FAMOUS.filter(t => store[t]).sort((a, b) => (store[b].f.cap || 0) - (store[a].f.cap || 0)), move = f => el('b', { style: 'font-size:17px' }, signed(f.cp, pct(f.cp, 2)));
+  const lead = scan.market[0] || quotes.SPY;
+  box.replaceChildren(el('h3', { style: 'border:0' }, lead && session(lead) === 'today' ? 'The market today' : 'The market, last session'),
+    scan.market.length ? el('div', { class: 'market' }, scan.market.map(m => el('button', { onclick: () => go(m.fund), 'aria-label': `${m.name} ${m.px.toFixed(0)}, ${pct(m.cp, 2)}. Opens ${m.fund}, a fund that follows ${m.name === 'Nasdaq' ? 'the 100 largest Nasdaq companies' : 'it'}.` }, el('span', {}, m.name), el('span', { class: 'big' }, Math.round(m.px).toLocaleString('en-US')), el('span', {}, signed(m.cp, pct(m.cp, 2))), spark(m.h)))) : '',
+    scan.market.length ? el('p', { class: 'soft small' }, `Prices from ${when(scan.at)}. Lines show three months.`) : '',
+    hits.length || mine.length ? el('h3', {}, 'Your stocks') : '',
+    ...hits.map(w => row(w.t, el('span', { class: 'tag up' }, 'At your price'), `You wanted ${usd(w.buy)} or less.`, usd(store[w.t].f.px))),
+    ...mine.map(({ f, s }) => row(f.t, tag(s.rating), `Rating changed since ${dated(scan.since)}.`, 'Was ' + f.was[0].toLowerCase())),
+    el('h3', {}, 'Big names'),
+    ...names.map(t => { const f = store[t].f, s = rate(f); return row(t, move(f), `Rated ${s.rating.toLowerCase()}` + (changed(f, s) ? `, was ${f.was[0].toLowerCase()} on ${dated(scan.since)}` : ''), usd(f.px)); }));
 }
 // ---- earnings dates
 const nyDay = t => new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });

@@ -14,6 +14,8 @@ HERE, WORK = Path(__file__).parent, Path("work")
 STOCKS = (HERE / "stocks.txt").read_text().split()
 FUNDS = (HERE / "funds.txt").read_text().split()
 
+INDEXES = ["^GSPC", "^DJI", "^IXIC"]  # S&P 500, Dow, Nasdaq: shown as they are, never rated
+
 # Our name for each figure (the scoring engine's input) and Yahoo's name for it.
 FIELDS = {
     "Name": "longName", "Sector": "sector", "Industry": "industry", "MarketCapitalization": "marketCap",
@@ -96,6 +98,8 @@ def main(mode):
     names = STOCKS + FUNDS
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     daily = all_closes(names, period="7d", interval="1d")
+    indexes = {**old.get("indexes", {}), **all_closes(INDEXES, period="3mo", interval="1d")}
+    print("indexes:", {t: b[0] for t, b in indexes.items()})
     # The year of weekly prices only needs fetching once a day; its newest point follows today's price.
     reuse = mode == "prices" and old.get("weekly_day") == today and all(t in old.get("weekly", {}) for t in daily)
     weekly = old["weekly"] if reuse else all_closes(names, period="14mo", interval="1wk")
@@ -120,7 +124,7 @@ def main(mode):
             sys.exit("Too few company figures came back, so nothing was changed.")
 
     path.write_text(json.dumps({
-        "at": int(time.time() * 1000), "figures_at": figures_at, "weekly_day": today, "funds": FUNDS, "companies": companies,
+        "at": int(time.time() * 1000), "figures_at": figures_at, "weekly_day": today, "funds": FUNDS, "indexes": indexes, "companies": companies,
         "weekly": {**{t: b for t, b in old.get("weekly", {}).items() if t in names}, **weekly},
         "daily": {**{t: b for t, b in old.get("daily", {}).items() if t in names}, **daily},
     }))

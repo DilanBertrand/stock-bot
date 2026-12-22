@@ -41,7 +41,10 @@ if (!before) {  // nothing saved yet: rate the previous session's prices with th
 }
 for (const f of rows) if (before[f.t]) f.was = before[f.t];
 writeFileSync(HISTORY, JSON.stringify(Object.fromEntries(Object.entries(days).sort().slice(-10))));
-writeFileSync('site/data.json', JSON.stringify({ at: raw.at, figures: raw.figures_at, since, rows }));
+// The market itself: level, move since the close before, and three months of closes, oldest first
+const market = [['^GSPC', 'S&P 500', 'SPY'], ['^DJI', 'Dow', 'DIA'], ['^IXIC', 'Nasdaq', 'QQQ']].filter(([k]) => raw.indexes?.[k]?.length > 1)
+  .map(([k, name, fund]) => { const b = raw.indexes[k]; return { name, fund, px: b[0][1], cp: b[0][1] / b[1][1] - 1, day: b[0][0], h: b.map(x => Math.round(x[1])).reverse() }; });
+writeFileSync('site/data.json', JSON.stringify({ at: raw.at, figures: raw.figures_at, since, market, rows }));
 console.log(`ratings changed since ${since}: ${rows.filter(f => f.was && f.was[0] !== days[today][f.t][0]).length}`);
 console.log(`${rows.length} rows, skipped ${skipped.length}: ${skipped.join(' ')}`);
 const count = {};
