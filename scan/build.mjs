@@ -1,5 +1,6 @@
 // Turns work/raw.json into site/data.json, the only file the app reads.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 const Engine = createRequire(import.meta.url)('../site/engine.js');
 const raw = JSON.parse(readFileSync('work/raw.json')), spy = raw.weekly.SPY, funds = new Set(raw.funds);
@@ -44,7 +45,10 @@ writeFileSync(HISTORY, JSON.stringify(Object.fromEntries(Object.entries(days).so
 // The market itself: level, move since the close before, and three months of closes, oldest first
 const market = [['^GSPC', 'S&P 500', 'SPY'], ['^DJI', 'Dow', 'DIA'], ['^IXIC', 'Nasdaq', 'QQQ']].filter(([k]) => raw.indexes?.[k]?.length > 1)
   .map(([k, name, fund]) => { const b = raw.indexes[k]; return { name, fund, px: b[0][1], cp: b[0][1] / b[1][1] - 1, day: b[0][0], h: b.map(x => Math.round(x[1])).reverse() }; });
-writeFileSync('site/data.json', JSON.stringify({ at: raw.at, figures: raw.figures_at, since, market, rows }));
+// Stamp the page with its version, so an open or saved copy can tell that a newer one is out
+const page = readFileSync('site/index.html', 'utf8'), version = createHash('sha256').update(page).update(readFileSync('site/engine.js')).digest('hex').slice(0, 12);
+writeFileSync('site/index.html', page.replaceAll('__VERSION__', version));
+writeFileSync('site/data.json', JSON.stringify({ version, at: raw.at, figures: raw.figures_at, since, market, rows }));
 console.log(`ratings changed since ${since}: ${rows.filter(f => f.was && f.was[0] !== days[today][f.t][0]).length}`);
 console.log(`${rows.length} rows, skipped ${skipped.length}: ${skipped.join(' ')}`);
 const count = {};

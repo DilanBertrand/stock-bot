@@ -102,7 +102,7 @@ a{color:inherit}footer{margin:36px 0 10px;border-top:1px solid var(--line);paddi
 <footer class="small soft">Ratings come from fixed scoring rules, not a prediction, and the rules have not been tested against past results. The app never places trades. Data comes from Yahoo Finance and can be late or wrong.</footer>
 </main>
 <nav aria-label="Sections"><div><a href="#picks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-7 4 4 8-9M15 5h6v6"/></svg>Picks</a><a href="#holdings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9h9A9 9 0 1 1 12 3zM16 3.5A9 9 0 0 1 20.5 8H16z"/></svg>Holdings</a><a href="#compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V9M17 20V4M4 20h16M12 20v-6"/></svg>Compare</a></div></nav>
-<script src="engine.js"></script>
+<script src="engine.js?v=__VERSION__"></script>
 <script>
 {
 const $ = id => document.getElementById(id), DAY = 864e5;
@@ -136,10 +136,20 @@ let scan = null, med = null, scanState = 'loading', shown = 10, holdings = [], w
 const say = text => { $('alert').textContent = text || ''; $('alert').hidden = !text; };
 // ---- data: one file, rebuilt on GitHub through the trading day
 const missing = t => `${t} is not covered. The app follows the S&P 500, some popular names and the main index funds.`;
+// Phones keep an old copy of the page for a while. When the data names a newer version, fetch it past that copy and reload.
+const VERSION = '__VERSION__';
+async function renew(latest) {
+  if (!latest || latest === VERSION || document.activeElement?.closest('input,textarea')) return;
+  try {
+    const last = JSON.parse(sessionStorage.getItem('renew') || '{}'); if (last.v === latest && Date.now() - last.at < 3e5) return;  // never loop
+    sessionStorage.setItem('renew', JSON.stringify({ v: latest, at: Date.now() }));
+    const r = await fetch(location.pathname + location.search, { cache: 'reload' }); if (r.ok && (await r.text()).includes(latest)) location.reload();
+  } catch { /* offline or storage blocked: keep the current version */ }
+}
 async function pull() {
   try {
     const r = await fetch('data.json?m=' + Math.floor(Date.now() / 6e4), { cache: 'no-cache' }); if (!r.ok) throw 0;
-    const d = await r.json(); if (scan && d.at === scan.at) return;
+    const d = await r.json(); renew(d.version); if (scan && d.at === scan.at) return;
     quotes = {}; store = {}; quoteAt = d.at;
     for (const f of d.rows) {
       quotes[f.t] = { px: f.px, cp: f.cp ?? 0, ch: f.cp === null ? 0 : f.px - f.px / (1 + f.cp), day: f.day };
