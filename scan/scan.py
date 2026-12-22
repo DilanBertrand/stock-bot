@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote, urlparse
+from zoneinfo import ZoneInfo
 
 import yfinance as yf
 from PIL import Image, ImageOps
@@ -74,6 +75,7 @@ def company(ticker):
                     out["EVToEBITDA"] = out["PriceToSalesRatioTTM"] = out["BookValue"] = None
                 out["Website"] = info.get("website")
                 out["Debt"], out["Cash"], out["Ebitda"] = (clean(info.get(k)) for k in ("totalDebt", "totalCash", "ebitda"))
+                out["Short"] = [clean(info.get(k)) for k in ("shortPercentOfFloat", "sharesShort", "sharesShortPriorMonth", "dateShortInterest")]
                 out["Bosses"] = bosses(info.get("companyOfficers"))
                 quarter = info.get("mostRecentQuarter")
                 out["LatestQuarter"] = datetime.fromtimestamp(quarter, timezone.utc).strftime("%Y-%m-%d") if quarter else None
@@ -302,14 +304,31 @@ def collect_starts(companies):
 FAMOUS = "AAPL MSFT NVDA GOOGL AMZN META TSLA NFLX WMT COST DIS NKE SBUX MCD KO PEP JPM BAC V MA INTC AMD ORCL IBM CRM BA GM F UBER ABNB T VZ LLY PFE JNJ XOM CVX HD TGT PLTR SPCX ANT".split()
 
 
+def daily_moves(series, report):
+    """Two sizes, from the past year of daily moves: two out of three days stay under the first, 19 out of 20 under the second.
+    And the move on the first trading day after the last earnings report, or None while that day is not over."""
+    days = [(d.strftime("%Y-%m-%d"), float(v)) for d, v in series.items()][-253:]
+    moves = {b[0]: b[1] / a[1] - 1 for a, b in zip(days, days[1:])}
+    sizes = sorted(abs(m) for m in moves.values())
+    out = {"usual": [round(sizes[int(len(sizes) * k)], 4) for k in (.667, .95)] if len(sizes) >= 60 else None, "react": None}
+    if report and report[3]:
+        today = datetime.now(ZoneInfo("America/New_York"))
+        over = today.strftime("%Y-%m-%d") if today.hour >= 17 else (today - timedelta(days=1)).strftime("%Y-%m-%d")
+        day = next((d for d in moves if (d > report[0] if report[3] == "after" else d >= report[0])), None)
+        if day and day <= over:
+            out["react"] = [report[0], day, round(moves[day], 4)]
+    return out
+
+
 def collect_falls(mode):
     """Every stock once a day, because a split changes old prices, and on price runs only those we do not have yet."""
     path = WORK / "falls.json"
     old = json.loads(path.read_text()) if path.exists() else {}
     starts = json.loads((WORK / "starts-2.json").read_text()) if (WORK / "starts-2.json").exists() else {}
-    names = [t for t in STOCKS if mode == "full" or t not in old or (t in starts and (old[t].get("boss") or [""])[0] != min(starts[t].values()))]
+    names = [t for t in STOCKS if mode == "full" or t not in old or "usual" not in old[t] or (t in starts and (old[t].get("boss") or [""])[0] != min(starts[t].values()))]
     names = ["^GSPC", *names] if names or "^GSPC" not in old else []
     got = {}
+    told = json.loads((WORK / "reports-2.json").read_text())
     for start in range(0, len(names), 50):
         part = names[start:start + 50]
         try:
@@ -323,7 +342,7 @@ def collect_falls(mode):
             except KeyError:
                 continue
             if len(series):
-                got[t] = past_falls(series)
+                got[t] = {**past_falls(series), **daily_moves(series, ((told.get(t) or {}).get("past") or [None])[0])}
                 first = sorted(set((starts.get(t) or {}).values()))[:1]
                 if t == "^GSPC":  # the market on every day that a chief executive started
                     wanted = {d for x in starts.values() for d in x.values()}
@@ -376,7 +395,8 @@ def reports(ticker):
             return {"past": [], "next": None}
         rows = [(d, clean(x.get("Reported EPS")), clean(x.get("EPS Estimate"))) for d, x in table.iterrows()]
         now = datetime.now(timezone.utc)
-        past = {d.strftime("%Y-%m-%d"): [d.strftime("%Y-%m-%d"), real, want] for d, real, want in rows if d <= now and real is not None and (now - d).days < 400}
+        when = lambda d: "after" if d.hour >= 16 else "before" if d.hour * 60 + d.minute <= 570 and d.hour else None  # New York time
+        past = {d.strftime("%Y-%m-%d"): [d.strftime("%Y-%m-%d"), real, want, when(d)] for d, real, want in rows if d <= now and real is not None and (now - d).days < 400}
         ahead = [d.timestamp() for d, _, _ in rows if d > now]
         return {"past": sorted(past.values(), reverse=True), "next": min(ahead) if ahead else None}
     except Exception as error:
@@ -386,7 +406,7 @@ def reports(ticker):
 
 def collect_reports(mode):
     """Asked again once a report was due, or after a month."""
-    path = WORK / "reports.json"
+    path = WORK / "reports-2.json"
     old = json.loads(path.read_text()) if path.exists() else {}
     now = time.time()
     due = [t for t in STOCKS if t in old and (now - old[t]["at"] / 1000 > 30 * 86400 or (old[t]["next"] and old[t]["next"] + 43200 < now))]
@@ -510,9 +530,9 @@ def main(mode):
     collect_insiders(mode)
     if mode == "full" or not (WORK / "starts-2.json").exists():
         collect_starts(companies)
+    collect_reports(mode)
     collect_falls(mode)
     collect_owners(mode)
-    collect_reports(mode)
     collect_ipos()
     collect_logos(companies)
 

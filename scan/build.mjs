@@ -12,7 +12,7 @@ const news = existsSync('work/news.json') ? JSON.parse(readFileSync('work/news.j
 const insiders = existsSync('work/insiders.json') ? JSON.parse(readFileSync('work/insiders.json')) : {};
 const falls = existsSync('work/falls.json') ? JSON.parse(readFileSync('work/falls.json')) : {};
 const owners = existsSync('work/owners.json') ? JSON.parse(readFileSync('work/owners.json')) : {};
-const reports = existsSync('work/reports.json') ? JSON.parse(readFileSync('work/reports.json')) : {};
+const reports = existsSync('work/reports-2.json') ? JSON.parse(readFileSync('work/reports-2.json')) : {};
 for (const [t, bars] of Object.entries(raw.weekly)) {
   const c = raw.companies[t], fund = funds.has(t);
   const last = raw.daily[t]?.[0]?.[0] || bars[0][0];
@@ -35,6 +35,8 @@ for (const [t, bars] of Object.entries(raw.weekly)) {
   if (falls[t]?.worst) row.wf = falls[t].worst[0];  // the rest is in deep/, loaded with the stock
   if (!fund && c.Debt !== undefined) row.db = [c.Debt, c.Cash, c.Ebitda];
   if (c?.Foreign) row.fx = 1;
+  if (c?.Short?.[0]) row.sh = [c.Short[0], c.Short[2] ? short(c.Short[1] / c.Short[2] - 1) : null, new Date(c.Short[3] * 1000).toISOString().slice(0, 10)];
+  if (falls[t]?.usual) row.nd = falls[t].usual;
   if (c?.Bosses?.length) row.bo = c.Bosses.join(' and ');
   if (c?.NextEarnings) { row.er = c.NextEarnings * 1000; row.ee = c.EarningsEstimated; }
   rows.push(row);
