@@ -107,6 +107,7 @@ table.rivals{table-layout:fixed}.rivals th,.rivals td{text-align:center;padding:
 .fell{margin:20px 0}.fell>div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:17px}.fell .track{position:relative;height:12px;border-radius:6px;background:var(--fill);margin:8px 0}.fell .track i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--red)}.fell .track u{position:absolute;top:-4px;width:3px;height:20px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}.fell p{margin:0;font-size:15px}
 .held{display:flex;gap:3px;height:26px;margin:18px 0 10px}.held i{border-radius:5px;min-width:3px}.held i:first-child{border-radius:13px 5px 5px 13px}.held i:last-child{border-radius:5px 13px 13px 5px}.holds{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px 11px;align-items:center;margin:0 0 6px}.holds b{text-align:right}.holds i{width:14px;height:14px;border-radius:50%}
 .when{margin:0 0 12px}
+.eye{margin-top:30px;scroll-margin-top:calc(env(safe-area-inset-top) + 84px)}.eye header{all:unset;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.eye h3{margin:0}.eye .none{border-radius:28px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}.eye .none button{flex:none}.eye .none span{color:var(--soft)}.eye input{width:100%}.eye .found{margin-top:6px}.mini .tag{justify-self:start}
 .now{border-radius:28px;padding:20px 20px 18px;margin:26px 0 0}.now h4{margin:0 0 6px;font-size:15px;font-weight:500;color:var(--soft)}.now .say{font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.01em;margin:0 0 10px}.now p{margin:0 0 10px}.now p:last-child{margin:0}.now dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.now dt{font-size:14px;color:var(--soft)}.now dd{margin:2px 0 0;font-size:17px;font-weight:800}
 .moment{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;width:100%;text-align:left;background:none;border-radius:18px;padding:10px 0;font-weight:400;line-height:1.35}.moment>b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px}.moment span span{display:block}
 svg.plot .no{fill:var(--ink);stroke:var(--sheet);stroke-width:2}svg.plot text.no{fill:var(--bg);stroke:none;font-size:11px;font-weight:800}
@@ -416,6 +417,23 @@ function greeting() {
   const box = el('div', {}, name ? el('button', { class: 'hello', 'aria-label': `${hello}, ${name}. Tap to change your name.`, onclick: ask }, hello + ',', el('br'), name) : [el('span', { class: 'hello' }, hello), el('button', { class: 'add', onclick: ask }, 'Add your name')]);
   return box;
 }
+// The watchlist on Home. Adding happens right here; a buy price is set on the stock's own page.
+function homeWatch() {
+  const box = el('section', { class: 'eye' }), l = [...watch].reverse().sort((a, b) => atPrice(b) - atPrice(a)).filter(w => store[w.t]);
+  const ask = () => {
+    const found = el('div', { class: 'found' }), input = el('input', { 'aria-label': 'Company or ticker to watch', placeholder: 'Company or ticker', autocomplete: 'off', autocorrect: 'off', autocapitalize: 'words', spellcheck: 'false', maxlength: 40, enterkeyhint: 'done' });
+    const add = t => { input.blur(); if (watching(t)) return drawHome(); if (keepWatch([...watch, { t, buy: null }])) say(`${t} is on your watchlist.`); };
+    input.oninput = () => { const q = input.value.trim(), hit = q ? findStocks(q).slice(0, 5) : []; found.replaceChildren(...(hit.length ? hit.map(f => row(f.t, { sub: `${usd(f.px)}, rated ${rate(f).rating.toLowerCase()}`, right: el('span', { class: 'tag' + (watching(f.t) ? '' : ' up') }, watching(f.t) ? 'Watching' : 'Add'), on: () => add(f.t) })) : q ? [el('p', { class: 'soft' }, 'No company in the app matches that.')] : [])); };
+    input.onkeydown = e => { const first = e.key === 'Enter' && input.value.trim() && findStocks(input.value.trim())[0]; if (first) add(first.t); };
+    box.replaceChildren(el('header', {}, el('h3', {}, 'Watchlist'), el('button', { onclick: () => { input.blur(); drawHome(); } }, 'Cancel')), input, found); input.focus({ preventScroll: true }); box.scrollIntoView({ block: 'start', behavior: still.matches ? 'auto' : 'smooth' });
+  };
+  if (!l.length) box.append(el('div', { class: 'none glass' }, el('div', {}, el('b', { style: 'font-size:20px;display:block' }, 'Watchlist'), el('span', {}, 'Keep an eye on stocks you might buy.')), el('button', { class: 'main', onclick: ask }, 'Add a stock')));
+  else {
+    preload(l.map(w => store[w.t].f.lg && w.t));
+    box.append(el('header', {}, el('h3', {}, 'Watchlist'), el('button', { onclick: ask, 'aria-label': 'Add a stock to your watchlist' }, '+ Add')), el('div', { class: 'shelf' }, l.map(w => tile(w.t, f => [spark(f.h), el('b', {}, roll('w' + w.t, usd(f.px), f.px)), signed(f.cp, pct(f.cp, 2)), atPrice(w) ? el('span', { class: 'tag up' }, 'At your price') : el('span', { class: 'small soft' }, w.buy ? `Buy at ${usd(w.buy)}` : `Rated ${rate(f).rating.toLowerCase()}`)]))));
+  }
+  return box;
+}
 // Two shelves in the space of one: the headings are the switch
 const picked = { crowd: 'big', ahead: null, moved: 'up' };
 const choice = (key, l) => el('div', { class: 'choice', role: 'group' }, l.map(([k, name]) => el('button', { 'aria-pressed': String(l.length > 1 ? k === picked[key] : true), onclick: () => { picked[key] = k; const y = scrollY; drawHome(); scrollTo(0, y); } }, name)));
@@ -444,7 +462,7 @@ function drawHome() {
   const box = $('homebox'); if (box.contains(document.activeElement?.closest('input'))) return; // typing a name
   if (!scan) { if (scanState === 'error') box.replaceChildren(el('h2', {}, 'Prices did not load'), el('p', { class: 'soft' }, 'Check your connection, then try again.'), el('div', { class: 'acts' }, el('button', { class: 'main', onclick: () => pull() }, 'Try again'))); return; }
   const lead = scan.market[0] || quotes.SPY, today = session(lead) === 'today', p = position(), day = dayMove(p), top = ranked(true, 'all')[0];
-  const hits = watch.filter(atPrice), mine = Object.values(store).map(({ f }) => ({ f, s: rate(f) })).filter(({ f, s }) => (owned(f.t) || watching(f.t)) && changed(f, s));
+  const mine = Object.values(store).map(({ f }) => ({ f, s: rate(f) })).filter(({ f, s }) => (owned(f.t) || watching(f.t)) && changed(f, s));
   const known = Object.values(store).map(e => e.f), high = known.filter(f => f.nh && owned(f.t)), inside = known.filter(f => f.ib && (owned(f.t) || watching(f.t)) && Date.now() - Date.parse(f.ib.l[0][0]) < 21 * DAY);
   const talk = known.filter(f => f.nn && f.t !== 'GOOG').sort((a, b) => b.np - a.np || (b.cap || 0) - (a.cap || 0)).slice(0, 10).map(f => f.t);
   preload([...talk, ...FAMOUS].filter(t => store[t]?.f.lg)); preload(scan.ipos.map(o => o.lg && 'ipo-' + o.name));
@@ -453,13 +471,13 @@ function drawHome() {
   box.replaceChildren(
     greeting(), el('p', { class: 'lead' }, marketLine(lead)),
     scan.market.length ? el('div', { class: 'trio' }, scan.market.map(m => el('button', { onclick: () => go(m.fund), 'aria-label': `${m.name} ${m.px.toFixed(0)}, ${pct(m.cp, 2)}. Opens ${m.fund}, a fund that follows ${m.name === 'Nasdaq' ? 'the 100 largest Nasdaq companies' : 'it'}.` }, el('span', { class: 'soft' }, m.name), el('b', {}, roll('m' + m.name, Math.round(m.px).toLocaleString('en-US'), m.px)), signed(m.cp, pct(m.cp, 2)), spark(m.h)))) : '',
+    homeWatch(),
     p.l.length ? el('button', { class: 'money glass', onclick: () => show('holdings') }, el('span', { class: 'soft' }, today ? 'Your money today' : 'Your money, last session'), el('span', { class: 'big' + (day < 0 ? ' neg' : '') }, roll('hday', (day > 0 ? '+' : '') + usd(day, 0), day)), el('span', {}, 'Worth ', el('b', {}, roll('htotal', usd(p.total, 0), p.total)), ' in total'))
       : el('button', { class: 'money glass', onclick: () => { edit(null); $('f-own').open = true; show('holdings'); } }, el('b', { style: 'font-size:20px' }, 'Add what you own'), el('span', { class: 'soft', style: 'display:block;margin-top:4px' }, 'See your gain or loss each day, and what to do with each stock.')),
     recapCard(),
-    hits.length || mine.length || high.length || inside.length ? el('h3', {}, 'News on your stocks') : '',
+    mine.length || high.length || inside.length ? el('h3', {}, 'News on your stocks') : '',
     ...high.map(f => row(f.t, { sub: 'At its highest price in a year.', right: el('span', { class: 'tag up' }, 'New high'), side: usd(f.px) })),
     ...inside.map(f => row(f.t, { sub: `${buyers(f)}.`, right: el('span', { class: 'tag' }, 'Insiders'), side: dated(f.ib.l[0][0]) })),
-    ...hits.map(w => row(w.t, { sub: `You wanted ${usd(w.buy)} or less.`, right: el('span', { class: 'tag up' }, 'At your price'), side: usd(store[w.t].f.px) })),
     ...mine.map(({ f, s }) => row(f.t, { sub: `Rating changed since ${dated(scan.since)}.`, right: tag(s.rating), side: 'Was ' + f.was[0].toLowerCase() })),
     top ? el('h3', {}, 'Top pick') : '', top ? pickCard(top, LOOKS.all, 'solo shine') : '', el('div', { class: 'acts' }, el('button', { onclick: () => show('picks') }, 'See all picks')),
     moversShelf(known, lead),
