@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 45
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -44,6 +44,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with: { path: site }
       - id: deploy
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      # GitHub sometimes can't see the upload yet, so a failed publish gets a second try
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 20
+      - id: retry
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
       - name: Keep the schedule on
         # GitHub switches schedules off after 60 days without a commit; enabling again resets that
