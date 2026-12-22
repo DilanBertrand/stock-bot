@@ -55,7 +55,7 @@ svg{display:block;width:100%;height:200px;margin:12px 0}svg text{font-size:13px;
 .panel h2{margin-top:0}
 #tape{display:block;width:100%;min-height:44px;padding:0;border:0;background:var(--panel);color:#fff;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:600}
 #tape>span{display:inline-block;animation:slide var(--time,80s) linear infinite}#tape>span{will-change:transform}#tape.still>span,#tape.off>span{animation-play-state:paused}
-#tape i{font-style:normal;margin-right:26px}#tape em{font-style:normal;font-weight:400;color:#c4c4c4;margin-left:6px}#tape em.neg{color:#ff6076}
+#tape i{font-style:normal;margin-right:26px}#tape em{font-style:normal;font-weight:400;color:#c4c4c4;margin-left:6px}#tape em.neg{color:#ff6076}#tape em.pos{color:#4fc488}
 @keyframes slide{to{transform:translateX(-50%)}}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}.top div{display:flex;gap:8px}.top button{width:44px;padding:0;font-size:20px;background:none;color:#fff;border-color:#777}
 #hero{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*var(--wide));padding-inline:var(--wide);scroll-padding-inline:var(--wide)}#hero::-webkit-scrollbar{display:none}
@@ -170,7 +170,7 @@ function drawTop() {
   }));
   const moves = [...scan.market.map(m => [m.name, m.cp]), ...[...FAMOUS, ...KNOWN].filter(t => store[t] && store[t].f.cp !== null).map(t => [t, store[t].f.cp])];
   $('tape').hidden = !moves.length; $('tape').style.setProperty('--time', moves.length * 3.6 + 's');
-  const lead = scan.market[0] || quotes.SPY, strip = () => [el('i', {}, lead && session(lead) === 'today' ? 'Today' : 'Last session'), ...moves.map(([t, m]) => el('i', {}, t, el('em', m < 0 ? { class: 'neg' } : {}, pct(m, 2))))];
+  const lead = scan.market[0] || quotes.SPY, strip = () => [el('i', {}, lead && session(lead) === 'today' ? 'Today' : 'Last session'), ...moves.map(([t, m]) => el('i', {}, t, el('em', { class: m < 0 ? 'neg' : m > 0 ? 'pos' : '' }, pct(m, 2))))];
   $('tape').replaceChildren(el('span', { 'aria-hidden': 'true' }, strip(), strip()));
 }
 new IntersectionObserver(([e]) => $('tape').classList.toggle('off', !e.isIntersecting)).observe($('tape'));  // nothing moves off screen
