@@ -10,10 +10,10 @@ from pathlib import Path
 from urllib.parse import quote, urlparse
 
 import yfinance as yf
-from PIL import Image, ImageChops, ImageOps, ImageStat
+from PIL import Image, ImageOps
 
 HERE, WORK = Path(__file__).parent, Path("work")
-LOGOS = WORK / "logos-2"
+LOGOS = WORK / "logos-3"
 STOCKS = (HERE / "stocks.txt").read_text().split()
 FUNDS = (HERE / "funds.txt").read_text().split()
 
@@ -126,6 +126,14 @@ def collect_news(mode):
 SITES = {"GOOGL": "https://google.com", "GOOG": "https://google.com"}  # where the listed site is not the one people know
 
 
+def blown_up(grey):
+    """True for a tiny icon that was only enlarged: many shades, yet the picture changes at just a few lines."""
+    def steps(image):
+        rows = [image.crop((0, y, image.width, y + 1)).tobytes() for y in range(image.height)]
+        return sum(a != b for a, b in zip(rows, rows[1:]))
+    return len(grey.getcolors(256)) > 8 and max(steps(grey), steps(grey.transpose(Image.Transpose.ROTATE_90))) <= 32
+
+
 def icon_at(url):
     """A sharp enough icon from this address, on white, or None."""
     try:
@@ -140,8 +148,7 @@ def icon_at(url):
     flat.alpha_composite(icon)
     grey = flat.convert("L")
     low, high = grey.getextrema()
-    blocky = grey.resize((16, 16), Image.Resampling.NEAREST).resize(grey.size, Image.Resampling.NEAREST)
-    if high - low < 30 or ImageStat.Stat(ImageChops.difference(grey, blocky)).mean[0] < 4:  # empty, or a tiny icon blown up
+    if high - low < 30 or blown_up(grey):
         return None
     return grey
 

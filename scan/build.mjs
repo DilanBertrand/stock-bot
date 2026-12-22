@@ -68,7 +68,7 @@ for (const f of ['work/history.json', 'site/history.json']) writeFileSync(f, JSO
 mkdirSync('site/news', { recursive: true });
 for (const [t, n] of Object.entries(read('work/news.json') || {})) writeFileSync(`site/news/${t}.json`, JSON.stringify({ at: n.at, items: n.items.filter(i => Date.now() - Date.parse(i.d) < 30 * 864e5) }));
 
-const LOGOS = 'work/logos-2';
+const LOGOS = 'work/logos-3';
 // ---- logos, already small and grey. A row says whether it has one, so the app never asks for a missing picture.
 if (existsSync(LOGOS)) cpSync(LOGOS, 'site/logos', { recursive: true, filter: f => !f.endsWith('.json') });
 const drawn = new Set(existsSync(LOGOS) ? readdirSync(LOGOS) : []); for (const f of rows) if (drawn.has(f.t + '.png')) f.lg = 1;
