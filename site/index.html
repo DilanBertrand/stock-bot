@@ -27,9 +27,9 @@ button.main{background:var(--ink);color:var(--bg)}button:disabled{opacity:.45;cu
 button.text{border:0;padding:8px 0;text-decoration:underline;text-underline-offset:3px;background:none}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:12px 0 0}
-nav{position:fixed;inset:auto 0 0;z-index:5;padding:34px 16px max(26px,calc(env(safe-area-inset-bottom) + 10px));background:linear-gradient(transparent,var(--bg) 78%);pointer-events:none}
+nav{position:fixed;transform:translateZ(0);inset:auto 0 0;z-index:5;padding:34px 16px max(26px,calc(env(safe-area-inset-bottom) + 10px));background:linear-gradient(transparent,var(--bg) 78%);pointer-events:none}
 nav div{max-width:440px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-nav a{display:flex;justify-content:center;align-items:center;gap:7px;height:50px;border-radius:25px;background:#000;color:#fff;border:1px solid light-dark(#000,#4d4d4d);box-shadow:0 6px 18px #0005;text-decoration:none;font-weight:650;font-size:15px;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .15s,background .2s,color .2s}
+nav a{display:flex;justify-content:center;align-items:center;gap:7px;height:50px;border-radius:25px;background:#000;color:#fff;border:1px solid light-dark(#000,#4d4d4d);text-decoration:none;font-weight:650;font-size:15px;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .15s,background .2s,color .2s}
 nav a:active{transform:scale(.94)}nav a[aria-current]{background:#fff;color:#000}nav svg{width:18px;height:18px;margin:0;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:350px){nav svg{display:none}}
 .back{margin:0 0 10px;color:#fff}
@@ -49,10 +49,12 @@ svg{display:block;width:100%;height:200px;margin:12px 0}svg text{font-size:13px;
 .note{background:var(--fill);padding:12px 14px;margin:12px 0}
 .msg{padding:12px 14px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}.msg.me{background:var(--ink);color:var(--bg);margin-left:15%}.msg.bot{background:var(--fill)}
 .acts{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0}[hidden]{display:none!important}
+/* Hatched charts are slow to repaint, so each is kept as a ready drawn picture while scrolling */
+.slide svg,svg.plot,svg.shape{transform:translateZ(0)}#hero,.wall,.pick{contain:layout paint}
 .panel{--ink:#fff;--bg:#000;--soft:#b4b4b4;--line:#444;--fill:#2b2b2b;--red:#ff3b57;--onred:#000;background:var(--panel);color:#fff;margin-inline:calc(50% - 50vw);padding:22px var(--wide)}
 .panel h2{margin-top:0}
 #tape{display:block;width:100%;min-height:44px;padding:0;border:0;background:var(--panel);color:#fff;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:600}
-#tape>span{display:inline-block;animation:slide 150s linear infinite}#tape.still>span{animation-play-state:paused}
+#tape>span{display:inline-block;animation:slide 150s linear infinite}#tape>span{will-change:transform}#tape.still>span,#tape.off>span{animation-play-state:paused}
 #tape i{font-style:normal;margin-right:26px}#tape em{font-style:normal;font-weight:400;color:#c4c4c4;margin-left:6px}#tape em.neg{color:#ff6076}
 @keyframes slide{to{transform:translateX(-50%)}}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}.top div{display:flex;gap:8px}.top button{width:44px;padding:0;font-size:20px;background:none;color:#fff;border-color:#777}
@@ -61,16 +63,16 @@ svg{display:block;width:100%;height:200px;margin:12px 0}svg text{font-size:13px;
 .slide .n{display:flex;justify-content:space-between;align-items:start}.slide .t{font-size:44px}.slide .s{font-size:92px;letter-spacing:-.04em;line-height:.9;margin-top:10px}
 .slide .d{min-height:48px;margin:8px 0 0;font-size:15px;line-height:1.35}.slide svg{height:86px;margin:6px -16px 0;width:calc(100% + 32px)}
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:3px;margin:12px 0}
-.wall button{min-height:44px;padding:0;border:0;font-size:13px;font-weight:700;animation:pop .35s both}
+.wall button{min-height:44px;padding:0;border:0;font-size:13px;font-weight:700;animation:pop .35s backwards}
 @keyframes pop{from{opacity:0;transform:scale(.6)}}
 .row.pick{grid-template-columns:34px minmax(0,1fr) 74px auto;align-items:center;column-gap:10px}.pick .no{font-size:22px;font-stretch:112%;font-weight:800;color:var(--soft)}.pick svg{height:38px;margin:0}.pick .r{display:grid;justify-items:end;gap:3px}
-.ticks{display:grid;grid-template-columns:repeat(50,1fr);gap:2px;height:34px;margin:14px 0 4px}.ticks i{background:#444;transform-origin:bottom;animation:rise .4s both}.ticks i.on{background:#fff}.ticks.low i.on{background:var(--red)}
+.ticks{display:grid;grid-template-columns:repeat(50,1fr);gap:2px;height:34px;margin:14px 0 4px}.ticks i{background:#444;transform-origin:bottom;animation:rise .4s backwards}.ticks i.on{background:#fff}.ticks.low i.on{background:var(--red)}
 @keyframes rise{from{transform:scaleY(0)}}
 .zones{position:relative;height:20px;font-size:13px;color:#b4b4b4}.zones span{position:absolute}
 .mix{display:flex;gap:3px;height:76px;margin:16px 0 0}.mix button{border:0;padding:6px;font-size:13px;font-weight:700;overflow:hidden;text-align:left;align-self:stretch;background:#fff;color:#000;flex-basis:0;min-width:3px}.mix button.alt{background:#8f8f8f}.mix button.down{background:var(--red)}
 .ranges{display:flex;gap:6px;align-items:center;margin-top:14px}.ranges button{padding:0 14px}.ranges button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.ranges output{margin-left:auto;font-weight:700;text-align:right;font-size:14px}
 svg.plot{height:240px;touch-action:pan-y;cursor:crosshair}svg.shape{height:290px}svg.shape text{fill:var(--ink);font-weight:600}
-.drawn{stroke-dasharray:1;animation:drawn 1.1s ease-out both}@keyframes drawn{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.drawn{stroke-dasharray:1;animation:drawn 1.1s ease-out backwards}@keyframes drawn{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 a{color:inherit}footer{margin:36px 0 10px;border-top:1px solid var(--line);padding-top:10px}
 </style></head><body>
@@ -161,6 +163,7 @@ function drawTop() {
   const strip = () => [el('i', {}, 'Biggest moves over 4 weeks'), ...moves.map(([t, m]) => el('i', {}, t, el('em', m < 0 ? { class: 'neg' } : {}, pct(m))))];
   $('tape').replaceChildren(el('span', { 'aria-hidden': 'true' }, strip(), strip()));
 }
+new IntersectionObserver(([e]) => $('tape').classList.toggle('off', !e.isIntersecting)).observe($('tape'));  // nothing moves off screen
 $('tape').onclick = () => $('tape').classList.toggle('still');
 { const step = d => $('hero').scrollBy({ left: d * (($('hero').firstChild?.offsetWidth || 300) + 12), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }), [prev, next] = $('arrows').children; prev.onclick = () => step(-1); next.onclick = () => step(1); $('arrows').onkeydown = e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); }; }
 function ranked(plainTop) {
