@@ -107,6 +107,7 @@ table.rivals{table-layout:fixed}.rivals th,.rivals td{text-align:center;padding:
 .fell{margin:20px 0}.fell>div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:17px}.fell .track{position:relative;height:12px;border-radius:6px;background:var(--fill);margin:8px 0}.fell .track i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--red)}.fell .track u{position:absolute;top:-4px;width:3px;height:20px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}.fell p{margin:0;font-size:15px}
 .held{display:flex;gap:3px;height:26px;margin:18px 0 10px}.held i{border-radius:5px;min-width:3px}.held i:first-child{border-radius:13px 5px 5px 13px}.held i:last-child{border-radius:5px 13px 13px 5px}.holds{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px 11px;align-items:center;margin:0 0 6px}.holds b{text-align:right}.holds i{width:14px;height:14px;border-radius:50%}
 .when{margin:0 0 12px}
+.recapped>p{margin:0 0 12px}.recapped>p:not(.soft){display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px}
 .eye{margin-top:30px;scroll-margin-top:calc(env(safe-area-inset-top) + 84px)}.eye header{all:unset;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.eye h3{margin:0}.eye .none{border-radius:28px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}.eye .none button{flex:none}.eye .none span{color:var(--soft)}.eye input{width:100%}.eye .found{margin-top:6px}.mini .tag{justify-self:start}
 .now{border-radius:28px;padding:20px 20px 18px;margin:26px 0 0}.now h4{margin:0 0 6px;font-size:15px;font-weight:500;color:var(--soft)}.now .say{font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.01em;margin:0 0 10px}.now p{margin:0 0 10px}.now p:last-child{margin:0}.now dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.now dt{font-size:14px;color:var(--soft)}.now dd{margin:2px 0 0;font-size:17px;font-weight:800}
 .moment{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;width:100%;text-align:left;background:none;border-radius:18px;padding:10px 0;font-weight:400;line-height:1.35}.moment>b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px}.moment span span{display:block}
@@ -732,6 +733,7 @@ const PARTS = { value: 'Value', quality: 'Quality', growth: 'Growth', trend: 'Tr
 function spots(f) {
   const at = (v, a, b) => Math.max(0, Math.min(100, (v - a) / (b - a || 1) * 100)), line = (title, a, b, say, ...marks) => el('div', { class: 'spot' }, el('b', {}, title), el('div', { class: 'track', 'aria-hidden': 'true' }, ...marks), el('div', { class: 'ends' }, el('span', {}, a), el('span', {}, b)), el('p', { class: 'small' }, say));
   const out = [], lo = Math.min(f.lo ?? f.px, f.px), hi = Math.max(f.hi ?? f.px, f.px), y = at(f.px, lo, hi);
+  if (f.nd) { const [some, rare] = f.nd, now = Math.abs(f.cp || 0), top = rare * 1.35, x = v => Math.min(98, v / top * 100); out.push(line(`Normal day: up to ${size(some, 1)} either way`, 'No move', 'Very unusual', `Two out of three days stay within that. Only about 1 day in 20 goes past ${size(rare, 1)}.${f.cp === null ? '' : ` ${session(f) === 'today' ? "Today's" : 'The last'} ${pct(f.cp, 1)} is ${now <= some ? 'a normal move' : now <= rare ? 'bigger than usual' : 'very unusual'}.`}`, el('i', { style: `width:${x(some)}%` }), el('b', { style: `left:${Math.max(2, x(now))}%` }))); }
   if (hi > lo) out.push(line('Past year', `Low ${usd(lo)}`, `High ${usd(hi)}`, y >= 97 ? "Today's price is at the top of its year." : y <= 3 ? "Today's price is at the bottom of its year." : `${usd(f.px)} is ${pct(1 - f.px / hi, 0).replace('+', '')} below the high and ${pct(f.px / lo - 1, 0).replace('+', '')} above the low.`, el('i', { style: `width:${y}%` }), el('b', { style: `left:${y}%` })));
   if (f.tl && f.th > f.tl && f.tgt) { const a = Math.min(f.tl, f.px), b = Math.max(f.th, f.px), up = f.tgt / f.px - 1; out.push(line('What analysts expect in a year', `${f.px < f.tl ? 'Now' : 'Lowest'} ${usd(a, 0)}`, `${f.px > f.th ? 'Now' : 'Highest'} ${usd(b, 0)}`, `${f.tn} analysts expect ${usd(f.tgt, 0)} on average, ${Math.abs(up) < .005 ? 'about the same as today' : `${pct(Math.abs(up), 0).replace('+', '')} ${up > 0 ? 'above' : 'below'} today`}. The thin mark is their average. They are often wrong.`, el('i', { style: `left:${at(Math.min(f.px, f.tgt), a, b)}%;width:${Math.abs(at(f.tgt, a, b) - at(f.px, a, b))}%` }), el('u', { style: `left:${at(f.tgt, a, b)}%` }), el('b', { style: `left:${at(f.px, a, b)}%` }))); }
   const v = f.fund ? null : rate(f).parts.value, mid = (med[f.sec] || med.ALL)?.pe;
@@ -749,10 +751,32 @@ function bullBear(f, s, r) {
   const side = (name, l) => el('div', { class: 'glass' }, el('h4', {}, name), ...(l.length ? l : ['Nothing stands out right now.']).map(x => el('p', {}, x)));
   return el('div', {}, el('h3', {}, 'Bull vs. bear'), s.total !== null && !f.fund ? el('div', { class: 'tug', role: 'img', 'aria-label': `Score ${Math.round(s.total)} out of 100` }, el('i', { style: `width:${Math.round(s.total)}%` }), el('i')) : '', el('div', { class: 'fight' }, side('Bull', bull), side('Bear', bear)));
 }
+// The last report in three plain lines: profit, sales, and what the stock did. Numbers only, never why.
+const size = (v, d = 0) => pct(Math.abs(v), d).replace('+', '');
+function recap(f) {
+  const box = el('div', { class: 'recapped' }, el('p', { class: 'soft' }, 'Loading.'));
+  load(`deep/${f.t}.json`).then(d => {
+    const x = d?.reports?.[0]; if (!x) return box.replaceChildren(el('p', { class: 'soft' }, 'The date of the last report is missing, so there is no recap yet.'));
+    const [day, real, want] = x, gap = want === null ? null : Math.round((real - want) * 100), part = want > 0 && gap && Math.abs(real - want) / want < 3 ? `${size((real - want) / want, Math.abs(real - want) / want < .01 ? 1 : 0)} ` : '', move = d.falls?.react?.[0] === day ? d.falls.react : null;
+    const profit = `${f.fx ? 'Profit per share was' : real < 0 ? `It lost ${usd(-real)} per share,` : `It earned ${usd(real)} per share,`} ${gap === null ? '' : gap > 0 ? `${part}better than analysts expected` : gap < 0 ? `${part}worse than analysts expected` : 'as analysts expected'}`.replace(/,? $/, '') + '.';
+    const fits = f.q && Date.parse(day) - Date.parse(f.q) > 0 && Date.parse(day) - Date.parse(f.q) < 100 * DAY, usual = move && f.nd ? Math.abs(move[2]) > f.nd[1] ? ' That is a much bigger move than usual.' : Math.abs(move[2]) > f.nd[0] ? ' That is a bigger move than usual.' : ' That is a normal move for it.' : '';
+    const l = [f.fx && gap === null ? null : ['Profit', profit], fits && f.rg !== null ? ['Sales', Math.abs(f.rg) < .005 ? 'Sales were about the same as a year earlier.' : `Sales ${f.rg > 0 ? 'grew' : 'fell'} ${size(f.rg)} from the same quarter a year earlier.`] : null,
+      ['Stock', move ? `${Math.abs(move[2]) < .0005 ? 'The price barely moved' : `The price ${move[2] > 0 ? 'rose' : 'fell'} ${size(move[2], 1)}`} on the first trading day after the news.${usual}` : 'How the price reacted is not known yet.']].filter(Boolean);
+    box.replaceChildren(el('p', { class: 'soft' }, `Reported ${dated(day)}`), ...l.map(([name, text]) => el('p', {}, el('b', {}, name), el('span', {}, text))));
+  });
+  return box;
+}
+// Investors who borrowed shares and sold them, hoping to buy them back cheaper
+function shorts(f) {
+  if (!f.sh) return ''; const [part, change, day] = f.sh, word = part < .03 ? 'Few' : part < .1 ? 'Some' : part < .2 ? 'Many' : 'Very many';
+  return fold('shorts', 'Bets against it', `${word}, ${plain(part)}`, el('div', { class: 'spot', style: 'margin:14px 0' }, el('b', {}, `${plain(part)} of its shares`), el('div', { class: 'track', 'aria-hidden': 'true' }, el('b', { style: `left:${Math.max(3, Math.min(97, part / .3 * 100))}%` })), el('div', { class: 'ends' }, el('span', {}, 'Few bets'), el('span', {}, 'Very many'))),
+    el('p', {}, `Investors have borrowed and sold ${plain(part)} of the shares open to trading. They make money if the price falls.`), change === null ? '' : el('p', {}, Math.abs(change) < .03 ? 'That is about the same as a month earlier.' : `That is ${size(change)} ${change > 0 ? 'more' : 'fewer'} shares than a month earlier.`),
+    el('p', { class: 'small soft' }, `${part >= .1 ? 'A high number means many expect trouble. It can also make the price jump, because they have to buy the shares back. ' : ''}${day ? `Counted on ${dated(day)}. ` : ''}New numbers come out twice a month.`));
+}
 // The last four earnings reports against what analysts expected
 function beats(f) {
   const e = record(f); if (!e.l.length) return '';
-  return fold('beats', 'Earnings record', `Beat ${e.won} of ${e.l.length}`, el('p', { class: 'small soft' }, 'Profit per share in the last quarters, next to what analysts expected.'), ...e.l.map(x => el('div', { class: 'row', style: 'grid-template-columns:minmax(0,1fr) auto' }, el('span', { class: 'mid' }, el('span', {}, el('b', {}, new Date(x.q + 'T12:00').toLocaleDateString([], { month: 'short', year: 'numeric' }))), el('span', { class: 'small soft' }, f.ef ? x.d && x.want ? `${pct(Math.abs((x.real - x.want) / x.want), 0).replace('+', '')} ${x.d > 0 ? 'more' : 'less'} than expected` : 'As expected' : `${usd(x.real)}, expected ${usd(x.want)}`)), el('span', { class: 'end' }, el('span', { class: 'tag ' + (x.d > 0 ? 'up' : x.d < 0 ? 'down' : '') }, x.d > 0 ? 'Beat' : x.d < 0 ? 'Missed' : 'Met')))));
+  return fold('beats', 'Earnings recap', `Beat ${e.won} of ${e.l.length}`, recap(f), el('h4', { style: 'margin:24px 0 4px' }, `Last ${e.l.length} reports`), el('p', { class: 'small soft' }, 'Profit per share in the last quarters, next to what analysts expected.'), ...e.l.map(x => el('div', { class: 'row', style: 'grid-template-columns:minmax(0,1fr) auto' }, el('span', { class: 'mid' }, el('span', {}, el('b', {}, new Date(x.q + 'T12:00').toLocaleDateString([], { month: 'short', year: 'numeric' }))), el('span', { class: 'small soft' }, f.ef ? x.d && x.want ? `${pct(Math.abs((x.real - x.want) / x.want), 0).replace('+', '')} ${x.d > 0 ? 'more' : 'less'} than expected` : 'As expected' : `${usd(x.real)}, expected ${usd(x.want)}`)), el('span', { class: 'end' }, el('span', { class: 'tag ' + (x.d > 0 ? 'up' : x.d < 0 ? 'down' : '') }, x.d > 0 ? 'Beat' : x.d < 0 ? 'Missed' : 'Met')))));
 }
 function drawStock(t, e, fresh) {
   const f = live(e), s = rate(f), q = quotes[t], r = Engine.reasons(f, s, med), next = report(f), h = position().l.find(x => x.t === t), scored = !f.fund && s.total !== null;
@@ -782,6 +806,7 @@ function drawStock(t, e, fresh) {
     f.bo ? fold('boss', 'Who runs it', f.bo.includes(' and ') ? '' : f.bo, bossBox(f)) : '',
     f.fund ? '' : fold('owners', 'Who owns it', '', ownersBox(f)),
     insiders(f),
+    shorts(f),
     fold('news', 'Latest news', '', newsBox(t)));
 }
 // ---- a picture of one stock to send to someone. It never includes what you own.

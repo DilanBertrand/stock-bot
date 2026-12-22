@@ -35,7 +35,7 @@ for (const [t, bars] of Object.entries(raw.weekly)) {
   if (falls[t]?.worst) row.wf = falls[t].worst[0];  // the rest is in deep/, loaded with the stock
   if (!fund && c.Debt !== undefined) row.db = [c.Debt, c.Cash, c.Ebitda];
   if (c?.Foreign) row.fx = 1;
-  if (c?.Short?.[0]) row.sh = [c.Short[0], c.Short[2] ? short(c.Short[1] / c.Short[2] - 1) : null, new Date(c.Short[3] * 1000).toISOString().slice(0, 10)];
+  if (c?.Short?.[0]) row.sh = [c.Short[0], c.Short[2] ? short(c.Short[1] / c.Short[2] - 1) : null, c.Short[3] ? new Date(c.Short[3] * 1000).toISOString().slice(0, 10) : null];
   if (falls[t]?.usual) row.nd = falls[t].usual;
   if (c?.Bosses?.length) row.bo = c.Bosses.join(' and ');
   if (c?.NextEarnings) { row.er = c.NextEarnings * 1000; row.ee = c.EarningsEstimated; }
@@ -103,7 +103,7 @@ for (const [t, n] of Object.entries(read('work/news.json') || {})) writeFileSync
 
 // ---- past crashes and owners, also one small file for each stock
 mkdirSync('site/deep', { recursive: true });
-for (const f of rows) if (!f.fund) writeFileSync(`site/deep/${f.t}.json`, JSON.stringify({ falls: falls[f.t], market: falls['^GSPC']?.named, owners: owners[f.t], reports: reports[f.t]?.past, told: f.bo?.includes(hand[f.t]?.[0]) ? hand[f.t][2] : undefined, since: falls['^GSPC']?.at?.[falls[f.t]?.boss?.[0]], now: raw.indexes?.['^GSPC']?.[0]?.[1] }));
+for (const f of rows) if (!f.fund) writeFileSync(`site/deep/${f.t}.json`, JSON.stringify({ falls: { ...falls[f.t], usual: undefined }, market: falls['^GSPC']?.named, owners: owners[f.t], reports: reports[f.t]?.past, told: f.bo?.includes(hand[f.t]?.[0]) ? hand[f.t][2] : undefined, since: falls['^GSPC']?.at?.[falls[f.t]?.boss?.[0]], now: raw.indexes?.['^GSPC']?.[0]?.[1] }));
 
 const LOGOS = 'work/logos-4';
 // ---- logos, already small and grey. A row says whether it has one, so the app never asks for a missing picture.
