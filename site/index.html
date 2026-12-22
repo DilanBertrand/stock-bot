@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Stock bot</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Stock picks, ratings and a private holdings tracker.">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Stock bot">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#000,#f4f4f4);--soft:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#d9d9d9,#333);--fill:light-dark(#f1f1f1,#1c1c1c);--red:light-dark(#e4002b,#ff4d67);--onred:light-dark(#fff,#0e0e0e);--panel:light-dark(#000,#1d1d1d);--wide:max(16px,calc(50vw - 394px))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Helvetica,Arial,sans-serif;overflow-x:clip;padding-bottom:124px}
+main,header>div{max-width:820px;margin:auto;padding:0 16px}
+header{padding:0 0 16px}header>div{padding-top:14px}
+body{padding-top:env(safe-area-inset-top)}body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:var(--panel);z-index:6}
+table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:9px 0;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}td.best{font-weight:800}
+h1,h2,.big{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:26px}h2{font-size:32px;margin:26px 0 6px}h3{font-size:18px;margin:28px 0 8px;padding-top:10px;border-top:3px solid var(--ink)}
+p{margin:6px 0;max-width:68ch}.soft{color:var(--soft)}.small{font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0;min-height:44px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--ink);padding:9px 11px;font-size:16px}
+button{background:var(--bg);border:1px solid var(--ink);padding:8px 16px;font-weight:650;cursor:pointer}
+button.main{background:var(--ink);color:var(--bg)}button:disabled{opacity:.45;cursor:default}
+button.text{border:0;padding:8px 0;text-decoration:underline;text-underline-offset:3px;background:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:12px 0 0}
+nav{position:fixed;inset:auto 0 0;z-index:5;padding:34px 16px max(26px,calc(env(safe-area-inset-bottom) + 10px));background:linear-gradient(transparent,var(--bg) 78%);pointer-events:none}
+nav div{max-width:440px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+nav a{display:flex;justify-content:center;align-items:center;gap:7px;height:50px;border-radius:25px;background:#000;color:#fff;border:1px solid light-dark(#000,#4d4d4d);box-shadow:0 6px 18px #0005;text-decoration:none;font-weight:650;font-size:15px;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .15s,background .2s,color .2s}
+nav a:active{transform:scale(.94)}nav a[aria-current]{background:#fff;color:#000}nav svg{width:18px;height:18px;margin:0;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:350px){nav svg{display:none}}
+.back{margin:0 0 10px;color:#fff}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);padding:13px 0;font-weight:400;background:none}
+.row b{font-size:19px;font-stretch:112%;font-weight:800}.row .r{text-align:right}
+.tag{display:inline-block;padding:2px 9px;font-size:14px;font-weight:700;border:1px solid var(--ink);white-space:nowrap}
+.tag.up{background:var(--ink);color:var(--bg)}.tag.down{background:var(--red);border-color:var(--red);color:var(--onred)}
+.neg{color:var(--red)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:14px 16px;margin:16px 0}
+.figs b{display:block;font-size:24px;font-stretch:112%;font-weight:800;line-height:1.15}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin:12px 0}
+label{display:block;font-size:14px;font-weight:600}
+ul{margin:6px 0;padding-left:20px}li{margin:5px 0}
+.verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin:14px 0 0}
+.verdict .big{font-size:104px;letter-spacing:-.04em;line-height:.9}.verdict .tag{font-size:19px;padding:4px 12px}
+svg{display:block;width:100%;height:200px;margin:12px 0}svg text{font-size:13px;fill:var(--soft)}
+.note{background:var(--fill);padding:12px 14px;margin:12px 0}
+.msg{padding:12px 14px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}.msg.me{background:var(--ink);color:var(--bg);margin-left:15%}.msg.bot{background:var(--fill)}
+.acts{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0}[hidden]{display:none!important}
+.panel{--ink:#fff;--bg:#000;--soft:#b4b4b4;--line:#444;--fill:#2b2b2b;--red:#ff3b57;--onred:#000;background:var(--panel);color:#fff;margin-inline:calc(50% - 50vw);padding:22px var(--wide)}
+.panel h2{margin-top:0}
+#tape{display:block;width:100%;min-height:44px;padding:0;border:0;background:var(--panel);color:#fff;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:600}
+#tape>span{display:inline-block;animation:slide 150s linear infinite}#tape.still>span{animation-play-state:paused}
+#tape i{font-style:normal;margin-right:26px}#tape em{font-style:normal;font-weight:400;color:#c4c4c4;margin-left:6px}#tape em.neg{color:#ff6076}
+@keyframes slide{to{transform:translateX(-50%)}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.top div{display:flex;gap:8px}.top button{width:44px;padding:0;font-size:20px;background:none;color:#fff;border-color:#777}
+#hero{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*var(--wide));padding-inline:var(--wide);scroll-padding-inline:var(--wide)}#hero::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(86%,440px);scroll-snap-align:start;position:relative;display:block;text-align:left;border:1px solid #555;background:#000;color:#fff;padding:14px 16px 0;font-weight:400;overflow:hidden}
+.slide .n{display:flex;justify-content:space-between;align-items:start}.slide .t{font-size:44px}.slide .s{font-size:92px;letter-spacing:-.04em;line-height:.9;margin-top:10px}
+.slide .d{min-height:48px;margin:8px 0 0;font-size:15px;line-height:1.35}.slide svg{height:86px;margin:6px -16px 0;width:calc(100% + 32px)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:3px;margin:12px 0}
+.wall button{min-height:44px;padding:0;border:0;font-size:13px;font-weight:700;animation:pop .35s both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.row.pick{grid-template-columns:34px minmax(0,1fr) 74px auto;align-items:center;column-gap:10px}.pick .no{font-size:22px;font-stretch:112%;font-weight:800;color:var(--soft)}.pick svg{height:38px;margin:0}.pick .r{display:grid;justify-items:end;gap:3px}
+.ticks{display:grid;grid-template-columns:repeat(50,1fr);gap:2px;height:34px;margin:14px 0 4px}.ticks i{background:#444;transform-origin:bottom;animation:rise .4s both}.ticks i.on{background:#fff}.ticks.low i.on{background:var(--red)}
+@keyframes rise{from{transform:scaleY(0)}}
+.zones{position:relative;height:20px;font-size:13px;color:#b4b4b4}.zones span{position:absolute}
+.mix{display:flex;gap:3px;height:76px;margin:16px 0 0}.mix button{border:0;padding:6px;font-size:13px;font-weight:700;overflow:hidden;text-align:left;align-self:stretch;background:#fff;color:#000;flex-basis:0;min-width:3px}.mix button.alt{background:#8f8f8f}.mix button.down{background:var(--red)}
+.ranges{display:flex;gap:6px;align-items:center;margin-top:14px}.ranges button{padding:0 14px}.ranges button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.ranges output{margin-left:auto;font-weight:700;text-align:right;font-size:14px}
+svg.plot{height:240px;touch-action:pan-y;cursor:crosshair}svg.shape{height:290px}svg.shape text{fill:var(--ink);font-weight:600}
+.drawn{stroke-dasharray:1;animation:drawn 1.1s ease-out both}@keyframes drawn{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+a{color:inherit}footer{margin:36px 0 10px;border-top:1px solid var(--line);padding-top:10px}
+</style></head><body>
+<header><button id="tape" aria-label="Pause or resume the moving price strip" hidden></button><div><h1>Stock bot</h1>
+<form class="search" id="find"><input id="q" aria-label="Stock ticker" placeholder="Ticker, such as AAPL" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="10"><button class="main">Analyze</button></form></div></header>
+<main>
+<div id="alert" class="note" role="status" hidden></div>
+<section id="v-picks" hidden><div class="panel"><div class="top"><h2>Top picks</h2><div id="arrows" hidden><button aria-label="Previous pick">←</button><button aria-label="Next pick">→</button></div></div><p class="soft small" id="scanline">Loading the latest scan.</p><div id="hero" tabindex="-1"></div></div>
+<div id="wallbox" hidden><h3 style="border:0">The 100 largest at a glance</h3><p class="soft small">Strongest first. Solid tiles are buys, red ones are reduce or sell. Tap any tile.</p><div class="wall" id="wall"></div></div>
+<h3>Full ranking</h3>
+<div class="grid"><label>Rank by<select id="style"><option value="total">Overall score</option><option value="value">Cheapest for what you get</option><option value="quality">Most profitable</option><option value="growth">Fastest growing</option><option value="trend">Strongest price trend</option><option value="weak">Weakest (stocks to avoid)</option></select></label>
+<label>Sector<select id="sector"><option value="">All sectors</option></select></label></div>
+<div id="picks"></div><div class="acts"><button id="more" hidden>Show more</button></div></section>
+<section id="v-holdings" hidden><h2>My holdings</h2><div id="folio"></div>
+<h3 id="formtitle">Add a holding</h3><form id="add"><div class="grid"><label>Ticker<input id="h-t" required maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><label>Shares<input id="h-s" required inputmode="decimal" autocomplete="off"></label><label>Average cost per share, $<input id="h-c" inputmode="decimal" autocomplete="off"></label></div><div class="acts"><button class="main" id="h-go">Save holding</button><button type="button" id="h-x" hidden>Cancel</button></div></form>
+<details><summary>Back up or restore</summary><p class="soft small">Your holdings are saved only on this device. Copy this text somewhere safe, or paste a saved copy and tap Restore.</p><textarea id="b-t" rows="4" aria-label="Backup text" spellcheck="false"></textarea><div class="acts"><button type="button" id="b-c">Copy</button><button type="button" id="b-r">Restore</button></div></details></section>
+<section id="v-stock" hidden><div id="stock"></div></section>
+<section id="v-compare" hidden><h2>Compare two stocks</h2><form id="versus"><div class="grid"><label>First<input id="c-a" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false" value="NVDA"></label><label>Second<input id="c-b" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false" value="AMD"></label></div><div class="acts"><button class="main">Compare</button></div></form><div id="duel"></div></section>
+<footer class="small soft">Ratings come from fixed scoring rules, not a prediction, and the rules have not been tested against past results. The app never places trades. Data comes from Yahoo Finance and can be late or wrong.</footer>
+</main>
+<nav aria-label="Sections"><div><a href="#picks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-7 4 4 8-9M15 5h6v6"/></svg>Picks</a><a href="#holdings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9h9A9 9 0 1 1 12 3zM16 3.5A9 9 0 0 1 20.5 8H16z"/></svg>Holdings</a><a href="#compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V9M17 20V4M4 20h16M12 20v-6"/></svg>Compare</a></div></nav>
+<script src="engine.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), DAY = 864e5;
+const el = (tag, props, ...kids) => { const e = document.createElement(tag); for (const k in props || {}) k === 'class' ? e.className = props[k] : k.startsWith('on') ? e[k] = props[k] : e.setAttribute(k, props[k]); e.append(...kids.flat().filter(k => k !== null && k !== undefined)); return e; };
+const usd = (v, d = 2) => v === null || v === undefined ? 'n/a' : (v < 0 ? '-' : '') + '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (v, d = 1) => v === null || v === undefined ? 'n/a' : (v > 0 ? '+' : '') + (v * 100).toFixed(d) + '%';
+const plain = (v, d = 1) => v === null ? 'n/a' : (v * 100).toFixed(d) + '%';
+const large = v => v === null ? 'n/a' : v >= 1e12 ? '$' + (v / 1e12).toFixed(2) + 'T' : v >= 1e9 ? '$' + (v / 1e9).toFixed(1) + 'B' : '$' + (v / 1e6).toFixed(0) + 'M';
+const signed = (v, text) => el('span', v < 0 ? { class: 'neg' } : {}, text);
+const nice = s => (s || '').toLowerCase().replace(/(^|[\s&-])\w/g, c => c.toUpperCase());
+const when = t => new Date(t).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const kind = r => ['Strong buy', 'Buy', 'Buy more', 'Uptrend'].includes(r) ? 'up' : ['Sell', 'Reduce', 'Trim', 'Downtrend'].includes(r) ? 'down' : '';
+const tag = r => el('span', { class: 'tag ' + kind(r) }, r);
+const clean = t => (t || '').trim().toUpperCase().replace(/^\$/, '').replace('.', '-');
+const okTicker = t => /^[A-Z][A-Z0-9]{0,5}(-[A-Z]{1,2})?$/.test(t);
+const NS = 'http://www.w3.org/2000/svg';
+const pen = svg => (n, a, t) => { const x = document.createElementNS(NS, n); for (const k in a) x.setAttribute(k, a[k]); if (t) x.textContent = t; svg.append(x); return x; };
+const canvas = (label, cls) => { const s = document.createElementNS(NS, 'svg'); if (label) { s.setAttribute('role', 'img'); s.setAttribute('aria-label', label); } else s.setAttribute('aria-hidden', 'true'); if (cls) s.setAttribute('class', cls); return s; };
+// Small line chart that stretches to its box. fill adds a diagonal hatch under the line.
+let hatches = 0;
+function hatch(mk) { const id = 'hatch' + ++hatches, d = mk('defs', {}), p = pen(d)('pattern', { id, width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }); pen(p)('line', { x1: 0, y1: 0, x2: 0, y2: 6, stroke: 'var(--ink)', 'stroke-width': 1.4, 'stroke-opacity': .55 }); return `url(#${id})`; }
+function spark(h, fill) {
+  const s = canvas(), W = fill ? 400 : 74, H = fill ? 86 : 38, mk = pen(s); s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.setAttribute('preserveAspectRatio', 'none');
+  if (!h || h.length < 5) return s;
+  const lo = Math.min(...h), hi = Math.max(...h), pt = h.map((p, i) => (i / (h.length - 1) * W).toFixed(1) + ',' + (3 + (hi - p) / (hi - lo || 1) * (H - (fill ? 22 : 6))).toFixed(1)).join(' ');
+  if (fill) mk('polygon', { points: `0,${H} ${pt} ${W},${H}`, fill: hatch(mk) });
+  mk('polyline', { points: pt, fill: 'none', stroke: 'var(--ink)', 'stroke-width': fill ? 2.5 : 1.7, 'vector-effect': 'non-scaling-stroke', 'stroke-linejoin': 'round' }); return s;
+}
+let scan = null, med = null, scanState = 'loading', shown = 10, holdings = [], holdState = 'loading', quotes = {}, quoteAt = 0, store = {};
+
+const say = text => { $('alert').textContent = text || ''; $('alert').hidden = !text; };
+// ---- data: one file, rebuilt on GitHub through the trading day
+const missing = t => `${t} is not covered. The app follows the S&P 500, some popular names and the main index funds.`;
+async function pull() {
+  try {
+    const r = await fetch('data.json', { cache: 'no-cache' }); if (!r.ok) throw 0;
+    const d = await r.json(); if (scan && d.at === scan.at) return;
+    quotes = {}; store = {}; quoteAt = d.at;
+    for (const f of d.rows) {
+      quotes[f.t] = { px: f.px, cp: f.cp ?? 0, ch: f.cp === null ? 0 : f.px - f.px / (1 + f.cp), day: f.day };
+      const end = Date.parse(f.end); store[f.t] = { f, bars: f.h.map((p, i) => [new Date(end - (f.h.length - 1 - i) * 7 * DAY).toISOString().slice(0, 10), p]).reverse() };
+    }
+    say(''); setScan({ at: d.at, figures: d.figures, rows: d.rows.filter(f => !f.fund) });
+  } catch { if (!scan) { scanState = 'error'; drawPicks(); drawFolio(); } }
+}
+const session = q => { const now = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); return q.day === now ? 'today' : 'last session'; };
+const live = e => e.f;
+const rate = f => Engine.score(f, med);
+// ---- picks
+function setScan(d) {
+  scan = d; med = Engine.medians(d.rows); scanState = 'ready';
+  const sel = $('sector'), keep = sel.value;
+  sel.replaceChildren(el('option', { value: '' }, 'All sectors'), ...[...new Set(d.rows.map(f => f.sec).filter(Boolean))].sort().map(s => el('option', { value: s }, nice(s)))); sel.value = keep;
+  drawTop(); drawPicks(); drawFolio(); if (view === 'stock' && current) openStock(current); if (view === 'compare') duel();
+}
+function drawTop() {
+  const up = ranked(true).slice(0, 5), all = [...scan.rows].sort((a, b) => (b.cap || 0) - (a.cap || 0)).slice(0, 100).map(f => ({ f, s: rate(f) })).filter(x => x.s.total !== null).sort((a, b) => b.s.total - a.s.total);
+  $('hero').replaceChildren(...up.map(({ f, s }) => el('button', { class: 'slide', onclick: () => go(f.t) }, el('span', { class: 'n' }, el('span', {}, el('span', { class: 'big t' }, f.t), el('br'), el('span', { class: 'soft small' }, f.n)), tag(s.rating)), el('span', { class: 'big s', style: 'display:block' }, String(Math.round(s.total))), el('span', { class: 'd', style: 'display:block' }, Engine.reasons(f, s, med).good[0] || ''), spark(f.h, true))));
+  $('arrows').hidden = false; $('wallbox').hidden = false;
+  $('wall').replaceChildren(...all.map(({ f, s }, i) => {
+    const k = kind(s.rating), buy = s.total >= 60 && k === 'up', shade = buy ? 70 + Math.min(30, (s.total - 60) * 1.5) : 8 + Math.max(0, Math.min(30, (s.total - 42) * 1.4));
+    return el('button', { onclick: () => go(f.t), 'aria-label': `${f.n}, ${s.rating}, score ${Math.round(s.total)}`, style: `animation-delay:${i * 7}ms;` + (k === 'down' ? 'background:var(--red);color:var(--onred)' : `background:color-mix(in srgb,var(--ink) ${shade.toFixed(0)}%,var(--bg));color:var(--${buy ? 'bg' : 'ink'})`) }, f.t);
+  }));
+  const moves = scan.rows.filter(f => f.h?.length > 5).map(f => [f.t, f.h.at(-1) / f.h.at(-5) - 1]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 40);
+  $('tape').hidden = !moves.length;
+  const strip = () => [el('i', {}, 'Biggest moves over 4 weeks'), ...moves.map(([t, m]) => el('i', {}, t, el('em', m < 0 ? { class: 'neg' } : {}, pct(m))))];
+  $('tape').replaceChildren(el('span', { 'aria-hidden': 'true' }, strip(), strip()));
+}
+$('tape').onclick = () => $('tape').classList.toggle('still');
+{ const step = d => $('hero').scrollBy({ left: d * (($('hero').firstChild?.offsetWidth || 300) + 12), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }), [prev, next] = $('arrows').children; prev.onclick = () => step(-1); next.onclick = () => step(1); $('arrows').onkeydown = e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); }; }
+function ranked(plainTop) {
+  const by = plainTop ? 'total' : $('style').value, sec = plainTop ? '' : $('sector').value;
+  let l = scan.rows.map(f => ({ f, s: rate(f) })).filter(x => x.s.total !== null && (!sec || x.f.sec === sec));
+  if (by === 'weak') return l.sort((a, b) => a.s.total - b.s.total);
+  if (by !== 'total') return l.filter(x => x.s.total >= 42 && x.s.parts[by] !== null).sort((a, b) => b.s.parts[by] - a.s.parts[by] || b.s.total - a.s.total);
+  l.sort((a, b) => kind(b.s.rating).length % 4 - kind(a.s.rating).length % 4 || b.s.total - a.s.total);
+  if (sec) return l;
+  const n = {}, first = [], rest = [];  // spread the top of the list: at most two per sector
+  for (const x of l) (first.length < 10 && kind(x.s.rating) === 'up' && (n[x.f.sec] = (n[x.f.sec] || 0) + 1) <= 2 ? first : rest).push(x);
+  return [...first, ...rest];
+}
+function drawPicks() {
+  const box = $('picks');
+  if (!scan) { $('scanline').textContent = scanState === 'loading' ? 'Loading the latest scan.' : 'The latest scan did not load. Check your connection and open the app again.'; box.replaceChildren(); $('more').hidden = true; return; }
+  const l = ranked(), by = $('style').value;
+  $('scanline').textContent = `${scan.rows.length} US companies. Prices from ${when(scan.at)}, company figures from ${when(scan.figures || scan.at)}.` + (by === 'total' && !$('sector').value ? ' At most two per sector in the first ten.' : '');
+  box.replaceChildren(...l.slice(0, shown).map(({ f, s }, i) => el('button', { class: 'row pick', onclick: () => go(f.t) }, el('span', { class: 'no' }, String(i + 1)),
+    el('span', {}, el('b', {}, f.t), el('br'), el('span', { class: 'soft small' }, f.n)), spark(f.h), el('span', { class: 'r small' }, tag(s.rating), `Score ${Math.round(by in s.parts ? s.parts[by] : s.total)}`))));
+  $('more').hidden = l.length <= shown;
+}
+// ---- holdings
+function position() {
+  const l = holdings.map(h => { const e = store[h.t], px = quotes[h.t]?.px || e?.f.px || null; return { ...h, e, px, val: px ? px * h.shares : null }; });
+  const total = l.reduce((a, h) => a + (h.val || 0), 0), whole = total > 0;
+  for (const h of l) { h.w = whole && h.val ? h.val / total : null; h.gain = h.cost && h.px ? h.px / h.cost - 1 : null; if (h.e) { h.f = live(h.e); h.s = rate(h.f); h.a = Engine.action(h.s.rating, l.length > 1 ? h.w : null); } }
+  return { l, total, whole };
+}
+function checks({ l: every, whole }) {
+  const l = every.filter(h => h.w);
+  const out = [];
+  if (!whole || l.length < 2) return out;
+  const top = [...l].sort((a, b) => b.w - a.w)[0]; if (top.w > .25 && !top.f?.fund) out.push(`${top.t} is ${Math.round(top.w * 100)}% of your portfolio. One bad quarter there would hurt.`);
+  const sec = {}; for (const h of l) if (h.f?.sec) sec[h.f.sec] = (sec[h.f.sec] || 0) + h.w;
+  for (const s in sec) if (sec[s] > .4) out.push(`${Math.round(sec[s] * 100)}% sits in ${nice(s)}, so these holdings tend to fall together.`);
+  if (l.length < 5 && !l.some(h => h.f?.fund)) out.push(`You own ${l.length} stocks. More names, or a broad index fund, would spread the risk.`);
+  const wild = l.filter(h => h.s?.risk === 'High').reduce((a, h) => a + h.w, 0); if (wild > .5) out.push(`${Math.round(wild * 100)}% is in stocks with large price swings.`);
+  return out;
+}
+function drawFolio() {
+  const box = $('folio');
+  if (holdState !== 'ready') { box.replaceChildren(el('p', { class: 'soft' }, holdState === 'loading' ? 'Loading your holdings.' : 'This browser is blocking storage, so holdings cannot be saved here.')); return; }
+  if (!holdings.length) { box.replaceChildren(el('p', { class: 'soft' }, 'Nothing here yet. Add what you own below, and each one gets a rating and a suggested action.')); return; }
+  const p = position(), day = p.l.reduce((a, h) => a + (quotes[h.t]?.ch || 0) * h.shares, 0), paid = p.l.filter(h => h.cost && h.val), gain = paid.reduce((a, h) => a + h.val - h.cost * h.shares, 0), base = paid.reduce((a, h) => a + h.cost * h.shares, 0), c = checks(p);
+  box.replaceChildren(
+    el('div', { class: 'panel' }, el('span', { class: 'soft' }, 'Total value'), el('span', { class: 'big', style: 'display:block;font-size:clamp(40px,13vw,68px);letter-spacing:-.03em' }, p.total ? usd(p.total, 0) : 'n/a'),
+      el('div', { class: 'figs' }, el('div', {}, p.l.some(h => quotes[h.t] && session(quotes[h.t]) === 'today') ? 'Today' : 'Last session', el('b', {}, quoteAt ? signed(day, (day > 0 ? '+' : '') + usd(day, 0)) : 'n/a')), base ? el('div', {}, 'Total gain', el('b', {}, signed(gain, `${gain > 0 ? '+' : ''}${usd(gain, 0)}`)), signed(gain, pct(gain / base))) : null),
+      p.whole && p.l.length > 1 ? el('div', { class: 'mix' }, p.l.filter(h => h.w).sort((a, b) => b.w - a.w).map((h, i) => el('button', { class: kind(h.a?.act) === 'down' ? 'down' : i % 2 ? 'alt' : '', style: `flex-grow:${h.w}`, 'aria-label': `${h.t}, ${Math.round(h.w * 100)}% of your portfolio`, onclick: () => go(h.t) }, h.w > .13 ? [h.t, el('br'), Math.round(h.w * 100) + '%'] : ''))) : null,
+      quoteAt ? el('p', { class: 'small soft' }, (p.whole && p.l.length > 1 ? 'Width shows each share of your money. Red means trim or sell. ' : '') + `Prices from ${when(quoteAt)}.`) : null),
+    ...c.map(t => el('p', { class: 'note' }, t)),
+    ...p.l.sort((a, b) => (b.val || 0) - (a.val || 0)).map(h => el('div', {},
+      el('button', { class: 'row', onclick: () => go(h.t) }, el('span', {}, el('b', {}, h.t), ' ', el('span', { class: 'soft' }, h.f?.n || '')), el('span', { class: 'r' }, h.a ? tag(h.a.act) : tag('No data')),
+        el('span', { class: 'small' }, h.a ? h.a.why : scan ? 'Not covered, so the totals leave it out.' : ''), el('span', { class: 'r small' }, usd(h.val, 0), h.gain !== null ? el('span', {}, ' ', signed(h.gain, pct(h.gain))) : null)))));
+}
+const KEY = 'stockbot.holdings';
+const tidy = l => (Array.isArray(l) ? l : []).filter(h => h && okTicker(h.t || '') && h.shares > 0).map(h => ({ t: h.t, shares: Number(h.shares), cost: h.cost > 0 ? Number(h.cost) : null }));
+function readHoldings() { try { holdings = tidy(JSON.parse(localStorage.getItem(KEY) || '[]')); holdState = 'ready'; } catch { holdState = 'error'; } $('b-t').value = holdings.length ? JSON.stringify(holdings) : ''; }
+function keep(l) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { say('Not saved: this browser is blocking storage.'); return false; } readHoldings(); drawFolio(); return true; }
+$('b-c').onclick = async () => { try { await navigator.clipboard.writeText($('b-t').value); $('b-c').textContent = 'Copied'; setTimeout(() => { $('b-c').textContent = 'Copy'; }, 2000); } catch { $('b-t').select(); } };
+$('b-r').onclick = () => { let l; try { l = tidy(JSON.parse($('b-t').value)); } catch { l = []; } if (!l.length) return say('That text is not a saved backup.'); if (keep(l)) say(`Restored ${l.length} holdings.`); };
+function edit(h) { $('formtitle').textContent = h ? 'Change ' + h.t : 'Add a holding'; $('h-t').value = h?.t || ''; $('h-t').readOnly = !!h; $('h-s').value = h?.shares ?? ''; $('h-c').value = h?.cost ?? ''; $('h-x').hidden = !h; if (h) { location.hash = 'holdings'; setTimeout(() => $('h-s').focus(), 60); } }
+$('h-x').onclick = () => edit(null);
+$('add').onsubmit = ev => {
+  ev.preventDefault();
+  const t = clean($('h-t').value), n = v => Number(v.replace(/[$,\s]/g, '')), shares = n($('h-s').value), cost = $('h-c').value.trim() ? n($('h-c').value) : null;
+  if (!okTicker(t)) return say('That ticker does not look right. Use the US symbol, such as AAPL.');
+  if (!(shares > 0)) return say('Enter how many shares you own, above zero.');
+  if (cost !== null && !(cost > 0)) return say('Enter the average cost as a dollar amount, or leave it empty.');
+  if (!$('h-t').readOnly && holdings.some(h => h.t === t)) return say(`${t} is already in your list. Open it to change the shares or cost.`);
+  if (keep([...holdings.filter(h => h.t !== t), { t, shares, cost }])) { say(scan && !store[t] ? missing(t) + ' It is saved, but it has no rating.' : ''); edit(null); }
+};
+// ---- one stock
+let current = null;
+function chart(e, cost) {
+  const all = [...e.bars].reverse(); if (all.length < 5) return null;
+  const svg = canvas(`Weekly price over the past year, from ${usd(all[0][1])} to ${usd(all.at(-1)[1])}`, 'plot'), out = el('output', {}), day = s => new Date(s + 'T12:00').toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+  let b = all, W = 0, first = true, x, y; const H = 240;
+  const draw = () => {
+    W = svg.clientWidth; if (!W) return; svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); const mk = pen(svg);
+    const v = b.map(q => q[1]), near = cost && cost > Math.min(...v) * .7 && cost < Math.max(...v) * 1.3 ? [cost] : [], lo = Math.min(...v, ...near), hi = Math.max(...v, ...near);
+    y = q => 26 + (hi - q) / (hi - lo || 1) * (H - 76); x = i => 1 + i / (v.length - 1) * (W - 9);
+    const pts = v.map((q, i) => x(i).toFixed(1) + ',' + y(q).toFixed(1)).join(' ');
+    mk('polygon', { points: `${x(0)},${H - 24} ${pts} ${x(v.length - 1)},${H - 24}`, fill: hatch(mk) });
+    if (near.length) { mk('line', { x1: 0, x2: W, y1: y(cost), y2: y(cost), stroke: 'var(--red)', 'stroke-width': 1.5, 'stroke-dasharray': '6 5' }); mk('text', { x: W, y: y(cost) - 6, 'text-anchor': 'end', style: 'fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-weight:600' }, 'Your cost ' + usd(cost)); }
+    mk('polyline', { points: pts, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linejoin': 'round', pathLength: 1, class: first ? 'drawn' : '' }); first = false;
+    mk('text', { x: 0, y: 13 }, 'High ' + usd(Math.max(...v))); mk('text', { x: W, y: 13, 'text-anchor': 'end' }, 'Low ' + usd(Math.min(...v)));
+    mk('text', { x: 0, y: H - 5 }, day(b[0][0])); mk('text', { x: W, y: H - 5, 'text-anchor': 'end' }, day(b.at(-1)[0]));
+    const g = mk('line', { y1: 20, y2: H - 24, stroke: 'var(--ink)', class: 'g', visibility: 'hidden' }), dot = mk('circle', { r: 6, fill: 'var(--red)', stroke: 'var(--bg)', 'stroke-width': 2 });
+    svg.point = i => { const rest = i === null, k = rest ? v.length - 1 : i; for (const a of ['x1', 'x2']) g.setAttribute(a, x(k)); g.setAttribute('visibility', rest ? 'hidden' : 'visible'); dot.setAttribute('cx', x(k)); dot.setAttribute('cy', y(v[k])); out.replaceChildren(rest ? signed(v[k] - v[0], pct(v[k] / v[0] - 1) + ' over this period') : `${usd(v[k])}, ${day(b[k][0])}`); };
+    svg.point(null);
+  };
+  svg.onpointerdown = svg.onpointermove = ev => { const q = svg.getBoundingClientRect(); svg.point?.(Math.max(0, Math.min(b.length - 1, Math.round((ev.clientX - q.left) / (q.width - 9) * (b.length - 1))))); }; svg.onpointerleave = svg.onpointercancel = () => svg.point?.(null);
+  const tabs = [['3M', 14], ['6M', 27], ['1Y', 53]].map(([n, c]) => el('button', { 'aria-pressed': String(c === 53), onclick: ev => { b = all.slice(-c); for (const t of tabs) t.setAttribute('aria-pressed', String(t === ev.currentTarget)); draw(); } }, n));
+  const seen = new ResizeObserver(draw); seen.observe(svg); return el('div', {}, el('div', { class: 'ranges' }, tabs, out), svg);
+}
+// Five sided shape of the scores, with the middle company of the scan as a dashed outline
+let typical = null;
+function shape(parts, other) {
+  const keys = Object.keys(PARTS), s = canvas('Scores out of 100: ' + keys.map(k => `${PARTS[k]} ${parts[k] === null ? 'not available' : Math.round(parts[k])}`).join(', '), 'shape'), mk = pen(s); s.setAttribute('viewBox', '-170 -140 340 280');
+  const at = (i, r) => [Math.sin(i * 2 * Math.PI / 5) * r, -Math.cos(i * 2 * Math.PI / 5) * r], ring = f => keys.map((k, i) => at(i, f(k)).map(n => n.toFixed(1)).join(',')).join(' '), R = 98;
+  if (scan && typical?.at !== scan.at) { const l = scan.rows.map(f => rate(f).parts); typical = { at: scan.at }; for (const k of keys) { const v = l.map(q => q[k]).filter(q => q !== null).sort((a, b) => a - b); typical[k] = v[v.length >> 1] || 0; } }
+  for (const g of [25, 50, 75, 100]) mk('polygon', { points: ring(() => g / 100 * R), fill: 'none', stroke: 'var(--line)' });
+  keys.forEach((k, i) => { const [a, b] = at(i, R); mk('line', { x1: 0, y1: 0, x2: a, y2: b, stroke: 'var(--line)' }); });
+  mk('polygon', { points: ring(k => Math.max(3, parts[k] || 0) / 100 * R), fill: hatch(mk), stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linejoin': 'round' });
+  const dash = other || typical; if (dash) mk('polygon', { points: ring(k => Math.max(3, dash[k] || 0) / 100 * R), fill: 'none', stroke: 'var(--soft)', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' });
+  keys.forEach((k, i) => { const [a, b] = at(i, R + 16), v = parts[k], low = v !== null && v < 35; const [cx, cy] = at(i, Math.max(3, v || 0) / 100 * R); mk('circle', { cx, cy, r: 5, fill: low ? 'var(--red)' : 'var(--ink)' }); const side = i === 1 || i === 4; mk('text', { x: side ? Math.sign(a) * 76 : a, y: side ? -46 : b + (i === 0 ? -2 : 12), 'text-anchor': !side ? 'middle' : i === 1 ? 'start' : 'end', ...(low ? { style: 'fill:var(--red)' } : {}) }, `${PARTS[k]} ${v === null ? 'n/a' : Math.round(v)}`); });
+  return s;
+}
+function countUp(node, to) { if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; const t0 = performance.now(), tick = now => { const k = Math.min(1, (now - t0) / 800); node.textContent = Math.round(to * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+const PARTS = { value: 'Value', quality: 'Quality', growth: 'Growth', trend: 'Trend', analysts: 'Analysts' };
+function drawStock(t, e) {
+  const f = live(e), s = rate(f), q = quotes[t], r = Engine.reasons(f, s, med), h = position().l.find(x => x.t === t);
+  const facts = [['Company value', large(f.cap)], ['Price to expected earnings', f.pe === null ? 'n/a' : f.pe.toFixed(1)], ['Price to past earnings', f.tpe === null ? 'n/a' : f.tpe.toFixed(1)], ['Sales growth, year on year', pct(f.rg)], ['Profit margin', plain(f.nm)], ['Dividend yield', plain(f.dy, 2)], ['Analyst target', usd(f.tgt)], ['52 week range', `${usd(f.lo, 0)} to ${usd(f.hi, 0)}`]];
+  const num = el('span', { class: 'big' }, f.fund || s.total === null ? '–' : String(Math.round(s.total))); if (!f.fund && s.total !== null) countUp(num, s.total);
+  $('stock').replaceChildren(
+    el('div', { class: 'panel' }, backButton(), el('h2', {}, f.n), el('p', { class: 'soft' }, [t, nice(f.sec) || (f.fund ? 'Fund' : ''), nice(f.ind)].filter(Boolean).join(', ')),
+      el('p', {}, el('b', { class: 'big', style: 'font-size:28px' }, usd(f.px)), ' ', q ? signed(q.cp, `${pct(q.cp, 2)} ${session(q)}`) : ''),
+      el('p', { class: 'small soft' }, `Price from ${when(quoteAt)}${f.q ? `, financials to ${f.q}` : ''}.`),
+      el('div', { class: 'verdict' }, num, el('div', {}, tag(s.rating), el('p', { class: 'small' }, f.fund ? 'No company financials, which is normal for a fund, so this is price trend only.' : `Out of 100.${s.risk ? ` ${s.risk} price risk.` : ''}`))),
+      f.fund || s.total === null ? null : el('div', { 'aria-hidden': 'true' }, el('div', { class: 'ticks' + (s.total < 42 ? ' low' : '') }, Array.from({ length: 50 }, (_, i) => el('i', { class: i * 2 < s.total ? 'on' : '', style: `animation-delay:${i * 12}ms` }))), el('div', { class: 'zones' }, [['Sell', 0], ['Hold', 42], ['Buy', 60], ['Strong', 70]].map(([n, l]) => el('span', { style: `left:${l}%` }, n))))),
+    s.note ? el('p', { class: 'note' }, s.note) : '',
+    h ? el('div', {}, el('h3', {}, 'Your position'), el('p', {}, h.a ? tag(h.a.act) : '', ' ', h.a?.why || ''), el('p', {}, `${h.shares.toLocaleString()} shares worth ${usd(h.val)}`, h.gain !== null ? el('span', {}, ', ', signed(h.gain, `${pct(h.gain)} on your cost of ${usd(h.cost)}`)) : '', '.'), el('div', { class: 'acts' }, el('button', { onclick: () => edit(h) }, 'Change'), removeButton(t))) : '',
+    chart(e, h?.cost) || '',
+    ...(f.fund ? [] : [el('h3', {}, 'How it scores'), shape(s.parts), el('p', { class: 'small soft' }, 'The solid shape is this stock. The dashed line is the middle company in the scan. Bigger is better.')]),
+    ...(r.good.length ? [el('h3', {}, 'For it'), el('ul', {}, r.good.map(x => el('li', {}, x)))] : []), ...(r.bad.length ? [el('h3', {}, 'Against it'), el('ul', {}, r.bad.map(x => el('li', {}, x)))] : []),
+    el('div', { class: 'acts' }, el('button', { class: 'main', onclick: () => { $('c-a').value = t; $('c-b').value = ''; location.hash = 'compare'; setTimeout(() => $('c-b').focus(), 60); } }, 'Compare'), !h ? el('button', { onclick: () => { edit(null); $('h-t').value = t; location.hash = 'holdings'; } }, 'I own this') : null),
+    ...(f.fund ? [] : [el('h3', {}, 'Key numbers'), el('div', { class: 'figs' }, facts.map(([k, v]) => el('div', { class: 'small' }, k, el('b', { style: 'font-size:19px' }, v))))]),
+    el('h3', {}, 'Latest news'), el('p', {}, el('a', { href: `https://finance.yahoo.com/quote/${t}/news/`, target: '_blank', rel: 'noopener' }, `Read the news on ${t} at Yahoo Finance`)));
+}
+function removeButton(t) {
+  let armed = false; const b = el('button', { onclick: () => { if (!armed) { armed = true; b.textContent = 'Tap again to remove'; setTimeout(() => { armed = false; b.textContent = 'Remove'; }, 4000); return; } if (keep(holdings.filter(h => h.t !== t))) location.hash = 'holdings'; } }, 'Remove'); return b;
+}
+function openStock(t) {
+  current = t;
+  if (store[t]) return drawStock(t, store[t]);
+  $('stock').replaceChildren(el('div', { class: 'panel' }, backButton(), el('h2', {}, t), el('p', {}, scan ? missing(t) : 'Loading.')), scan ? el('p', {}, el('a', { href: `https://finance.yahoo.com/quote/${t}/`, target: '_blank', rel: 'noopener' }, `Look up ${t} at Yahoo Finance`)) : '');
+}
+// ---- compare
+function duel() {
+  const a = clean($('c-a').value), b = clean($('c-b').value), box = $('duel');
+  if (!scan || !a || !b) return box.replaceChildren(el('p', { class: 'soft' }, scan ? 'Enter two tickers.' : 'Loading.'));
+  const gone = [a, b].find(t => !store[t]); if (gone) return box.replaceChildren(el('p', { class: 'note' }, missing(gone)));
+  const [x, y] = [a, b].map(t => { const f = store[t].f; return { f, s: rate(f) }; }), n = v => v === null || v === undefined ? 'n/a' : String(Math.round(v)), num = v => v === null || v === undefined ? 'n/a' : v.toFixed(1);
+  const lead = x.f.fund || y.f.fund ? 'Funds are rated on price trend only, so the overall scores cannot be compared.' : Math.abs(x.s.total - y.s.total) < 3 ? 'Too close to call on score.' : x.s.total > y.s.total ? `${a} scores higher.` : `${b} scores higher.`;
+  const rows = [['Rating', x.s.rating, y.s.rating], ['Score', x.f.fund ? 'n/a' : n(x.s.total), y.f.fund ? 'n/a' : n(y.s.total), x.f.fund || y.f.fund ? null : x.s.total, y.s.total], ...Object.keys(PARTS).map(k => [PARTS[k], n(x.s.parts[k]), n(y.s.parts[k]), x.s.parts[k], y.s.parts[k]]), ['Price', usd(x.f.px), usd(y.f.px)], ['Past year', pct(x.f.r12), pct(y.f.r12), x.f.r12, y.f.r12], ['Price to expected earnings', num(x.f.pe), num(y.f.pe)], ['Sales growth', pct(x.f.rg), pct(y.f.rg), x.f.rg, y.f.rg], ['Profit margin', plain(x.f.nm), plain(y.f.nm), x.f.nm, y.f.nm], ['Price risk', x.s.risk || 'n/a', y.s.risk || 'n/a']];
+  const best = (p, q) => typeof p === 'number' && typeof q === 'number' && p > q ? { class: 'best' } : {};
+  box.replaceChildren(el('h3', {}, lead), shape(x.s.parts, y.s.parts), el('p', { class: 'small soft' }, `Solid shape: ${a}. Dashed line: ${b}. The labels show ${a}.`),
+    el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, ''), el('th', {}, a), el('th', {}, b))), el('tbody', {}, rows.map(([l, p, q, i, j]) => el('tr', {}, el('td', {}, l), el('td', best(i, j), p), el('td', best(j, i), q))))),
+    el('div', { class: 'acts' }, el('button', { onclick: () => go(a) }, 'Open ' + a), el('button', { onclick: () => go(b) }, 'Open ' + b)));
+}
+$('versus').onsubmit = e => { e.preventDefault(); document.activeElement?.blur(); duel(); };
+// ---- moving around
+const go = t => { if (location.hash === '#s-' + t) route(); else location.hash = 's-' + t; };
+// The tab a stock was opened from stays lit, and each tab keeps its scroll place
+let tab = 'picks', view = null; const places = {};
+function route() {
+  const h = location.hash.slice(1), t = /^s-(.+)$/.exec(h)?.[1], v = t && okTicker(t) ? 'stock' : ['picks', 'holdings', 'compare'].includes(h) ? h : 'picks';
+  if (v !== 'stock') tab = v;
+  for (const k of ['picks', 'holdings', 'stock', 'compare']) $('v-' + k).hidden = k !== v;
+  for (const a of document.querySelectorAll('nav a')) a.getAttribute('href') === '#' + tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  view = v; scrollTo(0, v === 'stock' ? 0 : places[v] || 0); if (v !== 'stock') current = null;
+  if (v === 'stock') openStock(t); else if (v === 'holdings') drawFolio(); else if (v === 'compare') duel();
+}
+document.addEventListener('click', () => { if (view && view !== 'stock') places[view] = scrollY; }, true);
+document.querySelector('nav').onclick = e => { const a = e.target.closest('a'); if (a && a.getAttribute('href') === '#' + view) { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } };
+const backButton = () => el('button', { class: 'text back', onclick: () => { location.hash = tab; } }, '← Back to ' + { picks: 'picks', holdings: 'holdings', compare: 'compare' }[tab]);
+addEventListener('hashchange', route);
+$('find').onsubmit = e => { e.preventDefault(); const t = clean($('q').value); if (!okTicker(t)) return say('Type a US ticker symbol, such as AAPL or VOO.'); $('q').value = ''; $('q').blur(); go(t); };
+$('style').onchange = $('sector').onchange = () => { shown = 10; drawPicks(); };
+$('more').onclick = () => { shown += 20; drawPicks(); };
+addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
+readHoldings(); route(); pull();
+}
+</script></body></html>

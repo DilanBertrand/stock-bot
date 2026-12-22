@@ -1,0 +1,52 @@
+name: Scan and publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: full (prices and company figures) or prices
+        type: choice
+        options: [full, prices]
+        default: full
+  schedule:
+    - cron: '23 10 * * 1-5'       # before the US market opens: everything
+    - cron: '47 14-21 * * 1-5'    # through the trading day: prices
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
+concurrency:
+  group: site
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.13', cache: pip, cache-dependency-path: scan/requirements.txt }
+      - uses: actions/cache/restore@v6
+        with: { path: work, key: scan-none, restore-keys: scan- }
+      - run: pip install -q -r scan/requirements.txt
+      - name: Collect prices and figures
+        run: python scan/scan.py "$MODE"
+        env:
+          MODE: ${{ inputs.mode || (github.event.schedule == '23 10 * * 1-5' && 'full') || 'prices' }}
+      - run: node scan/build.mjs
+      - uses: actions/cache/save@v6
+        with: { path: work, key: 'scan-${{ github.run_id }}-${{ github.run_attempt }}' }
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v5
+      - name: Keep the schedule on
+        # GitHub switches schedules off after 60 days without a commit; enabling again resets that
+        if: github.event_name == 'schedule'
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/scan.yml/enable"
+        env: { GH_TOKEN: '${{ github.token }}' }

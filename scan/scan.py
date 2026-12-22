@@ -1,0 +1,104 @@
+"""Collect prices and company figures from Yahoo Finance into work/raw.json.
+
+  python scan/scan.py full     prices and company figures (slow, once a day)
+  python scan/scan.py prices   prices only, keeps the last company figures
+"""
+import json, math, random, sys, time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from pathlib import Path
+
+import yfinance as yf
+
+HERE, WORK = Path(__file__).parent, Path("work")
+STOCKS = (HERE / "stocks.txt").read_text().split()
+FUNDS = (HERE / "funds.txt").read_text().split()
+
+# Our name for each figure (the scoring engine's input) and Yahoo's name for it.
+FIELDS = {
+    "Name": "longName", "Sector": "sector", "Industry": "industry", "MarketCapitalization": "marketCap",
+    "ForwardPE": "forwardPE", "TrailingPE": "trailingPE", "DilutedEPSTTM": "trailingEps", "EVToEBITDA": "enterpriseToEbitda",
+    "PriceToSalesRatioTTM": "priceToSalesTrailing12Months", "PEGRatio": "trailingPegRatio", "ReturnOnEquityTTM": "returnOnEquity",
+    "ReturnOnAssetsTTM": "returnOnAssets", "OperatingMarginTTM": "operatingMargins", "ProfitMargin": "profitMargins",
+    "BookValue": "bookValue", "QuarterlyRevenueGrowthYOY": "revenueGrowth", "QuarterlyEarningsGrowthYOY": "earningsQuarterlyGrowth",
+    "50DayMovingAverage": "fiftyDayAverage", "200DayMovingAverage": "twoHundredDayAverage", "52WeekHigh": "fiftyTwoWeekHigh",
+    "52WeekLow": "fiftyTwoWeekLow", "AnalystTargetPrice": "targetMeanPrice", "Beta": "beta",
+    "DividendYield": "trailingAnnualDividendYield",
+}
+
+
+def clean(v):
+    if isinstance(v, (int, float)) and not math.isfinite(v):
+        return None
+    return v
+
+
+def company(ticker):
+    """Company figures for one ticker, or None when Yahoo will not give them."""
+    for attempt in range(4):
+        try:
+            info = yf.Ticker(ticker).info or {}
+            if info.get("longName") or info.get("shortName"):
+                out = {ours: clean(info.get(theirs)) for ours, theirs in FIELDS.items()}
+                out["Name"] = out["Name"] or info.get("shortName")
+                quarter = info.get("mostRecentQuarter")
+                out["LatestQuarter"] = datetime.fromtimestamp(quarter, timezone.utc).strftime("%Y-%m-%d") if quarter else None
+                # Yahoo rates 1 (strong buy) to 5 (sell). The engine wants 5 as best.
+                rec, count = clean(info.get("recommendationMean")), info.get("numberOfAnalystOpinions") or 0
+                out["AnalystMix"] = round(6 - rec, 2) if rec and count >= 3 else None
+                return out
+        except Exception as error:
+            if attempt == 3:
+                print(f"{ticker}: {type(error).__name__} {str(error)[:100]}")
+        time.sleep(2 ** attempt * 2 + random.random() * 2)
+    return None
+
+
+def closes(tickers, **span):
+    """{ticker: [[date, close], ...]} newest first, adjusted for splits and dividends."""
+    out = {}
+    for start in range(0, len(tickers), 100):
+        part = tickers[start:start + 100]
+        table = yf.download(part, auto_adjust=True, progress=False, threads=6, group_by="ticker", **span)
+        for t in part:
+            try:
+                series = table[t]["Close"].dropna()
+            except KeyError:
+                continue
+            if len(series):
+                out[t] = [[d.strftime("%Y-%m-%d"), round(float(v), 4)] for d, v in series.items()][::-1]
+        time.sleep(1)
+    return out
+
+
+def main(mode):
+    WORK.mkdir(exist_ok=True)
+    path = WORK / "raw.json"
+    old = json.loads(path.read_text()) if path.exists() else {}
+    names = STOCKS + FUNDS
+    weekly, daily = closes(names, period="14mo", interval="1wk"), closes(names, period="7d", interval="1d")
+    print(f"prices: {len(weekly)} weekly, {len(daily)} daily, of {len(names)}")
+    if "SPY" not in weekly or len(weekly) < len(names) * .8:
+        sys.exit("Too few prices came back, so nothing was changed.")
+
+    companies, figures_at = old.get("companies", {}), old.get("figures_at")
+    if mode == "full" or not companies:
+        with ThreadPoolExecutor(4) as pool:
+            fresh = {t: c for t, c in zip(names, pool.map(company, names)) if c}
+        got = sum(t in fresh for t in STOCKS)
+        print(f"company figures: {got} of {len(STOCKS)}")
+        companies = {**companies, **fresh}
+        if got >= len(STOCKS) * .8:
+            figures_at = int(time.time() * 1000)
+        elif sum(t in companies for t in STOCKS) < len(STOCKS) * .8:
+            sys.exit("Too few company figures came back, so nothing was changed.")
+
+    path.write_text(json.dumps({
+        "at": int(time.time() * 1000), "figures_at": figures_at, "funds": FUNDS, "companies": companies,
+        "weekly": {**{t: b for t, b in old.get("weekly", {}).items() if t in names}, **weekly},
+        "daily": {**{t: b for t, b in old.get("daily", {}).items() if t in names}, **daily},
+    }))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "full")
