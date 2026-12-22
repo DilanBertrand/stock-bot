@@ -258,28 +258,26 @@ def past_falls(series):
 
 
 def wikidata(query):
-    try:
-        request = urllib.request.Request("https://query.wikidata.org/sparql?format=json&query=" + quote(query), headers={"User-Agent": "stock-bot-scan/1.0 (personal page)", "Accept": "application/json"})
-        with urllib.request.urlopen(request, timeout=90) as answer:
-            return json.load(answer)["results"]["bindings"]
-    except Exception as error:
-        print(f"wikidata: {type(error).__name__} {str(error)[:100]}")
-        return None
+    """Wikidata itself turns away busy shared addresses, such as GitHub's, so a public copy of it is asked next."""
+    for site in ("https://query.wikidata.org/sparql?format=json&query=", "https://qlever.dev/api/wikidata?query=", "https://qlever.cs.uni-freiburg.de/api/wikidata?query="):
+        try:
+            request = urllib.request.Request(site + quote(query), headers={"User-Agent": "stock-bot-scan/1.0 (personal page)", "Accept": "application/sparql-results+json"})
+            with urllib.request.urlopen(request, timeout=90) as answer:
+                return json.load(answer)["results"]["bindings"]
+        except Exception as error:
+            print(f"wikidata: {urlparse(site).hostname} {type(error).__name__} {str(error)[:100]}")
+    return None
 
 
 def collect_starts(companies):
     """When each chief executive took over, from Wikidata. Used only where it names the same person as Yahoo and knows at least the month."""
     path = WORK / "starts.json"
-    query = """SELECT ?ticker ?ceoLabel ?start ?precision WHERE {
-      ?company p:P414 ?listing. ?listing ps:P414 ?exchange; pq:P249 ?ticker. VALUES ?exchange { wd:Q13677 wd:Q82059 }
-      ?company p:P169 ?job. ?job ps:P169 ?ceo; pqv:P580 ?when. ?when wikibase:timeValue ?start; wikibase:timePrecision ?precision.
-      FILTER NOT EXISTS { ?job pq:P582 ?end } SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". } }"""
-    rows = None
-    for attempt in range(3):
-        rows = wikidata(query)
-        if rows is not None:
-            break
-        time.sleep(70)  # Wikidata sometimes allows only one question a minute
+    rows = wikidata("""PREFIX wd: <http://www.wikidata.org/entity/> PREFIX p: <http://www.wikidata.org/prop/> PREFIX ps: <http://www.wikidata.org/prop/statement/>
+      PREFIX pq: <http://www.wikidata.org/prop/qualifier/> PREFIX pqv: <http://www.wikidata.org/prop/qualifier/value/> PREFIX wikibase: <http://wikiba.se/ontology#> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+      SELECT ?ticker ?ceoLabel ?start ?precision WHERE {
+      VALUES ?exchange { wd:Q13677 wd:Q82059 } ?company p:P414 ?listing. ?listing ps:P414 ?exchange. ?listing pq:P249 ?ticker.
+      ?company p:P169 ?job. ?job ps:P169 ?ceo. ?job pqv:P580 ?when. ?when wikibase:timeValue ?start. ?when wikibase:timePrecision ?precision.
+      ?ceo rdfs:label ?ceoLabel. FILTER(LANG(?ceoLabel) = "en" || LANG(?ceoLabel) = "mul") FILTER NOT EXISTS { ?job pq:P582 ?end } }""")
     if rows is None:
         return
     family = lambda name: re.sub(r"[^a-z ]", "", re.sub(r",? (Jr|Sr|II|III|IV)\.?$", "", name).lower()).split()[-1:]
