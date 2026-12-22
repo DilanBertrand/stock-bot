@@ -23,7 +23,6 @@ FIELDS = {
     "BookValue": "bookValue", "QuarterlyRevenueGrowthYOY": "revenueGrowth", "QuarterlyEarningsGrowthYOY": "earningsQuarterlyGrowth",
     "50DayMovingAverage": "fiftyDayAverage", "200DayMovingAverage": "twoHundredDayAverage", "52WeekHigh": "fiftyTwoWeekHigh",
     "52WeekLow": "fiftyTwoWeekLow", "AnalystTargetPrice": "targetMeanPrice", "Beta": "beta",
-    "DividendYield": "trailingAnnualDividendYield",
 }
 
 
@@ -41,6 +40,11 @@ def company(ticker):
             if info.get("longName") or info.get("shortName"):
                 out = {ours: clean(info.get(theirs)) for ours, theirs in FIELDS.items()}
                 out["Name"] = out["Name"] or info.get("shortName")
+                dividend = clean(info.get("dividendYield"))  # Yahoo sends percent here
+                out["DividendYield"] = round(dividend / 100, 5) if dividend is not None else None
+                if info.get("financialCurrency") not in (None, info.get("currency")):
+                    # Foreign accounts against a dollar share price: these ratios would mix currencies
+                    out["EVToEBITDA"] = out["PriceToSalesRatioTTM"] = out["BookValue"] = None
                 quarter = info.get("mostRecentQuarter")
                 out["LatestQuarter"] = datetime.fromtimestamp(quarter, timezone.utc).strftime("%Y-%m-%d") if quarter else None
                 # Yahoo rates 1 (strong buy) to 5 (sell). The engine wants 5 as best.
@@ -71,12 +75,21 @@ def closes(tickers, **span):
     return out
 
 
+def all_closes(tickers, **span):
+    """closes(), then a second try for the few that a busy download drops."""
+    out = closes(tickers, **span)
+    missed = [t for t in tickers if t not in out]
+    if missed and len(missed) < 100:
+        out.update(closes(missed, **span))
+    return out
+
+
 def main(mode):
     WORK.mkdir(exist_ok=True)
     path = WORK / "raw.json"
     old = json.loads(path.read_text()) if path.exists() else {}
     names = STOCKS + FUNDS
-    weekly, daily = closes(names, period="14mo", interval="1wk"), closes(names, period="7d", interval="1d")
+    weekly, daily = all_closes(names, period="14mo", interval="1wk"), all_closes(names, period="7d", interval="1d")
     print(f"prices: {len(weekly)} weekly, {len(daily)} daily, of {len(names)}")
     if "SPY" not in weekly or len(weekly) < len(names) * .8:
         sys.exit("Too few prices came back, so nothing was changed.")

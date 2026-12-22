@@ -7,6 +7,8 @@ const short = v => typeof v === 'number' && !Number.isInteger(v) ? Number(v.toPr
 const rows = [], skipped = [];
 for (const [t, bars] of Object.entries(raw.weekly)) {
   const c = raw.companies[t], fund = funds.has(t);
+  const last = raw.daily[t]?.[0]?.[0] || bars[0][0];
+  if (Date.parse(raw.daily.SPY[0][0]) - Date.parse(last) > 7 * 864e5) { skipped.push(t); continue; }  // no longer trades under this ticker
   if (!fund && !c) { skipped.push(t); continue; }  // a stock without figures must not be scored as a fund
   const day = raw.daily[t] || [], f = Engine.facts(t, fund ? null : c, bars, day[0]?.[1], spy);
   if (fund) Object.assign(f, { n: c?.Name || t, ma50: c?.['50DayMovingAverage'] || f.ma50, ma200: c?.['200DayMovingAverage'] || f.ma200 });
