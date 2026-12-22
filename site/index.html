@@ -45,7 +45,7 @@ svg{display:block;width:100%}svg text{font-size:13px;fill:var(--soft)}
 #hints{position:relative;max-width:820px;margin:auto}#hints>div{position:absolute;inset:0 12px auto;z-index:4;background:linear-gradient(165deg,var(--g1),var(--g2) 60%);box-shadow:inset 0 1px 0 var(--edge),0 18px 40px #0008;border-radius:26px;padding:8px 16px}
 /* glass: painted, not blurred, so scrolling stays light */
 .glass{background:linear-gradient(165deg,var(--g1),var(--g2) 58%);border-radius:30px;box-shadow:inset 0 1px 0 var(--edge),inset 0 0 0 1px var(--rim)}
-.logo{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;font-weight:800;font-size:16px;color:#000;flex:none;box-shadow:0 0 0 1px var(--rim)}span.logo{background:var(--fill);color:var(--ink)}
+.logo{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;overflow:hidden;font-weight:800;font-size:16px;background:var(--fill);color:var(--ink);flex:none;box-shadow:0 0 0 1px var(--rim)}.logo img{position:absolute;inset:0;width:100%;height:100%}
 .row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:0 13px;align-items:center;width:100%;text-align:left;background:none;border-radius:18px;padding:11px 0;font-weight:400;line-height:1.35}
 .row b{font-size:17px;font-stretch:108%;font-weight:750}.row .mid{overflow:hidden}.row .mid>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .end{text-align:right;display:grid;justify-items:end;gap:2px}
 .row.pick{grid-template-columns:18px 40px minmax(0,1fr) 46px 42px;column-gap:10px}.pick .no{font-weight:700;color:var(--soft)}.pick svg.spark{height:30px}
@@ -188,7 +188,10 @@ const say = text => { const a = $('alert'); clearTimeout(hush); a.hidden = true;
 const still = matchMedia('(prefers-reduced-motion:reduce)');
 // Names without the legal ending: "The Coca-Cola Company" reads as "Coca-Cola"
 const brief = (n, t) => { let s = n.replace(/^The /, ''), old; do { old = s; s = s.replace(/[,.]? (Incorporated|Inc|Corporation|Corp|Company|Co|& Co|plc|PLC|Limited|Ltd|N\.V|S\.A|Class [A-C])\.?$/, ''); } while (s !== old); return s === t ? '' : s || n; };
-const logo = (t, cls = '') => store[t]?.f.lg ? el('img', { class: 'logo ' + cls, src: `logos/${t}.png`, alt: '', loading: 'lazy', width: 40, height: 40 }) : el('span', { class: 'logo ' + cls, 'aria-hidden': 'true' }, t[0]);
+// The first letter shows until the picture is really there, so a slow connection never leaves an empty circle. Not lazy: iOS then waits until a card has already slid into view.
+const badge = (file, letter, cls = '') => el('span', { class: 'logo ' + cls, 'aria-hidden': 'true' }, letter, file ? el('img', { src: `logos/${file}.png`, alt: '', decoding: 'sync', onerror: e => e.target.remove() }) : '');
+const logo = (t, cls = '') => badge(store[t]?.f.lg && t, t[0], cls);
+const warm = {}, preload = files => { for (const f of files) if (f && !warm[f]) { warm[f] = new Image(); warm[f].src = `logos/${f}.png`; } };  // kept, so that switching a shelf shows them at once
 // Text whose digits roll when the value under this key has changed since it was last drawn
 const said = {};
 function roll(key, text, v) {
@@ -408,7 +411,7 @@ const choice = (key, l) => el('div', { class: 'choice', role: 'group' }, l.map((
 // Only companies most people have heard of, from scan/ipos.json. The scan adds a date once Yahoo's calendar has one, and the latest headline.
 function ipoShelf() {
   const today = nyDay(Date.now());
-  return el('div', { class: 'shelf' }, scan.ipos.filter(o => !o.date || o.date >= plusDays(today, -7)).map(o => el('div', { class: 'ipo glass' }, el('div', { class: 'top' }, o.lg ? el('img', { class: 'logo', src: `logos/ipo-${o.name}.png`, alt: '', width: 56, height: 56 }) : el('span', { class: 'logo', 'aria-hidden': 'true' }, o.name[0]), el('div', {}, el('b', {}, o.name), el('span', { class: 'soft' }, o.what))),
+  return el('div', { class: 'shelf' }, scan.ipos.filter(o => !o.date || o.date >= plusDays(today, -7)).map(o => el('div', { class: 'ipo glass' }, el('div', { class: 'top' }, badge(o.lg && 'ipo-' + o.name, o.name[0]), el('div', {}, el('b', {}, o.name), el('span', { class: 'soft' }, o.what))),
     el('p', { class: 'state' }, el('span', { class: 'tag' + (o.state === 'Postponed' ? ' down' : ' up') }, o.date ? o.date < today ? 'Listed' : 'Date set' : o.state), el('b', {}, o.date ? dated(o.date) : o.when)), el('p', { class: 'about' }, o.say),
     o.news ? el('a', { href: o.news.u, target: '_blank', rel: 'noopener' }, el('span', { class: 'soft' }, ['Latest news', o.news.d ? dated(nyDay(o.news.d * 1000)) : ''].filter(Boolean).join(', ')), o.news.t) : '', el('span', { class: 'soft small checked' }, `Checked ${dated(o.checked)}`))));
 }
@@ -426,6 +429,7 @@ function drawHome() {
   const hits = watch.filter(atPrice), mine = Object.values(store).map(({ f }) => ({ f, s: rate(f) })).filter(({ f, s }) => (owned(f.t) || watching(f.t)) && changed(f, s));
   const known = Object.values(store).map(e => e.f), high = known.filter(f => f.nh && owned(f.t)), inside = known.filter(f => f.ib && (owned(f.t) || watching(f.t)) && Date.now() - Date.parse(f.ib.l[0][0]) < 21 * DAY);
   const talk = known.filter(f => f.nn && f.t !== 'GOOG').sort((a, b) => b.np - a.np || (b.cap || 0) - (a.cap || 0)).slice(0, 10).map(f => f.t);
+  preload([...talk, ...FAMOUS].filter(t => store[t]?.f.lg)); preload(scan.ipos.map(o => o.lg && 'ipo-' + o.name));
   const names = FAMOUS.filter(t => store[t]).sort((a, b) => (store[b].f.cap || 0) - (store[a].f.cap || 0));
   box.replaceChildren(
     greeting(), el('p', { class: 'lead' }, marketLine(lead)),
