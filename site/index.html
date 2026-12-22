@@ -425,7 +425,7 @@ function drawHome() {
   const lead = scan.market[0] || quotes.SPY, today = session(lead) === 'today', p = position(), day = dayMove(p), top = ranked(true, 'all')[0];
   const hits = watch.filter(atPrice), mine = Object.values(store).map(({ f }) => ({ f, s: rate(f) })).filter(({ f, s }) => (owned(f.t) || watching(f.t)) && changed(f, s));
   const known = Object.values(store).map(e => e.f), high = known.filter(f => f.nh && owned(f.t)), inside = known.filter(f => f.ib && (owned(f.t) || watching(f.t)) && Date.now() - Date.parse(f.ib.l[0][0]) < 21 * DAY);
-  const talk = known.filter(f => f.nn && f.t !== 'GOOG').sort((a, b) => b.nn - a.nn || (b.cap || 0) - (a.cap || 0)).slice(0, 10).map(f => f.t);
+  const talk = known.filter(f => f.nn && f.t !== 'GOOG').sort((a, b) => b.np - a.np || (b.cap || 0) - (a.cap || 0)).slice(0, 10).map(f => f.t);
   const names = FAMOUS.filter(t => store[t]).sort((a, b) => (store[b].f.cap || 0) - (store[a].f.cap || 0));
   box.replaceChildren(
     greeting(), el('p', { class: 'lead' }, marketLine(lead)),
@@ -439,7 +439,7 @@ function drawHome() {
     ...hits.map(w => row(w.t, { sub: `You wanted ${usd(w.buy)} or less.`, right: el('span', { class: 'tag up' }, 'At your price'), side: usd(store[w.t].f.px) })),
     ...mine.map(({ f, s }) => row(f.t, { sub: `Rating changed since ${dated(scan.since)}.`, right: tag(s.rating), side: 'Was ' + f.was[0].toLowerCase() })),
     top ? el('h3', {}, 'Top pick') : '', top ? pickCard(top, LOOKS.all, 'solo shine') : '', el('div', { class: 'acts' }, el('button', { onclick: () => show('picks') }, 'See all picks')),
-    choice('crowd', [['big', 'Big names'], ['talk', 'Most talked about']]), el('div', { class: 'shelf' }, (picked.crowd === 'talk' && talk.length ? talk : names).map(t => { const f = store[t].f, s = rate(f); return el('button', { class: 'mini glass', onclick: () => go(t) }, el('span', { style: 'display:flex;align-items:center;gap:9px' }, logo(t), el('b', {}, t)), spark(f.h), el('b', {}, roll('n' + t, usd(f.px), f.px)), signed(f.cp, pct(f.cp, 2)), el('span', { class: 'small soft' }, picked.crowd === 'talk' && f.nn ? `${f.nn > 48 ? '49+' : f.nn} headline${f.nn > 1 ? 's' : ''} today` : `Rated ${s.rating.toLowerCase()}`)); })),
+    choice('crowd', [['big', 'Big names'], ['talk', 'Most talked about']]), el('div', { class: 'shelf' }, (picked.crowd === 'talk' && talk.length ? talk : names).map(t => { const f = store[t].f, s = rate(f); return el('button', { class: 'mini glass', onclick: () => go(t) }, el('span', { style: 'display:flex;align-items:center;gap:9px' }, logo(t), el('b', {}, t)), spark(f.h), el('b', {}, roll('n' + t, usd(f.px), f.px)), signed(f.cp, pct(f.cp, 2)), el('span', { class: 'small soft' }, picked.crowd === 'talk' && f.nn ? `${f.np > f.nn ? f.nn + '+' : f.nn} headline${f.nn > 1 ? 's' : ''} today` : `Rated ${s.rating.toLowerCase()}`)); })),
     choice('ahead', [['dates', 'Key dates'], ...(scan.ipos.length ? [['ipos', 'Upcoming IPOs']] : [])]), picked.ahead === 'ipos' && scan.ipos.length ? ipoShelf() : datesShelf());
 }
 // ---- dates that move the whole market. From federalreserve.gov (revised Nov 12, 2026) and bls.gov, checked Dec 22, 2026.

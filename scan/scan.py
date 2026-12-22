@@ -119,7 +119,11 @@ def headlines(ticker):
                 out.append({"t": c["title"][:200], "u": url, "p": (c.get("provider") or {}).get("displayName") or "", "d": c["pubDate"]})
         day_ago = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
         out.sort(key=lambda x: x["d"], reverse=True)
-        return {"items": out[:5], "n": len({x["t"] for x in out if x["d"] > day_ago})}
+        n = len({x["t"] for x in out if x["d"] > day_ago})
+        # Yahoo sends at most 50. When all of them are from the last day, how quickly they piled up tells the busiest apart.
+        full = len(out) >= 45 and out[-1]["d"] > day_ago
+        hours = (time.time() - datetime.fromisoformat(out[-1]["d"]).timestamp()) / 3600 if full else 24
+        return {"items": out[:5], "n": n, "pace": round(n * 24 / max(hours, .5))}
     except Exception as error:
         print(f"news {ticker}: {type(error).__name__} {str(error)[:80]}")
         return None
@@ -137,7 +141,7 @@ def collect_news(mode):
         got = {t: {"at": int(time.time() * 1000), **n} for t, n in zip(names, pool.map(headlines, names)) if n is not None}
     print(f"news: {len(got)} of {len(names)}, {sum(bool(v['items']) for v in got.values())} with headlines")
     path.write_text(json.dumps({**old, **got}))
-    print("most written about:", sorted(((v["n"], t) for t, v in got.items()), reverse=True)[:25])
+    print("most written about:", sorted(((v["pace"], v["n"], t) for t, v in got.items()), reverse=True)[:25])
 
 
 def collect_ipos():
@@ -145,8 +149,12 @@ def collect_ipos():
     listed, out = json.loads((HERE / "ipos.json").read_text()), []
     try:
         now = datetime.now(timezone.utc)
-        table = yf.Calendars().get_ipo_info_calendar(start=now - timedelta(days=30), end=now + timedelta(days=60), limit=100)
-        calendar = [(str(x.get("Company") or ""), t, x) for t, x in table.iterrows()]
+        calendar = []
+        for offset in range(0, 500, 100):  # most of it is funds, so well-known names can sit on any page
+            table = yf.Calendars().get_ipo_info_calendar(start=now - timedelta(days=30), end=now + timedelta(days=60), limit=100, offset=offset)
+            calendar += [(str(x.get("Company") or ""), t, x) for t, x in table.iterrows()]
+            if len(table) < 100:
+                break
         print(f"ipo calendar: {len(calendar)}", [c[:2] for c in calendar[:8]])
     except Exception as error:
         calendar = []
