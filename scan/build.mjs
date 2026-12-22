@@ -26,7 +26,7 @@ for (const [t, bars] of Object.entries(raw.weekly)) {
   if (c?.['52WeekHigh'] && day[0]?.[1] > c['52WeekHigh'] && raw.weekly[t].every(b => b[1] <= day[0][1])) row.nh = 1;
   const buys = (insiders[t]?.buys || []).filter(b => Date.now() - Date.parse(b[0]) < 90 * 864e5 && /director|officer|chief|president|counsel|chair/i.test(b[2]));  // the company's own people, not trusts
   if (!fund && c.AnalystTargetLow && c.AnalystTargetHigh && c.Analysts >= 3) Object.assign(row, { tl: c.AnalystTargetLow, th: c.AnalystTargetHigh, tn: c.Analysts });
-  if (c?.Earnings?.length) row.eh = c.Earnings;
+  if (c?.Earnings?.length) { row.eh = c.Earnings; if (c.Foreign) row.ef = 1; }
   if (news[t]?.n && Date.now() - news[t].at < 26 * 36e5) Object.assign(row, { nn: news[t].n, np: news[t].pace || news[t].n });
   if (buys.length) row.ib = { n: new Set(buys.map(b => b[1])).size, v: buys.reduce((a, b) => a + b[3], 0), l: buys.slice(0, 6) };
   if (c?.NextEarnings) { row.er = c.NextEarnings * 1000; row.ee = c.EarningsEstimated; }

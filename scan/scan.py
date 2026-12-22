@@ -58,7 +58,8 @@ def company(ticker):
                 out["Name"] = out["Name"] or info.get("shortName")
                 dividend = clean(info.get("dividendYield"))  # Yahoo sends percent here
                 out["DividendYield"] = round(dividend / 100, 5) if dividend is not None else None
-                if info.get("financialCurrency") not in (None, info.get("currency")):
+                out["Foreign"] = info.get("financialCurrency") not in (None, info.get("currency"))
+                if out["Foreign"]:
                     # Foreign accounts against a dollar share price: these ratios would mix currencies
                     out["EVToEBITDA"] = out["PriceToSalesRatioTTM"] = out["BookValue"] = None
                 out["Website"] = info.get("website")
