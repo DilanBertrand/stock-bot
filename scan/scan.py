@@ -89,9 +89,16 @@ def main(mode):
     path = WORK / "raw.json"
     old = json.loads(path.read_text()) if path.exists() else {}
     names = STOCKS + FUNDS
-    weekly, daily = all_closes(names, period="14mo", interval="1wk"), all_closes(names, period="7d", interval="1d")
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    daily = all_closes(names, period="7d", interval="1d")
+    # The year of weekly prices only needs fetching once a day; its newest point follows today's price.
+    reuse = mode == "prices" and old.get("weekly_day") == today and all(t in old.get("weekly", {}) for t in daily)
+    weekly = old["weekly"] if reuse else all_closes(names, period="14mo", interval="1wk")
+    for t in weekly:
+        if t in daily:
+            weekly[t][0][1] = daily[t][0][1]
     print(f"prices: {len(weekly)} weekly, {len(daily)} daily, of {len(names)}")
-    if "SPY" not in weekly or len(weekly) < len(names) * .8:
+    if "SPY" not in weekly or "SPY" not in daily or min(len(weekly), len(daily)) < len(names) * .8:
         sys.exit("Too few prices came back, so nothing was changed.")
 
     companies, figures_at = old.get("companies", {}), old.get("figures_at")
@@ -107,7 +114,7 @@ def main(mode):
             sys.exit("Too few company figures came back, so nothing was changed.")
 
     path.write_text(json.dumps({
-        "at": int(time.time() * 1000), "figures_at": figures_at, "funds": FUNDS, "companies": companies,
+        "at": int(time.time() * 1000), "figures_at": figures_at, "weekly_day": today, "funds": FUNDS, "companies": companies,
         "weekly": {**{t: b for t, b in old.get("weekly", {}).items() if t in names}, **weekly},
         "daily": {**{t: b for t, b in old.get("daily", {}).items() if t in names}, **daily},
     }))

@@ -128,7 +128,7 @@ const say = text => { $('alert').textContent = text || ''; $('alert').hidden = !
 const missing = t => `${t} is not covered. The app follows the S&P 500, some popular names and the main index funds.`;
 async function pull() {
   try {
-    const r = await fetch('data.json', { cache: 'no-cache' }); if (!r.ok) throw 0;
+    const r = await fetch('data.json?m=' + Math.floor(Date.now() / 6e4), { cache: 'no-cache' }); if (!r.ok) throw 0;
     const d = await r.json(); if (scan && d.at === scan.at) return;
     quotes = {}; store = {}; quoteAt = d.at;
     for (const f of d.rows) {
@@ -333,6 +333,7 @@ $('find').onsubmit = e => { e.preventDefault(); const t = clean($('q').value); i
 $('style').onchange = $('sector').onchange = () => { shown = 10; drawPicks(); };
 $('more').onclick = () => { shown += 20; drawPicks(); };
 addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
+setInterval(() => { if (!document.hidden) pull(); }, 12e4);  // picks up new prices while the app stays open
 readHoldings(); route(); pull();
 }
 </script></body></html>

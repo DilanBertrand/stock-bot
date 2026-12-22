@@ -11,7 +11,7 @@ on:
         default: full
   schedule:
     - cron: '23 10 * * 1-5'       # before the US market opens: everything
-    - cron: '47 14-21 * * 1-5'    # through the trading day: prices
+    - cron: '4,14,24,34,44,54 13-21 * * 1-5'    # through the trading day, summer and winter time: prices
 permissions:
   contents: read
   pages: write
