@@ -173,8 +173,11 @@ def collect_ipos():
                 one["news"] = {"t": n["title"][:200], "u": n["link"], "p": n.get("publisher") or "", "d": n.get("providerPublishTime")}
         except Exception as error:
             print(f"ipo {one['name']}: {type(error).__name__} {str(error)[:80]}")
+        LOGOS.mkdir(exist_ok=True)
+        if (LOGOS / f"ipo-{one['name']}.png").exists() or logo(f"ipo-{one['name']}", one["site"]):
+            one["lg"] = 1
         out.append(one)
-    print("ipos:", [(o["name"], o.get("date"), (o.get("news") or {}).get("t")) for o in out])
+    print("ipos:", [(o["name"], o.get("lg"), o.get("date"), (o.get("news") or {}).get("t")) for o in out])
     (WORK / "ipos.json").write_text(json.dumps(out))
 
 
