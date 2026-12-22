@@ -65,6 +65,11 @@ svg.ring{width:42px;height:42px}svg.ring text{font-size:13px;font-weight:800;fil
 #bell{display:flex;align-items:center;gap:8px;margin:2px 0 4px;font-size:15px;font-variant-numeric:tabular-nums}#bell i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--soft)}#bell.on i{background:var(--ink);box-shadow:none;animation:pulse 1.2s ease-in-out infinite alternate}#bell span{margin-left:-3px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.duo .mini{width:auto}.duo .big{font-size:30px;letter-spacing:-.02em;margin-top:8px}
 .recap{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font-weight:400;padding:16px 20px;border-radius:26px;margin-top:10px}.recap>span:first-child{flex:1}.recap b{display:block;font-size:17px}.recap svg{width:40px;height:40px;flex:none}
+.choice{display:flex;gap:18px;margin:46px 0 12px}.choice button{white-space:nowrap;background:none;padding:0;border-radius:8px;font-size:21px;font-stretch:108%;font-weight:750;line-height:1.2;color:var(--soft);opacity:.75}.choice button[aria-pressed=true]{color:var(--ink);opacity:1}@media(max-width:360px){.choice button{font-size:18px}}
+.ipo{width:262px!important}.ipo a{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);text-decoration:none;line-height:1.35}
+.lane{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;background:none;padding:7px 0;border-radius:12px;text-align:left;font-weight:500;font-size:15px}.lane .no{color:var(--soft);font-weight:700}.lane i{display:block;height:8px;border-radius:4px;background:var(--ink);margin-top:5px;transform-origin:left;animation:grow .6s cubic-bezier(.2,.8,.2,1) backwards}.lane i.over{background:var(--red)}@keyframes grow{from{transform:scaleX(0)}}
+.spot{margin:18px 0 26px}.spot .track{position:relative;height:10px;border-radius:5px;background:var(--fill);margin:12px 0 8px}.spot .track i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--ink);opacity:.35}.spot .track b{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--sheet)}.spot .track u{position:absolute;top:-5px;width:3px;height:20px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}.spot .ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+.fight{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:26px}.fight>div{border-radius:26px;padding:16px;font-size:15px;line-height:1.38}.fight h4{margin:0 0 8px;font-size:19px;font-stretch:112%;font-weight:800}.fight p{margin:0;padding:9px 0;border-top:1px solid var(--line)}.tug{display:flex;gap:4px;height:12px;margin:0 0 12px}.tug i{border-radius:6px;background:var(--ink);transform-origin:left;animation:grow .7s cubic-bezier(.2,.8,.2,1)}.tug i+i{flex:1;background:var(--red);animation:none}
 /* recap stories */
 #v-week{padding:0;overflow:hidden}#v-week .grab{position:absolute;inset:0 0 auto;margin:0;background:none;height:auto}#v-week .grab::before{display:none}#week{height:100%;min-height:0!important}
 .pips{position:absolute;inset:20px 72px auto 20px;display:flex;gap:5px;z-index:2;pointer-events:none}.pips i{flex:1;height:4px;border-radius:2px;background:var(--fill);transition:background .2s}.pips i.on{background:var(--ink)}
@@ -130,6 +135,7 @@ footer{margin:52px 0 10px}
 <h3 id="rankhead">Full ranking</h3><p class="soft small" id="scanline"></p><div id="ranks"></div><div class="acts"><button id="more" hidden>Show more</button></div>
 <details class="fold"><summary><span>Sort and filter</span></summary><div class="grid"><label>Rank by<select id="style"><option value="total">Overall score</option><option value="value">Cheapest for what you get</option><option value="quality">Most profitable</option><option value="growth">Fastest growing</option><option value="trend">Strongest price trend</option><option value="weak">Weakest (stocks to avoid)</option></select></label>
 <label>Sector<select id="sector"><option value="">All sectors</option></select></label></div></details>
+<div id="race"></div>
 <details class="fold" id="wallbox"><summary><span>The 60 largest on one map</span></summary><p class="soft small">Strongest first. Bright green is a buy, bright red is reduce or sell. Dim tiles are holds, green if they lean toward buy and red if they lean toward sell. Tap any tile.</p><div class="wall" id="wall"></div></details>
 <div class="acts"><button id="to-compare">Compare two stocks</button></div></section>
 <section id="v-holdings" hidden><div id="folio"></div><div id="checks"></div>
@@ -216,7 +222,7 @@ async function pull() {
       quotes[f.t] = { px: f.px, cp: f.cp ?? 0, ch: f.cp === null ? 0 : f.px - f.px / (1 + f.cp), day: f.day };
       const end = Date.parse(f.end); store[f.t] = { f, bars: f.h.map((p, i) => [new Date(end - (f.h.length - 1 - i) * 7 * DAY).toISOString().slice(0, 10), p]).reverse() };
     }
-    say(''); setScan({ at: d.at, figures: d.figures, since: d.since, market: d.market || [], monday: d.monday, rows: d.rows.filter(f => !f.fund) });
+    say(''); setScan({ at: d.at, figures: d.figures, since: d.since, market: d.market || [], monday: d.monday, ipos: d.ipos || [], rows: d.rows.filter(f => !f.fund) });
   } catch { if (!scan) { scanState = 'error'; drawPicks(); drawFolio(); drawHome(); } }
 }
 const session = q => { const now = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); return q.day === now ? 'today' : 'last session'; };
@@ -228,7 +234,7 @@ function setScan(d) {
   const sel = $('sector'), keep = sel.value;
   sel.replaceChildren(el('option', { value: '' }, 'All sectors'), ...[...new Set(d.rows.map(f => f.sec).filter(Boolean))].sort().map(s => el('option', { value: s }, nice(s)))); sel.value = keep;
   $('fresh').textContent = 'Updated ' + new Date(d.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-  drawTop(); drawHero(); drawInsiders(); drawPicks(); drawFolio(); drawHome(); celebrate(); if (view === 'stock' && current && !$('stock').contains(document.activeElement?.closest('input'))) openStock(current); if (view === 'compare') duel(); if (view === 'week' && !$('week').querySelector('.pips i:nth-child(2)')) drawWeek();
+  drawTop(); drawHero(); drawInsiders(); drawRace(); drawPicks(); drawFolio(); drawHome(); celebrate(); if (view === 'stock' && current && !$('stock').contains(document.activeElement?.closest('input'))) openStock(current); if (view === 'compare') duel(); if (view === 'week' && !$('week').querySelector('.pips i:nth-child(2)')) drawWeek();
 }
 // Kinds of pick. Each one filters the ranking and puts what matters for it first.
 const good = x => ['Hold', 'Buy', 'Strong buy'].includes(x.s.rating), blend = k => x => x.s.parts[k] * .6 + x.s.total * .4;
@@ -396,6 +402,22 @@ function greeting() {
   const box = el('div', {}, name ? el('button', { class: 'hello', 'aria-label': `${hello}, ${name}. Tap to change your name.`, onclick: ask }, hello + ',', el('br'), name) : [el('span', { class: 'hello' }, hello), el('button', { class: 'add', onclick: ask }, 'Add your name')]);
   return box;
 }
+// Two shelves in the space of one: the headings are the switch
+const picked = { crowd: 'big', ahead: 'dates' };
+const choice = (key, l) => el('div', { class: 'choice', role: 'group' }, l.map(([k, name]) => el('button', { 'aria-pressed': String(l.length > 1 ? k === picked[key] : true), onclick: () => { picked[key] = k; const y = scrollY; drawHome(); scrollTo(0, y); } }, name)));
+// Only companies most people have heard of, from scan/ipos.json. The scan adds a date once Yahoo's calendar has one, and the latest headline.
+function ipoShelf() {
+  const today = nyDay(Date.now());
+  return el('div', { class: 'shelf' }, scan.ipos.filter(o => !o.date || o.date >= plusDays(today, -7)).map(o => el('div', { class: 'mini glass wide ipo' }, el('span', { style: 'display:flex;align-items:center;gap:9px' }, el('span', { class: 'logo', 'aria-hidden': 'true' }, o.name[0]), el('span', {}, el('b', { style: 'display:block;line-height:1.2' }, o.name), el('span', { class: 'small soft' }, o.what))),
+    el('span', { style: 'margin:10px 0 2px;font-weight:700' }, o.date ? o.date < today ? `Listed ${dated(o.date)}` : `Expected ${dated(o.date)}` : `${o.state}. ${o.when}`), el('span', { class: 'small' }, o.say), el('span', { class: 'small soft' }, `Checked ${dated(o.checked)}`),
+    o.news ? el('a', { class: 'small', href: o.news.u, target: '_blank', rel: 'noopener' }, el('b', { style: 'font-size:14px' }, 'Latest: '), o.news.t, el('span', { class: 'soft' }, ` ${[o.news.p, o.news.d ? dated(nyDay(o.news.d * 1000)) : ''].filter(Boolean).join(', ')}`)) : '')));
+}
+// Which groups of companies are winning this week. Tap one to see its stocks in the ranking.
+function drawRace() {
+  const g = hasWeek() ? groups('wk') : [], box = $('race'); if (g.length < 4) return box.replaceChildren();
+  const top = Math.max(...g.map(x => Math.abs(x[1])), .001), raw = Object.fromEntries(scan.rows.filter(f => f.sec).map(f => [nice(f.sec), f.sec]));
+  box.replaceChildren(fold('race', 'Sector race', `${g[0][0]} leads`, el('p', { class: 'soft small' }, `The average move of each group ${thisWeek()}. Tap one to see its stocks.`), ...g.map(([n, v], i) => el('button', { class: 'lane', onclick: () => { $('sector').value = raw[n]; shown = 10; drawPicks(); $('rankhead').scrollIntoView({ block: 'start', behavior: still.matches ? 'auto' : 'smooth' }); } }, el('span', { class: 'no' }, String(i + 1)), el('span', {}, n, el('i', { class: v < 0 ? 'over' : '', style: `width:${Math.max(2, Math.abs(v) / top * 100)}%;animation-delay:${i * 40}ms` })), el('b', {}, signed(v, pct(v)))))));
+}
 // Home stays short: the market, your money, one pick. Nothing about names you never chose.
 function drawHome() {
   const box = $('homebox'); if (box.contains(document.activeElement?.closest('input'))) return; // typing a name
@@ -403,6 +425,7 @@ function drawHome() {
   const lead = scan.market[0] || quotes.SPY, today = session(lead) === 'today', p = position(), day = dayMove(p), top = ranked(true, 'all')[0];
   const hits = watch.filter(atPrice), mine = Object.values(store).map(({ f }) => ({ f, s: rate(f) })).filter(({ f, s }) => (owned(f.t) || watching(f.t)) && changed(f, s));
   const known = Object.values(store).map(e => e.f), high = known.filter(f => f.nh && owned(f.t)), inside = known.filter(f => f.ib && (owned(f.t) || watching(f.t)) && Date.now() - Date.parse(f.ib.l[0][0]) < 21 * DAY);
+  const talk = known.filter(f => f.nn && f.t !== 'GOOG').sort((a, b) => b.nn - a.nn || (b.cap || 0) - (a.cap || 0)).slice(0, 10).map(f => f.t);
   const names = FAMOUS.filter(t => store[t]).sort((a, b) => (store[b].f.cap || 0) - (store[a].f.cap || 0));
   box.replaceChildren(
     greeting(), el('p', { class: 'lead' }, marketLine(lead)),
@@ -416,8 +439,8 @@ function drawHome() {
     ...hits.map(w => row(w.t, { sub: `You wanted ${usd(w.buy)} or less.`, right: el('span', { class: 'tag up' }, 'At your price'), side: usd(store[w.t].f.px) })),
     ...mine.map(({ f, s }) => row(f.t, { sub: `Rating changed since ${dated(scan.since)}.`, right: tag(s.rating), side: 'Was ' + f.was[0].toLowerCase() })),
     top ? el('h3', {}, 'Top pick') : '', top ? pickCard(top, LOOKS.all, 'solo shine') : '', el('div', { class: 'acts' }, el('button', { onclick: () => show('picks') }, 'See all picks')),
-    el('h3', {}, 'Big names'), el('div', { class: 'shelf' }, names.map(t => { const f = store[t].f, s = rate(f); return el('button', { class: 'mini glass', onclick: () => go(t) }, el('span', { style: 'display:flex;align-items:center;gap:9px' }, logo(t), el('b', {}, t)), spark(f.h), el('b', {}, roll('n' + t, usd(f.px), f.px)), signed(f.cp, pct(f.cp, 2)), el('span', { class: 'small soft' }, `Rated ${s.rating.toLowerCase()}`)); })),
-    ...datesShelf());
+    choice('crowd', [['big', 'Big names'], ['talk', 'Most talked about']]), el('div', { class: 'shelf' }, (picked.crowd === 'talk' && talk.length ? talk : names).map(t => { const f = store[t].f, s = rate(f); return el('button', { class: 'mini glass', onclick: () => go(t) }, el('span', { style: 'display:flex;align-items:center;gap:9px' }, logo(t), el('b', {}, t)), spark(f.h), el('b', {}, roll('n' + t, usd(f.px), f.px)), signed(f.cp, pct(f.cp, 2)), el('span', { class: 'small soft' }, picked.crowd === 'talk' && f.nn ? `${f.nn > 48 ? '49+' : f.nn} headline${f.nn > 1 ? 's' : ''} today` : `Rated ${s.rating.toLowerCase()}`)); })),
+    choice('ahead', [['dates', 'Key dates'], ...(scan.ipos.length ? [['ipos', 'Upcoming IPOs']] : [])]), picked.ahead === 'ipos' && scan.ipos.length ? ipoShelf() : datesShelf());
 }
 // ---- dates that move the whole market. From federalreserve.gov (revised Nov 12, 2026) and bls.gov, checked Dec 22, 2026.
 const EVENTS = [
@@ -427,8 +450,8 @@ const EVENTS = [
 ].sort((a, b) => a[0] < b[0] ? -1 : 1);
 const dayCard = (d, lines, on) => el(on ? 'button' : 'div', { class: 'mini glass' + (on ? '' : ' wide'), ...(on ? { onclick: on } : {}) }, el('span', { class: 'small soft' }, d.toLocaleDateString([], { month: 'long', timeZone: 'America/New_York' })), el('span', { class: 'big' }, d.toLocaleDateString([], { day: 'numeric', timeZone: 'America/New_York' })), ...lines);
 function datesShelf() {
-  const l = EVENTS.map(([d, ...e]) => ({ days: Math.round((Date.parse(d) - Date.parse(nyDay(Date.now()))) / DAY), d, e })).filter(x => x.days >= 0).slice(0, 6); if (!l.length) return [];
-  return [el('h3', {}, 'Dates to watch'), el('div', { class: 'shelf' }, l.map(({ days, d, e: [name, time, why] }) => dayCard(new Date(d + 'T17:00Z'), [el('b', {}, name), el('span', { class: 'small' }, `${days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : `In ${days} days`}, ${time}`), el('span', { class: 'small soft' }, why)])))];
+  const l = EVENTS.map(([d, ...e]) => ({ days: Math.round((Date.parse(d) - Date.parse(nyDay(Date.now()))) / DAY), d, e })).filter(x => x.days >= 0).slice(0, 6); if (!l.length) return el('p', { class: 'soft' }, 'No dates yet.');
+  return el('div', { class: 'shelf' }, l.map(({ days, d, e: [name, time, why] }) => dayCard(new Date(d + 'T17:00Z'), [el('b', {}, name), el('span', { class: 'small' }, `${days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : `In ${days} days`}, ${time}`), el('span', { class: 'small soft' }, why)])));
 }
 // ---- earnings dates
 const nyDay = t => new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
@@ -593,9 +616,31 @@ function shape(parts, other) {
 }
 function countUp(node, to) { if (still.matches) return; const t0 = performance.now(), tick = now => { const k = Math.min(1, (now - t0) / 800); node.textContent = Math.round(to * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
 const PARTS = { value: 'Value', quality: 'Quality', growth: 'Growth', trend: 'Trend', analysts: 'Analysts' };
+// Today's price on a line: between the year's low and high, and among what analysts expect
+function spots(f) {
+  const at = (v, a, b) => Math.max(0, Math.min(100, (v - a) / (b - a || 1) * 100)), line = (title, a, b, say, ...marks) => el('div', { class: 'spot' }, el('b', {}, title), el('div', { class: 'track', 'aria-hidden': 'true' }, ...marks), el('div', { class: 'ends' }, el('span', {}, a), el('span', {}, b)), el('p', { class: 'small' }, say));
+  const out = [], lo = Math.min(f.lo ?? f.px, f.px), hi = Math.max(f.hi ?? f.px, f.px), y = at(f.px, lo, hi);
+  if (hi > lo) out.push(line('Past year', `Low ${usd(lo)}`, `High ${usd(hi)}`, y >= 97 ? "Today's price is at the top of its year." : y <= 3 ? "Today's price is at the bottom of its year." : `${usd(f.px)} is ${pct(1 - f.px / hi, 0).replace('+', '')} below the high and ${pct(f.px / lo - 1, 0).replace('+', '')} above the low.`, el('i', { style: `width:${y}%` }), el('b', { style: `left:${y}%` })));
+  if (f.tl && f.th > f.tl && f.tgt) { const a = Math.min(f.tl, f.px), b = Math.max(f.th, f.px), up = f.tgt / f.px - 1; out.push(line('What analysts expect in a year', `${f.px < f.tl ? 'Now' : 'Lowest'} ${usd(a, 0)}`, `${f.px > f.th ? 'Now' : 'Highest'} ${usd(b, 0)}`, `${f.tn} analysts expect ${usd(f.tgt, 0)} on average, ${Math.abs(up) < .005 ? 'about the same as today' : `${pct(Math.abs(up), 0).replace('+', '')} ${up > 0 ? 'above' : 'below'} today`}. The thin mark is their average. They are often wrong.`, el('i', { style: `left:${at(Math.min(f.px, f.tgt), a, b)}%;width:${Math.abs(at(f.tgt, a, b) - at(f.px, a, b))}%` }), el('u', { style: `left:${at(f.tgt, a, b)}%` }), el('b', { style: `left:${at(f.px, a, b)}%` }))); }
+  return out.length ? el('div', {}, el('h3', {}, 'Where the price sits'), ...out) : '';
+}
+// The best case for it next to the best case against it. The likeliest danger comes first, so a shorter reason that repeats it is left out.
+const SAME = [['It swings', 'Swings'], ['Profit has jumped', 'Profit has jumped'], ['Profit per share', 'Profit per share'], ['Sales are', 'Sales'], ['It already trades', 'Already trades'], ['It costs more', 'Costs'], ['It is losing', 'It lost'], ['The price has been', 'Trades']];
+const record = f => { const l = (f.eh || []).map(([q, real, want]) => ({ q, real, want, d: Math.round((real - want) * 100) })); return { l, won: l.filter(x => x.d > 0).length }; };
+function bullBear(f, s, r) {
+  const fear = Engine.danger(f, s, med), twin = SAME.find(([a]) => fear.startsWith(a))?.[1], e = record(f);
+  const bull = [...r.good.slice(0, 3), ...(e.l.length > 3 && e.won === e.l.length ? ['Beat what analysts expected in each of its last 4 earnings reports.'] : []), ...(f.ib ? [`${buyers(f)} of its stock in the last 90 days.`.replace(/^\d/, c => ({ 1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five' })[c] || c)] : [])].slice(0, 4), bear = [fear, ...r.bad.filter(x => !twin || !x.startsWith(twin))].slice(0, 4);
+  const side = (name, l) => el('div', { class: 'glass' }, el('h4', {}, name), ...(l.length ? l : ['Nothing stands out right now.']).map(x => el('p', {}, x)));
+  return el('div', {}, el('h3', {}, 'Bull vs. bear'), s.total !== null && !f.fund ? el('div', { class: 'tug', role: 'img', 'aria-label': `Score ${Math.round(s.total)} out of 100` }, el('i', { style: `width:${Math.round(s.total)}%` }), el('i')) : '', el('div', { class: 'fight' }, side('Bull', bull), side('Bear', bear)));
+}
+// The last four earnings reports against what analysts expected
+function beats(f) {
+  const e = record(f); if (!e.l.length) return '';
+  return fold('beats', 'Earnings record', `Beat ${e.won} of ${e.l.length}`, el('p', { class: 'small soft' }, 'Profit per share in each quarter, next to what analysts expected.'), ...e.l.map(x => el('div', { class: 'row', style: 'grid-template-columns:minmax(0,1fr) auto' }, el('span', { class: 'mid' }, el('span', {}, el('b', {}, new Date(x.q + 'T12:00').toLocaleDateString([], { month: 'short', year: 'numeric' }))), el('span', { class: 'small soft' }, `${usd(x.real)}, expected ${usd(x.want)}`)), el('span', { class: 'end' }, el('span', { class: 'tag ' + (x.d > 0 ? 'up' : x.d < 0 ? 'down' : '') }, x.d > 0 ? 'Beat' : x.d < 0 ? 'Missed' : 'Met')))));
+}
 function drawStock(t, e, fresh) {
   const f = live(e), s = rate(f), q = quotes[t], r = Engine.reasons(f, s, med), next = report(f), h = position().l.find(x => x.t === t), scored = !f.fund && s.total !== null;
-  const facts = [['Company value', large(f.cap)], ['Price to expected earnings', f.pe === null ? 'n/a' : f.pe.toFixed(1)], ['Price to past earnings', f.tpe === null ? 'n/a' : f.tpe.toFixed(1)], ['Sales growth, year on year', pct(f.rg)], ['Profit margin', plain(f.nm)], ['Dividend yield', plain(f.dy, 2)], ['Analyst target', usd(f.tgt)], ['52 week range', `${usd(f.lo, 0)} to ${usd(f.hi, 0)}`]];
+  const facts = [['Company value', large(f.cap)], ['Price to expected earnings', f.pe === null ? 'n/a' : f.pe.toFixed(1)], ['Price to past earnings', f.tpe === null ? 'n/a' : f.tpe.toFixed(1)], ['Sales growth, year on year', pct(f.rg)], ['Profit margin', plain(f.nm)], ['Dividend yield', plain(f.dy, 2)], ...(f.tl ? [] : [['Analyst target', usd(f.tgt)]])];
   const num = el('span', { class: 'big' }, scored ? String(Math.round(s.total)) : f.fund ? 'Fund' : '–'); if (f.fund) num.style.fontSize = '58px'; if (fresh && scored) countUp(num, s.total);
   $('stock').className = fresh ? 'new' : '';
   $('stock').replaceChildren(
@@ -608,9 +653,9 @@ function drawStock(t, e, fresh) {
     el('div', { class: 'acts', style: 'margin:22px 0 0' }, el('button', { onclick: ev => share(f, s, ev.currentTarget) }, 'Share'), el('button', { onclick: () => { $('c-a').value = t; $('c-b').value = ''; show('compare'); setTimeout(() => $('c-b').focus(), 60); } }, 'Compare'), !h ? el('button', { onclick: () => { edit(null); $('f-own').open = true; $('h-t').value = t; show('holdings'); setTimeout(() => $('f-own').scrollIntoView({ block: 'center' }), 60); } }, 'I own this') : null), watchBox(t),
     h ? el('div', {}, el('h3', {}, 'Your position'), el('p', {}, h.a ? tag(h.a.act) : '', ' ', h.a?.why || ''), el('p', {}, `${h.shares.toLocaleString()} shares worth ${usd(h.val)}`, h.gain !== null ? el('span', {}, ', ', signed(h.gain, `${pct(h.gain)} on your cost of ${usd(h.cost)}`)) : '', '.'), el('div', { class: 'acts' }, el('button', { onclick: () => edit(h) }, 'Change'), removeButton(t))) : '',
     el('h3', {}, 'Price'), chart(e, h?.cost, fresh) || '',
-    el('h3', {}, 'What could go wrong'), el('p', { style: 'margin-bottom:26px' }, Engine.danger(f, s, med)),
-    fold('why', f.fund ? 'What the price says' : 'Why this score', '', ...(f.fund ? [] : [shape(s.parts), el('p', { class: 'small soft' }, 'The solid shape is this stock. The dashed line is the middle company in the scan. Bigger is better.')]),
-      r.good.length ? el('div', {}, el('b', {}, 'For it'), el('ul', {}, r.good.map(x => el('li', {}, x)))) : '', r.bad.length ? el('div', {}, el('b', {}, 'Against it'), el('ul', {}, r.bad.map(x => el('li', {}, x)))) : ''),
+    spots(f), bullBear(f, s, r),
+    f.fund ? '' : fold('why', 'Why this score', '', shape(s.parts), el('p', { class: 'small soft' }, 'The solid shape is this stock. The dashed line is the middle company in the scan. Bigger is better.')),
+    beats(f),
     insiders(f),
     f.fund ? '' : fold('past', 'Score history', '', pastBox(t)),
     f.fund ? '' : fold('facts', 'Key numbers', next ? `Earnings ${next.away.toLowerCase()}` : '', el('div', { class: 'figs' }, facts.map(([k, v]) => el('div', {}, k, el('b', {}, v)))), next ? el('p', { class: 'small' }, `Next earnings: ${next.date}, ${next.sure ? 'confirmed' : 'expected'}.`) : '', el('p', { class: 'small soft' }, `Price from ${when(quoteAt)}${f.q ? `, financials to ${f.q}` : ''}.`)),
