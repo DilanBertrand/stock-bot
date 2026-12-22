@@ -47,6 +47,16 @@ def earnings_record(stock):
         return []
 
 
+def bosses(officers):
+    """The names of the chief executive, or of both when two share the job."""
+    out = []
+    for one in officers or []:
+        title = one.get("title") or ""
+        if re.search(r"\b(CEO|Chief Executive Officer)\b", title) and not re.search(r"(CEO|Chief Executive Officer)\s*(of|at|for|-|–)\s|Former|Deputy|Emeritus|Assistant|Office of|Advisor|to (the )?(CEO|Chief)", title, re.I):
+            out.append([re.sub(r"\s+", " ", re.sub(r"^(Mr|Ms|Mrs|Dr|Sir|Prof)\.? |,.*$|(?<=[a-z]) ([A-Z]\.){2,}.*$| (Ph\.?D|MD|CPA|JD|CFA|Esq|MBA)\b.*$", "", one.get("name") or "")).strip(), "Co-" in title])
+    return [n for n, _ in out[:2]] if len(out) > 1 and out[0][1] and out[1][1] else [n for n, _ in out[:1]]
+
+
 def company(ticker):
     """Company figures for one ticker, or None when Yahoo will not give them."""
     for attempt in range(4):
@@ -63,6 +73,8 @@ def company(ticker):
                     # Foreign accounts against a dollar share price: these ratios would mix currencies
                     out["EVToEBITDA"] = out["PriceToSalesRatioTTM"] = out["BookValue"] = None
                 out["Website"] = info.get("website")
+                out["Debt"], out["Cash"], out["Ebitda"] = (clean(info.get(k)) for k in ("totalDebt", "totalCash", "ebitda"))
+                out["Bosses"] = bosses(info.get("companyOfficers"))
                 quarter = info.get("mostRecentQuarter")
                 out["LatestQuarter"] = datetime.fromtimestamp(quarter, timezone.utc).strftime("%Y-%m-%d") if quarter else None
                 # Next earnings report. Yahoo gives a range, or marks the date, while it is only an estimate.
@@ -245,16 +257,47 @@ def past_falls(series):
     return {"from": days[0][0], "worst": biggest_fall(days), "named": named, "top": [top[0], round(top[1], 4)]}
 
 
+def collect_starts(companies):
+    """When each chief executive took over, from Wikidata. Used only where it names the same person as Yahoo and knows at least the month."""
+    path = WORK / "starts.json"
+    query = """SELECT ?ticker ?ceoLabel ?start ?precision WHERE {
+      ?company p:P414 ?listing. ?listing ps:P414 ?exchange; pq:P249 ?ticker. VALUES ?exchange { wd:Q13677 wd:Q82059 }
+      ?company p:P169 ?job. ?job ps:P169 ?ceo; pqv:P580 ?when. ?when wikibase:timeValue ?start; wikibase:timePrecision ?precision.
+      FILTER NOT EXISTS { ?job pq:P582 ?end } SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". } }"""
+    try:
+        request = urllib.request.Request("https://query.wikidata.org/sparql?format=json&query=" + quote(query), headers={"User-Agent": "stock-bot-scan/1.0 (personal page)", "Accept": "application/json"})
+        with urllib.request.urlopen(request, timeout=90) as answer:
+            rows = json.load(answer)["results"]["bindings"]
+    except Exception as error:
+        print(f"starts: {type(error).__name__} {str(error)[:100]}")
+        return
+    family = lambda name: re.sub(r"[^a-z ]", "", re.sub(r",? (Jr|Sr|II|III|IV)\.?$", "", name).lower()).split()[-1:]
+    out = {}
+    for x in rows:
+        t, name, start = x["ticker"]["value"].replace(".", "-"), x["ceoLabel"]["value"], x["start"]["value"][:10]
+        for boss in (companies.get(t) or {}).get("Bosses") or []:
+            if family(boss) and family(boss) == family(name) and int(x["precision"]["value"]) >= 10:
+                out.setdefault(t, {})[boss] = max(start, out.get(t, {}).get(boss, ""))
+    if out:
+        path.write_text(json.dumps(out))
+    named = sum(bool((companies.get(t) or {}).get("Bosses")) for t in STOCKS)
+    print(f"starts: {len(rows)} rows, {len(out)} matched, {named} of {len(STOCKS)} with a chief executive", {t: out[t] for t in FAMOUS if t in out}, "no match:", {t: (companies.get(t) or {}).get("Bosses") for t in FAMOUS if t not in out})
+
+
+FAMOUS = "AAPL MSFT NVDA GOOGL AMZN META TSLA NFLX WMT COST DIS NKE SBUX MCD KO PEP JPM BAC V MA INTC AMD ORCL IBM CRM BA GM F UBER ABNB T VZ LLY PFE JNJ XOM CVX HD TGT PLTR SPCX ANT".split()
+
+
 def collect_falls(mode):
     """Every stock once a day, because a split changes old prices, and on price runs only those we do not have yet."""
     path = WORK / "falls.json"
     old = json.loads(path.read_text()) if path.exists() else {}
     names = [t for t in ["^GSPC", *STOCKS] if mode == "full" or t not in old]
     got = {}
+    starts = json.loads((WORK / "starts.json").read_text()) if (WORK / "starts.json").exists() else {}
     for start in range(0, len(names), 50):
         part = names[start:start + 50]
         try:
-            table = yf.download(part, period="max", interval="1d", auto_adjust=False, progress=False, threads=6, group_by="ticker")
+            table = yf.download(part, period="max", interval="1d", auto_adjust=False, actions=True, progress=False, threads=6, group_by="ticker")
         except Exception as error:
             print(f"falls: {type(error).__name__} {str(error)[:80]}")
             continue
@@ -265,6 +308,17 @@ def collect_falls(mode):
                 continue
             if len(series):
                 got[t] = past_falls(series)
+                first = sorted(set((starts.get(t) or {}).values()))[:1]
+                if t == "^GSPC":  # the market on every day that a chief executive started
+                    wanted = {d for x in starts.values() for d in x.values()}
+                    keep = [(d.strftime("%Y-%m-%d"), round(float(v), 2)) for d, v in series.items()]
+                    got[t]["at"] = {w: next((v for d, v in keep if d >= w), None) for w in wanted}
+                elif first:
+                    price = next(((d.strftime("%Y-%m-%d"), round(float(v), 4)) for d, v in series.items() if d.strftime("%Y-%m-%d") >= first[0]), None)
+                    got[t]["boss"] = [first[0], *price] if price else None
+                splits = table[t]["Stock Splits"].dropna() if "Stock Splits" in table[t] else []
+                year_ago = datetime.now() - timedelta(days=400)
+                got[t]["splits"] = [[d.strftime("%Y-%m-%d"), round(float(v), 4)] for d, v in (splits.items() if len(splits) else []) if v and d.to_pydatetime().replace(tzinfo=None) > year_ago]
         time.sleep(1)
     path.write_text(json.dumps({**old, **got}))
     print(f"falls: {len(got)} of {len(names)}", {t: got[t] for t in ("^GSPC", "AAPL", "NVDA", "KO", "GE", "ANT") if t in got})
@@ -296,6 +350,36 @@ def collect_owners(mode):
         got = {t: {"at": int(time.time() * 1000), **o} for t, o in zip(names, pool.map(owners, names)) if o}
     path.write_text(json.dumps({**old, **got}))
     print(f"owners: {len(got)} of {len(names)}", {t: got[t] for t in ("AAPL", "WMT", "TSM", "TSLA", "SPCX") if t in got})
+
+
+def reports(ticker):
+    """The days of the past earnings reports of about a year, with profit per share and what was expected, and the next expected day."""
+    try:
+        table = yf.Ticker(ticker).get_earnings_dates(limit=12)
+        if table is None or table.empty:
+            return {"past": [], "next": None}
+        rows = [(d, clean(x.get("Reported EPS")), clean(x.get("EPS Estimate"))) for d, x in table.iterrows()]
+        now = datetime.now(timezone.utc)
+        past = {d.strftime("%Y-%m-%d"): [d.strftime("%Y-%m-%d"), real, want] for d, real, want in rows if d <= now and real is not None and (now - d).days < 400}
+        ahead = [d.timestamp() for d, _, _ in rows if d > now]
+        return {"past": sorted(past.values(), reverse=True), "next": min(ahead) if ahead else None}
+    except Exception as error:
+        print(f"reports {ticker}: {type(error).__name__} {str(error)[:80]}")
+        return None
+
+
+def collect_reports(mode):
+    """Asked again once a report was due, or after a month."""
+    path = WORK / "reports.json"
+    old = json.loads(path.read_text()) if path.exists() else {}
+    now = time.time()
+    due = [t for t in STOCKS if t in old and (now - old[t]["at"] / 1000 > 30 * 86400 or (old[t]["next"] and old[t]["next"] + 43200 < now))]
+    fresh = [t for t in STOCKS if t not in old]
+    names = fresh + due if mode == "full" or not old else fresh[:60]
+    with ThreadPoolExecutor(4) as pool:
+        got = {t: {"at": int(now * 1000), **x} for t, x in zip(names, pool.map(reports, names)) if x}
+    path.write_text(json.dumps({**old, **got}))
+    print(f"reports: {len(got)} of {len(names)}, {sum(bool(x['past']) for x in got.values())} with dates", {t: got[t] for t in ("AAPL", "TSM") if t in got})
 
 
 SITES = {"GOOGL": "https://google.com", "GOOG": "https://google.com"}  # where the listed site is not the one people know
@@ -408,8 +492,11 @@ def main(mode):
     }))
     collect_news(mode)
     collect_insiders(mode)
+    if mode == "full" or not (WORK / "starts.json").exists():
+        collect_starts(companies)
     collect_falls(mode)
     collect_owners(mode)
+    collect_reports(mode)
     collect_ipos()
     collect_logos(companies)
 

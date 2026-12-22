@@ -12,6 +12,7 @@ const news = existsSync('work/news.json') ? JSON.parse(readFileSync('work/news.j
 const insiders = existsSync('work/insiders.json') ? JSON.parse(readFileSync('work/insiders.json')) : {};
 const falls = existsSync('work/falls.json') ? JSON.parse(readFileSync('work/falls.json')) : {};
 const owners = existsSync('work/owners.json') ? JSON.parse(readFileSync('work/owners.json')) : {};
+const reports = existsSync('work/reports.json') ? JSON.parse(readFileSync('work/reports.json')) : {};
 for (const [t, bars] of Object.entries(raw.weekly)) {
   const c = raw.companies[t], fund = funds.has(t);
   const last = raw.daily[t]?.[0]?.[0] || bars[0][0];
@@ -32,6 +33,8 @@ for (const [t, bars] of Object.entries(raw.weekly)) {
   if (news[t]?.n && Date.now() - news[t].at < 26 * 36e5) Object.assign(row, { nn: news[t].n, np: news[t].pace || news[t].n });
   if (buys.length) row.ib = { n: new Set(buys.map(b => b[1])).size, v: buys.reduce((a, b) => a + b[3], 0), l: buys.slice(0, 6) };
   if (falls[t]?.worst) row.wf = falls[t].worst[0];  // the rest is in deep/, loaded with the stock
+  if (!fund && c.Debt !== undefined) row.db = [c.Debt, c.Cash, c.Ebitda];
+  if (c?.Bosses?.length) row.bo = c.Bosses.join(' and ');
   if (c?.NextEarnings) { row.er = c.NextEarnings * 1000; row.ee = c.EarningsEstimated; }
   rows.push(row);
 }
@@ -96,7 +99,7 @@ for (const [t, n] of Object.entries(read('work/news.json') || {})) writeFileSync
 
 // ---- past crashes and owners, also one small file for each stock
 mkdirSync('site/deep', { recursive: true });
-for (const f of rows) if (!f.fund) writeFileSync(`site/deep/${f.t}.json`, JSON.stringify({ falls: falls[f.t], market: falls['^GSPC']?.named, owners: owners[f.t] }));
+for (const f of rows) if (!f.fund) writeFileSync(`site/deep/${f.t}.json`, JSON.stringify({ falls: falls[f.t], market: falls['^GSPC']?.named, owners: owners[f.t], reports: reports[f.t]?.past, since: falls['^GSPC']?.at?.[falls[f.t]?.boss?.[0]], now: raw.indexes?.['^GSPC']?.[0]?.[1] }));
 
 const LOGOS = 'work/logos-4';
 // ---- logos, already small and grey. A row says whether it has one, so the app never asks for a missing picture.
