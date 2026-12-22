@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ececec,#000);--ink:light-dark(#000,#f6f6f6);--soft:light-dark(#5a5a5a,#a0a0a0);--line:light-dark(#0000001f,#ffffff1f);--fill:light-dark(#0000000f,#ffffff17);--red:light-dark(#d90429,#ff4d67);--onred:light-dark(#fff,#0e0e0e);--g1:light-dark(#fff,#303030);--g2:light-dark(#f7f7f7,#131313);--edge:light-dark(#fff,#ffffff38);--rim:light-dark(#0000000d,#ffffff14);--sheet:light-dark(#f5f5f5,#0c0c0c);--spring:cubic-bezier(.3,1.25,.45,1)}
+:root{color-scheme:light dark;--bg:light-dark(#ececec,#000);--ink:light-dark(#000,#f6f6f6);--soft:light-dark(#5a5a5a,#a0a0a0);--line:light-dark(#0000001f,#ffffff1f);--fill:light-dark(#0000000f,#ffffff17);--red:light-dark(#d90429,#ff4d67);--green:light-dark(#0b7a45,#4fc488);--onred:light-dark(#fff,#0e0e0e);--g1:light-dark(#fff,#303030);--g2:light-dark(#f7f7f7,#131313);--edge:light-dark(#fff,#ffffff38);--rim:light-dark(#0000000d,#ffffff14);--sheet:light-dark(#f5f5f5,#0c0c0c);--spring:cubic-bezier(.3,1.25,.45,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 html,body{overscroll-behavior-x:none}html.locked{overflow:hidden}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -35,7 +35,7 @@ svg{display:block;width:100%}svg text{font-size:13px;fill:var(--soft)}
 #tape{position:relative;display:block;width:100%;min-height:40px;padding:0;border-radius:0;background:none;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:600}#tape:active{transform:none}
 #tape::before,#tape::after{content:'';position:absolute;inset:0 auto 0 0;width:36px;z-index:1;background:linear-gradient(90deg,var(--bg),transparent)}#tape::after{inset:0 0 0 auto;transform:scaleX(-1)}
 #tape>span{display:inline-block;animation:slide var(--time,80s) linear infinite;will-change:transform}#tape.still>span,#tape.off>span{animation-play-state:paused}
-#tape i{font-style:normal;margin-right:26px}#tape em{font-style:normal;font-weight:500;color:var(--soft);margin-left:6px}#tape em.neg{color:var(--red)}#tape em.pos{color:light-dark(#0b7a45,#4fc488)}
+#tape i{font-style:normal;margin-right:26px}#tape em{font-style:normal;font-weight:500;color:var(--soft);margin-left:6px}#tape em.neg{color:var(--red)}#tape em.pos{color:var(--green)}
 @keyframes slide{to{transform:translateX(-50%)}}
 .bar{display:flex;align-items:center;gap:12px;min-height:60px}.bar h1{flex:none}.bar #fresh{flex:1}
 #find{display:none;flex:1;gap:8px}.searching #find{display:flex}.searching h1,.searching #fresh{display:none}
@@ -115,7 +115,7 @@ footer{margin:52px 0 10px}
 <h3 id="rankhead">Full ranking</h3><p class="soft small" id="scanline"></p><div id="ranks"></div><div class="acts"><button id="more" hidden>Show more</button></div>
 <details class="fold"><summary><span>Sort and filter</span></summary><div class="grid"><label>Rank by<select id="style"><option value="total">Overall score</option><option value="value">Cheapest for what you get</option><option value="quality">Most profitable</option><option value="growth">Fastest growing</option><option value="trend">Strongest price trend</option><option value="weak">Weakest (stocks to avoid)</option></select></label>
 <label>Sector<select id="sector"><option value="">All sectors</option></select></label></div></details>
-<details class="fold" id="wallbox"><summary><span>The 60 largest on one map</span></summary><p class="soft small">Strongest first. White tiles are buys, red ones are reduce or sell. Tap any tile.</p><div class="wall" id="wall"></div></details>
+<details class="fold" id="wallbox"><summary><span>The 60 largest on one map</span></summary><p class="soft small">Strongest first. Bright green is a buy, bright red is reduce or sell. Dim tiles are holds, green if they lean toward buy and red if they lean toward sell. Tap any tile.</p><div class="wall" id="wall"></div></details>
 <div class="acts"><button id="to-compare">Compare two stocks</button></div></section>
 <section id="v-holdings" hidden><div id="folio"></div><div id="checks"></div>
 <details class="fold" id="f-soon"><summary><span>Earnings coming up</span><span class="soft" id="soon-hint"></span></summary><div id="soon"></div></details>
@@ -236,8 +236,8 @@ function drawHero() {
 function drawTop() {
   const all = [...scan.rows].sort((a, b) => (b.cap || 0) - (a.cap || 0)).slice(0, 60).map(f => ({ f, s: rate(f) })).filter(x => x.s.total !== null).sort((a, b) => b.s.total - a.s.total);
   $('wall').replaceChildren(...all.map(({ f, s }) => {
-    const k = kind(s.rating), buy = s.total >= 60 && k === 'up', shade = buy ? 70 + Math.min(30, (s.total - 60) * 1.5) : 8 + Math.max(0, Math.min(30, (s.total - 42) * 1.4));
-    return el('button', { onclick: () => go(f.t), 'aria-label': `${f.n}, ${s.rating}, score ${Math.round(s.total)}`, style: (k === 'down' ? 'background:var(--red);color:var(--onred)' : `background:color-mix(in srgb,var(--ink) ${shade.toFixed(0)}%,var(--bg));color:var(--${buy ? 'bg' : 'ink'})`) }, f.t);
+    const k = kind(s.rating), hold = k !== 'up' && k !== 'down', color = `var(--${k === 'down' || hold && s.total < 51 ? 'red' : 'green'})`; // 51 is the middle of the hold range
+    return el('button', { onclick: () => go(f.t), 'aria-label': `${f.n}, ${s.rating}, score ${Math.round(s.total)}`, style: hold ? `background:color-mix(in srgb,${color} 36%,var(--bg));color:var(--ink)` : `background:${color};color:var(--onred)` }, f.t);
   }));
   const moves = [...scan.market.map(m => [m.name, m.cp]), ...[...FAMOUS, ...KNOWN].filter(t => store[t] && store[t].f.cp !== null).map(t => [t, store[t].f.cp])];
   $('tape').hidden = !moves.length; $('tape').style.setProperty('--time', moves.length * 2.5 + 's');
