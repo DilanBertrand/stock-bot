@@ -68,9 +68,10 @@ for (const f of ['work/history.json', 'site/history.json']) writeFileSync(f, JSO
 mkdirSync('site/news', { recursive: true });
 for (const [t, n] of Object.entries(read('work/news.json') || {})) writeFileSync(`site/news/${t}.json`, JSON.stringify({ at: n.at, items: n.items.filter(i => Date.now() - Date.parse(i.d) < 30 * 864e5) }));
 
+const LOGOS = 'work/logos-2';
 // ---- logos, already small and grey. A row says whether it has one, so the app never asks for a missing picture.
-if (existsSync('work/logos')) cpSync('work/logos', 'site/logos', { recursive: true, filter: f => !f.endsWith('.json') });
-const drawn = new Set(existsSync('work/logos') ? readdirSync('work/logos') : []); for (const f of rows) if (drawn.has(f.t + '.png')) f.lg = 1;
+if (existsSync(LOGOS)) cpSync(LOGOS, 'site/logos', { recursive: true, filter: f => !f.endsWith('.json') });
+const drawn = new Set(existsSync(LOGOS) ? readdirSync(LOGOS) : []); for (const f of rows) if (drawn.has(f.t + '.png')) f.lg = 1;
 
 // The market itself: level, move since the close before, and three months of closes, oldest first
 const market = [['^GSPC', 'S&P 500', 'SPY'], ['^DJI', 'Dow', 'DIA'], ['^IXIC', 'Nasdaq', 'QQQ']].filter(([k]) => raw.indexes?.[k]?.length > 1)

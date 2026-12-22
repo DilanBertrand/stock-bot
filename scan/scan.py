@@ -10,9 +10,10 @@ from pathlib import Path
 from urllib.parse import quote, urlparse
 
 import yfinance as yf
-from PIL import Image, ImageOps
+from PIL import Image, ImageChops, ImageOps, ImageStat
 
 HERE, WORK = Path(__file__).parent, Path("work")
+LOGOS = WORK / "logos-2"
 STOCKS = (HERE / "stocks.txt").read_text().split()
 FUNDS = (HERE / "funds.txt").read_text().split()
 
@@ -122,41 +123,62 @@ def collect_news(mode):
     path.write_text(json.dumps({**old, **got}))
 
 
-def logo(ticker, site):
-    """Save the company's site icon as a small grey picture. False when there is no usable one."""
-    host = urlparse(site or "").hostname
-    if not host:
-        return False
-    url = f"https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url={quote('https://' + host, safe='')}"
+SITES = {"GOOGL": "https://google.com", "GOOG": "https://google.com"}  # where the listed site is not the one people know
+
+
+def icon_at(url):
+    """A sharp enough icon from this address, on white, or None."""
     try:
-        with urllib.request.urlopen(url, timeout=15) as r:
-            icon = Image.open(io.BytesIO(r.read())).convert("RGBA")
+        request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(request, timeout=10) as r:
+            icon = Image.open(io.BytesIO(r.read(2_000_000))).convert("RGBA")
     except Exception:
-        return False
-    if min(icon.size) < 40:  # too small to look sharp
-        return False
+        return None
+    if min(icon.size) < 40:
+        return None
     flat = Image.new("RGBA", icon.size, "white")
     flat.alpha_composite(icon)
-    grey = ImageOps.pad(flat.convert("L"), (96, 96), color=255)
+    grey = flat.convert("L")
     low, high = grey.getextrema()
-    if high - low < 30:  # white on white, or an empty square
+    blocky = grey.resize((16, 16), Image.Resampling.NEAREST).resize(grey.size, Image.Resampling.NEAREST)
+    if high - low < 30 or ImageStat.Stat(ImageChops.difference(grey, blocky)).mean[0] < 4:  # empty, or a tiny icon blown up
+        return None
+    return grey
+
+
+def logo(ticker, site):
+    """Save the company's icon as a small grey picture that fits a circle. False when there is no usable one."""
+    host = urlparse(SITES.get(ticker) or site or "").hostname
+    if not host:
         return False
-    ImageOps.autocontrast(grey).quantize(16).save(WORK / "logos" / f"{ticker}.png")
+    bare = host.removeprefix("www.")
+    grey = icon_at(f"https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url={quote('https://' + host, safe='')}")
+    for url in (f"https://www.{bare}/apple-touch-icon.png", f"https://{bare}/apple-touch-icon.png", f"https://icons.duckduckgo.com/ip3/{bare}.ico"):
+        grey = grey or icon_at(url)
+    if not grey:
+        return False
+    w, h = grey.size
+    corners = [grey.getpixel(at) for at in ((1, 1), (w - 2, 1), (1, h - 2), (w - 2, h - 2))]
+    filled = max(corners) < 215 and max(corners) - min(corners) < 40  # a solid square: let its colour fill the circle
+    round_one = Image.new("L", (96, 96), sum(corners) // 4 if filled else 255)
+    art = ImageOps.contain(grey, (72, 72) if filled else (62, 62))
+    round_one.paste(art, ((96 - art.width) // 2, (96 - art.height) // 2))
+    round_one.quantize(16).save(LOGOS / f"{ticker}.png")
     return True
 
 
 def collect_logos(companies):
     """Fetch the logos we do not have yet. A company without one is tried again after a month."""
-    (WORK / "logos").mkdir(exist_ok=True)
-    path = WORK / "logos" / "none.json"
+    LOGOS.mkdir(exist_ok=True)
+    path = LOGOS / "none.json"
     none = json.loads(path.read_text()) if path.exists() else {}
-    todo = [t for t in STOCKS if (companies.get(t) or {}).get("Website") and not (WORK / "logos" / f"{t}.png").exists() and time.time() - none.get(t, 0) > 30 * 86400]
-    with ThreadPoolExecutor(8) as pool:
+    todo = [t for t in STOCKS if (companies.get(t) or {}).get("Website") and not (LOGOS / f"{t}.png").exists() and time.time() - none.get(t, 0) > 30 * 86400]
+    with ThreadPoolExecutor(16) as pool:
         for t, ok in zip(todo, pool.map(lambda t: logo(t, companies[t]["Website"]), todo)):
             if not ok:
                 none[t] = int(time.time())
     path.write_text(json.dumps(none))
-    print(f"logos: tried {len(todo)}, have {len(list((WORK / 'logos').glob('*.png')))}")
+    print(f"logos: tried {len(todo)}, have {len(list(LOGOS.glob('*.png')))}")
 
 
 def main(mode):
