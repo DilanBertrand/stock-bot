@@ -60,6 +60,7 @@ svg.ring{width:42px;height:42px}svg.ring text{font-size:13px;font-weight:800;fil
 @keyframes shine{22%,100%{transform:translateX(420%) skewX(-18deg)}}
 .money{display:block;width:100%;text-align:left;font-weight:400;padding:20px;border-radius:30px;margin-top:34px}.money .big{display:block;font-size:46px;letter-spacing:-.03em;margin:4px 0 6px;font-variant-numeric:tabular-nums}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0 0}.trio button{text-align:left;padding:0;background:none;border-radius:12px;font-weight:400;font-size:14px}.trio b{display:block;font-size:19px;font-stretch:108%;font-variant-numeric:tabular-nums}.trio svg{height:32px;margin-top:8px}
+.hello{display:block;font-size:min(56px,calc((100vw - 36px)/8.6));font-stretch:112%;font-weight:800;line-height:1.04;letter-spacing:-.035em;margin:8px 0 14px;overflow-wrap:anywhere}button.hello{background:none;padding:0;border-radius:12px;text-align:left}.add{margin:0 0 6px}.name{display:flex;gap:8px;margin:0 0 14px}.name input{flex:1;min-width:0}
 .lead{font-size:18px;line-height:1.4;font-weight:550}
 .looks,.ranges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 14px}.looks button,.ranges button{padding:0 15px;font-size:15px}.looks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding:2px 18px}.looks::-webkit-scrollbar{display:none}.looks button{flex:none}.looks button[aria-pressed=true],.ranges button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.ranges output{margin-left:auto;font-weight:700;text-align:right;font-size:14px}
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:4px;margin:10px 0 18px}.wall button{min-height:46px;padding:0;border-radius:13px;font-size:13px;font-weight:700}
@@ -138,10 +139,10 @@ footer{margin:52px 0 10px}
 const $ = id => document.getElementById(id), DAY = 864e5;
 const el = (tag, props, ...kids) => { const e = document.createElement(tag); for (const k in props || {}) k === 'class' ? e.className = props[k] : k.startsWith('on') ? e[k] = props[k] : e.setAttribute(k, props[k]); e.append(...kids.flat().filter(k => k !== null && k !== undefined)); return e; };
 const usd = (v, d = 2) => v === null || v === undefined ? 'n/a' : (v < 0 ? '-' : '') + '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
-const pct = (v, d = 1) => v === null || v === undefined ? 'n/a' : (v > 0 ? '+' : '') + (v * 100).toFixed(d) + '%';
+const pct = (v, d = 1) => { if (v === null || v === undefined) return 'n/a'; const s = (v * 100).toFixed(d); return Number(s) ? (v > 0 ? '+' : '') + s + '%' : (0).toFixed(d) + '%'; };
 const plain = (v, d = 1) => v === null ? 'n/a' : (v * 100).toFixed(d) + '%';
 const large = v => v === null ? 'n/a' : v >= 1e12 ? '$' + (v / 1e12).toFixed(2) + 'T' : v >= 1e9 ? '$' + (v / 1e9).toFixed(1) + 'B' : '$' + (v / 1e6).toFixed(0) + 'M';
-const signed = (v, text) => el('span', v < 0 ? { class: 'neg' } : {}, text);
+const signed = (v, text) => el('span', v < 0 && /[1-9]/.test(text) ? { class: 'neg' } : {}, text);
 const nice = s => (s || '').toLowerCase().replace(/(^|[\s&-])\w/g, c => c.toUpperCase());
 const when = t => new Date(t).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 const kind = r => ['Strong buy', 'Buy', 'Buy more', 'Uptrend'].includes(r) ? 'up' : ['Sell', 'Reduce', 'Trim', 'Downtrend'].includes(r) ? 'down' : '';
@@ -243,7 +244,7 @@ function drawTop() {
   }));
   const moves = [...scan.market.map(m => [m.name, m.cp]), ...[...FAMOUS, ...KNOWN].filter(t => store[t] && store[t].f.cp !== null).map(t => [t, store[t].f.cp])];
   $('tape').hidden = !moves.length; $('tape').style.setProperty('--time', moves.length * 2.5 + 's');
-  const lead = scan.market[0] || quotes.SPY, strip = () => [el('i', {}, lead && session(lead) === 'today' ? 'Today' : 'Last session'), ...moves.map(([t, m]) => el('i', {}, t, el('em', { class: m < 0 ? 'neg' : m > 0 ? 'pos' : '' }, pct(m, 2))))];
+  const lead = scan.market[0] || quotes.SPY, strip = () => [el('i', {}, lead && session(lead) === 'today' ? 'Today' : 'Last session'), ...moves.map(([t, m]) => el('i', {}, t, el('em', { class: !/[1-9]/.test(pct(m, 2)) ? '' : m < 0 ? 'neg' : 'pos' }, pct(m, 2))))];
   $('tape').replaceChildren(el('span', { 'aria-hidden': 'true' }, strip(), strip()));
 }
 new IntersectionObserver(([e]) => $('tape').classList.toggle('off', !e.isIntersecting)).observe($('tape'));  // nothing moves off screen
@@ -281,25 +282,35 @@ const changed = (f, s) => f.was && f.was[0] !== s.rating && f.was[0] !== 'No dat
 function marketLine(lead) {
   const c = lead.cp, live = session(lead) === 'today', open = live && new Date().toLocaleTimeString('en-GB', { timeZone: 'America/New_York' }) < '16:00', flat = Math.abs(c) < .002, big = Math.abs(c) >= .015;
   const what = flat ? (open ? 'are little changed today' : 'ended little changed') : open ? `are ${big ? 'sharply ' : ''}${c < 0 ? 'down' : 'up'} today` : `${c < 0 ? 'fell' : 'rose'}${big ? ' sharply' : ''} ${live ? 'today' : 'in the last session'}`;
-  const moved = scan.rows.filter(f => f.cp !== null), down = moved.filter(f => f.cp < 0).length, by = {}; for (const f of moved) if (f.sec) (by[f.sec] ||= []).push(f.cp);
-  const sec = Object.entries(by).filter(([, v]) => v.length >= 5).map(([k, v]) => [k, v.reduce((a, b) => a + b, 0) / v.length]).sort((a, b) => b[1] - a[1]), more = down > moved.length / 2;
-  return `Stocks ${what}. ` + (sec.length > 1 ? `${nice(sec[0][0])} ${open ? 'is' : 'was'} the strongest group and ${nice(sec.at(-1)[0])} the weakest. ` : '') + `${more ? down : moved.length - down} of ${moved.length} companies ${open ? 'are' : 'were'} ${more ? 'lower' : 'level or higher'}.`;
+  const by = {}; for (const f of scan.rows) if (f.sec && f.cp !== null) (by[f.sec] ||= []).push(f.cp);
+  const sec = Object.entries(by).filter(([, v]) => v.length >= 5).map(([k, v]) => [k, v.reduce((a, b) => a + b, 0) / v.length]).sort((a, b) => b[1] - a[1]);
+  return `Stocks ${what}.` + (sec.length > 1 ? ` ${nice(sec[0][0])} ${open ? 'is' : 'was'} strongest and ${nice(sec.at(-1)[0])} weakest.` : '');
 }
 const dayMove = p => p.l.reduce((a, h) => a + (quotes[h.t]?.ch || 0) * h.shares, 0);
 const FAMOUS = ['NVDA', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'META', 'TSLA'];
 const KNOWN = ['NFLX', 'AMD', 'JPM', 'V', 'WMT', 'COST', 'KO', 'MCD', 'DIS', 'NKE', 'XOM', 'INTC', 'PLTR'];  // the moving strip shows these too
+// The name is asked for in the app and kept only on this device: this site and its code are public
+const NAME = 'stockbot.name';
+function greeting() {
+  let name = ''; try { name = localStorage.getItem(NAME) || ''; } catch { /* storage blocked: greet without a name */ }
+  const h = new Date().getHours(), hello = `Good ${h >= 5 && h < 12 ? 'morning' : h >= 12 && h < 17 ? 'afternoon' : 'evening'}`;
+  const ask = () => {
+    const input = el('input', { 'aria-label': 'Your first name', placeholder: 'Your first name', maxlength: 20, autocomplete: 'given-name', autocapitalize: 'words', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'done' }); input.value = name;
+    box.replaceChildren(el('span', { class: 'hello' }, hello), el('form', { class: 'name', onsubmit: e => { e.preventDefault(); const v = input.value.trim(); try { v ? localStorage.setItem(NAME, v) : localStorage.removeItem(NAME); } catch { say('Not saved: this browser is blocking storage.'); } input.blur(); drawHome(); } }, input, el('button', { class: 'main' }, 'Save'))); input.focus();
+  };
+  const box = el('div', {}, name ? el('button', { class: 'hello', 'aria-label': `${hello}, ${name}. Tap to change your name.`, onclick: ask }, hello + ',', el('br'), name) : [el('span', { class: 'hello' }, hello), el('button', { class: 'add', onclick: ask }, 'Add your name')]);
+  return box;
+}
 // Home stays short: the market, your money, one pick. Nothing about names you never chose.
 function drawHome() {
-  const box = $('homebox');
+  const box = $('homebox'); if (box.contains(document.activeElement?.closest('input'))) return; // typing a name
   if (!scan) { if (scanState === 'error') box.replaceChildren(el('h2', {}, 'Prices did not load'), el('p', { class: 'soft' }, 'Check your connection, then try again.'), el('div', { class: 'acts' }, el('button', { class: 'main', onclick: () => pull() }, 'Try again'))); return; }
   const lead = scan.market[0] || quotes.SPY, today = session(lead) === 'today', p = position(), day = dayMove(p), top = ranked(true, 'all')[0];
   const hits = watch.filter(atPrice), mine = Object.values(store).map(({ f }) => ({ f, s: rate(f) })).filter(({ f, s }) => (owned(f.t) || watching(f.t)) && changed(f, s));
   const names = FAMOUS.filter(t => store[t]).sort((a, b) => (store[b].f.cap || 0) - (store[a].f.cap || 0));
   box.replaceChildren(
-    // The level and not the day's change, so that nobody reads a big red number as money lost
-    el('span', { class: 'soft' }, scan.market[0] ? 'S&P 500 index' : 'SPY share price', ' ', signed(lead.cp, `${pct(lead.cp, 2)} ${today ? 'today' : 'last session'}`)), huge('lead', Math.round(lead.px).toLocaleString('en-US'), lead.px), el('p', { class: 'lead' }, marketLine(lead)),
-    scan.market.length ? el('div', { class: 'trio' }, scan.market.slice(1).map(m => el('button', { onclick: () => go(m.fund), 'aria-label': `${m.name} ${m.px.toFixed(0)}, ${pct(m.cp, 2)}. Opens ${m.fund}, a fund that follows ${m.name === 'Nasdaq' ? 'the 100 largest Nasdaq companies' : 'it'}.` }, el('span', { class: 'soft' }, m.name), el('b', {}, roll('m' + m.name, Math.round(m.px).toLocaleString('en-US'), m.px)), signed(m.cp, pct(m.cp, 2)), spark(m.h))),
-      store.NVDA ? el('button', { onclick: () => go('NVDA') }, el('span', { class: 'soft' }, 'NVIDIA'), el('b', {}, roll('mNVDA', usd(store.NVDA.f.px), store.NVDA.f.px)), signed(store.NVDA.f.cp, pct(store.NVDA.f.cp, 2)), spark(store.NVDA.f.h.slice(-14))) : '') : '',
+    greeting(), el('p', { class: 'lead' }, marketLine(lead)),
+    scan.market.length ? el('div', { class: 'trio' }, scan.market.map(m => el('button', { onclick: () => go(m.fund), 'aria-label': `${m.name} ${m.px.toFixed(0)}, ${pct(m.cp, 2)}. Opens ${m.fund}, a fund that follows ${m.name === 'Nasdaq' ? 'the 100 largest Nasdaq companies' : 'it'}.` }, el('span', { class: 'soft' }, m.name), el('b', {}, roll('m' + m.name, Math.round(m.px).toLocaleString('en-US'), m.px)), signed(m.cp, pct(m.cp, 2)), spark(m.h)))) : '',
     p.l.length ? el('button', { class: 'money glass', onclick: () => show('holdings') }, el('span', { class: 'soft' }, today ? 'Your money today' : 'Your money, last session'), el('span', { class: 'big' + (day < 0 ? ' neg' : '') }, roll('hday', (day > 0 ? '+' : '') + usd(day, 0), day)), el('span', {}, 'Worth ', el('b', {}, roll('htotal', usd(p.total, 0), p.total)), ' in total'))
       : el('button', { class: 'money glass', onclick: () => { edit(null); $('f-own').open = true; show('holdings'); } }, el('b', { style: 'font-size:20px' }, 'Add what you own'), el('span', { class: 'soft', style: 'display:block;margin-top:4px' }, 'See your gain or loss each day, and what to do with each stock.')),
     hits.length || mine.length ? el('h3', {}, 'News on your stocks') : '',
