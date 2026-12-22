@@ -271,26 +271,32 @@ def wikidata(query):
 
 def collect_starts(companies):
     """When each chief executive took over, from Wikidata. Used only where it names the same person as Yahoo and knows at least the month."""
-    path = WORK / "starts.json"
+    path = WORK / "starts-2.json"
     rows = wikidata("""PREFIX wd: <http://www.wikidata.org/entity/> PREFIX p: <http://www.wikidata.org/prop/> PREFIX ps: <http://www.wikidata.org/prop/statement/>
       PREFIX pq: <http://www.wikidata.org/prop/qualifier/> PREFIX pqv: <http://www.wikidata.org/prop/qualifier/value/> PREFIX wikibase: <http://wikiba.se/ontology#> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
       SELECT ?ticker ?ceoLabel ?start ?precision WHERE {
       VALUES ?exchange { wd:Q13677 wd:Q82059 } ?company p:P414 ?listing. ?listing ps:P414 ?exchange. ?listing pq:P249 ?ticker.
       ?company p:P169 ?job. ?job ps:P169 ?ceo. ?job pqv:P580 ?when. ?when wikibase:timeValue ?start. ?when wikibase:timePrecision ?precision.
       ?ceo rdfs:label ?ceoLabel. FILTER(LANG(?ceoLabel) = "en" || LANG(?ceoLabel) = "mul") FILTER NOT EXISTS { ?job pq:P582 ?end } }""")
-    if rows is None:
+    if rows is None and path.exists():
         return
     family = lambda name: re.sub(r"[^a-z ]", "", re.sub(r",? (Jr|Sr|II|III|IV)\.?$", "", name).lower()).split()[-1:]
     out = {}
-    for x in rows:
+    for x in rows or []:
         t, name, start = x["ticker"]["value"].replace(".", "-"), x["ceoLabel"]["value"], x["start"]["value"][:10]
         for boss in (companies.get(t) or {}).get("Bosses") or []:
             if family(boss) and family(boss) == family(name) and int(x["precision"]["value"]) >= 10:
-                out.setdefault(t, {})[boss] = max(start, out.get(t, {}).get(boss, ""))
+                out.setdefault(t, {})[boss] = min(start, out.get(t, {}).get(boss, "9999"))
+    # Well-known ones that Wikidata misses or has wrong, typed by hand. A new name at Yahoo switches the line off.
+    for t, (name, start, *_) in json.loads((HERE / "bosses.json").read_text()).items():
+        for boss in (companies.get(t) or {}).get("Bosses") or []:
+            if name in boss:
+                out[t] = {boss: start}
+    print("starts this year:", {t: x for t, x in out.items() if max(x.values()) > "2026"})
     if out:
         path.write_text(json.dumps(out))
     named = sum(bool((companies.get(t) or {}).get("Bosses")) for t in STOCKS)
-    print(f"starts: {len(rows)} rows, {len(out)} matched, {named} of {len(STOCKS)} with a chief executive", {t: out[t] for t in FAMOUS if t in out}, "no match:", {t: (companies.get(t) or {}).get("Bosses") for t in FAMOUS if t not in out})
+    print(f"starts: {len(rows or [])} rows, {len(out)} matched, {named} of {len(STOCKS)} with a chief executive", {t: out[t] for t in FAMOUS if t in out}, "no match:", {t: (companies.get(t) or {}).get("Bosses") for t in FAMOUS if t not in out})
 
 
 FAMOUS = "AAPL MSFT NVDA GOOGL AMZN META TSLA NFLX WMT COST DIS NKE SBUX MCD KO PEP JPM BAC V MA INTC AMD ORCL IBM CRM BA GM F UBER ABNB T VZ LLY PFE JNJ XOM CVX HD TGT PLTR SPCX ANT".split()
@@ -300,8 +306,8 @@ def collect_falls(mode):
     """Every stock once a day, because a split changes old prices, and on price runs only those we do not have yet."""
     path = WORK / "falls.json"
     old = json.loads(path.read_text()) if path.exists() else {}
-    starts = json.loads((WORK / "starts.json").read_text()) if (WORK / "starts.json").exists() else {}
-    names = [t for t in STOCKS if mode == "full" or t not in old or (t in starts and "boss" not in old[t])]
+    starts = json.loads((WORK / "starts-2.json").read_text()) if (WORK / "starts-2.json").exists() else {}
+    names = [t for t in STOCKS if mode == "full" or t not in old or (t in starts and (old[t].get("boss") or [""])[0] != min(starts[t].values()))]
     names = ["^GSPC", *names] if names or "^GSPC" not in old else []
     got = {}
     for start in range(0, len(names), 50):
@@ -502,7 +508,7 @@ def main(mode):
     }))
     collect_news(mode)
     collect_insiders(mode)
-    if mode == "full" or not (WORK / "starts.json").exists():
+    if mode == "full" or not (WORK / "starts-2.json").exists():
         collect_starts(companies)
     collect_falls(mode)
     collect_owners(mode)

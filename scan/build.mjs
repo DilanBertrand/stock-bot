@@ -42,6 +42,7 @@ for (const [t, bars] of Object.entries(raw.weekly)) {
 rows.sort((a, b) => a.t < b.t ? -1 : 1);
 if (rows.filter(f => !f.fund).length < 300) throw new Error('Too few companies to publish');
 // ---- rivals: by hand from rivals.txt, otherwise the companies of the same industry closest in size
+const hand = JSON.parse(readFileSync('scan/bosses.json'));
 const rivals = {}, known = new Map(rows.filter(f => !f.fund).map(f => [f.t, f]));
 for (const line of readFileSync('scan/rivals.txt', 'utf8').split('\n')) {
   if (!line.trim() || line[0] === '#') continue;
@@ -100,7 +101,7 @@ for (const [t, n] of Object.entries(read('work/news.json') || {})) writeFileSync
 
 // ---- past crashes and owners, also one small file for each stock
 mkdirSync('site/deep', { recursive: true });
-for (const f of rows) if (!f.fund) writeFileSync(`site/deep/${f.t}.json`, JSON.stringify({ falls: falls[f.t], market: falls['^GSPC']?.named, owners: owners[f.t], reports: reports[f.t]?.past, since: falls['^GSPC']?.at?.[falls[f.t]?.boss?.[0]], now: raw.indexes?.['^GSPC']?.[0]?.[1] }));
+for (const f of rows) if (!f.fund) writeFileSync(`site/deep/${f.t}.json`, JSON.stringify({ falls: falls[f.t], market: falls['^GSPC']?.named, owners: owners[f.t], reports: reports[f.t]?.past, told: f.bo?.includes(hand[f.t]?.[0]) ? hand[f.t][2] : undefined, since: falls['^GSPC']?.at?.[falls[f.t]?.boss?.[0]], now: raw.indexes?.['^GSPC']?.[0]?.[1] }));
 
 const LOGOS = 'work/logos-4';
 // ---- logos, already small and grey. A row says whether it has one, so the app never asks for a missing picture.
