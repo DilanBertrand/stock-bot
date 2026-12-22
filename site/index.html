@@ -74,6 +74,9 @@ svg{display:block;width:100%;height:200px;margin:12px 0}svg text{font-size:13px;
 svg.plot{height:240px;touch-action:pan-y;cursor:crosshair}svg.shape{height:290px}svg.shape text{fill:var(--ink);font-weight:600}
 .drawn{stroke-dasharray:1;animation:drawn 1.1s ease-out backwards}@keyframes drawn{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.acts.watch{align-items:end}.watch label{flex:0 1 190px}
+.check{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:start}.check .tag{min-width:62px;text-align:center}
+.bars{display:grid;grid-template-columns:minmax(0,auto) minmax(60px,1fr) auto;gap:8px 12px;align-items:center;margin:16px 0;font-size:14px}.bars i{height:16px;background:var(--ink);min-width:2px}.bars i.over{background:var(--red)}
 a{color:inherit}footer{margin:36px 0 10px;border-top:1px solid var(--line);padding-top:10px}
 </style></head><body>
 <header><button id="tape" aria-label="Pause or resume the moving price strip" hidden></button><div><h1>Stock bot</h1>
@@ -81,14 +84,18 @@ a{color:inherit}footer{margin:36px 0 10px;border-top:1px solid var(--line);paddi
 <main>
 <div id="alert" class="note" role="status" hidden></div>
 <section id="v-picks" hidden><div class="panel"><div class="top"><h2>Top picks</h2><div id="arrows" hidden><button aria-label="Previous pick">←</button><button aria-label="Next pick">→</button></div></div><p class="soft small" id="scanline">Loading the latest scan.</p><div id="hero" tabindex="-1"></div></div>
+<div id="changed"></div>
 <div id="wallbox" hidden><h3 style="border:0">The 100 largest at a glance</h3><p class="soft small">Strongest first. Solid tiles are buys, red ones are reduce or sell. Tap any tile.</p><div class="wall" id="wall"></div></div>
 <h3>Full ranking</h3>
 <div class="grid"><label>Rank by<select id="style"><option value="total">Overall score</option><option value="value">Cheapest for what you get</option><option value="quality">Most profitable</option><option value="growth">Fastest growing</option><option value="trend">Strongest price trend</option><option value="weak">Weakest (stocks to avoid)</option></select></label>
 <label>Sector<select id="sector"><option value="">All sectors</option></select></label></div>
 <div id="picks"></div><div class="acts"><button id="more" hidden>Show more</button></div></section>
 <section id="v-holdings" hidden><h2>My holdings</h2><div id="folio"></div>
+<div id="soon"></div>
+<h3>Watchlist</h3><div id="watched"></div>
+<form id="w-add"><div class="grid"><label>Ticker<input id="w-t" required maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><label>Price you'd buy at, $<input id="w-b" inputmode="decimal" autocomplete="off" placeholder="Optional"></label></div><div class="acts"><button>Add to watchlist</button></div></form>
 <h3 id="formtitle">Add a holding</h3><form id="add"><div class="grid"><label>Ticker<input id="h-t" required maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><label>Shares<input id="h-s" required inputmode="decimal" autocomplete="off"></label><label>Average cost per share, $<input id="h-c" inputmode="decimal" autocomplete="off"></label></div><div class="acts"><button class="main" id="h-go">Save holding</button><button type="button" id="h-x" hidden>Cancel</button></div></form>
-<details><summary>Back up or restore</summary><p class="soft small">Your holdings are saved only on this device. Copy this text somewhere safe, or paste a saved copy and tap Restore.</p><textarea id="b-t" rows="4" aria-label="Backup text" spellcheck="false"></textarea><div class="acts"><button type="button" id="b-c">Copy</button><button type="button" id="b-r">Restore</button></div></details></section>
+<details><summary>Back up or restore</summary><p class="soft small">Your holdings and watchlist are saved only on this device. Copy this text somewhere safe, or paste a saved copy and tap Restore.</p><textarea id="b-t" rows="4" aria-label="Backup text" spellcheck="false"></textarea><div class="acts"><button type="button" id="b-c">Copy</button><button type="button" id="b-r">Restore</button></div></details></section>
 <section id="v-stock" hidden><div id="stock"></div></section>
 <section id="v-compare" hidden><h2>Compare two stocks</h2><form id="versus"><div class="grid"><label>First<input id="c-a" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false" value="NVDA"></label><label>Second<input id="c-b" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false" value="AMD"></label></div><div class="acts"><button class="main">Compare</button></div></form><div id="duel"></div></section>
 <footer class="small soft">Ratings come from fixed scoring rules, not a prediction, and the rules have not been tested against past results. The app never places trades. Data comes from Yahoo Finance and can be late or wrong.</footer>
@@ -123,7 +130,7 @@ function spark(h, fill) {
   if (fill) mk('polygon', { points: `0,${H} ${pt} ${W},${H}`, fill: hatch(mk) });
   mk('polyline', { points: pt, fill: 'none', stroke: 'var(--ink)', 'stroke-width': fill ? 2.5 : 1.7, 'vector-effect': 'non-scaling-stroke', 'stroke-linejoin': 'round' }); return s;
 }
-let scan = null, med = null, scanState = 'loading', shown = 10, holdings = [], holdState = 'loading', quotes = {}, quoteAt = 0, store = {};
+let scan = null, med = null, scanState = 'loading', shown = 10, holdings = [], watch = [], holdState = 'loading', quotes = {}, quoteAt = 0, store = {};
 
 const say = text => { $('alert').textContent = text || ''; $('alert').hidden = !text; };
 // ---- data: one file, rebuilt on GitHub through the trading day
@@ -137,7 +144,7 @@ async function pull() {
       quotes[f.t] = { px: f.px, cp: f.cp ?? 0, ch: f.cp === null ? 0 : f.px - f.px / (1 + f.cp), day: f.day };
       const end = Date.parse(f.end); store[f.t] = { f, bars: f.h.map((p, i) => [new Date(end - (f.h.length - 1 - i) * 7 * DAY).toISOString().slice(0, 10), p]).reverse() };
     }
-    say(''); setScan({ at: d.at, figures: d.figures, rows: d.rows.filter(f => !f.fund) });
+    say(''); setScan({ at: d.at, figures: d.figures, since: d.since, rows: d.rows.filter(f => !f.fund) });
   } catch { if (!scan) { scanState = 'error'; drawPicks(); drawFolio(); } }
 }
 const session = q => { const now = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); return q.day === now ? 'today' : 'last session'; };
@@ -148,7 +155,7 @@ function setScan(d) {
   scan = d; med = Engine.medians(d.rows); scanState = 'ready';
   const sel = $('sector'), keep = sel.value;
   sel.replaceChildren(el('option', { value: '' }, 'All sectors'), ...[...new Set(d.rows.map(f => f.sec).filter(Boolean))].sort().map(s => el('option', { value: s }, nice(s)))); sel.value = keep;
-  drawTop(); drawPicks(); drawFolio(); if (view === 'stock' && current) openStock(current); if (view === 'compare') duel();
+  drawTop(); drawPicks(); drawFolio(); drawChanged(); if (view === 'stock' && current && !$('stock').contains(document.activeElement?.closest('input'))) openStock(current); if (view === 'compare') duel();
 }
 let drawn = false;
 function drawTop() {
@@ -188,6 +195,59 @@ function drawPicks() {
     el('span', {}, el('b', {}, f.t), el('br'), el('span', { class: 'soft small' }, f.n)), spark(f.h), el('span', { class: 'r small' }, tag(s.rating), `Score ${Math.round(by in s.parts ? s.parts[by] : s.total)}`))));
   $('more').hidden = l.length <= shown;
 }
+// ---- what changed
+const watching = t => watch.find(w => w.t === t), owned = t => holdings.some(h => h.t === t);
+const atPrice = w => { const px = store[w.t]?.f.px; return !!(w.buy && px && px <= w.buy); };
+const dated = s => new Date(s + 'T12:00').toLocaleDateString([], { month: 'short', day: 'numeric' });
+const changed = (f, s) => f.was && f.was[0] !== s.rating && f.was[0] !== 'No data' && s.rating !== 'No data';
+let allChanged = false;
+function drawChanged() {
+  const box = $('changed'); if (!scan) return box.replaceChildren();
+  const mine = t => owned(t) ? 2 : watching(t) ? 1 : 0, points = x => x.s.total - x.f.was[1];
+  const l = scan.since ? Object.values(store).map(({ f }) => ({ f, s: rate(f) })).filter(x => changed(x.f, x.s) && (!x.f.fund || mine(x.f.t))).sort((a, b) => mine(b.f.t) - mine(a.f.t) || Math.abs(points(b)) - Math.abs(points(a))) : [];
+  const hits = watch.filter(atPrice), show = allChanged ? l : l.slice(0, 5);
+  if (!scan.since && !hits.length) return box.replaceChildren();
+  const order = ['Sell', 'Reduce', 'Hold', 'Buy', 'Strong buy', 'Downtrend', 'Sideways', 'Uptrend'], up = l.filter(x => order.indexOf(x.s.rating) > order.indexOf(x.f.was[0])).length;
+  box.replaceChildren(el('h3', { style: 'border:0' }, 'What changed'),
+    scan.since ? el('p', { class: 'soft small' }, l.length ? `Ratings compared with ${dated(scan.since)}: ${up} went up, ${l.length - up} went down.${l.some(x => mine(x.f.t)) ? ' Yours are first.' : ''}` : `No ratings have changed since ${dated(scan.since)}.`) : '',
+    ...hits.map(w => el('button', { class: 'row', onclick: () => go(w.t) }, el('span', {}, el('b', {}, w.t), ' ', el('span', { class: 'soft' }, store[w.t].f.n)), el('span', { class: 'r' }, el('span', { class: 'tag up' }, 'At your price')), el('span', { class: 'small' }, `Now ${usd(store[w.t].f.px)}. You wanted ${usd(w.buy)} or less.`))),
+    ...show.map(({ f, s }) => el('button', { class: 'row', onclick: () => go(f.t) }, el('span', {}, el('b', {}, f.t), ' ', el('span', { class: 'soft' }, f.n)), el('span', { class: 'r' }, tag(s.rating)),
+      el('span', { class: 'small' }, ['', 'On your watchlist. ', 'You own this. '][mine(f.t)] + (f.fund ? '' : s.note || (f.was[1] === Math.round(s.total) ? `Score is still ${f.was[1]}, right at the edge.` : `Score went from ${f.was[1]} to ${Math.round(s.total)}.`))), el('span', { class: 'r small soft' }, 'Was ' + f.was[0].toLowerCase()))),
+    l.length > 5 ? el('div', { class: 'acts' }, el('button', { onclick: () => { allChanged = !allChanged; drawChanged(); } }, allChanged ? 'Show fewer' : `Show all ${l.length}`)) : '');
+}
+// ---- earnings dates
+const nyDay = t => new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+function report(f) {  // the next earnings report, or null once it has passed
+  if (!f?.er) return null; const days = Math.round((Date.parse(nyDay(f.er)) - Date.parse(nyDay(Date.now()))) / DAY); if (days < 0) return null;
+  return { days, date: new Date(f.er).toLocaleDateString([], { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric' }), away: days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : `In ${days} days`, sure: !f.ee };
+}
+function drawSoon() {
+  const names = [...new Set([...holdings, ...watch].map(x => x.t))].filter(t => store[t] && !store[t].f.fund);
+  if (!names.length) return $('soon').replaceChildren();
+  const l = names.map(t => ({ t, f: store[t].f, r: report(store[t].f) })), known = l.filter(x => x.r).sort((a, b) => a.r.days - b.r.days), none = l.filter(x => !x.r).map(x => x.t);
+  $('soon').replaceChildren(el('h3', {}, 'Earnings coming up'), el('p', { class: 'soft small' }, 'Prices often jump or drop when a company reports. Expected dates are estimates and can move.'),
+    ...known.map(({ t, f, r }) => el('button', { class: 'row', onclick: () => go(t) }, el('span', {}, el('b', {}, t), ' ', el('span', { class: 'soft' }, f.n)), el('span', { class: 'r' }, r.days <= 7 ? el('span', { class: 'tag up' }, r.away) : r.away),
+      el('span', { class: 'small' }, owned(t) ? 'You own this.' : 'On your watchlist.'), el('span', { class: 'r small soft' }, `${r.date}, ${r.sure ? 'confirmed' : 'expected'}`))),
+    none.length ? el('p', { class: 'soft small' }, `No date yet for ${none.join(', ')}.`) : '');
+}
+// ---- watchlist
+function drawWatch() {
+  $('watched').replaceChildren(...(watch.length ? watch.map(w => {
+    const f = store[w.t]?.f, hit = atPrice(w);
+    return el('button', { class: 'row', onclick: () => go(w.t) }, el('span', {}, el('b', {}, w.t), ' ', el('span', { class: 'soft' }, f?.n || '')), el('span', { class: 'r' }, hit ? el('span', { class: 'tag up' }, 'At your price') : f ? tag(rate(f).rating) : tag('No data')),
+      el('span', { class: 'small' }, !f ? (scan ? 'Not covered.' : '') : !w.buy ? 'No buy price set.' : hit ? `You wanted ${usd(w.buy)} or less.` : `Buy at ${usd(w.buy)}. It needs to fall ${plain(1 - w.buy / f.px)}.`), el('span', { class: 'r small' }, f ? usd(f.px) : ''));
+  }) : [el('p', { class: 'soft' }, 'Nothing here yet. Add a stock below, or tap Watch on any stock page.')]));
+}
+function watchBox(t) {  // redraws only itself, so the page around it stays put
+  const box = el('div', { class: 'acts watch' }), put = l => { if (keepWatch(l)) draw(); };
+  const draw = () => {
+    const w = watching(t), others = watch.filter(x => x.t !== t); if (!w) return box.replaceChildren(el('button', { onclick: () => put([...watch, { t, buy: null }]) }, '☆ Watch'));
+    const input = el('input', { inputmode: 'decimal', autocomplete: 'off', placeholder: 'Optional' }), save = el('button', { onclick: () => { const v = price(input.value); if (v === undefined) return say('Enter the buy price as a dollar amount, or leave it empty.'); say(''); input.blur(); put(watch.map(x => x.t === t ? { t, buy: v } : x)); } }, 'Save price');
+    input.value = w.buy ?? ''; input.onkeydown = e => { if (e.key === 'Enter') save.click(); };
+    box.replaceChildren(el('button', { class: 'main', 'aria-label': 'Stop watching', onclick: () => put(others) }, '★ Watching'), el('label', {}, "Price you'd buy at, $", input), save, el('p', { class: 'small soft', style: 'flex-basis:100%;margin:0' }, atPrice(w) ? 'It is at your price now.' : w.buy ? `Saved at ${usd(w.buy)}. The app marks it when the price gets there. It cannot send alerts to your phone.` : ''));
+  };
+  draw(); return box;
+}
 // ---- holdings
 function position() {
   const l = holdings.map(h => { const e = store[h.t], px = quotes[h.t]?.px || e?.f.px || null; return { ...h, e, px, val: px ? px * h.shares : null }; });
@@ -195,38 +255,61 @@ function position() {
   for (const h of l) { h.w = whole && h.val ? h.val / total : null; h.gain = h.cost && h.px ? h.px / h.cost - 1 : null; if (h.e) { h.f = live(h.e); h.s = rate(h.f); h.a = Engine.action(h.s.rating, l.length > 1 ? h.w : null); } }
   return { l, total, whole };
 }
-function checks({ l: every, whole }) {
-  const l = every.filter(h => h.w);
-  const out = [];
-  if (!whole || l.length < 2) return out;
-  const top = [...l].sort((a, b) => b.w - a.w)[0]; if (top.w > .25 && !top.f?.fund) out.push(`${top.t} is ${Math.round(top.w * 100)}% of your portfolio. One bad quarter there would hurt.`);
-  const sec = {}; for (const h of l) if (h.f?.sec) sec[h.f.sec] = (sec[h.f.sec] || 0) + h.w;
-  for (const s in sec) if (sec[s] > .4) out.push(`${Math.round(sec[s] * 100)}% sits in ${nice(s)}, so these holdings tend to fall together.`);
-  if (l.length < 5 && !l.some(h => h.f?.fund)) out.push(`You own ${l.length} stocks. More names, or a broad index fund, would spread the risk.`);
-  const wild = l.filter(h => h.s?.risk === 'High').reduce((a, h) => a + h.w, 0); if (wild > .5) out.push(`${Math.round(wild * 100)}% is in stocks with large price swings.`);
-  return out;
+// Funds that follow one sector or one asset count toward it. The other funds are broad.
+const NARROW = { XLK: 'Technology', SMH: 'Technology', SOXX: 'Technology', XLF: 'Financial Services', XLE: 'Energy', XLV: 'Healthcare', XLY: 'Consumer Cyclical', XLP: 'Consumer Defensive', XLI: 'Industrials', GLD: 'Gold and silver', SLV: 'Gold and silver', IBIT: 'Bitcoin', ARKK: 'Innovation fund' };
+const LIMIT = { one: .25, sector: .4, swings: .5, weak: .2 };
+function checkup({ l: every }) {
+  const l = every.filter(h => h.w && h.f), broad = h => h.f.fund && !NARROW[h.t], whole = v => Math.round(v * 100) + '%', sum = f => l.filter(f).reduce((a, h) => a + h.w, 0);
+  if (!l.length) return '';
+  if (l.length < 2) return el('div', {}, el('h3', {}, 'Portfolio checkup'), el('p', { class: 'soft' }, 'Add at least two holdings to check how your money is spread.'));
+  const sec = {}; for (const h of l) { const s = broad(h) ? 'Broad funds' : NARROW[h.t] || nice(h.f.sec) || 'Other'; sec[s] = (sec[s] || 0) + h.w; }
+  const top = l.filter(h => !broad(h)).sort((a, b) => b.w - a.w)[0], sectors = Object.entries(sec).sort((a, b) => b[1] - a[1]), big = sectors.find(([s]) => s !== 'Broad funds' && s !== 'Other');
+  const wild = sum(h => h.s.risk === 'High'), weak = l.filter(h => ['Reduce', 'Sell'].includes(h.s.rating)), poor = weak.reduce((a, h) => a + h.w, 0), few = l.length < 5 && !l.some(broad), out = [];
+  if (top) out.push(top.w > LIMIT.one ? [0, `${top.t} is ${whole(top.w)} of your money. One bad quarter there would hurt. Many investors keep any one stock under 25%.`] : [1, `No single stock is too big. The largest is ${top.t} at ${whole(top.w)}.`]);
+  if (big) out.push(big[1] > LIMIT.sector ? [0, `${whole(big[1])} is in ${big[0]}, so those holdings tend to fall together. Under 40% is safer.`] : [1, `No sector is too big. The largest is ${big[0]} at ${whole(big[1])}.`]);
+  out.push(few ? [0, `You own ${l.length} positions. More names, or a broad index fund, would spread the risk.`] : [1, l.some(broad) ? 'A broad fund helps spread your risk.' : `You own ${l.length} positions, which spreads the risk.`]);
+  out.push(wild > LIMIT.swings ? [0, `${whole(wild)} is in holdings with large price swings.`] : [1, `${whole(wild)} is in holdings with large price swings.`]);
+  if (poor) out.push([poor > LIMIT.weak ? 0 : 1, `${whole(poor)} is in stocks rated reduce or sell: ${weak.map(h => h.t).join(', ')}.`]);
+  const flags = out.filter(c => !c[0]).length;
+  return el('div', {}, el('h3', {}, 'Portfolio checkup'), el('p', { class: 'soft small' }, flags ? `${flags} of ${out.length} checks need a look.` : `All ${out.length} checks look fine.`),
+    out.sort((a, b) => a[0] - b[0]).map(([ok, text]) => el('div', { class: 'check' }, el('span', { class: 'tag ' + (ok ? '' : 'down') }, ok ? 'Fine' : 'Look'), el('span', {}, text))),
+    el('div', { class: 'bars' }, sectors.flatMap(([s, w]) => [el('span', {}, s), el('i', { class: w > LIMIT.sector && s !== 'Broad funds' && s !== 'Other' ? 'over' : '', style: `width:${w / sectors[0][1] * 100}%` }), el('b', {}, whole(w))])));
 }
 function drawFolio() {
-  const box = $('folio');
+  const box = $('folio'); drawSoon(); drawWatch();
   if (holdState !== 'ready') { box.replaceChildren(el('p', { class: 'soft' }, holdState === 'loading' ? 'Loading your holdings.' : 'This browser is blocking storage, so holdings cannot be saved here.')); return; }
   if (!holdings.length) { box.replaceChildren(el('p', { class: 'soft' }, 'Nothing here yet. Add what you own below, and each one gets a rating and a suggested action.')); return; }
-  const p = position(), day = p.l.reduce((a, h) => a + (quotes[h.t]?.ch || 0) * h.shares, 0), paid = p.l.filter(h => h.cost && h.val), gain = paid.reduce((a, h) => a + h.val - h.cost * h.shares, 0), base = paid.reduce((a, h) => a + h.cost * h.shares, 0), c = checks(p);
+  const p = position(), day = p.l.reduce((a, h) => a + (quotes[h.t]?.ch || 0) * h.shares, 0), paid = p.l.filter(h => h.cost && h.val), gain = paid.reduce((a, h) => a + h.val - h.cost * h.shares, 0), base = paid.reduce((a, h) => a + h.cost * h.shares, 0);
   box.replaceChildren(
     el('div', { class: 'panel' }, el('span', { class: 'soft' }, 'Total value'), el('span', { class: 'big', style: 'display:block;font-size:clamp(40px,13vw,68px);letter-spacing:-.03em' }, p.total ? usd(p.total, 0) : 'n/a'),
       el('div', { class: 'figs' }, el('div', {}, p.l.some(h => quotes[h.t] && session(quotes[h.t]) === 'today') ? 'Today' : 'Last session', el('b', {}, quoteAt ? signed(day, (day > 0 ? '+' : '') + usd(day, 0)) : 'n/a')), base ? el('div', {}, 'Total gain', el('b', {}, signed(gain, `${gain > 0 ? '+' : ''}${usd(gain, 0)}`)), signed(gain, pct(gain / base))) : null),
       p.whole && p.l.length > 1 ? el('div', { class: 'mix' }, p.l.filter(h => h.w).sort((a, b) => b.w - a.w).map((h, i) => el('button', { class: kind(h.a?.act) === 'down' ? 'down' : i % 2 ? 'alt' : '', style: `flex-grow:${h.w}`, 'aria-label': `${h.t}, ${Math.round(h.w * 100)}% of your portfolio`, onclick: () => go(h.t) }, h.w > .13 ? [h.t, el('br'), Math.round(h.w * 100) + '%'] : ''))) : null,
       quoteAt ? el('p', { class: 'small soft' }, (p.whole && p.l.length > 1 ? 'Width shows each share of your money. Red means trim or sell. ' : '') + `Prices from ${when(quoteAt)}.`) : null),
-    ...c.map(t => el('p', { class: 'note' }, t)),
+    checkup(p), el('h3', {}, 'What you own'),
     ...p.l.sort((a, b) => (b.val || 0) - (a.val || 0)).map(h => el('div', {},
       el('button', { class: 'row', onclick: () => go(h.t) }, el('span', {}, el('b', {}, h.t), ' ', el('span', { class: 'soft' }, h.f?.n || '')), el('span', { class: 'r' }, h.a ? tag(h.a.act) : tag('No data')),
         el('span', { class: 'small' }, h.a ? h.a.why : scan ? 'Not covered, so the totals leave it out.' : ''), el('span', { class: 'r small' }, usd(h.val, 0), h.gain !== null ? el('span', {}, ' ', signed(h.gain, pct(h.gain))) : null)))));
 }
 const KEY = 'stockbot.holdings';
 const tidy = l => (Array.isArray(l) ? l : []).filter(h => h && okTicker(h.t || '') && h.shares > 0).map(h => ({ t: h.t, shares: Number(h.shares), cost: h.cost > 0 ? Number(h.cost) : null }));
-function readHoldings() { try { holdings = tidy(JSON.parse(localStorage.getItem(KEY) || '[]')); holdState = 'ready'; } catch { holdState = 'error'; } $('b-t').value = holdings.length ? JSON.stringify(holdings) : ''; }
-function keep(l) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { say('Not saved: this browser is blocking storage.'); return false; } readHoldings(); drawFolio(); return true; }
+const WATCH = 'stockbot.watch', tidyWatch = l => (Array.isArray(l) ? l : []).filter(w => w && okTicker(w.t || '')).map(w => ({ t: w.t, buy: w.buy > 0 ? Number(w.buy) : null }));
+const price = text => { if (!text.trim()) return null; const v = Number(text.replace(/[$,\s]/g, '')); return v > 0 ? v : undefined; };  // undefined: not a price
+function readHoldings() { try { holdings = tidy(JSON.parse(localStorage.getItem(KEY) || '[]')); watch = tidyWatch(JSON.parse(localStorage.getItem(WATCH) || '[]')); holdState = 'ready'; } catch { holdState = 'error'; } $('b-t').value = holdings.length || watch.length ? JSON.stringify({ holdings, watch }) : ''; }
+function keep(l) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { say('Not saved: this browser is blocking storage.'); return false; } readHoldings(); drawFolio(); drawChanged(); return true; }
+function keepWatch(l) { try { localStorage.setItem(WATCH, JSON.stringify(l)); } catch { say('Not saved: this browser is blocking storage.'); return false; } readHoldings(); drawFolio(); drawChanged(); return true; }
 $('b-c').onclick = async () => { try { await navigator.clipboard.writeText($('b-t').value); $('b-c').textContent = 'Copied'; setTimeout(() => { $('b-c').textContent = 'Copy'; }, 2000); } catch { $('b-t').select(); } };
-$('b-r').onclick = () => { let l; try { l = tidy(JSON.parse($('b-t').value)); } catch { l = []; } if (!l.length) return say('That text is not a saved backup.'); if (keep(l)) say(`Restored ${l.length} holdings.`); };
+$('b-r').onclick = () => {
+  let l = [], w = []; try { const d = JSON.parse($('b-t').value); l = tidy(Array.isArray(d) ? d : d.holdings); w = tidyWatch(d.watch); } catch { /* reported below */ }
+  if (!l.length && !w.length) return say('That text is not a saved backup.');
+  if ((!l.length || keep(l)) && (!w.length || keepWatch(w))) say(`Restored ${l.length} holdings and ${w.length} watched stocks.`);
+};
+$('w-add').onsubmit = ev => {
+  ev.preventDefault(); const t = clean($('w-t').value), buy = price($('w-b').value);
+  if (!okTicker(t)) return say('That ticker does not look right. Use the US symbol, such as AAPL.');
+  if (buy === undefined) return say('Enter the buy price as a dollar amount, or leave it empty.');
+  if (scan && !store[t]) return say(missing(t));
+  if (keepWatch([...watch.filter(w => w.t !== t), { t, buy }])) { say(''); $('w-t').value = $('w-b').value = ''; document.activeElement?.blur(); }
+};
 function edit(h) { $('formtitle').textContent = h ? 'Change ' + h.t : 'Add a holding'; $('h-t').value = h?.t || ''; $('h-t').readOnly = !!h; $('h-s').value = h?.shares ?? ''; $('h-c').value = h?.cost ?? ''; $('h-x').hidden = !h; if (h) { show('holdings'); setTimeout(() => $('h-s').focus(), 60); } }
 $('h-x').onclick = () => edit(null);
 $('add').onsubmit = ev => {
@@ -278,16 +361,19 @@ function shape(parts, other) {
 function countUp(node, to) { if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; const t0 = performance.now(), tick = now => { const k = Math.min(1, (now - t0) / 800); node.textContent = Math.round(to * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
 const PARTS = { value: 'Value', quality: 'Quality', growth: 'Growth', trend: 'Trend', analysts: 'Analysts' };
 function drawStock(t, e) {
-  const f = live(e), s = rate(f), q = quotes[t], r = Engine.reasons(f, s, med), h = position().l.find(x => x.t === t);
+  const f = live(e), s = rate(f), q = quotes[t], r = Engine.reasons(f, s, med), next = report(f), h = position().l.find(x => x.t === t);
   const facts = [['Company value', large(f.cap)], ['Price to expected earnings', f.pe === null ? 'n/a' : f.pe.toFixed(1)], ['Price to past earnings', f.tpe === null ? 'n/a' : f.tpe.toFixed(1)], ['Sales growth, year on year', pct(f.rg)], ['Profit margin', plain(f.nm)], ['Dividend yield', plain(f.dy, 2)], ['Analyst target', usd(f.tgt)], ['52 week range', `${usd(f.lo, 0)} to ${usd(f.hi, 0)}`]];
   const num = el('span', { class: 'big' }, f.fund || s.total === null ? '–' : String(Math.round(s.total))); if (!f.fund && s.total !== null) countUp(num, s.total);
   $('stock').replaceChildren(
     el('div', { class: 'panel' }, backButton(), el('h2', {}, f.n), el('p', { class: 'soft' }, [t, nice(f.sec) || (f.fund ? 'Fund' : ''), nice(f.ind)].filter(Boolean).join(', ')),
       el('p', {}, el('b', { class: 'big', style: 'font-size:28px' }, usd(f.px)), ' ', q ? signed(q.cp, `${pct(q.cp, 2)} ${session(q)}`) : ''),
       el('p', { class: 'small soft' }, `Price from ${when(quoteAt)}${f.q ? `, financials to ${f.q}` : ''}.`),
+      next ? el('p', { class: 'small' }, `Next earnings: ${next.date}, ${next.sure ? 'confirmed' : 'expected'}. ${next.away}.`) : null,
       el('div', { class: 'verdict' }, num, el('div', {}, tag(s.rating), el('p', { class: 'small' }, f.fund ? 'No company financials, which is normal for a fund, so this is price trend only.' : `Out of 100.${s.risk ? ` ${s.risk} price risk.` : ''}`))),
       f.fund || s.total === null ? null : el('div', { 'aria-hidden': 'true' }, el('div', { class: 'ticks' + (s.total < 42 ? ' low' : '') }, Array.from({ length: 50 }, (_, i) => el('i', { class: i * 2 < s.total ? 'on' : '', style: `animation-delay:${i * 12}ms` }))), el('div', { class: 'zones' }, [['Sell', 0], ['Hold', 42], ['Buy', 60], ['Strong', 70]].map(([n, l]) => el('span', { style: `left:${l}%` }, n))))),
+    changed(f, s) ? el('p', { class: 'note' }, `Rating changed from ${f.was[0].toLowerCase()} to ${s.rating.toLowerCase()} since ${dated(scan.since)}.`) : '',
     s.note ? el('p', { class: 'note' }, s.note) : '',
+    watchBox(t),
     h ? el('div', {}, el('h3', {}, 'Your position'), el('p', {}, h.a ? tag(h.a.act) : '', ' ', h.a?.why || ''), el('p', {}, `${h.shares.toLocaleString()} shares worth ${usd(h.val)}`, h.gain !== null ? el('span', {}, ', ', signed(h.gain, `${pct(h.gain)} on your cost of ${usd(h.cost)}`)) : '', '.'), el('div', { class: 'acts' }, el('button', { onclick: () => edit(h) }, 'Change'), removeButton(t))) : '',
     chart(e, h?.cost) || '',
     ...(f.fund ? [] : [el('h3', {}, 'How it scores'), shape(s.parts), el('p', { class: 'small soft' }, 'The solid shape is this stock. The dashed line is the middle company in the scan. Bigger is better.')]),

@@ -1,5 +1,5 @@
 // Turns work/raw.json into site/data.json, the only file the app reads.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const Engine = createRequire(import.meta.url)('../site/engine.js');
 const raw = JSON.parse(readFileSync('work/raw.json')), spy = raw.weekly.SPY, funds = new Set(raw.funds);
@@ -16,13 +16,35 @@ for (const [t, bars] of Object.entries(raw.weekly)) {
   for (const k in row) if (k !== 'px' && k !== 'h') row[k] = short(row[k]);
   row.cp = day[1] ? short(day[0][1] / day[1][1] - 1) : null; row.day = day[0]?.[0] || bars[0][0];
   row.end = bars[0][0];
+  if (c?.NextEarnings) { row.er = c.NextEarnings * 1000; row.ee = c.EarningsEstimated; }
   rows.push(row);
 }
 rows.sort((a, b) => a.t < b.t ? -1 : 1);
 if (rows.filter(f => !f.fund).length < 300) throw new Error('Too few companies to publish');
-writeFileSync('site/data.json', JSON.stringify({ at: raw.at, figures: raw.figures_at, rows }));
+const med = Engine.medians(rows.filter(f => !f.fund));
+const mark = f => { const s = Engine.score(f, med); return [s.rating, s.total === null ? null : Math.round(s.total)]; };
+
+// ---- the last ratings of an earlier day, so the app can say what changed
+const HISTORY = 'work/ratings.json', days = existsSync(HISTORY) ? JSON.parse(readFileSync(HISTORY)) : {};
+const ny = new Date(new Date(raw.at).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }));
+while ([0, 6].includes(ny.getUTCDay())) ny.setUTCDate(ny.getUTCDate() - 1);  // a weekend scan belongs to Friday
+const today = ny.toISOString().slice(0, 10);
+days[today] = Object.fromEntries(rows.map(f => [f.t, mark(f)]));
+let since = Object.keys(days).filter(d => d < today).sort().at(-1), before = days[since];
+if (!before) {  // nothing saved yet: rate the previous session's prices with the same company figures
+  const back = (t, bars) => [[bars[0][0], raw.daily[t]?.[1]?.[1] ?? bars[0][1]], ...bars.slice(1)], spyBack = back('SPY', spy);
+  since = raw.daily.SPY[1][0];
+  before = Object.fromEntries(rows.map(f => {
+    const c = raw.companies[f.t], bars = back(f.t, raw.weekly[f.t]), old = Engine.facts(f.t, f.fund ? null : c, bars, bars[0][1], spyBack);
+    return [f.t, mark({ ...old, ma50: f.ma50, ma200: f.ma200 })];
+  }));
+}
+for (const f of rows) if (before[f.t]) f.was = before[f.t];
+writeFileSync(HISTORY, JSON.stringify(Object.fromEntries(Object.entries(days).sort().slice(-10))));
+writeFileSync('site/data.json', JSON.stringify({ at: raw.at, figures: raw.figures_at, since, rows }));
+console.log(`ratings changed since ${since}: ${rows.filter(f => f.was && f.was[0] !== days[today][f.t][0]).length}`);
 console.log(`${rows.length} rows, skipped ${skipped.length}: ${skipped.join(' ')}`);
-const med = Engine.medians(rows.filter(f => !f.fund)), count = {};
+const count = {};
 const top = rows.filter(f => !f.fund).map(f => [f, Engine.score(f, med)]).sort((a, b) => b[1].total - a[1].total);
 for (const [, s] of top) count[s.rating] = (count[s.rating] || 0) + 1;
 console.log(count); for (const [f, s] of [...top.slice(0, 15), ...top.slice(-5)]) console.log(f.t, Math.round(s.total), s.rating, JSON.stringify(Object.values(s.parts).map(v => v === null ? null : Math.round(v))), f.px, f.pe, f.rg, f.roe, f.dy);

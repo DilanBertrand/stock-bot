@@ -47,6 +47,11 @@ def company(ticker):
                     out["EVToEBITDA"] = out["PriceToSalesRatioTTM"] = out["BookValue"] = None
                 quarter = info.get("mostRecentQuarter")
                 out["LatestQuarter"] = datetime.fromtimestamp(quarter, timezone.utc).strftime("%Y-%m-%d") if quarter else None
+                # Next earnings report. Yahoo gives a range, or marks the date, while it is only an estimate.
+                start, end = info.get("earningsTimestampStart"), info.get("earningsTimestampEnd")
+                ahead = [s for s in (start, end, info.get("earningsTimestamp")) if s and s > time.time() - 86400]
+                out["NextEarnings"] = min(ahead) if ahead else None
+                out["EarningsEstimated"] = bool(info.get("isEarningsDateEstimate")) or start != end
                 # Yahoo rates 1 (strong buy) to 5 (sell). The engine wants 5 as best.
                 rec, count = clean(info.get("recommendationMean")), info.get("numberOfAnalystOpinions") or 0
                 out["AnalystMix"] = round(6 - rec, 2) if rec and count >= 3 else None
@@ -107,6 +112,7 @@ def main(mode):
             fresh = {t: c for t, c in zip(names, pool.map(company, names)) if c}
         got = sum(t in fresh for t in STOCKS)
         print(f"company figures: {got} of {len(STOCKS)}")
+        print(f"earnings dates: {sum(bool(c.get('NextEarnings')) for c in fresh.values())}")
         companies = {**companies, **fresh}
         if got >= len(STOCKS) * .8:
             figures_at = int(time.time() * 1000)
