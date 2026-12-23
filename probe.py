@@ -1,27 +1,22 @@
-import time, json
+import time, json, collections
 from datetime import datetime, timezone
+from concurrent.futures import ThreadPoolExecutor as P
 from yfinance.data import YfData
 Y=YfData()
-def go(syms, rng, iv, v="v8"):
-    t=time.time()
+stocks=[l.split()[0].split('|')[0].strip(',') for l in open('scan/stocks.txt') if l.strip() and l[0]!='#']+['SPY','QQQ','DIA']
+try: tr=[l.split('|')[0].strip()+'.IS' for l in open('scan/tr/stocks.txt') if l.strip() and l[0]!='#']
+except Exception: tr=['THYAO.IS','ORGE.IS','XU100.IS','GARAN.IS']
+def one(a):
+    s,r,i=a
     try:
-        d=Y.get_raw_json(f"https://query1.finance.yahoo.com/{v}/finance/spark", params={"symbols":",".join(syms),"range":rng,"interval":iv})
-    except Exception as e:
-        print(len(syms),rng,iv,v,type(e).__name__,str(e)[:160]); return
-    if v=="v7": print(json.dumps(d)[:500]); return
-    print(len(syms),rng,iv,"got",len(d),"%.1fs"%(time.time()-t),len(json.dumps(d))//1024,"KB")
-    for s,q in list(d.items())[:3]:
-        ts=q.get("timestamp") or []; c=q.get("close") or []
-        f=lambda x: datetime.fromtimestamp(x,timezone.utc).strftime("%d %H:%M")
-        print("  ",s,len(ts),sum(x is None for x in c),f(ts[0]) if ts else "",f(ts[-1]) if ts else "",c[-3:],{k:v for k,v in q.items() if k not in("timestamp","close")})
-print(datetime.now(timezone.utc))
-us="AAPL MSFT NVDA AMZN GOOGL META TSLA SPY ANT SPCX BRK-B MU AMD NFLX KO PEP JPM V MA DIS".split()
-tr="THYAO.IS GARAN.IS SISE.IS XU100.IS ORGE.IS ASELS.IS CVKMD.IS".split()
-go(us,"1d","1m"); go(us+["F","GM","T","VZ","XOM","CVX","WMT","COST","HD","LOW"],"1d","1m"); go(us,"5d","15m"); go(tr,"1d","1m"); go(tr,"5d","15m"); go(["^GSPC","^DJI","SPY"],"1d","1m")
-stocks=[l.split()[0].split('|')[0].strip(',') for l in open('scan/stocks.txt') if l.strip() and l[0]!='#']
-print(stocks[:5],len(stocks))
-t=time.time(); n=0
-for i in range(0,len(stocks),20):
-    try: n+=len(Y.get_raw_json("https://query1.finance.yahoo.com/v8/finance/spark",params={"symbols":",".join(stocks[i:i+20]),"range":"1d","interval":"1m"}))
-    except Exception as e: print(i,type(e).__name__,str(e)[:80])
-print("all",n,"%.1fs"%(time.time()-t))
+        return s,Y.get_raw_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{s}",params={"range":r,"interval":i,"includePrePost":"false"})["chart"]["result"][0]
+    except Exception as e: return s,type(e).__name__+str(e)[:70]
+f=lambda x: datetime.fromtimestamp(x,timezone.utc).strftime("%d %H:%M:%S")
+def show(s,q):
+    ts=q.get('timestamp') or []; z=q['indicators']['quote'][0]
+    print(s,len(ts),{k:sum(x is None for x in v) for k,v in z.items()},f(ts[0]),f(ts[-1]))
+    for i in (0,1,len(ts)//2,-2,-1): print("   ",f(ts[i]),{k:v[i] for k,v in z.items()})
+for s,r,i in [('AAPL','1d','1m'),('AAPL','5d','15m'),('AAPL','1y','1wk'),('SPY','1d','1m'),('THYAO.IS','1d','1m'),('ORGE.IS','1d','1m'),('XU100.IS','1d','1m'),('XU100.IS','5d','15m')]:
+    s2,q=one((s,r,i)); print(r,i); show(s,q) if isinstance(q,dict) else print(s,q)
+for n,lst,r,i in ((16,stocks,'1d','1m'),(16,stocks,'5d','15m'),(16,tr,'1d','1m'),(16,tr,'5d','15m'),(16,stocks,'1d','1m')):
+    t=time.time(); x=list(P(n).map(one,[(s,r,i) for s in lst])); print(n,r,i,len(lst),"ok",sum(isinstance(q,dict) for _,q in x),"%.1fs"%(time.time()-t),collections.Counter(q for _,q in x if isinstance(q,str)).most_common(3))
