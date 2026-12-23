@@ -124,6 +124,11 @@ for (const [t, n] of Object.entries(news)) writeFileSync(`${SITE}/news/${t}.json
 mkdirSync(`${SITE}/deep`, { recursive: true });
 for (const f of rows) if (!f.fund) writeFileSync(`${SITE}/deep/${f.t}.json`, JSON.stringify({ falls: { ...falls[f.t], usual: undefined }, market: falls[BENCH]?.named, owners: owners[f.t], reports: reports[f.t]?.past, moves: moves[f.t], hopes: raw.companies[f.t]?.Forecast, told: f.bo?.includes(hand[f.t]?.[0]) ? hand[f.t][2] : undefined, since: falls[BENCH]?.at?.[falls[f.t]?.boss?.[0]], now: raw.indexes?.[BENCH]?.[0]?.[1] }));
 
+// ---- minute by minute, for the 1 minute, 1 day and 1 week charts as [times, prices]. The first time is in minutes since 1970, the others count from the one before
+mkdirSync(`${SITE}/live`, { recursive: true });
+const packed = l => l && [l.map((p, i) => i ? p[0] - l[i - 1][0] : p[0]), l.map(p => p[1])], minutes = read(`${WORK}/live.json`) || {};
+for (const f of rows) if (minutes[f.t]) writeFileSync(`${SITE}/live/${f.t}.json`, JSON.stringify({ prev: minutes[f.t].prev, d: packed(minutes[f.t].d), w: packed(minutes[f.t].w) }));
+
 const LOGOS = `${WORK}/logos-4`;
 // ---- logos, already small and grey. A row says whether it has one, so the app never asks for a missing picture.
 const drawn = new Set((existsSync(LOGOS) ? readdirSync(LOGOS) : []).filter(f => f.endsWith('.png')).map(f => { const name = f.replace(/\.IS\.png$/, '.png'); mkdirSync(`${SITE}/logos`, { recursive: true }); cpSync(`${LOGOS}/${f}`, `${SITE}/logos/${name}`); return name; }));

@@ -83,7 +83,7 @@ svg.ring{width:42px;height:42px}svg.ring text{font-size:13px;font-weight:800;fil
 .tale .bars{font-size:16px;gap:14px 12px;grid-template-columns:minmax(0,auto) minmax(40px,1fr) auto}
 #confetti{position:fixed;inset:0;width:100%;height:100%;z-index:12;pointer-events:none}
 .lead{font-size:18px;line-height:1.4;font-weight:550}
-.looks,.ranges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 14px}.looks button,.ranges button{padding:0 15px;font-size:15px}.looks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding:2px 18px}.looks::-webkit-scrollbar{display:none}.looks button{flex:none}.looks button[aria-pressed=true],.ranges button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.ranges output{width:100%;font-weight:700;font-size:15px;margin-top:4px}
+.looks,.ranges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 14px}.looks button,.ranges button{padding:0 15px;font-size:15px}.looks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding:2px 18px}.looks::-webkit-scrollbar{display:none}.looks button{flex:none}.looks button[aria-pressed=true],.ranges button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.spans{display:grid;grid-template-columns:repeat(6,auto);gap:5px;margin-bottom:8px}.spans button{padding:0 4px;white-space:nowrap}@media(max-width:374px){.spans button{font-size:14px}}.ranges output{width:100%;font-weight:700;font-size:15px;margin-top:4px}
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:4px;margin:10px 0 18px}.wall button{min-height:46px;padding:0;border-radius:13px;font-size:13px;font-weight:700}
 .mix{display:flex;gap:3px;height:64px;margin:22px 0 0;border-radius:20px;overflow:hidden}.mix>*{border-radius:6px;padding:10px;font-size:13px;line-height:1.3;font-weight:700;overflow:hidden;text-align:left;background:var(--ink);color:var(--bg);flex-basis:0;min-width:3px}.mix>.alt{background:light-dark(#8a8a8a,#8f8f8f);color:#000}.mix>.down{background:var(--red);color:var(--onred)}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px 16px;margin:16px 0}.figs>div{font-size:14px;color:var(--soft)}.figs b{display:block;font-size:22px;font-stretch:110%;font-weight:750;line-height:1.2;color:var(--ink)}.figs b .neg{color:var(--red)}
@@ -767,26 +767,34 @@ function readable(svg, count) {
   svg.addEventListener('touchmove', ev => { const h = Math.abs(ev.touches[0].clientX - sx), v = Math.abs(ev.touches[0].clientY - sy); if (!drag) drag = h > v || Date.now() - down > 250; if (drag) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); } }, { passive: false });
   return later;
 }
+// The short spans come from live/: the last hour and the last trading day minute by minute, five trading days in steps of 15 minutes
+let chartSpan = 53;  // stays as chosen from one stock to the next
+const SHORT = { min: 1, day: 1, week: 1 }, clock = { hour: 'numeric', minute: '2-digit', timeZone: ZONE };
+const unpack = l => { let at = 0; return l ? l[0].map((m, i) => [(at += m) * 6e4, l[1][i]]) : []; };
+async function shortLine(t, span) {
+  const d = await load(`live/${t}.json`); let l = unpack(d?.[span === 'week' ? 'w' : 'd']); if (span === 'min' && l.length) { const end = l.at(-1)[0]; l = l.filter(q => q[0] >= end - 36e5); }
+  return l.length > 1 ? { l, from: span === 'day' && d.prev || l[0][1] } : null;
+}
 function chart(e, cost, fresh) {
   const all = [...e.bars].reverse(); if (all.length < 5) return null;
-  const svg = canvas(`Weekly price over the past year, from ${usd(all[0][1])} to ${usd(all.at(-1)[1])}`, 'plot'), out = el('output', {}), day = s => new Date(s + 'T12:00').toLocaleDateString(LANG, { month: 'short', day: 'numeric', year: 'numeric' });
-  let b = all, W = 0, first = fresh, x, y, marks = [], other = false; const H = 240, spy = e.f.t !== LEAD && store[LEAD] ? Object.fromEntries(store[LEAD].bars) : null;
-  const market = () => { if (!other) return null; const base = spy[b[0][0]]; return base ? b.map(q => spy[q[0]] ? spy[q[0]] / base * b[0][1] : null) : null; };
+  const svg = canvas(`Weekly price over the past year, from ${usd(all[0][1])} to ${usd(all.at(-1)[1])}`, 'plot'), out = el('output', {}), day = s => typeof s !== 'number' ? new Date(s + 'T12:00').toLocaleDateString(LANG, { month: 'short', day: 'numeric', year: 'numeric' }) : new Date(s).toLocaleString(LANG, span === 'week' ? { weekday: 'short', ...clock } : clock), date = s => new Date(s).toLocaleDateString(LANG, { month: 'short', day: 'numeric', timeZone: ZONE });
+  let span = 53, base = 0, lead = null, due = false, b = all, W = 0, first = fresh, x, y, marks = [], other = false; const H = 240, spy = e.f.t !== LEAD && store[LEAD] ? Object.fromEntries(store[LEAD].bars) : null;
+  const market = () => { if (!other) return null; if (SHORT[span]) { if (!lead) return null; let i = 0; return b.map(q => { while (lead.l[i + 1]?.[0] <= q[0]) i++; return lead.l[i][1] / lead.from * base; }); } const base0 = spy[b[0][0]]; return base0 ? b.map(q => spy[q[0]] ? spy[q[0]] / base0 * b[0][1] : null) : null; };
   const draw = anew => {
-    W = svg.clientWidth; if (!W) return; const was = svg.line; svg.settle?.(); svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); const mk = pen(svg);
-    const v = b.map(q => q[1]), near = cost && cost > Math.min(...v) * .7 && cost < Math.max(...v) * 1.3 ? [cost] : [], m = market(), side = m ? m.filter(q => q !== null) : [], lo = Math.min(...v, ...near, ...side), hi = Math.max(...v, ...near, ...side);
+    W = svg.clientWidth; if (!W || due) return; const was = svg.line; svg.settle?.(); svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); const mk = pen(svg);
+    const v = b.map(q => q[1]), short = SHORT[span], v0 = short ? base : v[0], near = short ? span === 'day' ? [base] : [] : cost && cost > Math.min(...v) * .7 && cost < Math.max(...v) * 1.3 ? [cost] : [], m = market(), side = m ? m.filter(q => q !== null) : [], lo = Math.min(...v, ...near, ...side), hi = Math.max(...v, ...near, ...side);
     y = q => 26 + (hi - q) / (hi - lo || 1) * (H - 76); x = i => 1 + i / (v.length - 1) * (W - 9);
     const pts = v.map((q, i) => x(i).toFixed(1) + ',' + y(q).toFixed(1)).join(' ');
     const under = p => `${x(0)},${H - 24} ${p} ${x(v.length - 1)},${H - 24}`, area = mk('polygon', { points: under(pts), fill: hatch(mk), class: first ? 'appear' : '' });
-    if (near.length) { mk('line', { x1: 0, x2: W, y1: y(cost), y2: y(cost), stroke: 'var(--red)', 'stroke-width': 1.5, 'stroke-dasharray': '6 5' }); mk('text', { x: W, y: y(cost) - 6, 'text-anchor': 'end', style: 'fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-weight:600' }, 'Your cost ' + usd(cost)); }
+    if (short && near.length) mk('line', { x1: 0, x2: W, y1: y(base), y2: y(base), stroke: 'var(--soft)', 'stroke-width': 1.5, 'stroke-dasharray': '2 5' }); else if (near.length) { mk('line', { x1: 0, x2: W, y1: y(cost), y2: y(cost), stroke: 'var(--red)', 'stroke-width': 1.5, 'stroke-dasharray': '6 5' }); mk('text', { x: W, y: y(cost) - 6, 'text-anchor': 'end', style: 'fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-weight:600' }, 'Your cost ' + usd(cost)); }
     const main = mk('polyline', { points: pts, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linejoin': 'round', pathLength: 1, class: first ? 'drawn' : '' }); first = false;
     if (m) mk('polyline', { points: m.map((q, i) => q === null ? '' : x(i).toFixed(1) + ',' + y(q).toFixed(1)).join(' '), fill: 'none', stroke: 'var(--soft)', 'stroke-width': 2.5, 'stroke-dasharray': '3 5', 'stroke-linecap': 'round' });
     mk('text', { x: 0, y: 13 }, 'High ' + usd(Math.max(...v))); mk('text', { x: W, y: 13, 'text-anchor': 'end' }, 'Low ' + usd(Math.min(...v)));
-    mk('text', { x: 0, y: H - 5 }, day(b[0][0])); mk('text', { x: W, y: H - 5, 'text-anchor': 'end' }, day(b.at(-1)[0]));
+    const edge = span === 'week' ? date : day; mk('text', { x: 0, y: H - 5 }, edge(b[0][0])); mk('text', { x: W, y: H - 5, 'text-anchor': 'end' }, edge(b.at(-1)[0]));
     const g = mk('line', { y1: 20, y2: H - 24, stroke: 'var(--ink)', class: 'g', visibility: 'hidden' }), dot = mk('circle', { r: 6, fill: 'var(--red)', stroke: 'var(--bg)', 'stroke-width': 2 });
     let px = -99, up = 0;
-    if (!m) for (const q of marks) { const i = b.findIndex(z => z[0] === q.bar); if (i < 0) continue; const X = Math.max(11, Math.min(W - 11, x(i))); up = X - px < 22 ? up + 1 : 0; px = X; const Y = Math.max(28, y(v[i]) - up * 21); mk('circle', { cx: X, cy: Y, r: 10, class: 'no' }); mk('text', { x: X, y: Y + 4, 'text-anchor': 'middle', class: 'no' }, String(q.no)); }
-    svg.point = i => { const rest = i === null, k = rest ? v.length - 1 : i; for (const a of ['x1', 'x2']) g.setAttribute(a, x(k)); g.setAttribute('visibility', rest ? 'hidden' : 'visible'); dot.setAttribute('cx', x(k)); dot.setAttribute('cy', y(v[k])); out.replaceChildren(m && m[k] ? el('span', {}, signed(v[k] - v[0], `${e.f.t} ${pct(v[k] / v[0] - 1)}`), ', ', signed(m[k] - m[0], `S&P 500 ${pct(m[k] / m[0] - 1)}`), rest ? '' : `, ${day(b[k][0])}`) : rest ? signed(v[k] - v[0], pct(v[k] / v[0] - 1) + ' over this period') : `${usd(v[k])}, ${day(b[k][0])}`); };
+    if (!m && !short) for (const q of marks) { const i = b.findIndex(z => z[0] === q.bar); if (i < 0) continue; const X = Math.max(11, Math.min(W - 11, x(i))); up = X - px < 22 ? up + 1 : 0; px = X; const Y = Math.max(28, y(v[i]) - up * 21); mk('circle', { cx: X, cy: Y, r: 10, class: 'no' }); mk('text', { x: X, y: Y + 4, 'text-anchor': 'middle', class: 'no' }, String(q.no)); }
+    svg.point = i => { const rest = i === null, k = rest ? v.length - 1 : i; for (const a of ['x1', 'x2']) g.setAttribute(a, x(k)); g.setAttribute('visibility', rest ? 'hidden' : 'visible'); dot.setAttribute('cx', x(k)); dot.setAttribute('cy', y(v[k])); out.replaceChildren(m && m[k] ? el('span', {}, signed(v[k] - v0, `${e.f.t} ${pct(v[k] / v0 - 1)}`), ', ', signed(m[k] - (short ? base : m[0]), `S&P 500 ${pct(m[k] / (short ? base : m[0]) - 1)}`), rest ? '' : `, ${day(b[k][0])}`) : rest ? signed(v[k] - v0, pct(v[k] / v0 - 1, short ? 2 : 1) + over()) : `${usd(v[k])}, ${day(b[k][0])}`); };
     svg.point(null); svg.line = along(pts);
     if (anew === true && was && !still.matches) {
       const now = svg.line; svg.classList.add('bending');
@@ -794,11 +802,23 @@ function chart(e, cost, fresh) {
     }
   };
   const rest = readable(svg, () => b.length), hold = () => rest(6000);
-  const tabs = [['3M', 14], ['6M', 27], ['1Y', 53]].map(([n, c]) => el('button', { 'aria-pressed': String(c === 53), onclick: ev => { b = all.slice(-c); for (const t of tabs) t.setAttribute('aria-pressed', String(t === ev.currentTarget)); draw(true); } }, n));
+  const over = () => span === 'min' ? ` in the last hour of ${date(b.at(-1)[0])}` : span === 'day' ? ` on ${date(b.at(-1)[0])}` : span === 'week' ? ' over 5 trading days' : ' over this period';
+  // A tap answers at once; the short spans need a small file first
+  const pick = async (c, move) => {
+    chartSpan = c; for (const t of tabs) t.setAttribute('aria-pressed', String(t.span === c));
+    if (SHORT[c]) {
+      const [mine, its] = await Promise.all([shortLine(e.f.t, c), e.f.t !== LEAD && store[LEAD] ? shortLine(LEAD, c) : null]); if (chartSpan !== c) return;
+      if (!mine) { chartSpan = span; for (const t of tabs) t.setAttribute('aria-pressed', String(t.span === span)); if (due) { due = false; draw(); } out.replaceChildren('No minute prices for this stock yet.'); return; }
+      span = c; b = mine.l; base = mine.from; lead = its;
+    } else { span = c; b = all.slice(-c); }
+    due = false; draw(move);
+  };
+  const tabs = [['1 min', 'min'], ['1D', 'day'], ['1W', 'week'], ['3M', 14], ['6M', 27], ['1Y', 53]].map(([n, c]) => { const t = el('button', { 'aria-pressed': String(c === chartSpan), onclick: () => pick(c, true) }, n); t.span = c; return t; });
+  if (chartSpan !== 53) { if (SHORT[chartSpan]) { due = true; pick(chartSpan); } else { span = chartSpan; b = all.slice(-span); } }
   const versus = spy ? el('button', { 'aria-pressed': 'false', onclick: ev => { other = !other; ev.currentTarget.setAttribute('aria-pressed', String(other)); draw(true); } }, 'S&P 500') : null;
-  const seen = new ResizeObserver(draw); seen.observe(svg); const whole = el('div', {}, el('div', { class: 'ranges' }, tabs, versus, out), svg);
+  const seen = new ResizeObserver(draw); seen.observe(svg); const whole = el('div', {}, el('div', { class: 'ranges spans' }, tabs), el('div', { class: 'ranges' }, versus, out), svg);
   whole.mark = l => { marks = l; draw(); };
-  whole.show = bar => { if (other) versus.click(); if (!b.some(q => q[0] === bar)) tabs.at(-1).click(); svg.settle?.(); svg.point?.(b.findIndex(q => q[0] === bar)); whole.scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' }); hold(); };
+  whole.show = bar => { if (other) versus.click(); if (!b.some(q => q[0] === bar)) pick(53); svg.settle?.(); svg.point?.(b.findIndex(q => q[0] === bar)); whole.scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' }); hold(); };
   return whole;
 }
 // ---- what happened in the past year: only things the data records, never a guessed reason for a move
@@ -1003,7 +1023,7 @@ async function share(f, s, button) {
 }
 // ---- score history and headlines: loaded only when a stock is opened, into a box that is already on the page
 const files = {};
-const load = async name => { const k = name + scan.at; try { return await (files[k] ||= fetch(`${name}?m=${Math.floor(Date.now() / 6e5)}`).then(r => { if (!r.ok) throw 0; return r.json(); })); } catch { delete files[k]; return null; } };
+const load = async name => { const k = name + scan.at; try { return await (files[k] ||= fetch(`${name}?m=${name.startsWith('live/') ? scan.at : Math.floor(Date.now() / 6e5)}`).then(r => { if (!r.ok) throw 0; return r.json(); })); } catch { delete files[k]; return null; } };
 function pastBox(t) {
   const box = el('div', {}, el('p', { class: 'soft' }, 'No history for this stock yet.'));
   load('history.json').then(h => {

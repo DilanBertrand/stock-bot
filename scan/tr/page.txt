@@ -141,7 +141,7 @@
 + </svg>Portföy</span>
 # ---- market, money and numbers. Indexes are points, not lira.
 - const signed = (v, text) =>
-+ const money = f => f.t[0] === 'X' ? (v, d = 2) => dec(v, d) : usd;
++ const money = f => f.t[0] === 'X' ? (v, d = 2) => v === null || v === undefined ? 'yok' : dec(v, d) : usd;
 + const signed = (v, text) =>
 - function spots(f) {
 + function spots(f) { const usd = money(f);
@@ -575,8 +575,14 @@
 + 'En yüksek ' + usd
 - 'Low ' + usd
 + 'En düşük ' + usd
-- `S&P 500 ${pct(m[k] / m[0] - 1)}`
-+ `BIST 100 ${pct(m[k] / m[0] - 1)}`
+- `S&P 500 ${pct(m[k] / (short ? base : m[0]) - 1)}`
++ `BIST 100 ${pct(m[k] / (short ? base : m[0]) - 1)}`
+- [['1 min', 'min'], ['1D', 'day'], ['1W', 'week'], ['3M', 14], ['6M', 27], ['1Y', 53]]
++ [['1 dk', 'min'], ['1 gün', 'day'], ['1 hf', 'week'], ['3 ay', 14], ['6 ay', 27], ['1 yıl', 53]]
+- ` in the last hour of ${date(b.at(-1)[0])}` : span === 'day' ? ` on ${date(b.at(-1)[0])}` : span === 'week' ? ' over 5 trading days'
++ `, ${date(b.at(-1)[0])} son bir saatte` : span === 'day' ? `, ${date(b.at(-1)[0])}` : span === 'week' ? ', son 5 işlem gününde'
+- 'No minute prices for this stock yet.'
++ 'Bu hissenin dakikalık fiyatları henüz yok.'
 - ' over this period'
 + ', bu sürede'
 - draw(true); } }, 'S&P 500')

@@ -210,6 +210,31 @@ def with_last(bars, last):
     return bars
 
 
+def collect_live(tickers):
+    """The last trading day minute by minute and the last five in steps of 15 minutes, for the short charts. 20 tickers fit in one request.
+    {ticker: {"d": [[minute, price], ...], "prev": close before that day, "w": [[minute, price], ...]}}, minutes since 1970."""
+    path = WORK / "live.json"
+    out = json.loads(path.read_text()) if path.exists() else {}
+    got = {"d": 0, "w": 0}
+    for key, span, step in ("d", "1d", "1m"), ("w", "5d", "15m"):
+        for start in range(0, len(tickers), 20):
+            try:
+                found = YfData().get_raw_json("https://query1.finance.yahoo.com/v8/finance/spark", params={"symbols": ",".join(tickers[start:start + 20]), "range": span, "interval": step})
+            except Exception as error:
+                print(f"live {span}: {type(error).__name__} {str(error)[:80]}")
+                continue
+            for t, q in found.items():
+                line = [[at // 60, float(f"{px:.6g}")] for at, px in zip(q.get("timestamp") or [], q.get("close") or []) if px]
+                if len(line) < 2:
+                    continue  # before the market opens there is nothing yet, so the last day stays
+                got[key] += 1
+                out.setdefault(t, {})[key] = line
+                if key == "d":
+                    out[t]["prev"] = q.get("previousClose") or q.get("chartPreviousClose")
+    print(f"live: {got['d']} days and {got['w']} weeks of {len(tickers)}")
+    path.write_text(json.dumps({t: v for t, v in out.items() if t in tickers}, separators=(",", ":")))
+
+
 def all_closes(tickers, **span):
     """closes(), then a second try for the few that a busy download drops."""
     out = closes(tickers, **span)
@@ -706,6 +731,7 @@ def main(mode):
         "weekly": {**{t: b for t, b in old.get("weekly", {}).items() if t in names}, **weekly},
         "daily": {**{t: b for t, b in old.get("daily", {}).items() if t in names}, **daily},
     }))
+    collect_live(names)
     collect_news(mode)
     collect_insiders(mode)
     if mode == "full" or not (WORK / "starts-2.json").exists():
