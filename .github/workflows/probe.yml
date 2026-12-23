@@ -9,5 +9,5 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: { python-version: '3.13' }
-      - run: pip install -q -r scan/requirements.txt
+      - run: pip install -q -r scan/requirements.txt openpyxl
       - run: python probe.py

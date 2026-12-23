@@ -1,27 +1,28 @@
-import json,re,urllib.request,urllib.parse,time
-import xml.etree.ElementTree as ET
-UA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"}; S={"User-Agent":"stock-bot-scan/1.0"}
-def get(n,u,h=UA,data=None,show=300):
-    t=time.time()
-    try:
-        r=urllib.request.urlopen(urllib.request.Request(u,headers=h,data=data),timeout=25); b=r.read(); print("OK",n,r.status,len(b),"%.1fs"%(time.time()-t),r.headers.get('content-type'),b[:show]); return b
-    except Exception as e: print("NO",n,repr(e)[:140])
-b=get("list","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000002839&type=NPORT-P&dateb=&owner=include&count=10&output=atom",S,show=900)
-if b:
-    x=re.findall(rb"<filing-href>(.*?)</filing-href>",b); print(x[:2])
-    u=x[0].decode().rsplit('/',1)[0]+'/primary_doc.xml'; d=get("nport",u,S,show=200)
-    if d:
-        r=ET.fromstring(d); ns={'n':r.tag.split('}')[0][1:]}; g=r.find('.//n:genInfo',ns); print({c.tag.split('}')[1]:c.text for c in g if c.text and c.text.strip()})
-        inv=r.findall('.//n:invstOrSec',ns); print(len(inv))
-        for i in inv[:3]: print(ET.tostring(i)[:900])
-        h=[(i.findtext('n:name','',ns),i.findtext('n:cusip','',ns),(i.find('.//n:ticker',ns).get('value') if i.find('.//n:ticker',ns) is not None else None),float(i.findtext('n:pctVal','0',ns))) for i in inv]; h.sort(key=lambda q:-q[3]); print(h[:12], sum(1 for q in h if q[2]))
-b=get("bist csv","https://www.borsaistanbul.com/datum/hisse_endeks_ds.csv")
-if b:
-    t=b.decode('utf-8','replace'); print(sorted({l.split(';')[3] if len(l.split(';'))>3 else '' for l in t.splitlines()})[:80])
-get("bist csv2","https://borsaistanbul.com/datum/hisse_endeks_ds.csv")
-b=get("tefas","https://www.tefas.gov.tr/FonAnaliz.aspx?FonKod=GLDTR")
-get("tefas2","https://www.tefas.gov.tr/api/DB/BindHistoryAllocation",{**UA,"X-Requested-With":"XMLHttpRequest","Referer":"https://www.tefas.gov.tr/TarihselVeriler.aspx","Content-Type":"application/x-www-form-urlencoded; charset=UTF-8"},urllib.parse.urlencode({"fontip":"BYF","bastarih":"21.12.2026","bittarih":"22.12.2026","fonkod":""}).encode(),1500)
-get("tefas3","https://www.tefas.gov.tr/api/DB/BindComparisonManagementFees",{**UA,"X-Requested-With":"XMLHttpRequest","Referer":"https://www.tefas.gov.tr/FonKarsilastirma.aspx","Content-Type":"application/x-www-form-urlencoded; charset=UTF-8"},urllib.parse.urlencode({"fontip":"BYF","sfontur":"","kurucukod":"","fongrup":"","bastarih":"21.12.2026","bittarih":"22.12.2026","fonturkod":"","fonunvantip":"","strperiod":"1,1,1,1,1,1,1","islemdurum":""}).encode(),1500)
-b=get("kap","https://www.kap.org.tr/tr/YatirimFonlari/BYF")
-if b:
-    t=b.decode('utf-8','replace'); i=t.find('ZPX30'); print(t[max(0,i-600):i+600]); print(sorted(set(re.findall(r'\\?"(?:fundCode|stockCode|code)\\?":\\?"([A-Z0-9]{4,6})',t)))[:80])
+import io,json,re,urllib.request,time
+from concurrent.futures import ThreadPoolExecutor as P
+import yfinance as yf, pandas as pd
+UA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"}
+def get(u,h=UA):
+    return urllib.request.urlopen(urllib.request.Request(u,headers=h),timeout=30).read()
+t=get("https://www.kap.org.tr/tr/YatirimFonlari/BYF").decode('utf-8','replace').replace('\\"','"')
+f=dict((m[0],(m[1],m[2])) for m in re.findall(r'"fundCode":"([A-Z0-9]+)","fundName":"(.*?)","fundType":"BYF".*?"fundOid":"?|$',t) if m and m[0]) if False else {}
+for m in re.finditer(r'"fundCode":"([A-Z0-9]+)","fundName":"([^"]*)","fundType":"BYF","fundClass":"([^"]*)"',t): f[m[1]]=(m[2],m[3])
+print(len(f)); codes=sorted(f)
+d=yf.download([c+".IS" for c in codes],period="14mo",interval="1wk",auto_adjust=True,progress=False,group_by="ticker",threads=6)
+v=yf.download([c+".IS" for c in codes],period="1mo",interval="1d",auto_adjust=True,progress=False,group_by="ticker",threads=6)
+for c in codes:
+    try: s=d[c+".IS"]["Close"].dropna(); q=v[c+".IS"].dropna(); print(c,f[c],len(s),round(float(s.iloc[0]),2) if len(s) else '',round(float(s.iloc[-1]),2) if len(s) else '',"tl/day",int((q.Close*q.Volume).mean()) if len(q) else 0,len(q))
+    except Exception as e: print(c,f[c],repr(e)[:40])
+try:
+    x=pd.read_excel(io.BytesIO(get("https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx")),header=None); print(x.head(8).to_string()); print(len(x))
+except Exception as e: print(repr(e))
+for t2 in("sptm","dia","xlk","spym","splg","mdy"):
+    try: print(t2,len(get(f"https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-{t2}.xlsx")))
+    except Exception as e: print(t2,repr(e)[:80])
+j=json.loads(get("https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/QQQM/holdings/fund?idType=ticker&interval=monthly&productType=ETF")); print(j['effectiveDate'],json.dumps(j['holdings'][0]))
+m={r[3]:r for r in json.loads(get("https://www.sec.gov/files/company_tickers_mf.json",{"User-Agent":"stock-bot-scan/1.0"}))['data']}
+fs=[l.strip() for l in open('scan/funds.txt') if l.strip()]+"VNQ VGT RSP VIG SGOV XLU XLC".split()
+print("not in sec",[t for t in fs if t not in m])
+b=get("https://www.borsaistanbul.com/datum/hisse_endeks_ds.csv").decode('utf-8','replace'); import collections
+c=collections.defaultdict(set); [c[(l.split(';')[2],l.split(';')[3])].add(l.split(';')[0]) for l in b.splitlines()[2:] if l.count(';')>4]
+print({k:len(v) for k,v in c.items()})
