@@ -1,0 +1,5 @@
+{
+  "about": "What differs from the US in scoring. Turkish banks, insurers and lenders report without inflation accounting (BDDK, Dec 2025), other companies already adjust for it. inflation: yearly CPI, renew now and then.",
+  "inflation": 0.3008, "inflation_month": "2026-11", "source": "https://www.muhasebedersi.com/2026/12/kasim-2026-enflasyon-rakamlari-aciklandi-yillik-enflasyon-yuzde-3008-oldu/",
+  "dear": 30, "cheap": 4, "bankReturn": [0.1, 0.4]
+}
