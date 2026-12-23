@@ -1,33 +1,27 @@
-import sys, json
+import sys, json, re, urllib.request, collections
 sys.path.insert(0,'scan')
-import yfinance as yf, pandas as pd
-import scan as S
-rows=[]
-try:
-    q=yf.EquityQuery('eq',['region','tr'])
-    for off in range(0,500,250):
-        r=yf.screen(q,size=250,offset=off,sortField='intradaymarketcap',sortAsc=False)
-        rows+=r['quotes']; print('total',r.get('total'))
-    print('LIST',' | '.join(f"{x['symbol']},{x.get('longName') or x.get('shortName')},{round((x.get('marketCap') or 0)/1e9)}" for x in rows))
-except Exception as e: print('screen',repr(e))
-for n in (0,60,150):
-    if len(rows)>n: print(json.dumps(rows[n])[:1500])
-idx=['XU100.IS','XU030.IS','XBANK.IS','XUTUM.IS','XUSIN.IS','XUTEK.IS','TRY=X','EURTRY=X']
-for t in idx:
-    for per in ('7d','max'):
-        try:
-            h=yf.Ticker(t).history(period=per); print(t,per,len(h),h.index[0].date(),h.index[-1],round(h.Close.iloc[-1],2))
-        except Exception as e: print(t,per,repr(e)[:80])
-funds='GLDTR.IS ZGOLD.IS ZPX30.IS ZPT10.IS ZPBDL.IS ZPLIB.IS ZRE20.IS USDTR.IS GMSTR.IS QNBTR.IS OPX30.IS APX30.IS ZTM15.IS ZELOT.IS ZTM25.IS QNBGL.IS QNBSL.IS APBDL.IS APLIB.IS APMDL.IS ISGLK.IS OPT25.IS TUR'.split()
-for t in funds:
+import yfinance as yf, pandas as pd, scan as S
+from urllib.parse import quote
+import xml.etree.ElementTree as ET
+def g(q):
+    u='https://news.google.com/rss/search?q='+quote(q)+'&hl=tr&gl=TR&ceid=TR:tr'
+    r=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+    x=ET.fromstring(urllib.request.urlopen(r,timeout=20).read()); return [(i.findtext('title'),i.findtext('pubDate'),i.findtext('source'),i.findtext('link')) for i in x.iter('item')]
+for q in ['THYAO when:7d','"Türk Hava Yolları" (hisse OR borsa OR bilanço) when:7d','BIMAS hisse when:7d','"BİM" (hisse OR borsa OR bilanço) when:7d','MAVI hisse when:7d','ENJSA when:7d','Trendyol halka arz when:60d']:
     try:
-        h=yf.Ticker(t).history(period='1y'); i=yf.Ticker(t).info; print('fund',t,len(h),h.index[-1].date() if len(h) else None,i.get('longName') or i.get('shortName'),i.get('quoteType'))
-    except Exception as e: print('fund',t,repr(e)[:80])
-for t in 'THYAO.IS AKBNK.IS BIMAS.IS ASELS.IS KCHOL.IS FROTO.IS ENJSA.IS PGSUS.IS BJKAS.IS TUPRS.IS'.split():
-    i=yf.Ticker(t).info
-    c=S.company(t); print('CO',t,json.dumps(c)[:2600])
-    print('  cur',i.get('currency'),i.get('financialCurrency'),'div',i.get('dividendYield'))
-    n=S.headlines(t); print('  news',n and n['n'],json.dumps(n and n['items'][:3],ensure_ascii=False)[:500])
-    print('  ins',S.insider_buys(t),'own',S.owners(t)); print('  rep',S.reports(t))
-    f=yf.download(t,period='max',progress=False,auto_adjust=False,actions=True); s=f['Close'][t].dropna(); print('  hist',len(s),s.index[0].date(),S.past_falls(s))
-    print('  search',[ (x.get('title'),x.get('publisher')) for x in yf.Search(t,max_results=1,news_count=5).news][:3])
+        r=g(q); print('NEWS',q,len(r)); [print('   ',a[:3]) for a in r[:7]]; print(r[0][3][:300] if r else '')
+    except Exception as e: print('NEWS',q,repr(e)[:200])
+for t in ['XU100.IS','XU030.IS','XBANK.IS']:
+    i=yf.Ticker(t).info; print(t,i.get('longName'),i.get('shortName'),i.get('regularMarketPrice'),i.get('regularMarketTime'),i.get('regularMarketPreviousClose'))
+d=yf.download(['THYAO.IS','GARAN.IS','XU100.IS'],period='7d',interval='1d',auto_adjust=True,progress=False); print(d['Close'])
+w=yf.download(['THYAO.IS','XU100.IS','BJKAS.IS'],period='14mo',interval='1wk',auto_adjust=True,progress=False); print(w['Close'].tail(4)); print(len(w)); print(w['Close']['BJKAS.IS'].round(2).tolist())
+h=yf.download('BJKAS.IS',period='3y',auto_adjust=False,actions=True,progress=False); c=h['Close']['BJKAS.IS']; p=c.pct_change(); print(p[(p.abs()>.15)]); print(h[h['Stock Splits']['BJKAS.IS']!=0]['Stock Splits'])
+rows=[]
+q=yf.EquityQuery('eq',['region','tr']); syms=[x['symbol'] for off in (0,250) for x in yf.screen(q,size=250,offset=off,sortField='intradaymarketcap',sortAsc=False)['quotes']]
+y=yf.download(syms,period='max',auto_adjust=False,progress=False,threads=6)['Close']
+y=y[y.index>='2005-01-03']; m=y.pct_change(fill_method=None); 
+big=[(t,str(i.date()),round(float(v),2)) for t in m for i,v in m[t].dropna().items() if v<-.22 or v>.3]
+print('breaks',len(big),collections.Counter(b[1][:4] for b in big)); print([b for b in big if b[1]>'2025-10'])
+for q in ['''SELECT ?ex ?l (COUNT(?c) AS ?n) WHERE { ?c <http://www.wikidata.org/prop/P414> ?s. ?s <http://www.wikidata.org/prop/statement/P414> ?ex. ?ex <http://www.w3.org/2000/01/rdf-schema#label> ?l. FILTER(LANG(?l)="en") FILTER(CONTAINS(?l,"stanbul")) } GROUP BY ?ex ?l''']:
+    print(S.wikidata(q))
+s=yf.download(syms[:100],period='7d',progress=False)['Close']; print(s.notna().sum(axis=1))
