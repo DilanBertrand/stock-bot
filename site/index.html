@@ -126,8 +126,6 @@ table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:10px 0}
 .dig{display:inline-grid;overflow:hidden;line-height:inherit;vertical-align:bottom}.dig i{grid-area:1/1;font-style:normal;animation:rollin .55s cubic-bezier(.2,.8,.2,1) backwards}.dig i:first-child{animation:rollout .55s cubic-bezier(.2,.8,.2,1) forwards}.dig.dn i{animation-name:rollin2}.dig.dn i:first-child{animation-name:rollout2}
 @keyframes rollin{from{transform:translateY(105%)}}@keyframes rollout{to{transform:translateY(-105%)}}@keyframes rollin2{from{transform:translateY(-105%)}}@keyframes rollout2{to{transform:translateY(105%)}}
 @keyframes left{from{transform:translateX(26px)}}@keyframes right{from{transform:translateX(-26px)}}.from-left{animation:right .16s ease-out}.from-right{animation:left .16s ease-out}
-/* loading: a heartbeat that runs across the page */
-.wave{height:240px;position:relative;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 22% 78%,#0000);mask:linear-gradient(90deg,#0000,#000 22% 78%,#0000)}.wave::before{content:'';position:absolute;inset:0 -240px 0 0;background:var(--ink);--beat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90'%3E%3Cpath d='M0 52H70L80 43L90 52H104L110 59L122 12L136 78L145 52H157Q165 39 174 52H240' fill='none' stroke='%23000' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E") 0 50%/240px 90px repeat-x;-webkit-mask:var(--beat);mask:var(--beat);animation:beat 1.5s linear infinite}@keyframes beat{to{transform:translateX(-240px)}}.wave.low{height:64px}.wave.low::before{-webkit-mask-size:160px 60px;mask-size:160px 60px;inset:0 -160px 0 0;animation-name:beatlow}@keyframes beatlow{to{transform:translateX(-160px)}}
 @keyframes pulse{to{opacity:.45}}
 /* tabs: three dark islands, one white pill that glides under the labels */
 nav{position:fixed;transform:translateZ(0);inset:auto 0 0;z-index:5;padding:34px 16px max(26px,calc(env(safe-area-inset-bottom) + 10px));background:linear-gradient(transparent,var(--bg) 78%);pointer-events:none}
@@ -158,8 +156,8 @@ footer{margin:52px 0 10px}
 <header><button id="tape" aria-label="Pause or resume the moving price strip" hidden></button>
 <div class="bar" id="bar"><h1 id="title">Home</h1><span class="soft small" id="fresh"></span><form id="find"><input id="q" aria-label="Company name or ticker" placeholder="Company or ticker" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="40" enterkeyhint="search"></form><button class="round" id="s-gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="g-icon" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1"/></svg></button><button class="round" id="s-theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="t-icon"/></svg></button><button class="round" id="s-open" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="s-icon" d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13M15.5 15.5L20 20"/></svg></button></div><div id="hints"></div></header>
 <main>
-<section id="v-home" hidden><div id="sky" aria-hidden="true"><svg><g><circle cx="89.6%" cy="86" r="1.7" opacity="0.32"/><circle cx="85.6%" cy="91" r="0.8" opacity="0.80"/><circle cx="76.8%" cy="79" r="0.9" opacity="0.51"/><circle cx="76.5%" cy="73" r="0.9" opacity="0.52"/><circle cx="78.6%" cy="89" r="1.3" opacity="0.39"/><circle cx="93.9%" cy="70" r="1.7" opacity="0.54"/><circle cx="77.3%" cy="92" r="0.8" opacity="0.42"/><circle cx="90.4%" cy="138" r="0.9" opacity="0.46"/><circle cx="98.6%" cy="117" r="0.9" opacity="0.40"/><circle cx="98.7%" cy="102" r="1.3" opacity="0.46"/><circle cx="92.0%" cy="100" r="0.9" opacity="0.45"/><circle cx="91.7%" cy="130" r="1.7" opacity="0.30"/><circle cx="85.2%" cy="161" r="1.0" opacity="0.50"/><circle cx="69.2%" cy="179" r="0.9" opacity="0.56"/><circle cx="86.3%" cy="147" r="0.8" opacity="0.82"/><circle cx="71.4%" cy="165" r="1.7" opacity="0.73"/><circle cx="71.7%" cy="173" r="0.8" opacity="0.55"/><circle cx="86.4%" cy="176" r="0.9" opacity="0.37"/><circle cx="66.6%" cy="185" r="1.3" opacity="0.49"/><circle cx="71.3%" cy="171" r="1.3" opacity="0.36"/><circle cx="88.2%" cy="184" r="1.0" opacity="0.32"/><circle cx="96.7%" cy="149" r="1.0" opacity="0.58"/><circle cx="71.6%" cy="152" r="1.0" opacity="0.81"/><circle cx="79.4%" cy="160" r="1.0" opacity="0.47"/><circle cx="90.3%" cy="176" r="1.0" opacity="0.85"/></g><g class="tw"><circle cx="85.3%" cy="92" r="0.9" opacity="0.84"/><circle cx="93.0%" cy="115" r="1.0" opacity="0.56"/><circle cx="68.5%" cy="165" r="0.9" opacity="0.36"/><circle cx="91.3%" cy="171" r="0.9" opacity="0.64"/><circle cx="77.5%" cy="161" r="0.8" opacity="0.57"/></g><g class="tw"><circle cx="86.9%" cy="81" r="1.7" opacity="0.50"/><circle cx="89.8%" cy="183" r="1.7" opacity="0.67"/><circle cx="88.7%" cy="163" r="1.0" opacity="0.76"/><circle cx="90.9%" cy="138" r="1.0" opacity="0.83"/></g></svg></div><p id="bell" hidden><i></i><b></b> <span class="soft"></span></p><div id="homebox"><div class="wave" style="height:420px" role="status" aria-label="Loading"></div></div></section>
-<section id="v-picks" hidden><div class="looks" id="looks" role="group" aria-label="Kind of pick"></div><p class="soft" id="lookline" hidden></p><div class="shelf" id="hero" tabindex="-1"><div class="wave" style="width:100%;height:440px" role="status" aria-label="Loading"></div></div>
+<section id="v-home" hidden><div id="sky" aria-hidden="true"><svg><g><circle cx="89.6%" cy="86" r="1.7" opacity="0.32"/><circle cx="85.6%" cy="91" r="0.8" opacity="0.80"/><circle cx="76.8%" cy="79" r="0.9" opacity="0.51"/><circle cx="76.5%" cy="73" r="0.9" opacity="0.52"/><circle cx="78.6%" cy="89" r="1.3" opacity="0.39"/><circle cx="93.9%" cy="70" r="1.7" opacity="0.54"/><circle cx="77.3%" cy="92" r="0.8" opacity="0.42"/><circle cx="90.4%" cy="138" r="0.9" opacity="0.46"/><circle cx="98.6%" cy="117" r="0.9" opacity="0.40"/><circle cx="98.7%" cy="102" r="1.3" opacity="0.46"/><circle cx="92.0%" cy="100" r="0.9" opacity="0.45"/><circle cx="91.7%" cy="130" r="1.7" opacity="0.30"/><circle cx="85.2%" cy="161" r="1.0" opacity="0.50"/><circle cx="69.2%" cy="179" r="0.9" opacity="0.56"/><circle cx="86.3%" cy="147" r="0.8" opacity="0.82"/><circle cx="71.4%" cy="165" r="1.7" opacity="0.73"/><circle cx="71.7%" cy="173" r="0.8" opacity="0.55"/><circle cx="86.4%" cy="176" r="0.9" opacity="0.37"/><circle cx="66.6%" cy="185" r="1.3" opacity="0.49"/><circle cx="71.3%" cy="171" r="1.3" opacity="0.36"/><circle cx="88.2%" cy="184" r="1.0" opacity="0.32"/><circle cx="96.7%" cy="149" r="1.0" opacity="0.58"/><circle cx="71.6%" cy="152" r="1.0" opacity="0.81"/><circle cx="79.4%" cy="160" r="1.0" opacity="0.47"/><circle cx="90.3%" cy="176" r="1.0" opacity="0.85"/></g><g class="tw"><circle cx="85.3%" cy="92" r="0.9" opacity="0.84"/><circle cx="93.0%" cy="115" r="1.0" opacity="0.56"/><circle cx="68.5%" cy="165" r="0.9" opacity="0.36"/><circle cx="91.3%" cy="171" r="0.9" opacity="0.64"/><circle cx="77.5%" cy="161" r="0.8" opacity="0.57"/></g><g class="tw"><circle cx="86.9%" cy="81" r="1.7" opacity="0.50"/><circle cx="89.8%" cy="183" r="1.7" opacity="0.67"/><circle cx="88.7%" cy="163" r="1.0" opacity="0.76"/><circle cx="90.9%" cy="138" r="1.0" opacity="0.83"/></g></svg></div><p id="bell" hidden><i></i><b></b> <span class="soft"></span></p><div id="homebox"><div style="height:420px"></div></div></section>
+<section id="v-picks" hidden><div class="looks" id="looks" role="group" aria-label="Kind of pick"></div><p class="soft" id="lookline" hidden></p><div class="shelf" id="hero" tabindex="-1"><div style="width:100%;height:440px"></div></div>
 <button class="recap glass" id="to-plan"><span><b>I have money to invest</b><span class="soft small">Type an amount and see how to split it</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div id="bosses" hidden></div>
 <h3 id="rankhead">Full ranking</h3><p class="soft small" id="scanline"></p><div id="ranks"></div><div class="acts"><button id="more" hidden>Show more</button></div>
@@ -210,7 +208,6 @@ const pen = svg => (n, a, t) => { const x = document.createElementNS(NS, n); for
 const canvas = (label, cls) => { const s = document.createElementNS(NS, 'svg'); if (label) { s.setAttribute('role', 'img'); s.setAttribute('aria-label', label); } else s.setAttribute('aria-hidden', 'true'); if (cls) s.setAttribute('class', cls); return s; };
 // Small line chart that stretches to its box. fill adds a soft fade under the line.
 let hatches = 0;
-const waiting = () => el('div', { class: 'wave low', role: 'status', 'aria-label': 'Loading' });
 // Bends a chart line from the shape it had into its new one. `was` and `now` are lists of [how far along, height].
 const along = pts => { const p = pts.trim().split(' ').map(q => q.split(',').map(Number)), a = p[0][0], w = p.at(-1)[0] - a || 1; return p.map(([x, y]) => [(x - a) / w, y]); };
 function level(line, at) { let k = 1; while (k < line.length - 1 && line[k][0] < at) k++; const [x0, y0] = line[k - 1], [x1, y1] = line[k]; return x1 === x0 ? y1 : y0 + (y1 - y0) * (at - x0) / (x1 - x0); }
@@ -891,7 +888,7 @@ function moments(f, bars, d) {
   return l.sort((p, q) => p.day < q.day ? -1 : p.day > q.day ? 1 : 0).map((x, i) => ({ ...x, no: i + 1 }));
 }
 function momentsBox(f, e, plot) {
-  const box = el('div', {}, waiting());
+  const box = el('div', {});
   load(`deep/${f.t}.json`).then(d => {
     const l = moments(f, e.bars, d); plot?.mark?.(l);
     box.replaceChildren(el('p', { class: 'small soft' }, 'The numbers match the chart. These are facts, not reasons why the price moved.'), ...(l.length ? [...l].reverse().map(x => el('button', { class: 'moment', onclick: () => plot?.show(x.bar) }, el('b', {}, String(x.no)), el('span', {}, el('span', { style: 'font-weight:700' }, x.text), el('span', { class: 'small soft' }, `${x.day === x.bar && x.text.startsWith('Biggest') ? 'Week of ' : ''}${dated(x.day)}. ${x.more}`)))) : [el('p', { class: 'soft' }, 'Nothing recorded in the past year.')]));
@@ -970,7 +967,7 @@ function bullBear(f, s, r) {
 // The last report in three plain lines: profit, sales, and what the stock did. Numbers only, never why.
 const size = (v, d = 0) => pct(Math.abs(v), d).replace('+', '');
 function recap(f) {
-  const box = el('div', { class: 'recapped' }, waiting());
+  const box = el('div', { class: 'recapped' });
   load(`deep/${f.t}.json`).then(d => {
     const x = d?.reports?.[0]; if (!x) return box.replaceChildren(el('p', { class: 'soft' }, 'The date of the last report is missing, so there is no recap yet.'));
     const [day, real, want] = x, gap = want === null ? null : Math.round((real - want) * 100), part = want > 0 && gap && Math.abs(real - want) / want < 3 ? `${size((real - want) / want, Math.abs(real - want) / want < .01 ? 1 : 0)} ` : '', move = d.falls?.reacts?.find(q => q[0] === day) || null;
@@ -984,7 +981,7 @@ function recap(f) {
 }
 // What analysts expect from the next report, and how the price moved after the earlier ones
 function preview(f, next) {
-  if (!next) return ''; const box = el('div', {}, waiting());
+  if (!next) return ''; const box = el('div', {});
   load(`deep/${f.t}.json`).then(d => {
     const [eps, sales] = d?.hopes || [], due = f.er, ago = (d?.reports || []).find(x => Math.abs(due - Date.parse(x[0]) - 365 * DAY) < 40 * DAY)?.[1], grow = !f.fx && eps > 0 && ago > 0 ? eps / ago - 1 : null;
     const jumps = (d?.falls?.reacts || []).slice(0, 8), mean = jumps.reduce((a, x) => a + Math.abs(x[2]), 0) / (jumps.length || 1), ups = jumps.filter(x => x[2] > 0).length, top = Math.max(...jumps.map(x => Math.abs(x[2])), .001);
@@ -1005,7 +1002,7 @@ function rank(f, s) {
 }
 // Stocks whose daily moves were most like this one's
 function together(f) {
-  const box = el('div', {}, waiting());
+  const box = el('div', {});
   load(`deep/${f.t}.json`).then(d => {
     const l = (d?.moves || []).filter(x => x[2] >= .4 && store[x[0]]), mine = l.filter(x => owned(x[0])).map(x => x[0]);
     box.replaceChildren(...(l.length ? [el('p', { class: 'small soft' }, 'The stocks that behaved most like it over the past year. If you own several of them, they can all fall on the same day.'), ...l.map(([t, part]) => row(t, { sub: `Same direction on ${Math.round(part * 100)}% of days`, right: owned(t) ? el('span', { class: 'tag up' }, 'You own it') : tag(rate(store[t].f).rating) })), mine.length ? el('p', {}, `You already own ${mine.length > 1 ? mine.slice(0, -1).join(', ') + ' and ' + mine.at(-1) : mine[0]}, so ${owned(f.t) ? 'these can rise and fall together' : 'this one would add less variety'}.`) : '']
@@ -1096,7 +1093,7 @@ function pastBox(t) {
   return box;
 }
 function newsBox(t) {
-  const more = el('p', {}, el('a', { href: `https://finance.yahoo.com/quote/${t}/news/`, target: '_blank', rel: 'noopener' }, `More on ${t} at Yahoo Finance`)), list = el('div', { class: 'news' }, waiting());
+  const more = el('p', {}, el('a', { href: `https://finance.yahoo.com/quote/${t}/news/`, target: '_blank', rel: 'noopener' }, `More on ${t} at Yahoo Finance`)), list = el('div', { class: 'news' });
   load(`news/${t}.json`).then(n => {
     const ago = d => { const h = (Date.now() - Date.parse(d)) / 36e5; return h < 1 ? 'Under an hour ago' : h < 24 ? `${Math.floor(h)} hour${h < 2 ? '' : 's'} ago` : new Date(d).toLocaleDateString(LANG, { month: 'short', day: 'numeric' }); };
     const l = (n?.items || []).filter(i => /^https:/.test(i.u));
@@ -1116,7 +1113,7 @@ function rivals(f, s) {
 // ---- past crashes and owners, from deep/
 const lasted = (a, b) => { const m = Math.round((Date.parse(b) - Date.parse(a)) / DAY / 30.44); if (m < 1) return 'under a month'; const y = Math.floor(m / 12), r = m % 12; return [y ? `${y} year${y > 1 ? 's' : ''}` : '', r ? `${r} month${r > 1 ? 's' : ''}` : ''].filter(Boolean).join(' and '); };
 function fallsBox(f) {
-  const box = el('div', {}, waiting()), month = s => new Date(s + 'T12:00').toLocaleDateString(LANG, { month: 'short', year: 'numeric' }), whole = v => `${Math.round(v * 100)}%`;
+  const box = el('div', {}), month = s => new Date(s + 'T12:00').toLocaleDateString(LANG, { month: 'short', year: 'numeric' }), whole = v => `${Math.round(v * 100)}%`;
   load(`deep/${f.t}.json`).then(d => {
     const x = d?.falls; if (!x?.worst) return box.replaceChildren(el('p', { class: 'soft' }, x?.from ? `It has only traded since ${month(x.from)}, so there is no crash to look back on yet.` : 'No price history here yet.'));
     const market = Object.fromEntries((d.market || []).map(([n, v]) => [n, v])), same = x.named.find(q => q[2] === x.worst[1] && q[3] === x.worst[2]), under = x.top && f.px < x.top[1] * .995 ? 1 - f.px / x.top[1] : 0;
@@ -1129,7 +1126,7 @@ function fallsBox(f) {
   return box;
 }
 function ownersBox(f) {
-  const box = el('div', {}, waiting()), whole = v => v > 0 && v < .01 ? 'Under 1%' : `${Math.round(v * 100)}%`;
+  const box = el('div', {}), whole = v => v > 0 && v < .01 ? 'Under 1%' : `${Math.round(v * 100)}%`;
   load(`deep/${f.t}.json`).then(d => {
     const o = d?.owners; if (!o || (o.fund === null && o.in === null)) return box.replaceChildren(el('p', { class: 'soft' }, 'Yahoo has no owner figures for this stock yet.'));
     const inside = Math.max(0, Math.min(1, o.in || 0)), fund = Math.max(0, Math.min(1 - inside, o.fund || 0)), rest = 1 - inside - fund, abroad = o.home && o.home !== HOME;
@@ -1148,7 +1145,7 @@ function removeButton(t) {
 function openStock(t, fresh) {
   current = t;
   if (store[t]) return drawStock(t, store[t], fresh);
-  $('stock').replaceChildren(el('div', { class: 'who' }, logo(t, 'lg'), el('h2', {}, t)), scan ? el('p', { style: 'margin-top:20px' }, missing(t)) : el('div', { class: 'wave', role: 'status', 'aria-label': 'Loading' }), scan ? el('p', {}, el('a', { href: `https://finance.yahoo.com/quote/${t}/`, target: '_blank', rel: 'noopener' }, `Look up ${t} at Yahoo Finance`)) : '');
+  $('stock').replaceChildren(el('div', { class: 'who' }, logo(t, 'lg'), el('h2', {}, t)), scan ? el('p', { style: 'margin-top:20px' }, missing(t)) : '', scan ? el('p', {}, el('a', { href: `https://finance.yahoo.com/quote/${t}/`, target: '_blank', rel: 'noopener' }, `Look up ${t} at Yahoo Finance`)) : '');
 }
 // ---- an amount split across a few well-rated stocks
 const PARTS_SOLD = true;  // US brokers sell parts of a share
@@ -1178,7 +1175,7 @@ $('plan').onsubmit = e => { e.preventDefault(); const v = amount($('p-a').value)
 // ---- compare
 function duel() {
   const a = named($('c-a').value, true), b = named($('c-b').value, true), box = $('duel');
-  if (!scan || !a || !b) return box.replaceChildren(scan ? el('p', { class: 'soft' }, 'Enter two companies.') : waiting());
+  if (!scan || !a || !b) return box.replaceChildren(scan ? el('p', { class: 'soft' }, 'Enter two companies.') : '');
   const gone = [a, b].find(t => !store[t]); if (gone) return box.replaceChildren(el('p', { class: 'note' }, missing(gone)));
   const [x, y] = [a, b].map(t => { const f = store[t].f; return { f, s: rate(f) }; }), n = v => v === null || v === undefined ? 'n/a' : String(Math.round(v)), num = v => v === null || v === undefined ? 'n/a' : dec(v);
   const lead = x.f.fund || y.f.fund ? 'Funds are rated on price trend only, so the overall scores cannot be compared.' : Math.abs(x.s.total - y.s.total) < 3 ? 'Too close to call on score.' : x.s.total > y.s.total ? `${a} scores higher.` : `${b} scores higher.`;
