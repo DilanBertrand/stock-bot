@@ -146,6 +146,7 @@ footer{margin:52px 0 10px}
 <main>
 <section id="v-home" hidden><p id="bell" hidden><i></i><b></b> <span class="soft"></span></p><div id="homebox"><div class="sk" style="height:120px"></div><div class="sk" style="height:110px;margin-top:30px"></div><div class="sk" style="height:380px;margin-top:30px"></div></div></section>
 <section id="v-picks" hidden><div class="looks" id="looks" role="group" aria-label="Kind of pick"></div><p class="soft" id="lookline" hidden></p><div class="shelf" id="hero" tabindex="-1"><div class="sk" style="width:86%;height:440px"></div><div class="sk" style="width:86%;height:440px"></div></div>
+<button class="recap glass" id="to-plan"><span><b>I have money to invest</b><span class="soft small">Type an amount and see how to split it</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div id="bosses" hidden></div>
 <h3 id="rankhead">Full ranking</h3><p class="soft small" id="scanline"></p><div id="ranks"></div><div class="acts"><button id="more" hidden>Show more</button></div>
 <details class="fold"><summary><span>Sort and filter</span></summary><div class="grid"><label>Rank by<select id="style"><option value="total">Overall score</option><option value="value">Cheapest for what you get</option><option value="quality">Most profitable</option><option value="growth">Fastest growing</option><option value="trend">Strongest price trend</option><option value="weak">Weakest (stocks to avoid)</option></select></label>
@@ -165,6 +166,7 @@ footer{margin:52px 0 10px}
 <section class="sheet" id="v-stock" role="dialog" aria-label="Stock" hidden><div class="grab"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="stock"></div></section>
 <section class="sheet" id="v-compare" role="dialog" aria-label="Compare two stocks" hidden><div class="grab"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div><h2>Compare two stocks</h2><form id="versus"><div class="grid" style="grid-template-columns:1fr 1fr"><label>First<input id="c-a" maxlength="40" placeholder="Apple or AAPL" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" value="NVDA"></label><label>Second<input id="c-b" maxlength="40" placeholder="Apple or AAPL" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" value="AMD"></label></div><div class="acts"><button class="main">Compare</button></div></form><div id="duel"></div></div></section>
 <section class="sheet" id="v-week" role="dialog" aria-label="Weekly recap" hidden><div class="grab"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="week"></div></section>
+<section class="sheet" id="v-plan" role="dialog" aria-label="Split an amount" hidden><div class="grab"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div><h2>I have money to invest</h2><form id="plan" style="margin-top:22px"><label>How much?<input id="p-a" required inputmode="decimal" autocomplete="off" maxlength="14" placeholder="Such as $500"></label><div class="acts"><button class="main">Split it for me</button></div></form><div id="planned"></div></div></section>
 <section class="sheet" id="v-settings" role="dialog" aria-label="Settings" hidden><div class="grab"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div><h2>Settings</h2><h3 style="margin-top:28px">Stock market</h3><p class="soft" style="margin:0">The whole app switches: companies, prices, news and language. Your holdings and watchlist are kept apart for each market.</p>
 <div class="land"><button class="glass" data-market="us"><b>United States</b><span class="tag"></span><span class="soft">S&amp;P 500, prices in dollars, in English</span></button><button class="glass" data-market="tr" lang="tr"><b>Türkiye</b><span class="tag"></span><span class="soft">BIST 100, fiyatlar lira, dil Türkçe</span></button></div></div></section>
 <div id="alert" class="toast" role="status" hidden></div>
@@ -258,7 +260,7 @@ function setScan(d) {
   const sel = $('sector'), keep = sel.value;
   sel.replaceChildren(el('option', { value: '' }, 'All sectors'), ...[...new Set(d.rows.map(f => f.sec).filter(Boolean))].sort().map(s => el('option', { value: s }, nice(s)))); sel.value = keep;
   $('fresh').textContent = 'Updated ' + new Date(d.at).toLocaleTimeString(LANG, { hour: 'numeric', minute: '2-digit' });
-  drawTop(); drawHero(); drawInsiders(); drawRace(); drawPicks(); drawFolio(); drawHome(); celebrate(); if (view === 'stock' && current && !$('stock').contains(document.activeElement?.closest('input'))) openStock(current); if (view === 'compare') duel(); if (view === 'week' && !$('week').querySelector('.pips i:nth-child(2)')) drawWeek();
+  saveWorth(); drawTop(); drawHero(); drawInsiders(); drawRace(); drawPicks(); drawFolio(); drawHome(); celebrate(); if (view === 'stock' && current && !$('stock').contains(document.activeElement?.closest('input'))) openStock(current); if (view === 'compare') duel(); if (view === 'plan') drawPlan(); if (view === 'week' && !$('week').querySelector('.pips i:nth-child(2)')) drawWeek();
 }
 // Kinds of pick. Each one filters the ranking and puts what matters for it first.
 const good = x => ['Hold', 'Buy', 'Strong buy'].includes(x.s.rating), blend = k => x => x.s.parts[k] * .6 + x.s.total * .4;
@@ -557,6 +559,41 @@ function position() {
   for (const h of l) { h.w = whole && h.val ? h.val / total : null; h.gain = h.cost && h.px ? h.px / h.cost - 1 : null; if (h.e) { h.f = live(h.e); h.s = rate(h.f); h.a = Engine.action(h.s.rating, l.length > 1 ? h.w : null); } }
   return { l, total, whole };
 }
+// ---- your total on each trading day the app was opened. Kept only on this device, like the holdings.
+const WORTH = STORE + 'worth', tidyWorth = w => { const days = l => (Array.isArray(l) ? l : []).filter(x => Array.isArray(x) && /^\d{4}-\d\d-\d\d$/.test(x[0]) && x[1] > 0).map(x => [x[0], Number(x[1])]).sort((a, b) => a[0] < b[0] ? -1 : 1); return { est: days(w?.est), days: days(w?.days).slice(-1500) }; };
+const worth = () => { try { return tidyWorth(JSON.parse(localStorage.getItem(WORTH) || '{}')); } catch { return tidyWorth(); } };
+const keepWorth = w => { try { localStorage.setItem(WORTH, JSON.stringify(w)); } catch { /* storage blocked: no line */ } };
+function saveWorth() {
+  const lead = scan?.market[0] || quotes[LEAD], p = scan && position(); if (!lead || !p?.total) return;
+  const w = worth(), old = w.days.filter(x => x[0] !== lead.day), l = p.l.filter(h => h.f && h.val);
+  // Until a second day is saved, the weeks before are worked out from the shares you own now, so that the line does not start empty
+  if (!old.length) { const n = Math.min(14, ...l.map(h => h.f.h.length)), at = store[l[0].t].bars; w.est = Array.from({ length: Math.max(0, n - 1) }, (_, i) => [at[n - 1 - i][0], Math.round(l.reduce((a, h) => a + h.shares * h.f.h.at(i - n), 0) * 100) / 100]).filter(x => x[0] < lead.day); }
+  keepWorth(tidyWorth({ est: old.length >= 40 ? [] : w.est, days: [...old, [lead.day, Math.round(p.total * 100) / 100]] }));
+}
+let worthSpan = 0;
+function worthBox() {
+  const { est, days } = worth(); if (!days.length || est.length + days.length < 2) return '';
+  const every = [...est.map(x => [...x, 1]), ...days], from = worthSpan ? plusDays(days.at(-1)[0], -worthSpan) : '', l = every.filter(x => x[0] >= from).length > 1 ? every.filter(x => x[0] >= from) : every.slice(-2);
+  const svg = canvas(`Your total went from ${usd(l[0][1], 0)} to ${usd(l.at(-1)[1], 0)}`, 'plot'), out = el('p', { style: 'margin:0 0 6px' }), t = x => Date.parse(x[0]), long = (t(days.at(-1)) - t(every[0])) / DAY, t0 = t(l[0]), t1 = t(l.at(-1)), H = 210, first = l.findIndex(x => !x[2]); let xs = [];
+  const draw = () => {
+    const W = svg.clientWidth; if (!W) return; svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); const mk = pen(svg), v = l.map(x => x[1]), lo = Math.min(...v), hi = Math.max(...v), y = q => 12 + (hi - q) / (hi - lo || 1) * (H - 58), pts = (a, b) => l.slice(a, b).map((x, i) => `${xs[a + i].toFixed(1)},${y(x[1]).toFixed(1)}`).join(' '), one = { fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' };
+    xs = l.map(x => 2 + (t(x) - t0) / (t1 - t0 || 1) * (W - 10));
+    mk('polygon', { points: `${xs[0]},${H - 24} ${pts(0)} ${xs.at(-1)},${H - 24}`, fill: hatch(mk) });
+    if (first > 0) mk('polyline', { points: pts(0, first + 1), ...one, 'stroke-dasharray': '5 6' }); mk('polyline', { points: pts(first), ...one });
+    mk('text', { x: 0, y: H - 5 }, dated(l[0][0])); mk('text', { x: W, y: H - 5, 'text-anchor': 'end' }, dated(l.at(-1)[0]));
+    const g = mk('line', { y1: 6, y2: H - 24, stroke: 'var(--ink)', class: 'g' }), dot = mk('circle', { r: 6, fill: 'var(--red)', stroke: 'var(--bg)', 'stroke-width': 2 });
+    svg.point = i => {
+      let k = l.length - 1; if (i !== null) { const x = i / 200 * W; k = xs.reduce((best, q, n) => Math.abs(q - x) < Math.abs(xs[best] - x) ? n : best, 0); }
+      g.setAttribute('x1', xs[k]); g.setAttribute('x2', xs[k]); g.setAttribute('visibility', i === null ? 'hidden' : 'visible'); dot.setAttribute('cx', xs[k]); dot.setAttribute('cy', y(l[k][1]));
+      const real = l.filter(x => !x[2]), a = real[0], move = days.at(-1)[1] - a[1];
+      out.replaceChildren(...(i !== null ? [el('b', {}, usd(l[k][1], 0)), ` on ${dated(l[k][0])}${l[k][2] ? ', estimated' : ''}`] : real.length > 1 ? [signed(move, `${move > 0 ? '+' : ''}${usd(move, 0)}`), ` since ${dated(a[0])}`] : [el('b', {}, usd(a[1], 0)), ` on ${dated(a[0])}, your first saved day`]));
+    };
+    svg.point(null);
+  };
+  readable(svg, () => 201); new ResizeObserver(draw).observe(svg);
+  return el('div', {}, el('h3', {}, 'Your money over time'), long > 31 && days.length > 20 ? el('div', { class: 'ranges' }, [['1M', 31], ['6M', 183], ['All', 0]].map(([n, c]) => el('button', { 'aria-pressed': String(c === worthSpan), onclick: () => { worthSpan = c; drawFolio(); } }, n))) : '', out, svg,
+    el('p', { class: 'soft small' }, (l[0][2] ? 'The dashed part is an estimate from the shares you own now. ' : '') + 'The app saves your total each trading day you open it, only on this device. Adding or removing shares moves the line too.'));
+}
 // Your holdings against the S&P 500: today's share counts, valued week by week over the past year
 let span = 53;
 function race({ l: every }) {
@@ -605,19 +642,20 @@ function drawFolio() {
     bestWorst(p),
     el('h3', {}, 'What you own'),
     ...p.l.sort((a, b) => (b.val || 0) - (a.val || 0)).map(h => row(h.t, { sub: h.val ? el('span', {}, usd(h.val, 0), today ? ', today ' : ', last session ', signed(quotes[h.t]?.ch, `${quotes[h.t]?.ch > 0 ? '+' : ''}${usd((quotes[h.t]?.ch || 0) * h.shares, 0)}`)) : scan ? 'Not covered, so the totals leave it out' : '', right: tag(h.a ? h.a.act : 'No data'), side: h.gain !== null ? signed(h.gain, pct(h.gain)) : '' })),
-    race(p));
+    worthBox(), race(p));
 }
 const KEY = STORE + 'holdings';
 const tidy = l => (Array.isArray(l) ? l : []).filter(h => h && okTicker(h.t || '') && h.shares > 0).map(h => ({ t: h.t, shares: Number(h.shares), cost: h.cost > 0 ? Number(h.cost) : null }));
 const WATCH = STORE + 'watch', tidyWatch = l => (Array.isArray(l) ? l : []).filter(w => w && okTicker(w.t || '')).map(w => ({ t: w.t, buy: w.buy > 0 ? Number(w.buy) : null }));
 const price = text => { if (!text.trim()) return null; const v = amount(text); return v > 0 ? v : undefined; };  // undefined: not a price
-function readHoldings() { try { holdings = tidy(JSON.parse(localStorage.getItem(KEY) || '[]')); watch = tidyWatch(JSON.parse(localStorage.getItem(WATCH) || '[]')); holdState = 'ready'; } catch { holdState = 'error'; } $('b-t').value = holdings.length || watch.length ? JSON.stringify({ market: MARKET, holdings, watch }) : ''; }
-function keep(l) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { say('Not saved: this browser is blocking storage.'); return false; } readHoldings(); drawFolio(); drawHome(); celebrate(); return true; }
+function readHoldings() { try { holdings = tidy(JSON.parse(localStorage.getItem(KEY) || '[]')); watch = tidyWatch(JSON.parse(localStorage.getItem(WATCH) || '[]')); holdState = 'ready'; } catch { holdState = 'error'; } $('b-t').value = holdings.length || watch.length ? JSON.stringify({ market: MARKET, holdings, watch, worth: worth() }) : ''; }
+function keep(l) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { say('Not saved: this browser is blocking storage.'); return false; } readHoldings(); saveWorth(); drawFolio(); drawHome(); celebrate(); return true; }
 function keepWatch(l) { try { localStorage.setItem(WATCH, JSON.stringify(l)); } catch { say('Not saved: this browser is blocking storage.'); return false; } readHoldings(); drawFolio(); drawHome(); return true; }
 $('b-c').onclick = async () => { try { await navigator.clipboard.writeText($('b-t').value); $('b-c').textContent = 'Copied'; setTimeout(() => { $('b-c').textContent = 'Copy'; }, 2000); } catch { $('b-t').select(); } };
 $('b-r').onclick = () => {
-  let l = [], w = []; try { const d = JSON.parse($('b-t').value); if ((d.market || 'us') !== MARKET) return say('That backup belongs to the other market. Switch in the settings first.'); l = tidy(Array.isArray(d) ? d : d.holdings); w = tidyWatch(d.watch); } catch { /* reported below */ }
+  let l = [], w = [], past = null; try { const d = JSON.parse($('b-t').value); if ((d.market || 'us') !== MARKET) return say('That backup belongs to the other market. Switch in the settings first.'); l = tidy(Array.isArray(d) ? d : d.holdings); w = tidyWatch(d.watch); past = d.worth && tidyWorth(d.worth); } catch { /* reported below */ }
   if (!l.length && !w.length) return say('That text is not a saved backup.');
+  if (past?.days.length) { const now = worth(), all = Object.fromEntries([...past.days, ...now.days]); keepWorth(tidyWorth({ est: past.est, days: Object.entries(all) })); }
   if ((!l.length || keep(l)) && (!w.length || keepWatch(w))) say(`Restored ${l.length} holdings and ${w.length} watched stocks.`);
 };
 // A company can be typed by name or by ticker. Only whole names count, so a ticker the app doesn't know is never swapped for another company.
@@ -653,6 +691,17 @@ $('add').onsubmit = ev => {
 };
 // ---- one stock
 let current = null;
+// Touching a chart reads it: svg.point gets the nearest point, or null once the finger has gone. The function it returns lets the last reading stay for a while.
+function readable(svg, count) {
+  let idle, sx = 0, sy = 0, down = 0, drag = false;
+  const rest = () => { clearTimeout(idle); svg.point?.(null); }, later = ms => { clearTimeout(idle); idle = setTimeout(rest, ms); };
+  svg.onpointerdown = svg.onpointermove = ev => { clearTimeout(idle); const q = svg.getBoundingClientRect(); svg.point?.(Math.max(0, Math.min(count() - 1, Math.round((ev.clientX - q.left) / (q.width - 9) * (count() - 1))))); };
+  svg.onpointercancel = rest; svg.onpointerleave = ev => { if (ev.pointerType === 'mouse') rest(); else later(3000); }; // after a tap the price stays long enough to read
+  // A finger that moves sideways, or rests first, reads the chart; one that moves up or down right away scrolls the page
+  svg.addEventListener('touchstart', ev => { sx = ev.touches[0].clientX; sy = ev.touches[0].clientY; down = Date.now(); drag = false; }, { passive: true });
+  svg.addEventListener('touchmove', ev => { const h = Math.abs(ev.touches[0].clientX - sx), v = Math.abs(ev.touches[0].clientY - sy); if (!drag) drag = h > v || Date.now() - down > 250; if (drag) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); } }, { passive: false });
+  return later;
+}
 function chart(e, cost, fresh) {
   const all = [...e.bars].reverse(); if (all.length < 5) return null;
   const svg = canvas(`Weekly price over the past year, from ${usd(all[0][1])} to ${usd(all.at(-1)[1])}`, 'plot'), out = el('output', {}), day = s => new Date(s + 'T12:00').toLocaleDateString(LANG, { month: 'short', day: 'numeric', year: 'numeric' });
@@ -675,18 +724,12 @@ function chart(e, cost, fresh) {
     svg.point = i => { const rest = i === null, k = rest ? v.length - 1 : i; for (const a of ['x1', 'x2']) g.setAttribute(a, x(k)); g.setAttribute('visibility', rest ? 'hidden' : 'visible'); dot.setAttribute('cx', x(k)); dot.setAttribute('cy', y(v[k])); out.replaceChildren(m && m[k] ? el('span', {}, signed(v[k] - v[0], `${e.f.t} ${pct(v[k] / v[0] - 1)}`), ', ', signed(m[k] - m[0], `S&P 500 ${pct(m[k] / m[0] - 1)}`), rest ? '' : `, ${day(b[k][0])}`) : rest ? signed(v[k] - v[0], pct(v[k] / v[0] - 1) + ' over this period') : `${usd(v[k])}, ${day(b[k][0])}`); };
     svg.point(null);
   };
-  let idle, sx = 0, sy = 0, down = 0, drag = false;
-  const rest = () => { clearTimeout(idle); svg.point?.(null); };
-  svg.onpointerdown = svg.onpointermove = ev => { clearTimeout(idle); const q = svg.getBoundingClientRect(); svg.point?.(Math.max(0, Math.min(b.length - 1, Math.round((ev.clientX - q.left) / (q.width - 9) * (b.length - 1))))); };
-  svg.onpointercancel = rest; svg.onpointerleave = ev => { if (ev.pointerType === 'mouse') rest(); else { clearTimeout(idle); idle = setTimeout(rest, 3000); } }; // after a tap the price stays long enough to read
-  // A finger that moves sideways, or rests first, reads the chart; one that moves up or down right away scrolls the page
-  svg.addEventListener('touchstart', ev => { sx = ev.touches[0].clientX; sy = ev.touches[0].clientY; down = Date.now(); drag = false; }, { passive: true });
-  svg.addEventListener('touchmove', ev => { const h = Math.abs(ev.touches[0].clientX - sx), v = Math.abs(ev.touches[0].clientY - sy); if (!drag) drag = h > v || Date.now() - down > 250; if (drag) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); } }, { passive: false });
+  const rest = readable(svg, () => b.length), hold = () => rest(6000);
   const tabs = [['3M', 14], ['6M', 27], ['1Y', 53]].map(([n, c]) => el('button', { 'aria-pressed': String(c === 53), onclick: ev => { b = all.slice(-c); for (const t of tabs) t.setAttribute('aria-pressed', String(t === ev.currentTarget)); draw(); } }, n));
   const versus = spy ? el('button', { 'aria-pressed': 'false', onclick: ev => { other = !other; ev.currentTarget.setAttribute('aria-pressed', String(other)); draw(); } }, 'S&P 500') : null;
   const seen = new ResizeObserver(draw); seen.observe(svg); const whole = el('div', {}, el('div', { class: 'ranges' }, tabs, versus, out), svg);
   whole.mark = l => { marks = l; draw(); };
-  whole.show = bar => { if (other) versus.click(); if (!b.some(q => q[0] === bar)) tabs.at(-1).click(); svg.point?.(b.findIndex(q => q[0] === bar)); whole.scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' }); clearTimeout(idle); idle = setTimeout(rest, 6000); };
+  whole.show = bar => { if (other) versus.click(); if (!b.some(q => q[0] === bar)) tabs.at(-1).click(); svg.point?.(b.findIndex(q => q[0] === bar)); whole.scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' }); hold(); };
   return whole;
 }
 // ---- what happened in the past year: only things the data records, never a guessed reason for a move
@@ -961,6 +1004,31 @@ function openStock(t, fresh) {
   if (store[t]) return drawStock(t, store[t], fresh);
   $('stock').replaceChildren(el('div', { class: 'who' }, logo(t, 'lg'), el('h2', {}, t)), scan ? el('p', { style: 'margin-top:20px' }, missing(t)) : el('div', { class: 'sk', style: 'height:300px;margin-top:24px' }), scan ? el('p', {}, el('a', { href: `https://finance.yahoo.com/quote/${t}/`, target: '_blank', rel: 'noopener' }, `Look up ${t} at Yahoo Finance`)) : '');
 }
+// ---- an amount split across a few well-rated stocks
+const PARTS_SOLD = true;  // US brokers sell parts of a share
+let whole = true, spend = null;
+function split(sum) {
+  const p = position(), l = ranked(true, 'all').filter(({ f, s }) => kind(s.rating) === 'up' && s.risk && s.risk !== 'High' && f.t !== 'GOOG' && f.px > 0 && !(p.l.length > 1 && p.l.some(h => h.t === f.t && h.w > .2))).sort((a, b) => b.s.total - a.s.total);
+  // The best one of each sector first, then a second one where that is not enough. Five at most, fewer when a small amount cannot buy a whole share of five.
+  for (let n = 5; n; n--) {
+    const can = l.filter(x => !whole || x.f.px <= sum / n), seen = new Set(), first = can.filter(x => !seen.has(x.f.sec) && seen.add(x.f.sec)), pick = [...first, ...can.filter(x => !first.includes(x))].slice(0, n); if (!pick.length || whole && pick.length < n && n > can.length) continue;
+    const each = sum / pick.length, out = pick.map(x => ({ ...x, n: whole ? Math.floor(each / x.f.px + 1e-9) : Math.floor(each / x.f.px * 1000) / 1000 })), left = () => sum - out.reduce((a, x) => a + x.n * x.f.px, 0);
+    if (whole) for (;;) { const next = out.filter(x => x.f.px <= left() && (x.n + 1) * x.f.px <= each * 1.4).sort((a, b) => a.n * a.f.px - b.n * b.f.px)[0]; if (!next) break; next.n++; }
+    return { l: out, left: Math.max(0, left()) };
+  }
+  return { l: [], left: sum };
+}
+function drawPlan() {
+  const box = $('planned'); if (!spend) return box.replaceChildren(); if (!scan) return box.replaceChildren(el('p', { class: 'soft' }, 'Prices are still loading.'));
+  const { l, left } = split(spend), count = n => n.toLocaleString(LANG, { maximumFractionDigits: 3 });
+  box.replaceChildren(PARTS_SOLD ? el('div', { class: 'ranges', style: 'margin-top:22px' }, [[true, 'Whole shares'], [false, 'Parts of shares']].map(([k, name]) => el('button', { 'aria-pressed': String(k === whole), onclick: () => { whole = k; drawPlan(); } }, name))) : '',
+    ...(l.length ? [el('h3', { style: 'margin-top:24px' }, `${usd(spend, spend % 1 ? 2 : 0)} in ${l.length} ${l.length > 1 ? 'stocks' : 'stock'}`), ...l.map(({ f, s, n }) => row(f.t, { sub: `${count(n)} ${n === 1 ? 'share' : 'shares'} at ${usd(f.px)}`, right: el('b', {}, usd(n * f.px)), side: `${word(s.rating)}, ${low(word(s.risk))} risk` })),
+      el('p', {}, left >= (whole ? .01 : 1) ? `${usd(left)} is left over.` : 'Nothing is left over.'),
+      el('p', { class: 'soft small' }, `These are the best-rated stocks that don't have high risk, from different industries where possible.${whole ? ' Stocks that cost too much for a whole share are left out.' : ''} Your broker's fees are not included. The rating rules have not been tested against past results, so look at each one before you buy.`)]
+      : [el('p', { style: 'margin-top:22px' }, l.length || !whole ? 'No stock is rated well enough right now.' : `No well-rated stock costs less than ${usd(spend)} a share right now.`)]));
+}
+$('to-plan').onclick = () => show('plan');
+$('plan').onsubmit = e => { e.preventDefault(); const v = amount($('p-a').value); if (!(v >= 1 && v < 1e10)) return say('Type an amount, such as 500.'); say(''); spend = v; $('p-a').blur(); drawPlan(); };
 // ---- compare
 function duel() {
   const a = named($('c-a').value, true), b = named($('c-b').value, true), box = $('duel');
@@ -978,7 +1046,7 @@ $('versus').onsubmit = e => { e.preventDefault(); document.activeElement?.blur()
 // ---- moving around
 const go = t => show('s-' + t);
 // Stock and compare pages are sheets that rise over a tab, so the tab underneath keeps its place and never has to redraw
-let tab = null, view = null; const places = {}, TABS = ['home', 'picks', 'holdings'], NAMES = { home: 'Home', picks: 'Picks', holdings: 'Holdings' }, SHEETS = ['stock', 'compare', 'week', 'settings'];
+let tab = null, view = null; const places = {}, TABS = ['home', 'picks', 'holdings'], NAMES = { home: 'Home', picks: 'Picks', holdings: 'Holdings' }, SHEETS = ['stock', 'compare', 'week', 'settings', 'plan'];
 const sheetGone = {};
 function lift(k, smooth) {
   const s = $('v-' + k); clearTimeout(sheetGone[k]); s.style.transition = s.style.transform = ''; s.classList.remove('in'); s.hidden = false; s.scrollTop = 0; if (smooth) { void s.offsetWidth; s.classList.add('in'); }
@@ -1000,7 +1068,7 @@ function route() {
   }
   document.documentElement.classList.toggle('locked', sheet); $('shade').classList.toggle('off', !sheet);
   for (const k of SHEETS) if (k !== v) lower(k, !sheet);
-  if (v === 'stock') { openStock(t, true); lift('stock', !over); } else if (v === 'compare') { duel(); if (was !== 'compare') lift('compare', !over); } else if (v === 'week') { drawWeek(); lift('week', !over); } else if (v === 'settings') lift('settings', !over);
+  if (v === 'stock') { openStock(t, true); lift('stock', !over); } else if (v === 'compare') { duel(); if (was !== 'compare') lift('compare', !over); } else if (v === 'week') { drawWeek(); lift('week', !over); } else if (v === 'settings') lift('settings', !over); else if (v === 'plan') { drawPlan(); lift('plan', !over); }
   if (!sheet) drawBell();
 }
 history.scrollRestoration = 'manual';

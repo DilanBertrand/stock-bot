@@ -466,6 +466,22 @@
 # ---- holdings
 - `Your holdings ${pct(a.at(-1))}, S&P 500 ${pct(b.at(-1))}` : 'S&P 500', 'race'
 + `Hisselerin ${pct(a.at(-1))}, BIST 100 ${pct(b.at(-1))}` : 'BIST 100', 'race'
+- `Your total went from ${usd(l[0][1], 0)} to ${usd(l.at(-1)[1], 0)}`
++ `Toplamın ${usd(l[0][1], 0)} idi, ${usd(l.at(-1)[1], 0)} oldu`
+- ` on ${dated(l[k][0])}${l[k][2] ? ', estimated' : ''}`
++ `, ${dated(l[k][0])}${l[k][2] ? ' (tahmini)' : ''}`
+- ` since ${dated(a[0])}`
++ `, ${dated(a[0])} tarihinden beri`
+- ` on ${dated(a[0])}, your first saved day`
++ `, ${dated(a[0])}. Kaydedilen ilk gün`
+- 'Your money over time'
++ 'Paranın zaman içindeki hâli'
+- [['1M', 31], ['6M', 183], ['All', 0]]
++ [['1 ay', 31], ['6 ay', 183], ['Hepsi', 0]]
+- 'The dashed part is an estimate from the shares you own now. '
++ 'Kesikli bölüm, şu anki hisselerine göre bir tahmindir. '
+- 'The app saves your total each trading day you open it, only on this device. Adding or removing shares moves the line too.'
++ 'Uygulama, açtığın her işlem gününde toplamını yalnızca bu cihaza kaydeder. Hisse eklemen ya da çıkarman da çizgiyi oynatır.'
 - 'You against the S&P 500'
 + 'Sen ve BIST 100'
 - [['3M', 14], ['6M', 27], ['1Y', 53]]
@@ -870,6 +886,33 @@
 + `https://finance.yahoo.com/quote/${t}.IS/`
 - `Look up ${t} at Yahoo Finance`
 + `${t} hissesine Yahoo Finance’te bak`
+# ---- splitting an amount. Borsa İstanbul only sells whole shares.
+- <b>I have money to invest</b><span class="soft small">Type an amount and see how to split it</span>
++ <b>Yatıracak param var</b><span class="soft small">Bir tutar yaz, nasıl bölebileceğini gör</span>
+- aria-label="Split an amount"
++ aria-label="Bir tutarı böl"
+- <h2>I have money to invest</h2>
++ <h2>Yatıracak param var</h2>
+- <label>How much?<input
++ <label>Ne kadar?<input
+- placeholder="Such as $500"
++ placeholder="Örneğin ₺10.000"
+- >Split it for me</button>
++ >Benim için böl</button>
+- const PARTS_SOLD = true;  // US brokers sell parts of a share
++ const PARTS_SOLD = false;  // Borsa İstanbul only sells whole shares
+- `${usd(spend, spend % 1 ? 2 : 0)} in ${l.length} ${l.length > 1 ? 'stocks' : 'stock'}`
++ `${usd(spend, spend % 1 ? 2 : 0)}, ${l.length} hissede`
+- `${count(n)} ${n === 1 ? 'share' : 'shares'} at ${usd(f.px)}`
++ `${count(n)} adet, tanesi ${usd(f.px)}`
+- `${usd(left)} is left over.` : 'Nothing is left over.'
++ `${usd(left)} artıyor.` : 'Hiç para artmıyor.'
+- `These are the best-rated stocks that don't have high risk, from different industries where possible.${whole ? ' Stocks that cost too much for a whole share are left out.' : ''} Your broker's fees are not included. The rating rules have not been tested against past results, so look at each one before you buy.`
++ `Bunlar, riski yüksek olmayan hisseler arasında notu en iyi olanlar, mümkün olduğunca farklı sektörlerden. Bu tutarla bir adedi bile alınamayan hisseler dışarıda kaldı. Aracı kurum komisyonu dahil değil. Puanlama kuralları geçmiş sonuçlarla sınanmadı, almadan önce her birine bak.`
+- 'No stock is rated well enough right now.' : `No well-rated stock costs less than ${usd(spend)} a share right now.`
++ 'Şu anda notu yeterince iyi bir hisse yok.' : `Şu anda tanesi ${usd(spend)} altında olan, notu iyi bir hisse yok.`
+- 'Type an amount, such as 500.'
++ 'Bir tutar yaz, örneğin 10.000.'
 # ---- compare
 - 'Enter two companies.' : 'Loading.'
 + 'İki şirket yaz.' : 'Yükleniyor.'
