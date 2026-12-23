@@ -1,6 +1,6 @@
 name: Probe
 on: { push: { branches: [tr-probe] } }
-permissions: { contents: write }
+permissions: { contents: read }
 jobs:
   p:
     runs-on: ubuntu-latest
@@ -10,7 +10,4 @@ jobs:
       - uses: actions/setup-python@v7
         with: { python-version: '3.13' }
       - run: pip install -q -r scan/requirements.txt
-      - run: python scan/scan.py full tr
-      - run: |
-          git config user.name probe; git config user.email probe@users.noreply.github.com
-          git checkout -q -B tr-data; git add -f work/tr; git commit -qm "Sample data"; git push -qf origin tr-data
+      - run: python probe.py
