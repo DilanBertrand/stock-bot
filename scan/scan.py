@@ -194,11 +194,33 @@ def dated(quotes, tickers):
     return {t: [datetime.fromtimestamp(at, ZONE).strftime("%Y-%m-%d"), round(float(px), 4)] for t, (at, px) in quotes.items() if t in tickers and at and px}
 
 
-def not_older(bars, before):
-    """Puts back a day we already had when Yahoo's table has dropped it again."""
+def restored(bars, before):
+    """Puts back the days we already had when Yahoo's table has dropped them again, in line with later splits and dividends."""
     for t, had in before.items():
-        if t in bars and had and had[0][0] > bars[t][0][0]:
-            bars[t] = [had[0], *bars[t]]
+        if t not in bars or not had:
+            continue
+        now, was = dict(bars[t]), dict(had)
+        lost = [day for day in was if day not in now and day > min(now)]
+        for day in lost:
+            both = [d for d in now if d in was and d < day]
+            now[day] = round(was[day] * (now[max(both)] / was[max(both)] if both else 1), 4)
+        bars[t] = [[day, now[day]] for day in sorted(now, reverse=True)]
+    return bars
+
+
+def with_yesterday(bars, live):
+    """Puts in the trading day before the newest one when Yahoo's table lacks it, sometimes until long after the next open.
+    Without it the move of two days would pass for today's."""
+    added, day_of = 0, lambda q: datetime.fromtimestamp(q[0] * 60, ZONE).strftime("%Y-%m-%d")
+    for t, b in bars.items():
+        q = live.get(t, {})
+        if not q.get("prev") or not q.get("d") or not q.get("w") or day_of(q["d"][-1]) != b[0][0]:
+            continue
+        before = max((day for day in map(day_of, q["w"]) if day < b[0][0]), default="")
+        if before and (len(b) < 2 or b[1][0] < before):
+            bars[t] = [b[0], [before, round(float(q["prev"]), 4)], *b[1:]]
+            added += 1
+    print(f"the day before was missing for {added} of {len(bars)}")
     return bars
 
 
@@ -232,7 +254,9 @@ def collect_live(tickers):
                 if key == "d":
                     out[t]["prev"] = q.get("previousClose") or q.get("chartPreviousClose")
     print(f"live: {got['d']} days and {got['w']} weeks of {len(tickers)}")
-    path.write_text(json.dumps({t: v for t, v in out.items() if t in tickers}, separators=(",", ":")))
+    out = {t: v for t, v in out.items() if t in tickers}
+    path.write_text(json.dumps(out, separators=(",", ":")))
+    return out
 
 
 def all_closes(tickers, **span):
@@ -694,10 +718,10 @@ def main(mode):
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     daily = all_closes(names, period="7d", interval="1d")
     indexes = {**old.get("indexes", {}), **all_closes(INDEXES, period="3mo", interval="1d")}
-    daily, indexes = not_older(daily, old.get("daily", {})), not_older(indexes, old.get("indexes", {}))
     last = last_trades(names if TR else names + INDEXES)
     print(f"last trades: {len(last)}, {sum(t in daily and d > daily[t][0][0] for t, (d, _) in last.items())} newer than the daily table")
-    daily, indexes = with_last(daily, last), with_last(indexes, last)
+    live = collect_live([*dict.fromkeys(names + INDEXES)])
+    daily, indexes = (restored(with_yesterday(with_last(bars, last), live), old.get(name, {})) for name, bars in (("daily", daily), ("indexes", indexes)))
     print("indexes:", {t: b[0] for t, b in indexes.items()})
     # The year of weekly prices only needs fetching once a day; its newest point follows today's price.
     # On a Monday, bars saved before the market opened still end with last week, so they are fetched again.
@@ -731,7 +755,6 @@ def main(mode):
         "weekly": {**{t: b for t, b in old.get("weekly", {}).items() if t in names}, **weekly},
         "daily": {**{t: b for t, b in old.get("daily", {}).items() if t in names}, **daily},
     }))
-    collect_live(names)
     collect_news(mode)
     collect_insiders(mode)
     if mode == "full" or not (WORK / "starts-2.json").exists():

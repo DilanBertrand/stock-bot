@@ -127,7 +127,9 @@ for (const f of rows) if (!f.fund) writeFileSync(`${SITE}/deep/${f.t}.json`, JSO
 // ---- minute by minute, for the 1 minute, 1 day and 1 week charts as [times, prices]. The first time is in minutes since 1970, the others count from the one before
 mkdirSync(`${SITE}/live`, { recursive: true });
 const packed = l => l && [l.map((p, i) => i ? p[0] - l[i - 1][0] : p[0]), l.map(p => p[1])], minutes = read(`${WORK}/live.json`) || {};
-for (const f of rows) if (minutes[f.t]) writeFileSync(`${SITE}/live/${f.t}.json`, JSON.stringify({ prev: minutes[f.t].prev, d: packed(minutes[f.t].d), w: packed(minutes[f.t].w) }));
+// The day starts from the same close as the percentage beside the price, which leaves out a dividend paid that morning
+const closeBefore = t => { const b = raw.daily[t], d = minutes[t].d; return d && b?.[1] && b[0][0] === new Date(d.at(-1)[0] * 6e4).toISOString().slice(0, 10) ? b[1][1] : minutes[t].prev; };
+for (const f of rows) if (minutes[f.t]) writeFileSync(`${SITE}/live/${f.t}.json`, JSON.stringify({ prev: closeBefore(f.t), d: packed(minutes[f.t].d), w: packed(minutes[f.t].w) }));
 
 const LOGOS = `${WORK}/logos-4`;
 // ---- logos, already small and grey. A row says whether it has one, so the app never asks for a missing picture.
