@@ -26,7 +26,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 button{background:var(--fill);border:0;border-radius:99px;padding:8px 18px;font-weight:650;cursor:pointer;touch-action:manipulation}
 button.main{background:var(--ink);color:var(--bg)}
 button,summary,.news a{transition:transform .18s var(--spring)}button:active,.news a:active{transform:scale(.95)}.row:active,.slide:active,.money:active{transform:scale(.98)}
-input,select,textarea{width:100%;background:var(--fill);border:0;border-radius:16px;padding:10px 14px;font-size:16px}textarea{font-size:14px}
+input,select,textarea{width:100%;background:var(--bg);border:1.5px solid color-mix(in srgb,var(--ink) 42%,transparent);border-radius:16px;padding:10px 14px;min-height:50px;font-size:16px;-webkit-appearance:none;appearance:none}input::placeholder,textarea::placeholder{color:var(--soft);opacity:1;font-weight:400}select{padding-right:38px;background:linear-gradient(45deg,transparent 50%,currentColor 50%) calc(100% - 21px) 55%/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 50%) calc(100% - 15px) 55%/7px 7px no-repeat,var(--bg)}textarea{font-size:14px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}input:focus-visible,select:focus-visible{outline-width:2px;outline-offset:0}
 label{display:block;font-size:14px;font-weight:600}label input,label select{margin-top:5px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;align-items:end;margin:12px 0}
@@ -102,7 +102,8 @@ svg.ring{width:42px;height:42px}svg.ring text{font-size:13px;font-weight:800;fil
 svg.plot{height:240px;touch-action:pan-y;cursor:crosshair}svg.shape{height:290px}svg.shape text{fill:var(--ink);font-weight:600}svg.plot,svg.shape{transform:translateZ(0)}svg.race{height:180px;margin:8px 0}svg.past{height:130px;margin:10px 0}
 .drawn{stroke-dasharray:1;animation:drawn 1.1s .15s ease-out backwards}@keyframes drawn{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.appear{animation:appear .7s .7s backwards}@keyframes appear{from{opacity:0}}
 .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}.key b{font-weight:800}
-.watch{align-items:end}.watch label{flex:0 1 180px}
+.duoform{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin:14px 0 6px}.duoform .full{grid-column:1/-1}.guess{grid-column:1/-1;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:-4px 0 0}.guess:empty{display:none}.guess::-webkit-scrollbar{display:none}.guess button{flex:none;display:flex;align-items:center;gap:8px;padding:0 14px 0 9px;font-size:15px}.guess .logo{width:26px;height:26px;font-size:12px}
+.watch{align-items:end}.watch label{flex:1 1 180px}
 table.rivals{table-layout:fixed}.rivals th,.rivals td{text-align:center;padding:9px 0;color:var(--soft)}.rivals th:first-child,.rivals td:first-child{width:21%;text-align:left;font-size:14px}.rivals th{padding:0 2px 8px;font-weight:400}.rivals th button{width:100%;min-height:78px;padding:9px 0 8px;border-radius:18px;display:grid;justify-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--ink)}.rivals th .logo{width:34px;height:34px}.rivals th span.me{display:grid;justify-items:center;gap:6px;padding:9px 0 8px;font-size:13px;font-weight:800;color:var(--ink)}.rivals .top td{font-size:23px;font-weight:800;letter-spacing:-.02em}.rivals td.best{color:var(--ink)}.rivals td.low{color:var(--red)}
 .fell{margin:20px 0}.fell>div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:17px}.fell .track{position:relative;height:12px;border-radius:6px;background:var(--fill);margin:8px 0}.fell .track i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--red)}.fell .track u{position:absolute;top:-4px;width:3px;height:20px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}.fell p{margin:0;font-size:15px}
 .held{display:flex;gap:3px;height:26px;margin:18px 0 10px}.held i{border-radius:5px;min-width:3px}.held i:first-child{border-radius:13px 5px 5px 13px}.held i:last-child{border-radius:5px 13px 13px 5px}.holds{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px 11px;align-items:center;margin:0 0 6px}.holds b{text-align:right}.holds i{width:14px;height:14px;border-radius:50%}
@@ -152,14 +153,14 @@ footer{margin:52px 0 10px}
 <section id="v-holdings" hidden><div id="folio"></div><div id="checks"></div>
 <details class="fold" id="f-soon"><summary><span>Earnings coming up</span><span class="soft" id="soon-hint"></span></summary><div id="soon"></div></details>
 <details class="fold" id="f-watch"><summary><span>Watchlist</span><span class="soft" id="watch-hint"></span></summary><div id="watched"></div>
-<form id="w-add"><div class="grid"><label>Ticker<input id="w-t" required maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><label>Price you'd buy at, $<input id="w-b" inputmode="decimal" autocomplete="off" placeholder="Optional"></label></div><div class="acts"><button>Add to watchlist</button></div></form></details>
-<details class="fold" id="f-own"><summary><span id="formtitle">Add a holding</span></summary><form id="add"><div class="grid"><label>Ticker<input id="h-t" required maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><label>Shares<input id="h-s" required inputmode="decimal" autocomplete="off"></label><label>Average cost per share, $<input id="h-c" inputmode="decimal" autocomplete="off"></label></div><div class="acts"><button class="main" id="h-go">Save holding</button><button type="button" id="h-x" hidden>Cancel</button></div></form></details>
-<details class="fold" id="f-back"><summary><span>Back up or restore</span></summary><p class="soft small">Your holdings and watchlist are saved only on this device. Copy this text somewhere safe, or paste a saved copy and tap Restore.</p><textarea id="b-t" rows="4" aria-label="Backup text" spellcheck="false"></textarea><div class="acts"><button type="button" id="b-c">Copy</button><button type="button" id="b-r">Restore</button></div></details></section>
+<form id="w-add"><div class="duoform"><label class="full">Company<input id="w-t" required maxlength="40" placeholder="Apple or AAPL" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false"></label><div class="guess" id="w-g"></div><label class="full">Price you'd buy at (optional)<input id="w-b" inputmode="decimal" autocomplete="off" placeholder="Such as $150"></label></div><div class="acts"><button>Add to watchlist</button></div></form></details>
+<details class="fold" id="f-own"><summary><span id="formtitle">Add a holding</span></summary><form id="add"><div class="duoform"><label class="full">Company<input id="h-t" required maxlength="40" placeholder="Apple or AAPL" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false"></label><div class="guess" id="h-g"></div><label>Shares you own<input id="h-s" required inputmode="decimal" autocomplete="off" placeholder="Such as 10"></label><label>Price you paid<input id="h-c" inputmode="decimal" autocomplete="off" placeholder="Such as $150"></label></div><p class="soft small" style="margin:8px 0 14px">The price you paid is per share, on average. You can leave it empty.</p><div class="acts"><button class="main" id="h-go">Save holding</button><button type="button" id="h-x" hidden>Cancel</button></div></form></details>
+<details class="fold" id="f-back"><summary><span>Back up or restore</span></summary><p class="soft small">Your holdings and watchlist are saved only on this device. Copy this text somewhere safe, or paste a saved copy and tap Restore.</p><textarea id="b-t" rows="4" aria-label="Backup text" placeholder="Paste a saved copy here" spellcheck="false"></textarea><div class="acts"><button type="button" id="b-c">Copy</button><button type="button" id="b-r">Restore</button></div></details></section>
 <footer class="small soft">Ratings come from fixed scoring rules, not a prediction, and the rules have not been tested against past results. The app never places trades. Data comes from Yahoo Finance and can be late or wrong.</footer>
 </main>
 <div id="shade" class="off"></div>
 <section class="sheet" id="v-stock" role="dialog" aria-label="Stock" hidden><div class="grab"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="stock"></div></section>
-<section class="sheet" id="v-compare" role="dialog" aria-label="Compare two stocks" hidden><div class="grab"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div><h2>Compare two stocks</h2><form id="versus"><div class="grid" style="grid-template-columns:1fr 1fr"><label>First<input id="c-a" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false" value="NVDA"></label><label>Second<input id="c-b" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false" value="AMD"></label></div><div class="acts"><button class="main">Compare</button></div></form><div id="duel"></div></div></section>
+<section class="sheet" id="v-compare" role="dialog" aria-label="Compare two stocks" hidden><div class="grab"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div><h2>Compare two stocks</h2><form id="versus"><div class="grid" style="grid-template-columns:1fr 1fr"><label>First<input id="c-a" maxlength="40" placeholder="Apple or AAPL" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" value="NVDA"></label><label>Second<input id="c-b" maxlength="40" placeholder="Apple or AAPL" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" value="AMD"></label></div><div class="acts"><button class="main">Compare</button></div></form><div id="duel"></div></div></section>
 <section class="sheet" id="v-week" role="dialog" aria-label="Weekly recap" hidden><div class="grab"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="week"></div></section>
 <div id="alert" class="toast" role="status" hidden></div>
 <nav aria-label="Sections"><div><i id="glide"></i><a href="#home"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</span></a><a href="#picks"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-7 4 4 8-9M15 5h6v6"/></svg>Picks</span></a><a href="#holdings"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9h9A9 9 0 1 1 12 3zM16 3.5A9 9 0 0 1 20.5 8H16z"/></svg>Holdings</span></a></div></nav>
@@ -534,9 +535,9 @@ function watchBox(t) {  // redraws only itself, so the page around it stays put
   const box = el('div', { class: 'acts watch' }), put = l => { if (keepWatch(l)) draw(); };
   const draw = () => {
     const w = watching(t), others = watch.filter(x => x.t !== t); if (!w) return box.replaceChildren(el('button', { onclick: () => put([...watch, { t, buy: null }]) }, '☆ Watch'));
-    const input = el('input', { inputmode: 'decimal', autocomplete: 'off', placeholder: 'Optional' }), save = el('button', { onclick: () => { const v = price(input.value); if (v === undefined) return say('Enter the buy price as a dollar amount, or leave it empty.'); say(''); input.blur(); put(watch.map(x => x.t === t ? { t, buy: v } : x)); } }, 'Save price');
+    const input = el('input', { inputmode: 'decimal', autocomplete: 'off', placeholder: 'Such as $150' }), save = el('button', { onclick: () => { const v = price(input.value); if (v === undefined) return say('Enter the buy price as a dollar amount, or leave it empty.'); say(''); input.blur(); put(watch.map(x => x.t === t ? { t, buy: v } : x)); } }, 'Save price');
     input.value = w.buy ?? ''; input.onkeydown = e => { if (e.key === 'Enter') save.click(); };
-    box.replaceChildren(el('button', { class: 'main', 'aria-label': 'Stop watching', onclick: () => put(others) }, '★ Watching'), el('label', {}, "Price you'd buy at, $", input), save, el('p', { class: 'small soft', style: 'flex-basis:100%;margin:0' }, atPrice(w) ? 'It is at your price now.' : w.buy ? `Saved at ${usd(w.buy)}. The app marks it when the price gets there. It cannot send alerts to your phone.` : ''));
+    box.replaceChildren(el('button', { class: 'main', 'aria-label': 'Stop watching', onclick: () => put(others) }, '★ Watching'), el('label', {}, "Price you'd buy at", input), save, el('p', { class: 'small soft', style: 'flex-basis:100%;margin:0' }, atPrice(w) ? 'It is at your price now.' : w.buy ? `Saved at ${usd(w.buy)}. The app marks it when the price gets there. It cannot send alerts to your phone.` : ''));
   };
   draw(); return box;
 }
@@ -610,21 +611,34 @@ $('b-r').onclick = () => {
   if (!l.length && !w.length) return say('That text is not a saved backup.');
   if ((!l.length || keep(l)) && (!w.length || keepWatch(w))) say(`Restored ${l.length} holdings and ${w.length} watched stocks.`);
 };
+// A company can be typed by name or by ticker. Only whole names count, so a ticker the app doesn't know is never swapped for another company.
+function named(text, loose) {
+  const t = clean(text); if (!scan || store[t]) return t; const q = words(text), l = q.length ? findStocks(text).filter(f => { const own = words(f.n + ' ' + (ALSO[f.t] || '')); return f.t !== 'GOOG' && q.every(w => own.includes(w)); }) : [];
+  if (l.length > 1 && !loose) { say('More than one company fits that name. Tap the right one under the box.'); return null; }
+  if (l.length) return l[0].t; const near = findStocks(text); if (near.length && loose) return near[0].t;
+  if (near.length && text.trim() !== text.trim().toUpperCase()) { say('Tap the right company under the box. If you meant a ticker, type it in capital letters.'); return null; } return t;
+}
+for (const k of ['h', 'w']) $(k + '-t').oninput = () => {
+  const input = $(k + '-t'), l = input.readOnly || !input.value.trim() || store[clean(input.value)] ? [] : findStocks(input.value).filter(f => f.t !== 'GOOG').slice(0, 4);
+  $(k + '-g').replaceChildren(...l.map(f => el('button', { type: 'button', onclick: () => { input.value = f.t; $(k + '-g').replaceChildren(); $(k === 'h' ? 'h-s' : 'w-b').focus(); } }, logo(f.t), brief(f.n, f.t) || f.t)));
+};
 $('w-add').onsubmit = ev => {
-  ev.preventDefault(); const t = clean($('w-t').value), buy = price($('w-b').value);
-  if (!okTicker(t)) return say('That ticker does not look right. Use the US symbol, such as AAPL.');
+  ev.preventDefault(); const t = named($('w-t').value), buy = price($('w-b').value);
+  if (t === null) return;
+  if (!okTicker(t)) return say('No company matches that. Try its name, such as Apple, or its ticker, such as AAPL.');
   if (buy === undefined) return say('Enter the buy price as a dollar amount, or leave it empty.');
   if (scan && !store[t]) return say(missing(t));
-  if (keepWatch([...watch.filter(w => w.t !== t), { t, buy }])) { say(''); $('w-t').value = $('w-b').value = ''; document.activeElement?.blur(); }
+  if (keepWatch([...watch.filter(w => w.t !== t), { t, buy }])) { say(''); $('w-t').value = $('w-b').value = ''; $('w-g').replaceChildren(); document.activeElement?.blur(); }
 };
-function edit(h) { $('formtitle').textContent = h ? 'Change ' + h.t : 'Add a holding'; $('h-t').value = h?.t || ''; $('h-t').readOnly = !!h; $('h-s').value = h?.shares ?? ''; $('h-c').value = h?.cost ?? ''; $('h-x').hidden = !h; $('f-own').open = !!h || !holdings.length; if (h) { show('holdings'); setTimeout(() => { $('f-own').scrollIntoView({ block: 'center' }); $('h-s').focus({ preventScroll: true }); }, 60); } }
+function edit(h) { $('h-g').replaceChildren(); $('formtitle').textContent = h ? 'Change ' + h.t : 'Add a holding'; $('h-t').value = h?.t || ''; $('h-t').readOnly = !!h; $('h-s').value = h?.shares ?? ''; $('h-c').value = h?.cost ?? ''; $('h-x').hidden = !h; $('f-own').open = !!h || !holdings.length; if (h) { show('holdings'); setTimeout(() => { $('f-own').scrollIntoView({ block: 'center' }); $('h-s').focus({ preventScroll: true }); }, 60); } }
 $('h-x').onclick = () => edit(null);
 $('add').onsubmit = ev => {
   ev.preventDefault();
-  const t = clean($('h-t').value), n = v => Number(v.replace(/[$,\s]/g, '')), shares = n($('h-s').value), cost = $('h-c').value.trim() ? n($('h-c').value) : null;
-  if (!okTicker(t)) return say('That ticker does not look right. Use the US symbol, such as AAPL.');
+  const t = named($('h-t').value), n = v => Number(v.replace(/[$,\s]/g, '')), shares = n($('h-s').value), cost = $('h-c').value.trim() ? n($('h-c').value) : null;
+  if (t === null) return;
+  if (!okTicker(t)) return say('No company matches that. Try its name, such as Apple, or its ticker, such as AAPL.');
   if (!(shares > 0)) return say('Enter how many shares you own, above zero.');
-  if (cost !== null && !(cost > 0)) return say('Enter the average cost as a dollar amount, or leave it empty.');
+  if (cost !== null && !(cost > 0)) return say('Enter the price you paid as a dollar amount, or leave it empty.');
   if (!$('h-t').readOnly && holdings.some(h => h.t === t)) return say(`${t} is already in your list. Open it to change the shares or cost.`);
   if (keep([...holdings.filter(h => h.t !== t), { t, shares, cost }])) { say(scan && !store[t] ? missing(t) + ' It is saved, but it has no rating.' : `${t} saved.`); document.activeElement?.blur(); edit(null); scrollTo(0, 0); }
 };
@@ -940,8 +954,8 @@ function openStock(t, fresh) {
 }
 // ---- compare
 function duel() {
-  const a = clean($('c-a').value), b = clean($('c-b').value), box = $('duel');
-  if (!scan || !a || !b) return box.replaceChildren(el('p', { class: 'soft' }, scan ? 'Enter two tickers.' : 'Loading.'));
+  const a = named($('c-a').value, true), b = named($('c-b').value, true), box = $('duel');
+  if (!scan || !a || !b) return box.replaceChildren(el('p', { class: 'soft' }, scan ? 'Enter two companies.' : 'Loading.'));
   const gone = [a, b].find(t => !store[t]); if (gone) return box.replaceChildren(el('p', { class: 'note' }, missing(gone)));
   const [x, y] = [a, b].map(t => { const f = store[t].f; return { f, s: rate(f) }; }), n = v => v === null || v === undefined ? 'n/a' : String(Math.round(v)), num = v => v === null || v === undefined ? 'n/a' : v.toFixed(1);
   const lead = x.f.fund || y.f.fund ? 'Funds are rated on price trend only, so the overall scores cannot be compared.' : Math.abs(x.s.total - y.s.total) < 3 ? 'Too close to call on score.' : x.s.total > y.s.total ? `${a} scores higher.` : `${b} scores higher.`;
@@ -1023,7 +1037,7 @@ document.querySelector('nav').onclick = e => { e.preventDefault(); if (Date.now(
 }
 addEventListener('popstate', route);
 // ---- search by name or ticker
-const ALSO = { GOOGL: 'Google YouTube', META: 'Facebook Instagram WhatsApp', 'BRK-B': 'Warren Buffett', SPY: 'S&P 500 index', QQQ: 'Nasdaq 100 index', DIA: 'Dow Jones index', MCD: "McDonald's McDonalds", GLD: 'Gold', SLV: 'Silver', IBIT: 'Bitcoin', PG: 'Procter and Gamble', RTX: 'Raytheon', RCL: 'Royal Caribbean', EL: 'Estee Lauder', SQ: 'Square', XYZ: 'Square Cash App' };
+const ALSO = { PEP: 'Pepsi', GOOGL: 'Google YouTube', META: 'Facebook Instagram WhatsApp', 'BRK-B': 'Warren Buffett', SPY: 'S&P 500 index', QQQ: 'Nasdaq 100 index', DIA: 'Dow Jones index', MCD: "McDonald's McDonalds", GLD: 'Gold', SLV: 'Silver', IBIT: 'Bitcoin', PG: 'Procter and Gamble', RTX: 'Raytheon', RCL: 'Royal Caribbean', EL: 'Estee Lauder', SQ: 'Square', XYZ: 'Square Cash App' };
 const words = s => s.toLowerCase().replace(/['’.]/g, '').split(/[^a-z0-9&]+/).filter(Boolean);
 function findStocks(text) {
   const q = words(text), t = clean(text); if (!q.length) return [];
