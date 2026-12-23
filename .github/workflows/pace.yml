@@ -1,10 +1,13 @@
 # GitHub often skips or delays frequent schedules, so this job keeps time itself:
-# one start is enough to refresh prices every 10 minutes, for Istanbul and then New York, until both markets have closed.
+# one start is enough to refresh prices every 10 minutes, for Istanbul and then New York. After the close it waits for the next morning.
+# On Dec 23, 2026 the first start of the day came 7 hours late, so weekday nights no longer depend on the schedule. Over the weekend it
+# stops, and any start from Sunday noon (UTC) on waits for Monday.
 name: Keep prices fresh
 on:
   workflow_dispatch:
   schedule:
-    - cron: '7,22,37,52 6-20 * * 1-5'   # any one of these can start the day; extra ones just wait in line
+    - cron: '7,22,37,52 * * * 1-5'      # any one of these is enough; extra ones just wait in line
+    - cron: '7,22,37,52 12-23 * * 0'
 permissions:
   contents: read
   actions: write
@@ -20,21 +23,26 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           site="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}"; stop=$(( $(date +%s) + 340 * 60 ))
-          # Minutes until a market opens: 0 while it is open, 9999 when it is done for today. Prices come late, so each one stays on for a few minutes after the close.
+          # Minutes until a market opens next, 0 while it is open. Prices come late, so each one stays on for a few minutes after the close.
           wait_for() {
-            local zone=$1 open=$2 close=$3 now
-            now=$(( 10#$(TZ=$zone date +%H) * 60 + 10#$(TZ=$zone date +%M) ))
-            if [ "$(TZ=$zone date +%u)" -gt 5 ] || [ $now -ge $close ]; then echo 9999; elif [ $now -lt $open ]; then echo $((open - now)); else echo 0; fi
+            local zone=$1 open=$2 close=$3 now day d
+            now=$(( 10#$(TZ=$zone date +%H) * 60 + 10#$(TZ=$zone date +%M) )); day=$(TZ=$zone date +%u)
+            for d in 0 1 2 3; do
+              if [ $(( (day + d - 1) % 7 )) -gt 4 ] || { [ $d = 0 ] && [ $now -ge $close ]; }; then continue; fi
+              if [ $d = 0 ] && [ $now -ge $open ]; then echo 0; else echo $(( d * 1440 + open - now )); fi
+              return
+            done
           }
           # Company figures come from the early morning scan. Fetch them here when that one was skipped.
           stale() { local at; at=$(curl -sf "$1?t=$(date +%s)" | jq '.figures // 0' || echo 0); [ $(( $(date +%s) - ${at:-0} / 1000 )) -gt $((20 * 3600)) ]; }
           while true; do
             tr=$(wait_for Europe/Istanbul 600 1100); us=$(wait_for America/New_York 570 975)
-            if [ $tr -gt 90 ] && [ $us -gt 90 ]; then echo "Both markets closed"; exit 0; fi
+            if [ $tr -gt 1140 ] && [ $us -gt 1140 ]; then echo "Closed for the weekend"; exit 0; fi
             if [ "$(date +%s)" -ge $stop ]; then gh workflow run pace.yml -R "$GITHUB_REPOSITORY" --ref main; exit 0; fi   # jobs end after 6 hours, so hand over
-            if [ $tr -gt 0 ] && [ $us -gt 0 ]; then sleep 30; continue; fi
             market=both; mode=prices; if [ $us -gt 0 ]; then market=tr; elif [ $tr -gt 0 ]; then market=us; fi
-            if [ $tr = 0 ] && stale "$site/tr/data.json"; then market=tr; mode=full; elif [ $us = 0 ] && stale "$site/data.json"; then market=us; mode=full; fi
+            # The figures are due from an hour before a market opens
+            if [ $tr -le 60 ] && stale "$site/tr/data.json"; then market=tr; mode=full; elif [ $us -le 60 ] && stale "$site/data.json"; then market=us; mode=full
+            elif [ $tr -gt 0 ] && [ $us -gt 0 ]; then sleep 60; continue; fi
             gh workflow run scan.yml -R "$GITHUB_REPOSITORY" --ref main -f mode=$mode -f market=$market && echo "$(date +%T) $market $mode" || echo "$(date +%T) could not start a scan"
             sleep $(( 600 - $(date +%s) % 600 ))
           done
