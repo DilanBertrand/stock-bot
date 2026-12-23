@@ -137,6 +137,13 @@ nav a[aria-current]{color:#000}nav a span{display:flex;align-items:center;gap:7p
 #splash{position:fixed;inset:0;z-index:20;background:#000;display:grid;place-items:center;pointer-events:none;animation:gone .3s 1s forwards}#splash svg{width:132px;height:132px}#splash path{fill:none;stroke:#fff;stroke-width:16;stroke-dasharray:1;animation:drawn .6s .1s cubic-bezier(.5,0,.2,1) backwards}#splash circle{fill:#ff3b57;transform-origin:157px 50px;animation:dot .35s .62s var(--spring) backwards}
 @keyframes dot{from{transform:scale(0)}}@keyframes gone{to{opacity:0;transform:scale(1.12);visibility:hidden}}
 footer{margin:52px 0 10px}
+/* the light behind the greeting: --x and --y place it, --b is how bright it is. Only painted once, so it costs nothing while scrolling */
+#v-home{position:relative}#sky{position:absolute;left:50%;width:100vw;margin-left:-50vw;top:-70px;height:470px;z-index:-1;pointer-events:none;overflow:hidden;--b:0;--x:50%;--y:40%;--r:78vw}
+#sky::before{content:'';position:absolute;inset:0;opacity:var(--b);background:radial-gradient(var(--r) 250px at var(--x) var(--y),#fff,#ffffff80 34%,#ffffff2e 64%,#fff0);-webkit-mask:linear-gradient(#000 60%,#0000);mask:linear-gradient(#000 60%,#0000)}#sky.night{background:linear-gradient(light-dark(#0000001c,#0000),#0000 90%)}
+#sky svg{position:absolute;inset:0;width:100%;height:100%;display:none;fill:#fff}#sky.night svg{display:block}#sky .tw{animation:twinkle 3.2s ease-in-out infinite alternate}#sky .tw+.tw{animation-delay:-2.1s;animation-duration:4.3s}@keyframes twinkle{from{opacity:.25}}
+/* the new theme grows out of its button */
+::view-transition{pointer-events:none}::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:spread .55s cubic-bezier(.45,0,.2,1)}@keyframes spread{from{clip-path:circle(0 at var(--cx) var(--cy))}to{clip-path:circle(var(--cr) at var(--cx) var(--cy))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#splash{display:none}}
 </style></head><body>
 <div id="splash" aria-hidden="true"><svg viewBox="0 0 192 192"><path pathLength="1" d="M31 138L73 88L100 115L157 50"/><circle cx="157" cy="50" r="17"/></svg></div>
@@ -144,7 +151,7 @@ footer{margin:52px 0 10px}
 <header><button id="tape" aria-label="Pause or resume the moving price strip" hidden></button>
 <div class="bar" id="bar"><h1 id="title">Home</h1><span class="soft small" id="fresh"></span><form id="find"><input id="q" aria-label="Company name or ticker" placeholder="Company or ticker" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="40" enterkeyhint="search"></form><button class="round" id="s-gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="g-icon" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1"/></svg></button><button class="round" id="s-theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="t-icon"/></svg></button><button class="round" id="s-open" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="s-icon" d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13M15.5 15.5L20 20"/></svg></button></div><div id="hints"></div></header>
 <main>
-<section id="v-home" hidden><p id="bell" hidden><i></i><b></b> <span class="soft"></span></p><div id="homebox"><div class="sk" style="height:120px"></div><div class="sk" style="height:110px;margin-top:30px"></div><div class="sk" style="height:380px;margin-top:30px"></div></div></section>
+<section id="v-home" hidden><div id="sky" aria-hidden="true"><svg><g><circle cx="89.6%" cy="86" r="1.7" opacity="0.32"/><circle cx="85.6%" cy="91" r="0.8" opacity="0.80"/><circle cx="76.8%" cy="79" r="0.9" opacity="0.51"/><circle cx="76.5%" cy="73" r="0.9" opacity="0.52"/><circle cx="78.6%" cy="89" r="1.3" opacity="0.39"/><circle cx="93.9%" cy="70" r="1.7" opacity="0.54"/><circle cx="77.3%" cy="92" r="0.8" opacity="0.42"/><circle cx="90.4%" cy="138" r="0.9" opacity="0.46"/><circle cx="98.6%" cy="117" r="0.9" opacity="0.40"/><circle cx="98.7%" cy="102" r="1.3" opacity="0.46"/><circle cx="92.0%" cy="100" r="0.9" opacity="0.45"/><circle cx="91.7%" cy="130" r="1.7" opacity="0.30"/><circle cx="85.2%" cy="161" r="1.0" opacity="0.50"/><circle cx="69.2%" cy="179" r="0.9" opacity="0.56"/><circle cx="86.3%" cy="147" r="0.8" opacity="0.82"/><circle cx="71.4%" cy="165" r="1.7" opacity="0.73"/><circle cx="71.7%" cy="173" r="0.8" opacity="0.55"/><circle cx="86.4%" cy="176" r="0.9" opacity="0.37"/><circle cx="66.6%" cy="185" r="1.3" opacity="0.49"/><circle cx="71.3%" cy="171" r="1.3" opacity="0.36"/><circle cx="88.2%" cy="184" r="1.0" opacity="0.32"/><circle cx="96.7%" cy="149" r="1.0" opacity="0.58"/><circle cx="71.6%" cy="152" r="1.0" opacity="0.81"/><circle cx="79.4%" cy="160" r="1.0" opacity="0.47"/><circle cx="90.3%" cy="176" r="1.0" opacity="0.85"/><circle cx="17.5%" cy="255" r="1.7" opacity="0.59"/><circle cx="41.0%" cy="258" r="1.7" opacity="0.49"/><circle cx="26.0%" cy="265" r="0.9" opacity="0.33"/><circle cx="89.9%" cy="255" r="1.3" opacity="0.48"/><circle cx="21.9%" cy="270" r="1.7" opacity="0.82"/><circle cx="62.5%" cy="267" r="0.8" opacity="0.39"/><circle cx="37.8%" cy="255" r="1.3" opacity="0.46"/></g><g class="tw"><circle cx="85.3%" cy="92" r="0.9" opacity="0.84"/><circle cx="93.0%" cy="115" r="1.0" opacity="0.56"/><circle cx="68.5%" cy="165" r="0.9" opacity="0.36"/><circle cx="91.3%" cy="171" r="0.9" opacity="0.64"/><circle cx="77.5%" cy="161" r="0.8" opacity="0.57"/></g><g class="tw"><circle cx="86.9%" cy="81" r="1.7" opacity="0.50"/><circle cx="89.8%" cy="183" r="1.7" opacity="0.67"/><circle cx="88.7%" cy="163" r="1.0" opacity="0.76"/><circle cx="90.9%" cy="138" r="1.0" opacity="0.83"/><circle cx="34.6%" cy="257" r="0.8" opacity="0.56"/></g></svg></div><p id="bell" hidden><i></i><b></b> <span class="soft"></span></p><div id="homebox"><div class="sk" style="height:120px"></div><div class="sk" style="height:110px;margin-top:30px"></div><div class="sk" style="height:380px;margin-top:30px"></div></div></section>
 <section id="v-picks" hidden><div class="looks" id="looks" role="group" aria-label="Kind of pick"></div><p class="soft" id="lookline" hidden></p><div class="shelf" id="hero" tabindex="-1"><div class="sk" style="width:86%;height:440px"></div><div class="sk" style="width:86%;height:440px"></div></div>
 <button class="recap glass" id="to-plan"><span><b>I have money to invest</b><span class="soft small">Type an amount and see how to split it</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div id="bosses" hidden></div>
@@ -422,7 +429,15 @@ function drawInsiders() {
 }
 // The name is asked for in the app and kept only on this device: this site and its code are public
 const NAME = 'stockbot.name';
+// The light behind the greeting follows this phone's clock: it rises on the left, is brightest in the morning, sinks on the right, and leaves stars from 8 PM to 5 AM.
+function sky() {
+  const d = new Date(), h = d.getHours() + d.getMinutes() / 60, night = h < 5 || h >= 20, t = (h - 5) / 15, s = $('sky').style, light = document.documentElement.dataset.theme === 'light';
+  $('sky').classList.toggle('night', night);
+  s.setProperty('--x', night ? '82%' : 14 + 74 * t + '%'); s.setProperty('--y', night ? '8%' : 62 - 58 * Math.sin(Math.PI * t) + '%'); s.setProperty('--r', night ? '60vw' : 78 + 40 * Math.abs(t - .5) + 'vw');
+  s.setProperty('--b', light ? (night ? .35 : 1 - .3 * t) : night ? .1 : .34 - .16 * t);
+}
 function greeting() {
+  sky();
   let name = ''; try { name = localStorage.getItem(NAME) || ''; } catch { /* storage blocked: greet without a name */ }
   const h = new Date().getHours(), hello = `Good ${h >= 5 && h < 12 ? 'morning' : h >= 12 && h < 17 ? 'afternoon' : 'evening'}`;
   const ask = () => {
@@ -1136,7 +1151,14 @@ const THEME = 'stockbot.theme', paint = () => {
   const light = document.documentElement.dataset.theme === 'light'; $('s-theme').setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
   $('t-icon').setAttribute('d', light ? 'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z' : 'M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4');
 };
-$('s-theme').onclick = () => { const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = next; try { localStorage.setItem(THEME, next); } catch { /* storage blocked: lasts until the app closes */ } paint(); };
+const turn = () => { const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = next; try { localStorage.setItem(THEME, next); } catch { /* storage blocked: lasts until the app closes */ } paint(); sky(); };
+// The new theme spreads from the button. A phone too old for that just switches.
+$('s-theme').onclick = () => {
+  if (!document.startViewTransition || still.matches) return turn();
+  const b = $('s-theme').getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2, s = document.documentElement.style;
+  s.setProperty('--cx', x + 'px'); s.setProperty('--cy', y + 'px'); s.setProperty('--cr', Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 40 + 'px');
+  document.startViewTransition(turn).ready.catch(() => { /* skipped by a second tap: the theme has changed anyway */ });
+};
 paint();
 const seek = on => { const root = document.documentElement, head = document.querySelector('header'); if (on !== root.classList.contains('seeking')) document.body.style.paddingTop = on ? parseFloat(getComputedStyle(document.body).paddingTop) + head.offsetHeight + 'px' : ''; root.classList.toggle('seeking', on); $('bar').classList.toggle('searching', on); $('s-open').setAttribute('aria-expanded', String(on)); $('s-open').setAttribute('aria-label', on ? 'Close search' : 'Search'); $('s-icon').setAttribute('d', on ? 'M6 6l12 12M18 6L6 18' : 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13M15.5 15.5L20 20'); if (on) $('q').focus(); };
 const leave = () => { $('q').value = ''; $('q').blur(); $('hints').replaceChildren(); fits(); seek(false); };
@@ -1177,7 +1199,7 @@ $('find').onsubmit = e => {
 };
 $('style').onchange = $('sector').onchange = () => { shown = 10; drawPicks(); };
 $('more').onclick = () => { shown += 20; drawPicks(); };
-addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
+addEventListener('visibilitychange', () => { if (!document.hidden) { sky(); pull(); } });
 setInterval(() => { if (!document.hidden) pull(); }, 12e4);  // picks up new prices while the app stays open
 readHoldings(); drawFolio(); route(); pull();
 }
