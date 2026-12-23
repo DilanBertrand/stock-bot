@@ -478,7 +478,7 @@ function clearStars() {
     } };
     look(home);
     const stars = [...box.querySelectorAll('circle')]; for (const c of stars) c.style.display = '';
-    const hit = stars.map(c => { const q = c.getBoundingClientRect(); return taken.some(t => q.right > t.left - 7 && q.left < t.right + 7 && q.bottom > t.top - 2 && q.top < t.bottom + 2); });
+    const hit = stars.map(c => { const q = c.getBoundingClientRect(); return taken.some(t => q.right > t.left - 7 && q.left < t.right + 7 && q.bottom > t.top - 8 && q.top < t.bottom + 8); });
     stars.forEach((c, i) => { if (hit[i]) c.style.display = 'none'; }); box.classList.add('set');
   }
 }
