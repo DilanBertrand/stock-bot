@@ -1,0 +1,17 @@
+{
+  "ZPX30": ["Borsa", "BIST 30 endeksini izler: borsanın en büyük ve en çok işlem gören 30 şirketi.", "XU030", 0.5, "Ziraat Portföy"],
+  "OPX30": ["Borsa", "BIST 30 endeksini izler: borsanın en büyük ve en çok işlem gören 30 şirketi.", "XU030", null, "Osmanlı Portföy"],
+  "ZELOT": ["Borsa", "BIST 50'nin BIST 30'da olmayan 20 şirketi. Büyüklerin hemen arkasından gelenler.", "XELOT", 0.5, "Ziraat Portföy"],
+  "APMDL": ["Borsa", "Yöneticilerin BIST 100 şirketleri arasından seçtiği hisseler. Hangileri olduğu burada görünmez.", null, 2, "Ak Portföy"],
+  "ZPMDL": ["Borsa", "Yöneticilerin BIST 100 şirketleri arasından seçtiği hisseler. Hangileri olduğu burada görünmez.", null, 1.5, "Ziraat Portföy"],
+  "ZPLIB": ["Sektör", "Borsada en çok işlem gören bankalar.", "XLBNK", 0.5, "Ziraat Portföy"],
+  "ZPBDL": ["Sektör", "Bankalar dışında en çok işlem gören 10 şirket.", "X10XB", 0.5, "Ziraat Portföy"],
+  "ZTM25": ["Temettü", "Temettü ödeyen 25 şirket.", "XTM25", 0.5, "Ziraat Portföy"],
+  "Z30KP": ["Katılım", "Katılım (faizsiz finans) ilkelerine uyan 30 büyük şirket.", "XK030", 0.5, "Ziraat Portföy"],
+  "OPK30": ["Katılım", "Katılım (faizsiz finans) ilkelerine uyan 30 büyük şirket.", "XK030", null, "Osmanlı Portföy"],
+  "ZGOLD": ["Altın ve döviz", "Altın. Fiyatı gram altını izler.", null, 0.4, "Ziraat Portföy"],
+  "GLDTR": ["Altın ve döviz", "Altın. Fiyatı gram altını izler.", null, 0.47, "QNB Portföy"],
+  "GMSTR": ["Altın ve döviz", "Gümüş. Fiyatı gümüşü izler.", null, 0.47, "QNB Portföy"],
+  "USDTR": ["Altın ve döviz", "Dolar üzerinden borçlanma araçları. Lira karşısında dolar değer kazanınca fiyatı artar.", null, null, "QNB Portföy"],
+  "ZTLRF": ["Faiz", "Bir gecelik faiz getirisini izler. Fiyatı az oynar.", null, 0.3, "Ziraat Portföy"]
+}

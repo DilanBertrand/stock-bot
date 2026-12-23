@@ -158,7 +158,7 @@ footer{margin:52px 0 10px}
 <main>
 <section id="v-home" hidden><div id="sky" aria-hidden="true"><svg><g><circle cx="89.6%" cy="86" r="1.7" opacity="0.32"/><circle cx="85.6%" cy="91" r="0.8" opacity="0.80"/><circle cx="76.8%" cy="79" r="0.9" opacity="0.51"/><circle cx="76.5%" cy="73" r="0.9" opacity="0.52"/><circle cx="78.6%" cy="89" r="1.3" opacity="0.39"/><circle cx="93.9%" cy="70" r="1.7" opacity="0.54"/><circle cx="77.3%" cy="92" r="0.8" opacity="0.42"/><circle cx="90.4%" cy="138" r="0.9" opacity="0.46"/><circle cx="98.6%" cy="117" r="0.9" opacity="0.40"/><circle cx="98.7%" cy="102" r="1.3" opacity="0.46"/><circle cx="92.0%" cy="100" r="0.9" opacity="0.45"/><circle cx="91.7%" cy="130" r="1.7" opacity="0.30"/><circle cx="85.2%" cy="161" r="1.0" opacity="0.50"/><circle cx="69.2%" cy="179" r="0.9" opacity="0.56"/><circle cx="86.3%" cy="147" r="0.8" opacity="0.82"/><circle cx="71.4%" cy="165" r="1.7" opacity="0.73"/><circle cx="71.7%" cy="173" r="0.8" opacity="0.55"/><circle cx="86.4%" cy="176" r="0.9" opacity="0.37"/><circle cx="66.6%" cy="185" r="1.3" opacity="0.49"/><circle cx="71.3%" cy="171" r="1.3" opacity="0.36"/><circle cx="88.2%" cy="184" r="1.0" opacity="0.32"/><circle cx="96.7%" cy="149" r="1.0" opacity="0.58"/><circle cx="71.6%" cy="152" r="1.0" opacity="0.81"/><circle cx="79.4%" cy="160" r="1.0" opacity="0.47"/><circle cx="90.3%" cy="176" r="1.0" opacity="0.85"/></g><g class="tw"><circle cx="85.3%" cy="92" r="0.9" opacity="0.84"/><circle cx="93.0%" cy="115" r="1.0" opacity="0.56"/><circle cx="68.5%" cy="165" r="0.9" opacity="0.36"/><circle cx="91.3%" cy="171" r="0.9" opacity="0.64"/><circle cx="77.5%" cy="161" r="0.8" opacity="0.57"/></g><g class="tw"><circle cx="86.9%" cy="81" r="1.7" opacity="0.50"/><circle cx="89.8%" cy="183" r="1.7" opacity="0.67"/><circle cx="88.7%" cy="163" r="1.0" opacity="0.76"/><circle cx="90.9%" cy="138" r="1.0" opacity="0.83"/></g></svg></div><p id="bell" hidden><i></i><b></b> <span class="soft"></span></p><div id="homebox"><div style="height:420px"></div></div></section>
 <section id="v-picks" hidden><div class="looks" id="looks" role="group" aria-label="Kind of pick"></div><p class="soft" id="lookline" hidden></p><div class="shelf" id="hero" tabindex="-1"><div style="width:100%;height:440px"></div></div>
-<button class="recap glass" id="to-plan"><span><b>I have money to invest</b><span class="soft small">Type an amount and see how to split it</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button class="recap glass" id="to-plan"><span><b>I have money to invest</b><span class="soft small">Type an amount and see how to split it</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="recap glass" id="to-funds"><span><b>Funds</b><span class="soft small">Many companies in one purchase</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div id="bosses" hidden></div>
 <h3 id="rankhead">Full ranking</h3><p class="soft small" id="scanline"></p><div id="ranks"></div><div class="acts"><button id="more" hidden>Show more</button></div>
 <details class="fold"><summary><span>Sort and filter</span></summary><div class="grid"><label>Rank by<select id="style"><option value="total">Overall score</option><option value="value">Cheapest for what you get</option><option value="quality">Most profitable</option><option value="growth">Fastest growing</option><option value="trend">Strongest price trend</option><option value="weak">Weakest (stocks to avoid)</option></select></label>
@@ -179,6 +179,7 @@ footer{margin:52px 0 10px}
 <section class="sheet" id="v-compare" role="dialog" aria-label="Compare two stocks" hidden><div class="grab"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div><h2>Compare two stocks</h2><form id="versus"><div class="grid" style="grid-template-columns:1fr 1fr"><label>First<input id="c-a" maxlength="40" placeholder="Apple or AAPL" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" value="NVDA"></label><label>Second<input id="c-b" maxlength="40" placeholder="Apple or AAPL" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" value="AMD"></label></div><div class="acts"><button class="main">Compare</button></div></form><div id="duel"></div></div></section>
 <section class="sheet" id="v-week" role="dialog" aria-label="Weekly recap" hidden><div class="grab"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="week"></div></section>
 <section class="sheet" id="v-plan" role="dialog" aria-label="Split an amount" hidden><div class="grab"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div><h2>I have money to invest</h2><form id="plan" style="margin-top:22px"><label>How much?<input id="p-a" required inputmode="decimal" autocomplete="off" maxlength="14" placeholder="Such as $500"></label><div class="acts"><button class="main">Split it for me</button></div></form><div id="planned"></div></div></section>
+<section class="sheet" id="v-funds" role="dialog" aria-label="Funds" hidden><div class="grab"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div><h2>Funds</h2><p class="soft">A fund holds many companies or bonds at once, so one purchase spreads your money. You pay for it with a small yearly fee.</p><div class="looks" id="fundkinds" role="group" aria-label="Kind of fund" style="margin-top:20px"></div><div id="fundlist"></div></div></section>
 <section class="sheet" id="v-settings" role="dialog" aria-label="Settings" hidden><div class="grab"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div><h2>Settings</h2><h3 style="margin-top:28px">Stock market</h3><p class="soft" style="margin:0">The whole app switches: companies, prices, news and language. Your holdings and watchlist are kept apart for each market.</p>
 <div class="land"><button class="glass" data-market="us"><b>United States</b><span class="tag"></span><span class="soft">S&amp;P 500, prices in dollars, in English</span></button><button class="glass" data-market="tr" lang="tr"><b>Türkiye</b><span class="tag"></span><span class="soft">BIST 100, fiyatlar lira, dil Türkçe</span></button></div></div></section>
 <div id="alert" class="toast" role="status" hidden></div>
@@ -280,7 +281,7 @@ function setScan(d) {
   const sel = $('sector'), keep = sel.value;
   sel.replaceChildren(el('option', { value: '' }, 'All sectors'), ...[...new Set(d.rows.map(f => f.sec).filter(Boolean))].sort().map(s => el('option', { value: s }, nice(s)))); sel.value = keep;
   $('fresh').textContent = 'Updated ' + new Date(d.at).toLocaleTimeString(LANG, { hour: 'numeric', minute: '2-digit' });
-  saveWorth(); drawTop(); drawHero(); drawInsiders(); drawRace(); drawPicks(); drawFolio(); drawHome(); celebrate(); if (view === 'stock' && current && !$('stock').contains(document.activeElement?.closest('input'))) openStock(current); if (view === 'compare') duel(); if (view === 'plan') drawPlan(); if (view === 'week' && !$('week').querySelector('.pips i:nth-child(2)')) drawWeek();
+  saveWorth(); drawTop(); drawHero(); drawInsiders(); drawRace(); drawPicks(); drawFolio(); drawHome(); celebrate(); if (view === 'stock' && current && !$('stock').contains(document.activeElement?.closest('input'))) openStock(current); if (view === 'compare') duel(); if (view === 'plan') drawPlan(); if (view === 'funds') drawFunds(); if (view === 'week' && !$('week').querySelector('.pips i:nth-child(2)')) drawWeek();
 }
 // Kinds of pick. Each one filters the ranking and puts what matters for it first.
 const good = x => ['Hold', 'Buy', 'Strong buy'].includes(x.s.rating), blend = k => x => x.s.parts[k] * .6 + x.s.total * .4;
@@ -1030,13 +1031,13 @@ function drawStock(t, e, fresh) {
   $('stock').className = fresh ? 'new' : '';
   $('stock').replaceChildren(
     el('div', { class: 'who' }, logo(t, 'lg'), el('div', {}, el('h2', {}, brief(f.n)), el('span', { class: 'soft' }, [t, nice(f.sec) || (f.fund ? 'Fund' : '')].filter(Boolean).join(', ')))),
-    el('p', { style: 'margin-top:18px' }, el('b', { class: 'big cost' }, roll('p' + t, usd(f.px), f.px)), ' ', q ? signed(q.cp, `${pct(q.cp, 2)} ${session(q)}`) : ''),
+    el('p', { style: 'margin-top:18px' }, el('b', { class: 'big cost' }, roll('p' + t, usd(f.px), f.px)), ' ', q && f.cp !== null ? signed(q.cp, `${pct(q.cp, 2)} ${session(q)}`) : ''),
     el('div', { class: 'verdict' }, num, el('div', {}, tag(s.rating), s.risk ? el('span', { class: 'tag' }, word(s.risk) + ' risk') : null, el('span', { class: 'small soft' }, f.fund ? 'Funds are rated on price trend only.' : 'Score out of 100'))),
     scored ? el('div', { 'aria-hidden': 'true' }, el('div', { class: 'ticks' + (s.total < 42 ? ' low' : '') }, Array.from({ length: 50 }, (_, i) => el('i', { class: i * 2 < s.total ? 'on' : '', style: `animation-delay:${150 + i * 10}ms` }))), el('div', { class: 'zones' }, [['Sell', 0], ['Hold', 42], ['Buy', 60], ['Strong', 70]].map(([n, l]) => el('span', { style: `left:${l}%` }, n)))) : '',
     changed(f, s) ? el('p', { class: 'note' }, `Rating changed from ${low(word(f.was[0]))} to ${low(word(s.rating))} since ${dated(scan.since)}.`) : '',
     el('div', { class: 'acts', style: 'margin:22px 0 0' }, el('button', { onclick: ev => share(f, s, ev.currentTarget) }, 'Share'), el('button', { onclick: () => { $('c-a').value = t; $('c-b').value = ''; show('compare'); setTimeout(() => $('c-b').focus(), 60); } }, 'Compare'), !h ? el('button', { onclick: () => { edit(null); $('f-own').open = true; $('h-t').value = t; show('holdings'); setTimeout(() => $('f-own').scrollIntoView({ block: 'center' }), 60); } }, 'I own this') : null), watchBox(t),
     h ? el('div', {}, el('h3', {}, 'Your position'), el('p', {}, h.a ? tag(h.a.act) : '', ' ', h.a?.why || ''), el('p', {}, `${h.shares.toLocaleString(LANG)} shares worth ${usd(h.val)}`, h.gain !== null ? el('span', {}, ', ', signed(h.gain, `${pct(h.gain)} on your cost of ${usd(h.cost)}`)) : '', '.'), el('div', { class: 'acts' }, el('button', { onclick: () => edit(h) }, 'Change'), removeButton(t))) : '',
-    timing(f, s, h), el('h3', {}, 'Price'), plot || '', f.fund ? '' : fold('moments', 'Big moments', 'Past year', momentsBox(f, e, plot)),
+    timing(f, s, h), el('h3', {}, 'Price'), plot || (f.fund ? el('p', { class: 'soft' }, 'Yahoo has no past prices for this fund.') : ''), f.fund ? fundBox(f) : fold('moments', 'Big moments', 'Past year', momentsBox(f, e, plot)),
     f.fund ? '' : fold('falls', 'Past crashes', f.wf ? `Worst fall ${Math.round(f.wf * 100)}%` : '', fallsBox(f)),
     f.fund ? '' : fold('moves', 'Moves with', '', together(f)),
     spots(f), bullBear(f, s, r),
@@ -1100,6 +1101,56 @@ function newsBox(t) {
     list.replaceChildren(...(l.length ? l.map(i => el('a', { href: i.u, target: '_blank', rel: 'noopener' }, i.t, el('span', {}, [i.p, ago(i.d)].filter(Boolean).join(', ')))) : [el('p', { class: 'soft small' }, 'No recent headlines here.')]));
   });
   return el('div', {}, list, more);
+}
+// ---- funds: what they cost, what is inside, and how much of it you already own
+let fundKind = null; const SAMPLE = MARKET === 'tr' ? 10000 : 1000;
+const yearly = t => { const b = store[t].bars; return b.length > 50 ? b[0][1] / b.at(-1)[1] - 1 : null; };
+const allFunds = () => Object.values(store).map(x => x.f).filter(f => f?.fg);
+function drawFunds() {
+  const box = $('fundlist'), l = allFunds(); if (!l.length) return box.replaceChildren();
+  const kinds = [...new Set(FUND_KINDS.filter(k => l.some(f => f.fg === k)))]; if (!kinds.includes(fundKind)) fundKind = kinds[0];
+  $('fundkinds').replaceChildren(...kinds.map(k => el('button', { 'aria-pressed': String(k === fundKind), onclick: () => { fundKind = k; drawFunds(); } }, k)));
+  const own = new Set(holdings.map(h => h.t)), cost = f => f.fe ?? 9;
+  box.replaceChildren(el('p', { class: 'small soft', style: 'margin:16px 0 4px' }, 'Lowest yearly fee first. Below the fee is how the price moved in the past year.'),
+    ...l.filter(f => f.fg === fundKind).sort((a, b) => cost(a) - cost(b) || (a.t < b.t ? -1 : 1)).map(f => { const y = yearly(f.t); return el('button', { class: 'row', onclick: () => go(f.t) }, logo(f.t), el('span', { class: 'mid' }, el('span', {}, el('b', {}, f.t)), el('span', { class: 'small soft' }, (f.fn || brief(f.n, f.t)) + (own.has(f.t) ? ', you own it' : ''))), el('span', { class: 'end' }, el('b', {}, f.fe === undefined ? 'n/a' : plain(f.fe, 2)), el('span', { class: 'small soft' }, y === null ? 'n/a' : signed(y, pct(y))))); }));
+}
+const FUND_KINDS = ['Whole market', 'Growth', 'Dividends', 'Industries', 'Other countries', 'Bonds', 'Gold and Bitcoin'];
+const SECTORS = { realestate: 'Real Estate', consumer_cyclical: 'Consumer Cyclical', basic_materials: 'Basic Materials', consumer_defensive: 'Consumer Defensive', technology: 'Technology', communication_services: 'Communication Services', financial_services: 'Financial Services', utilities: 'Utilities', industrials: 'Industrials', energy: 'Energy', healthcare: 'Healthcare' };
+const LENT = { gov: 'US government', home: 'Government-backed home loans', firms: 'Companies', other: 'Others' };
+function fundBox(f) {
+  const box = el('div', {});
+  // Lines with a bar: [name, share, ticker to open]
+  const lanes = (l, d = 1) => { const most = Math.max(...l.map(x => x[1])); return l.map(([name, part, t], i) => el(t ? 'button' : 'div', { class: 'lane', ...(t ? { onclick: () => go(t) } : {}) }, el('span', { class: 'no' }, String(i + 1)), el('span', {}, name, el('i', { style: `width:${Math.max(2, part / most * 100)}%` })), el('b', {}, plain(part, d)))); };
+  const called = t => brief(store[t].f.n, t) || t, bare = n => brief(n === n.toUpperCase() ? nice(n) : n);
+  load(`deep/${f.t}.json`).then(async d => {
+    const a = d?.fund; if (!a) return;
+    const others = allFunds().filter(x => x.fe !== undefined && x.t !== f.t), dearer = others.filter(x => x.fe > f.fe).length, weighed = a.in && !Array.isArray(a.in), list = weighed ? Object.keys(a.in) : a.in || [];
+    const fee = f.fe === undefined ? [] : [el('h3', {}, 'The fee'), el('p', {}, el('b', { class: 'big cost' }, plain(f.fe, 2)), ' a year'), el('p', {}, `For every ${usd(SAMPLE, 0)} you put in, that is about ${usd(SAMPLE * f.fe)} a year. You never get a bill, because it comes out of the price bit by bit.`), el('p', { class: 'soft' }, `${dearer} of the ${others.length} other funds here cost more.`)];
+    const bonds = a.none && a.kinds && Object.keys(a.kinds).length, sum = (a.top || []).reduce((n, x) => n + x[2], 0);
+    const inner = [el('h3', {}, "What's inside"), el('p', {}, a.what)];
+    if (bonds) inner.push(...lanes(Object.entries(a.kinds).filter(x => x[1] > .002).sort((p, q) => q[1] - p[1]).map(([k, v]) => [LENT[k], v])));
+    else if (a.top?.length && !a.none) inner.push(el('p', { class: 'soft' }, `${a.n.toLocaleString(LANG)} investments. The ten biggest are ${plain(sum, 0)} of the fund.`), ...lanes(a.top.map(([t, n, v]) => [t && store[t] ? called(t) + (a.top.some(x => x[0] !== t && store[x[0]] && called(x[0]) === called(t)) ? ` (${t})` : '') : bare(n), v, t && store[t] ? t : null])));
+    else if (list.length) inner.push(el('div', { class: 'guess', style: 'flex-wrap:wrap;margin-top:12px' }, list.filter(t => store[t]).map(t => el('button', { onclick: () => go(t) }, logo(t), called(t)))));
+    const sectors = Object.entries(a.sectors || {}).sort((p, q) => q[1] - p[1]).filter(x => x[1] > .001); if (sectors.length > 1 && !a.none) inner.push(fold('fundsec', 'Industries', SECTORS[sectors[0][0]], ...lanes(sectors.map(([k, v]) => [SECTORS[k] || k, v]))));
+    if (a.day) inner.push(el('p', { class: 'small soft' }, `What it held on ${dated(a.day)}.${Date.now() - Date.parse(a.day) > 20 * DAY ? ' Funds report this every three months.' : ''}`));
+    // Overlap with the stocks and funds from Holdings
+    const mine = [...new Set(holdings.map(h => h.t))].filter(t => store[t]), stocks = mine.filter(t => !store[t].f.fund), hit = stocks.filter(t => list.includes(t)), same = [];
+    if (weighed && !a.none) for (const t of mine.filter(t => store[t].f.fund && t !== f.t)) { const b = (await load(`deep/${t}.json`))?.fund; if (b?.in && !b.none && !Array.isArray(b.in)) { const v = list.reduce((n, k) => n + Math.min(a.in[k], b.in[k] || 0), 0); if (v > .01) same.push([t, v]); } }
+    const lap = [el('h3', {}, 'Overlap with your stocks')], part = weighed ? hit.reduce((n, t) => n + a.in[t], 0) : 0;
+    if (a.none) lap.push(el('p', {}, 'There are no company shares in it, so it does not overlap with your stocks.'));
+    else if (!list.length) lap.push(el('p', {}, 'Which companies are in it is not known here, so the overlap cannot be worked out.'));
+    else if (!mine.length) lap.push(el('p', {}, 'Add the stocks you own, and this shows how many of them are already in the fund.'), el('div', { class: 'acts' }, el('button', { onclick: () => { edit(null); $('f-own').open = true; show('holdings'); } }, 'Add what you own')));
+    else {
+      if (stocks.length) lap.push(el('p', {}, hit.length ? `${hit.length === 1 && stocks.length === 1 ? 'The stock you own is' : hit.length === stocks.length ? `All ${hit.length} of your stocks are` : `${hit.length} of your ${stocks.length} stocks ${hit.length > 1 ? 'are' : 'is'}`} in this fund.${weighed ? ` Together they are ${plain(part)} of it.` : ''}` : 'None of your stocks are in this fund, so it would add something new.'));
+      if (hit.length && weighed) lap.push(...lanes(hit.sort((p, q) => a.in[q] - a.in[p]).map(t => [called(t), a.in[t], t]), 2)); else if (hit.length) lap.push(el('div', { class: 'guess', style: 'flex-wrap:wrap;margin-top:12px' }, hit.map(t => el('button', { onclick: () => go(t) }, logo(t), called(t)))));
+      if (hit.length && part > .1) lap.push(el('p', { class: 'soft' }, 'If you buy the fund as well, you own more of these companies than it looks.'));
+      for (const [t, v] of same) lap.push(el('p', {}, `At least ${plain(v, 0)} of it is the same as your ${t}.`));
+      if (!stocks.length && !same.length) lap.push(el('p', {}, 'You have no single stocks in Holdings to compare with.'));
+    }
+    const facts = [['Money in the fund', a.size ? large(a.size) : null], ['Dividend yield', a.yield ? plain(a.yield, 2) : null], ['Average gain a year, 3 years', typeof a.y3 === 'number' && a.y3 ? pct(a.y3) : null], ['Average gain a year, 5 years', typeof a.y5 === 'number' && a.y5 ? pct(a.y5) : null], ['Started in', a.since ? a.since.slice(0, 4) : null], ['Run by', a.by || null]].filter(x => x[1]);
+    box.replaceChildren(...inner, ...lap, ...fee, ...(facts.length ? [fold('fundfacts', 'Key numbers', '', el('div', { class: 'figs' }, facts.map(([k, v]) => el('div', {}, k, el('b', {}, v)))))] : []));
+  });
+  return box;
 }
 // ---- rivals: this stock and up to four others, score for score
 function rivals(f, s) {
@@ -1171,6 +1222,7 @@ function drawPlan() {
       : [el('p', { style: 'margin-top:22px' }, l.length || !whole ? 'No stock is rated well enough right now.' : `No well-rated stock costs less than ${usd(spend)} a share right now.`)]));
 }
 $('to-plan').onclick = () => show('plan');
+$('to-funds').onclick = () => show('funds');
 $('plan').onsubmit = e => { e.preventDefault(); const v = amount($('p-a').value); if (!(v >= 1 && v < 1e10)) return say('Type an amount, such as 500.'); say(''); spend = v; $('p-a').blur(); drawPlan(); };
 // ---- compare
 function duel() {
@@ -1179,7 +1231,7 @@ function duel() {
   const gone = [a, b].find(t => !store[t]); if (gone) return box.replaceChildren(el('p', { class: 'note' }, missing(gone)));
   const [x, y] = [a, b].map(t => { const f = store[t].f; return { f, s: rate(f) }; }), n = v => v === null || v === undefined ? 'n/a' : String(Math.round(v)), num = v => v === null || v === undefined ? 'n/a' : dec(v);
   const lead = x.f.fund || y.f.fund ? 'Funds are rated on price trend only, so the overall scores cannot be compared.' : Math.abs(x.s.total - y.s.total) < 3 ? 'Too close to call on score.' : x.s.total > y.s.total ? `${a} scores higher.` : `${b} scores higher.`;
-  const rows = [['Rating', word(x.s.rating), word(y.s.rating)], ['Score', x.f.fund ? 'n/a' : n(x.s.total), y.f.fund ? 'n/a' : n(y.s.total), x.f.fund || y.f.fund ? null : x.s.total, y.s.total], ...Object.keys(PARTS).map(k => [PARTS[k], n(x.s.parts[k]), n(y.s.parts[k]), x.s.parts[k], y.s.parts[k]]), ['Price', usd(x.f.px), usd(y.f.px)], ['Past year', pct(x.f.r12), pct(y.f.r12), x.f.r12, y.f.r12], ['Price to expected earnings', num(x.f.pe), num(y.f.pe)], ['Sales growth', pct(x.f.rg), pct(y.f.rg), x.f.rg, y.f.rg], ['Profit margin', plain(x.f.nm), plain(y.f.nm), x.f.nm, y.f.nm], ['Price risk', word(x.s.risk || 'n/a'), word(y.s.risk || 'n/a')]];
+  const rows = [['Rating', word(x.s.rating), word(y.s.rating)], ...(x.f.fe !== undefined && y.f.fe !== undefined ? [['Yearly fee', plain(x.f.fe, 2), plain(y.f.fe, 2), -x.f.fe, -y.f.fe]] : []), ['Score', x.f.fund ? 'n/a' : n(x.s.total), y.f.fund ? 'n/a' : n(y.s.total), x.f.fund || y.f.fund ? null : x.s.total, y.s.total], ...Object.keys(PARTS).map(k => [PARTS[k], n(x.s.parts[k]), n(y.s.parts[k]), x.s.parts[k], y.s.parts[k]]), ['Price', usd(x.f.px), usd(y.f.px)], ['Past year', pct(x.f.r12), pct(y.f.r12), x.f.r12, y.f.r12], ['Price to expected earnings', num(x.f.pe), num(y.f.pe)], ['Sales growth', pct(x.f.rg), pct(y.f.rg), x.f.rg, y.f.rg], ['Profit margin', plain(x.f.nm), plain(y.f.nm), x.f.nm, y.f.nm], ['Price risk', word(x.s.risk || 'n/a'), word(y.s.risk || 'n/a')]];
   const best = (p, q) => typeof p === 'number' && typeof q === 'number' && p > q ? { class: 'best' } : {};
   box.replaceChildren(el('h3', { style: 'margin-top:26px' }, lead), shape(x.s.parts, y.s.parts), el('p', { class: 'small soft' }, `Solid shape: ${a}. Dashed line: ${b}. The labels show ${a}.`),
     el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, ''), el('th', {}, a), el('th', {}, b))), el('tbody', {}, rows.map(([l, p, q, i, j]) => el('tr', {}, el('td', {}, l), el('td', best(i, j), p), el('td', best(j, i), q))))),
@@ -1189,7 +1241,7 @@ $('versus').onsubmit = e => { e.preventDefault(); document.activeElement?.blur()
 // ---- moving around
 const go = t => show('s-' + t);
 // Stock and compare pages are sheets that rise over a tab, so the tab underneath keeps its place and never has to redraw
-let tab = null, view = null; const places = {}, TABS = ['home', 'picks', 'holdings'], NAMES = { home: 'Home', picks: 'Picks', holdings: 'Holdings' }, SHEETS = ['stock', 'compare', 'week', 'settings', 'plan'];
+let tab = null, view = null; const places = {}, TABS = ['home', 'picks', 'holdings'], NAMES = { home: 'Home', picks: 'Picks', holdings: 'Holdings' }, SHEETS = ['stock', 'compare', 'week', 'settings', 'plan', 'funds'];
 const sheetGone = {};
 function lift(k, smooth) {
   const s = $('v-' + k); clearTimeout(sheetGone[k]); s.style.transition = s.style.transform = ''; s.classList.remove('in'); s.hidden = false; s.scrollTop = 0; if (smooth) { void s.offsetWidth; s.classList.add('in'); }
@@ -1211,7 +1263,7 @@ function route() {
   }
   document.documentElement.classList.toggle('locked', sheet); $('shade').classList.toggle('off', !sheet);
   for (const k of SHEETS) if (k !== v) lower(k, !sheet);
-  if (v === 'stock') { openStock(t, true); lift('stock', !over); } else if (v === 'compare') { duel(); if (was !== 'compare') lift('compare', !over); } else if (v === 'week') { drawWeek(); lift('week', !over); } else if (v === 'settings') lift('settings', !over); else if (v === 'plan') { drawPlan(); lift('plan', !over); }
+  if (v === 'stock') { openStock(t, true); lift('stock', !over); } else if (v === 'compare') { duel(); if (was !== 'compare') lift('compare', !over); } else if (v === 'week') { drawWeek(); lift('week', !over); } else if (v === 'settings') lift('settings', !over); else if (v === 'plan') { drawPlan(); lift('plan', !over); } else if (v === 'funds') { drawFunds(); lift('funds', !over); }
   if (!sheet) drawBell();
 }
 history.scrollRestoration = 'manual';
@@ -1288,9 +1340,9 @@ $('s-theme').onclick = () => {
   document.startViewTransition(turn).ready.catch(() => { /* skipped by a second tap: the theme has changed anyway */ });
 };
 paint();
-for (const k of ['holdings', 'stock', 'compare', 'settings', 'plan']) $('v-' + k).prepend(starGroup());
+for (const k of ['holdings', 'stock', 'compare', 'settings', 'plan', 'funds']) $('v-' + k).prepend(starGroup());
 const starWatch = new MutationObserver(l => { if (l.some(m => !m.target.parentElement?.closest('#bell,.stars,#sky,output') && !m.target.closest?.('#bell,.stars,#sky,output'))) checkStars(); });
-for (const k of ['v-home', 'hero', 'v-holdings', 'v-stock', 'v-compare', 'v-settings', 'v-plan']) starWatch.observe($(k), { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] });
+for (const k of ['v-home', 'hero', 'v-holdings', 'v-stock', 'v-compare', 'v-settings', 'v-plan', 'v-funds']) starWatch.observe($(k), { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] });
 starWatch.observe($('v-picks'), { attributes: true, attributeFilter: ['hidden'] }); addEventListener('resize', checkStars); document.fonts?.ready.then(checkStars);
 const seek = on => { const root = document.documentElement, head = document.querySelector('header'); if (on !== root.classList.contains('seeking')) document.body.style.paddingTop = on ? parseFloat(getComputedStyle(document.body).paddingTop) + head.offsetHeight + 'px' : ''; root.classList.toggle('seeking', on); $('bar').classList.toggle('searching', on); $('s-open').setAttribute('aria-expanded', String(on)); $('s-open').setAttribute('aria-label', on ? 'Close search' : 'Search'); $('s-icon').setAttribute('d', on ? 'M6 6l12 12M18 6L6 18' : 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13M15.5 15.5L20 20'); if (on) $('q').focus(); };
 const leave = () => { $('q').value = ''; $('q').blur(); $('hints').replaceChildren(); fits(); seek(false); };

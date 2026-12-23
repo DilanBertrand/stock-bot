@@ -2,5 +2,17 @@ XU100|BIST 100|Borsa endeksi
 XU030|BIST 30|Borsa endeksi
 XBANK|BIST Banka|Bankacılık endeksi
 OPX30|BIST 30 Fonu|Osmanlı Portföy borsa yatırım fonu
-APMDL|BIST 100 Fonu|Ak Portföy borsa yatırım fonu
+APMDL|BIST 100 Seçme Fonu|Ak Portföy borsa yatırım fonu
 USDTR|Dolar Fonu|Dolar tahvil borsa yatırım fonu
+ZPX30|BIST 30 Fonu|Ziraat Portföy borsa yatırım fonu
+ZELOT|BIST 50-30 Fonu|Ziraat Portföy borsa yatırım fonu
+ZPMDL|BIST 100 Seçme Fonu|Ziraat Portföy borsa yatırım fonu
+ZPLIB|Banka Fonu|Ziraat Portföy likit banka borsa yatırım fonu
+ZPBDL|Banka Dışı 10 Fonu|Ziraat Portföy borsa yatırım fonu
+ZTM25|Temettü 25 Fonu|Ziraat Portföy borsa yatırım fonu
+Z30KP|Katılım 30 Fonu|Ziraat Portföy borsa yatırım fonu
+OPK30|Katılım 30 Fonu|Osmanlı Portföy borsa yatırım fonu
+ZGOLD|Altın Fonu|Ziraat Portföy altın katılım borsa yatırım fonu
+GLDTR|Altın Fonu|QNB Portföy altın katılım borsa yatırım fonu
+GMSTR|Gümüş Fonu|QNB Portföy gümüş katılım borsa yatırım fonu
+ZTLRF|Gecelik Faiz Fonu|Ziraat Portföy TLREF borsa yatırım fonu

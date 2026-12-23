@@ -124,6 +124,13 @@ for (const [t, n] of Object.entries(news)) writeFileSync(`${SITE}/news/${t}.json
 mkdirSync(`${SITE}/deep`, { recursive: true });
 for (const f of rows) if (!f.fund) writeFileSync(`${SITE}/deep/${f.t}.json`, JSON.stringify({ falls: { ...falls[f.t], usual: undefined }, market: falls[BENCH]?.named, owners: owners[f.t], reports: reports[f.t]?.past, moves: moves[f.t], hopes: raw.companies[f.t]?.Forecast, told: f.bo?.includes(hand[f.t]?.[0]) ? hand[f.t][2] : undefined, since: falls[BENCH]?.at?.[falls[f.t]?.boss?.[0]], now: raw.indexes?.[BENCH]?.[0]?.[1] }));
 
+// ---- funds: the fee and what it is go in the list, what is inside in its own file
+const about = JSON.parse(readFileSync(TR ? 'scan/tr/funds.json' : 'scan/funds.json')), inside = read(`${WORK}/funds.json`) || {};
+for (const f of rows) if (f.fund && about[f.t]) {
+  const a = about[f.t], i = inside[f.t] || {}; f.fg = a[0]; if (!TR) f.fn = a[1]; if (typeof i.fee === 'number') f.fe = i.fee;
+  writeFileSync(`${SITE}/deep/${f.t}.json`, JSON.stringify({ fund: { ...i, read: undefined, what: TR ? a[1] : a[2], ...(['Bonds', 'Gold and Bitcoin', 'Altın ve döviz', 'Faiz'].includes(a[0]) ? { none: true, in: undefined, top: undefined } : {}) } }));
+}
+
 // ---- minute by minute, for the 1 minute, 1 day and 1 week charts as [times, closes, opens, highs, lows, shares traded]. The first time is in minutes since 1970, the others count from the one before
 mkdirSync(`${SITE}/live`, { recursive: true });
 const packed = l => l && [l.map((p, i) => i ? p[0] - l[i - 1][0] : p[0]), ...[1, 2, 3, 4, 5].filter(k => l[0].length > k).map(k => l.map(p => p[k]))], minutes = read(`${WORK}/live.json`) || {};

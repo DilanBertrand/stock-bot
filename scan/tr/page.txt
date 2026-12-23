@@ -1003,3 +1003,68 @@
 + 'Eşleşme yok. Aselsan gibi bir şirket adı ya da ASELS gibi bir kod dene.'
 - 'n/a'
 + 'yok'
+# ---- funds
+- <b>Funds</b><span class="soft small">Many companies in one purchase</span>
++ <b>Fonlar</b><span class="soft small">Tek alımda birçok şirket</span>
+- id="v-funds" role="dialog" aria-label="Funds"
++ id="v-funds" role="dialog" aria-label="Fonlar"
+- <h2>Funds</h2><p class="soft">A fund holds many companies or bonds at once, so one purchase spreads your money. You pay for it with a small yearly fee.</p>
++ <h2>Fonlar</h2><p class="soft">Bir fon, aynı anda birçok şirketi ya da altın gibi tek bir varlığı tutar. Tek alımla paranı dağıtırsın ve karşılığında küçük bir yıllık ücret ödersin.</p>
+- aria-label="Kind of fund"
++ aria-label="Fon türü"
+- const FUND_KINDS = ['Whole market', 'Growth', 'Dividends', 'Industries', 'Other countries', 'Bonds', 'Gold and Bitcoin'];
++ const FUND_KINDS = ['Borsa', 'Katılım', 'Temettü', 'Sektör', 'Altın ve döviz', 'Faiz'];
+- 'Lowest yearly fee first. Below the fee is how the price moved in the past year.'
++ 'Üstte yıllık ücret, altta fiyatın son bir yıldaki değişimi. Yeni fonların geçmiş fiyatı Yahoo’da yok.'
+- (own.has(f.t) ? ', you own it' : '')
++ (own.has(f.t) ? ', sende var' : '')
+- 'Yahoo has no past prices for this fund.'
++ 'Yahoo’da bu fonun geçmiş fiyatları yok, bu yüzden grafik ve not çıkmıyor.'
+- ['Yearly fee', plain(x.f.fe, 2)
++ ['Yıllık ücret', plain(x.f.fe, 2)
+- el('h3', {}, 'The fee')
++ el('h3', {}, 'Ücret')
+- el('p', {}, el('b', { class: 'big cost' }, plain(f.fe, 2)), ' a year')
++ el('p', {}, 'Yılda ', el('b', { class: 'big cost' }, plain(f.fe, 2)))
+- `For every ${usd(SAMPLE, 0)} you put in, that is about ${usd(SAMPLE * f.fe)} a year. You never get a bill, because it comes out of the price bit by bit.`
++ `Yatırdığın her ${usd(SAMPLE, 0)} için yılda yaklaşık ${usd(SAMPLE * f.fe)}. Ayrıca fatura gelmez, çünkü fiyattan azar azar düşülür.`
+- `${dearer} of the ${others.length} other funds here cost more.`
++ `Buradaki diğer ${others.length} fonun ${dearer} tanesi daha pahalı.`
+- "What's inside"), el('p', {}, a.what)
++ 'İçinde ne var'), el('p', {}, a.what)
+- `${a.n.toLocaleString(LANG)} investments. The ten biggest are ${plain(sum, 0)} of the fund.`
++ `${a.n.toLocaleString(LANG)} yatırım. En büyük on tanesi fonun ${plain(sum, 0)} kadarı.`
+- fold('fundsec', 'Industries',
++ fold('fundsec', 'Sektörler',
+- `What it held on ${dated(a.day)}.${Date.now() - Date.parse(a.day) > 20 * DAY ? ' Funds report this every three months.' : ''}`
++ `${dated(a.day)} tarihindeki içeriği.`
+- 'Overlap with your stocks'
++ 'Senin hisselerinle ortak olanlar'
+- 'There are no company shares in it, so it does not overlap with your stocks.'
++ 'İçinde şirket hissesi yok, bu yüzden senin hisselerinle ortak bir şeyi de yok.'
+- 'Which companies are in it is not known here, so the overlap cannot be worked out.'
++ 'İçinde hangi şirketlerin olduğu burada bilinmiyor, bu yüzden ortak olanlar bulunamıyor.'
+- 'Add the stocks you own, and this shows how many of them are already in the fund.'
++ 'Sahip olduğun hisseleri ekle, kaçının zaten bu fonda olduğu burada görünsün.'
+- `${hit.length === 1 && stocks.length === 1 ? 'The stock you own is' : hit.length === stocks.length ? `All ${hit.length} of your stocks are` : `${hit.length} of your ${stocks.length} stocks ${hit.length > 1 ? 'are' : 'is'}`} in this fund.${weighed ? ` Together they are ${plain(part)} of it.` : ''}`
++ (stocks.length === 1 ? 'Hissen bu fonda da var.' : hit.length === stocks.length ? `${hit.length} hissenin hepsi bu fonda.` : `${stocks.length} hissenden ${hit.length} tanesi bu fonda.`)
+- 'None of your stocks are in this fund, so it would add something new.'
++ 'Hisselerinin hiçbiri bu fonda yok. Yani sana yeni şirketler katar.'
+- 'If you buy the fund as well, you own more of these companies than it looks.'
++ 'Fonu da alırsan bu şirketlerden göründüğünden fazlasına sahip olursun.'
+- `At least ${plain(v, 0)} of it is the same as your ${t}.`
++ `En az ${plain(v, 0)} kadarı sendeki ${t} ile aynı.`
+- 'You have no single stocks in Holdings to compare with.'
++ 'Portföyünde karşılaştırılacak hisse yok.'
+- [['Money in the fund', a.size ?
++ [['Fonun büyüklüğü', a.size ?
+- ['Dividend yield', a.yield ?
++ ['Temettü verimi', a.yield ?
+- ['Average gain a year, 3 years',
++ ['Yıllık ortalama getiri, 3 yıl',
+- ['Average gain a year, 5 years',
++ ['Yıllık ortalama getiri, 5 yıl',
+- ['Started in', a.since
++ ['Kuruluş', a.since
+- ['Run by', a.by || null]
++ ['Yöneten', a.by || null]

@@ -608,6 +608,133 @@ def owners(ticker):
         return None
 
 
+def bare_name(name):
+    """A company's name without its legal ending, to recognise it in a fund's own list."""
+    words = re.sub(r"[^a-z0-9 ]", " ", folded(re.sub(r"[.'’]", "", name)).replace("&", " and ")).split()
+    ending = {"the", "inc", "incorporated", "corp", "corporation", "co", "company", "companies", "plc", "ltd", "limited", "nv", "sa", "se", "ag", "ab", "lp", "llc", "class", "cl", "a", "b", "c", "adr", "ads", "sponsored", "ordinary", "common", "shares", "share", "stock", "and"}
+    return " ".join(w for w in words if w not in ending)
+
+
+def fetched(url, agent="Mozilla/5.0"):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": agent}), timeout=40) as answer:
+        return answer.read()
+
+
+def state_street(ticker):
+    """(date, [[name, ticker, cusip, percent], ...]) from the list State Street publishes every day for its own funds."""
+    rows = pd.read_excel(io.BytesIO(fetched(f"https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-{ticker.lower()}.xlsx")), header=None, dtype=str).values.tolist()
+    head = next(i for i, x in enumerate(rows) if x[0] == "Name")
+    at = {name: i for i, name in enumerate(rows[head])}
+    day = datetime.strptime(next(x[1] for x in rows[:head] if str(x[0]).startswith("Holdings")).removeprefix("As of ").strip(), "%d-%b-%Y").strftime("%Y-%m-%d")
+    pick = lambda x, key: "" if pd.isna(x[at[key]]) else str(x[at[key]]).strip()
+    return day, [[pick(x, "Name"), pick(x, "Ticker").replace(".", "-"), pick(x, "Identifier"), float(x[at["Weight"]])] for x in rows[head + 1:] if len(x) > at["Weight"] and re.fullmatch(r"-?[\d.]+(e-?\d+)?", str(x[at["Weight"]]), re.I) and pick(x, "Name")]
+
+
+def official(series):
+    """(date, holdings, kinds) from the fund's latest report to the SEC. Funds send one every three months, and it is public about 60 days later."""
+    agent = "stock-bot-scan/1.0"
+    found = fetched(f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={series}&type=NPORT-P&dateb=&owner=include&count=10&output=atom", agent).decode("latin-1")
+    root = ET.fromstring(fetched(re.search(r"<filing-href>(.*?)</filing-href>", found)[1].rsplit("/", 1)[0] + "/primary_doc.xml", agent))
+    n, out, kinds = {"n": "http://www.sec.gov/edgar/nport"}, [], {}
+    for x in root.iterfind(".//n:invstOrSec", n):
+        issuer, part = x.findtext("n:issuerCat", "", n), float(x.findtext("n:pctVal", "0", n))
+        if issuer == "RF":
+            continue  # its own cash, parked in another fund
+        kind = {"UST": "gov", "USGA": "home", "USGSE": "home", "CORP": "firms"}.get(issuer, "other")
+        kinds[kind] = kinds.get(kind, 0) + part
+        out.append([x.findtext("n:name", "", n), "", x.findtext("n:cusip", "", n), part])
+    return root.findtext(".//n:repPdDate", "", n), out, kinds
+
+
+def fund_figures(ticker):
+    try:
+        stock = yf.Ticker(ticker)
+        info, share = stock.info or {}, lambda key: clean(info.get(key))
+        if share("netExpenseRatio") is None:
+            return None
+        try:
+            sectors = {k: round(float(v), 4) for k, v in stock.funds_data.sector_weightings.items() if v}
+        except Exception:
+            sectors = {}
+        return {"fee": round(share("netExpenseRatio") / 100, 6), "size": share("totalAssets"), "yield": share("yield"), "y3": share("threeYearAverageReturn"), "y5": share("fiveYearAverageReturn"), "by": info.get("fundFamily"), "name": info.get("longName"),
+                "since": info.get("fundInceptionDate") and datetime.fromtimestamp(info["fundInceptionDate"], timezone.utc).strftime("%Y-%m-%d"), "sectors": sectors}
+    except Exception as error:
+        print(f"fund {ticker}: {type(error).__name__} {str(error)[:80]}")
+        return None
+
+
+def collect_funds(mode, companies):
+    """Fees and figures daily; what is inside once a week, because most funds only report it every three months."""
+    path = WORK / "funds.json"
+    old = json.loads(path.read_text()) if path.exists() else {}
+    names = FUNDS if mode == "full" else [t for t in FUNDS if t not in old]
+    if not names:
+        return
+    if TR:
+        return collect_turkish_funds(path, old, names)
+    with ThreadPoolExecutor(4) as pool:
+        for t, got in zip(names, pool.map(fund_figures, names)):
+            if got:
+                old[t] = {**old.get(t, {}), **got}
+    week = time.time() - 6 * 86400
+    due = [t for t in names if t in old and old[t].get("read", 0) < week and t not in ("GLD", "SLV", "IBIT")]
+    try:
+        # Reports name a company by its CUSIP number. State Street's lists give the ticker for about 1,500 of them
+        known = {}
+        for own in ("SPTM", "SPY"):
+            known.update({x[2]: x[1] for x in state_street(own)[1] if x[1] and x[1] != "-"})
+        by_name = {bare_name(companies.get(t, {}).get("Name") or t): t for t in reversed(STOCKS)}
+        series = {x[3]: x[1] for x in json.loads(fetched("https://www.sec.gov/files/company_tickers_mf.json", "stock-bot-scan/1.0"))["data"]}
+    except Exception as error:
+        print(f"fund lists: {type(error).__name__} {str(error)[:80]}")
+        due = []
+    ours = set(STOCKS)
+    for t in due:
+        try:
+            if t in ("SPY", "DIA", "SPYM") or t.startswith("XL"):
+                (day, held), kinds = state_street(t), {}
+                held = [x for x in held if x[1] and x[1] != "-" or x[3] > .05]
+            else:
+                day, held, kinds = official(series[t])
+            inside, top = {}, []
+            for name, ticker, cusip, part in sorted(held, key=lambda x: -x[3]):
+                code = ticker or known.get(cusip) or by_name.get(bare_name(name))
+                if code in ours:
+                    inside[code] = round(inside.get(code, 0) + part / 100, 6)
+                if len(top) < 10:
+                    top.append([code if code in ours else None, name, round(part / 100, 5)])
+            old[t].update({"read": int(time.time()), "day": day, "n": len(held), "top": top, "in": inside, "kinds": {k: round(v / 100, 4) for k, v in kinds.items()}})
+            time.sleep(.3)
+        except Exception as error:
+            print(f"inside {t}: {type(error).__name__} {str(error)[:100]}")
+    path.write_text(json.dumps({t: v for t, v in old.items() if t in FUNDS}, separators=(",", ":")))
+    print(f"funds: {len(old)} of {len(FUNDS)}, read {len(due)},", {t: (v.get("fee"), v.get("day"), v.get("n"), len(v.get("in", {})), round(sum(v.get("in", {}).values()), 2)) for t, v in old.items()})
+
+
+def collect_turkish_funds(path, old, names):
+    """Members of the index a fund follows from Borsa Istanbul (without weights). The yearly fee is typed by hand from the fund companies' own pages (December 2026), because no list of them can be read."""
+    facts, members = json.loads((HERE / "funds.json").read_text()), {}
+    try:
+        for line in fetched("https://www.borsaistanbul.com/datum/hisse_endeks_ds.csv").decode("utf-8", "replace").splitlines()[2:]:
+            x = line.split(";")
+            if len(x) > 5:
+                members.setdefault(x[2], []).append(x[0].removesuffix(".E") + ".IS")
+    except Exception as error:
+        print(f"index members: {type(error).__name__} {str(error)[:80]}")
+    for t in names:
+        _, _, index, fee, by = facts.get(t.removesuffix(".IS"), [None] * 5)
+        now = old.setdefault(t, {})
+        now.pop("fee", None)
+        if fee:
+            now["fee"] = round(fee / 100, 6)
+        if by:
+            now["by"] = by
+        if index and members.get(index):
+            now.update({"in": members[index], "n": len(members[index])})
+    path.write_text(json.dumps({t: v for t, v in old.items() if t in FUNDS}, separators=(",", ":")))
+    print(f"funds: {len(old)}", {t: (v.get("fee"), v.get("n"), v.get("by")) for t, v in old.items()})
+
+
 def collect_owners(mode):
     """Funds only report every three months, so the daily full scan renews the fifth with the oldest answer."""
     path = WORK / "owners.json"
@@ -778,6 +905,7 @@ def main(mode):
     collect_reports(mode)
     collect_falls(mode)
     collect_owners(mode)
+    collect_funds(mode, companies)
     collect_ipos()
     collect_logos(companies)
 
