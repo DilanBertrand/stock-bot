@@ -60,6 +60,8 @@ svg.ring{width:42px;height:42px}svg.ring text{font-size:13px;font-weight:800;fil
 .slide .n{display:flex;gap:12px;align-items:center}.slide .n>span:nth-child(2){flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.slide .n b{font-size:22px;font-stretch:112%;font-weight:800}
 .slide .s{display:block;font-size:136px;letter-spacing:-.05em;line-height:.9;margin:22px 0 10px -4px}
 .slide .d{display:block;min-height:46px;font-weight:600}.slide .w{display:block;font-size:14px;color:var(--soft);min-height:62px;margin-top:6px}.slide svg{height:92px;margin:8px -20px 0;width:calc(100% + 40px);transform:translateZ(0)}
+/* light that sweeps over a pick card as it is swiped, like a foil trading card */
+.foil{position:absolute;inset:-10% auto -10% 0;width:70%;pointer-events:none;will-change:transform;transform:translateX(-160%) skewX(-18deg);background:linear-gradient(90deg,#0000,light-dark(#0000000a,#ffffff12) 20%,light-dark(#00000017,#ffffff3d) 42%,light-dark(#ffffffb8,#ffffff66) 50%,light-dark(#00000017,#ffffff3d) 58%,#0000 72%,light-dark(#00000012,#ffffff26) 82%,#0000)}
 .shine::after{content:'';position:absolute;inset:-10% auto -10% 0;width:38%;background:linear-gradient(90deg,transparent,light-dark(#0000000d,#ffffff24),transparent);transform:translateX(-160%) skewX(-18deg);animation:shine 7s 1.6s ease-in-out infinite;pointer-events:none}
 @keyframes shine{22%,100%{transform:translateX(420%) skewX(-18deg)}}
 .money{display:block;width:100%;text-align:left;font-weight:400;padding:20px;border-radius:30px;margin-top:34px}.money .big{display:block;font-size:46px;letter-spacing:-.03em;margin:4px 0 6px;font-variant-numeric:tabular-nums}
@@ -117,14 +119,16 @@ table.rivals{table-layout:fixed}.rivals th,.rivals td{text-align:center;padding:
 .eye{margin-top:30px;scroll-margin-top:calc(env(safe-area-inset-top) + 84px)}.eye header{all:unset;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.eye h3{margin:0}.eye .none{border-radius:28px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}.eye .none button{flex:none}.eye .none span{color:var(--soft)}.eye input{width:100%}.eye .found{margin-top:6px}.mini .tag{justify-self:start}
 .now{border-radius:28px;padding:20px 20px 18px;margin:26px 0 0}.now h4{margin:0 0 6px;font-size:15px;font-weight:500;color:var(--soft)}.now .say{font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.01em;margin:0 0 10px}.now p{margin:0 0 10px}.now p:last-child{margin:0}.now dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.now dt{font-size:14px;color:var(--soft)}.now dd{margin:2px 0 0;font-size:17px;font-weight:800}
 .moment{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;width:100%;text-align:left;background:none;border-radius:18px;padding:10px 0;font-weight:400;line-height:1.35}.moment>b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px}.moment span span{display:block}
-svg.plot .no{fill:var(--ink);stroke:var(--sheet);stroke-width:2}svg.plot text.no{fill:var(--bg);stroke:none;font-size:11px;font-weight:800}
+svg.bending text,svg.bending .no{animation:appear .3s .2s backwards}svg.plot .no{fill:var(--ink);stroke:var(--sheet);stroke-width:2}svg.plot text.no{fill:var(--bg);stroke:none;font-size:11px;font-weight:800}
 table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:10px 0}td:first-child,th:first-child{text-align:left;color:var(--soft)}td.best{font-weight:800}
 .news a{display:block;padding:10px 0;text-decoration:none;font-weight:600;line-height:1.35}.news span{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:2px}
 /* digits roll when a price changes */
 .dig{display:inline-grid;overflow:hidden;line-height:inherit;vertical-align:bottom}.dig i{grid-area:1/1;font-style:normal;animation:rollin .55s cubic-bezier(.2,.8,.2,1) backwards}.dig i:first-child{animation:rollout .55s cubic-bezier(.2,.8,.2,1) forwards}.dig.dn i{animation-name:rollin2}.dig.dn i:first-child{animation-name:rollout2}
 @keyframes rollin{from{transform:translateY(105%)}}@keyframes rollout{to{transform:translateY(-105%)}}@keyframes rollin2{from{transform:translateY(-105%)}}@keyframes rollout2{to{transform:translateY(105%)}}
 @keyframes left{from{transform:translateX(26px)}}@keyframes right{from{transform:translateX(-26px)}}.from-left{animation:right .16s ease-out}.from-right{animation:left .16s ease-out}
-.sk{border-radius:30px;background:var(--fill);animation:pulse 1.2s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.45}}
+/* loading: a heartbeat that runs across the page */
+.wave{height:240px;position:relative;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 22% 78%,#0000);mask:linear-gradient(90deg,#0000,#000 22% 78%,#0000)}.wave::before{content:'';position:absolute;inset:0 -240px 0 0;background:var(--ink);--beat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90'%3E%3Cpath d='M0 52H70L80 43L90 52H104L110 59L122 12L136 78L145 52H157Q165 39 174 52H240' fill='none' stroke='%23000' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E") 0 50%/240px 90px repeat-x;-webkit-mask:var(--beat);mask:var(--beat);animation:beat 1.5s linear infinite}@keyframes beat{to{transform:translateX(-240px)}}.wave.low{height:64px}.wave.low::before{-webkit-mask-size:160px 60px;mask-size:160px 60px;inset:0 -160px 0 0;animation-name:beatlow}@keyframes beatlow{to{transform:translateX(-160px)}}
+@keyframes pulse{to{opacity:.45}}
 /* tabs: three dark islands, one white pill that glides under the labels */
 nav{position:fixed;transform:translateZ(0);inset:auto 0 0;z-index:5;padding:34px 16px max(26px,calc(env(safe-area-inset-bottom) + 10px));background:linear-gradient(transparent,var(--bg) 78%);pointer-events:none}
 nav div{position:relative;isolation:isolate;max-width:440px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -139,8 +143,8 @@ nav a[aria-current]{color:#000}nav a span{display:flex;align-items:center;gap:7p
 footer{margin:52px 0 10px}
 /* the light behind the greeting: --x and --y place it, --b is how bright it is. Only painted once, so it costs nothing while scrolling */
 #v-home{position:relative}#sky{position:absolute;left:50%;width:100vw;margin-left:-50vw;top:-70px;height:470px;z-index:-1;pointer-events:none;overflow:hidden;--b:0;--x:50%;--y:40%;--r:78vw}
-#sky::before{content:'';position:absolute;inset:0;opacity:var(--b);background:radial-gradient(var(--r) 250px at var(--x) var(--y),#fff,#ffffff80 34%,#ffffff2e 64%,#fff0);-webkit-mask:linear-gradient(#000 60%,#0000);mask:linear-gradient(#000 60%,#0000)}#sky.night{background:linear-gradient(light-dark(#0000001c,#0000),#0000 90%)}
-#sky svg{position:absolute;inset:0;width:100%;height:100%;display:none;fill:#fff}#sky.night svg{display:block}#sky .tw{animation:twinkle 3.2s ease-in-out infinite alternate}#sky .tw+.tw{animation-delay:-2.1s;animation-duration:4.3s}@keyframes twinkle{from{opacity:.25}}
+#sky::before{content:'';position:absolute;inset:0;opacity:var(--b);background:radial-gradient(var(--r) 250px at var(--x) var(--y),#fff,#ffffff80 34%,#ffffff2e 64%,#fff0);-webkit-mask:linear-gradient(#000 60%,#0000);mask:linear-gradient(#000 60%,#0000)}#sky.night{background:linear-gradient(light-dark(#00000012,#0000),#0000 90%)}
+#sky>svg{position:absolute;inset:0;width:100%;height:100%;display:none;fill:light-dark(#111,#fff)}#sky.night>svg{display:block}#sky .day{display:none}[data-theme=light] #sky .day{display:inline}#sky .tw{animation:twinkle 3.2s ease-in-out infinite alternate}#sky .tw+.tw{animation-delay:-2.1s;animation-duration:4.3s}@keyframes twinkle{from{opacity:.25}}
 /* the new theme grows out of its button */
 ::view-transition{pointer-events:none}::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){animation:spread .55s cubic-bezier(.45,0,.2,1)}@keyframes spread{from{clip-path:circle(0 at var(--cx) var(--cy))}to{clip-path:circle(var(--cr) at var(--cx) var(--cy))}}
@@ -151,8 +155,8 @@ footer{margin:52px 0 10px}
 <header><button id="tape" aria-label="Pause or resume the moving price strip" hidden></button>
 <div class="bar" id="bar"><h1 id="title">Home</h1><span class="soft small" id="fresh"></span><form id="find"><input id="q" aria-label="Company name or ticker" placeholder="Company or ticker" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="40" enterkeyhint="search"></form><button class="round" id="s-gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="g-icon" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1"/></svg></button><button class="round" id="s-theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="t-icon"/></svg></button><button class="round" id="s-open" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="s-icon" d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13M15.5 15.5L20 20"/></svg></button></div><div id="hints"></div></header>
 <main>
-<section id="v-home" hidden><div id="sky" aria-hidden="true"><svg><g><circle cx="89.6%" cy="86" r="1.7" opacity="0.32"/><circle cx="85.6%" cy="91" r="0.8" opacity="0.80"/><circle cx="76.8%" cy="79" r="0.9" opacity="0.51"/><circle cx="76.5%" cy="73" r="0.9" opacity="0.52"/><circle cx="78.6%" cy="89" r="1.3" opacity="0.39"/><circle cx="93.9%" cy="70" r="1.7" opacity="0.54"/><circle cx="77.3%" cy="92" r="0.8" opacity="0.42"/><circle cx="90.4%" cy="138" r="0.9" opacity="0.46"/><circle cx="98.6%" cy="117" r="0.9" opacity="0.40"/><circle cx="98.7%" cy="102" r="1.3" opacity="0.46"/><circle cx="92.0%" cy="100" r="0.9" opacity="0.45"/><circle cx="91.7%" cy="130" r="1.7" opacity="0.30"/><circle cx="85.2%" cy="161" r="1.0" opacity="0.50"/><circle cx="69.2%" cy="179" r="0.9" opacity="0.56"/><circle cx="86.3%" cy="147" r="0.8" opacity="0.82"/><circle cx="71.4%" cy="165" r="1.7" opacity="0.73"/><circle cx="71.7%" cy="173" r="0.8" opacity="0.55"/><circle cx="86.4%" cy="176" r="0.9" opacity="0.37"/><circle cx="66.6%" cy="185" r="1.3" opacity="0.49"/><circle cx="71.3%" cy="171" r="1.3" opacity="0.36"/><circle cx="88.2%" cy="184" r="1.0" opacity="0.32"/><circle cx="96.7%" cy="149" r="1.0" opacity="0.58"/><circle cx="71.6%" cy="152" r="1.0" opacity="0.81"/><circle cx="79.4%" cy="160" r="1.0" opacity="0.47"/><circle cx="90.3%" cy="176" r="1.0" opacity="0.85"/><circle cx="17.5%" cy="255" r="1.7" opacity="0.59"/><circle cx="41.0%" cy="258" r="1.7" opacity="0.49"/><circle cx="26.0%" cy="265" r="0.9" opacity="0.33"/><circle cx="89.9%" cy="255" r="1.3" opacity="0.48"/><circle cx="21.9%" cy="270" r="1.7" opacity="0.82"/><circle cx="62.5%" cy="267" r="0.8" opacity="0.39"/><circle cx="37.8%" cy="255" r="1.3" opacity="0.46"/></g><g class="tw"><circle cx="85.3%" cy="92" r="0.9" opacity="0.84"/><circle cx="93.0%" cy="115" r="1.0" opacity="0.56"/><circle cx="68.5%" cy="165" r="0.9" opacity="0.36"/><circle cx="91.3%" cy="171" r="0.9" opacity="0.64"/><circle cx="77.5%" cy="161" r="0.8" opacity="0.57"/></g><g class="tw"><circle cx="86.9%" cy="81" r="1.7" opacity="0.50"/><circle cx="89.8%" cy="183" r="1.7" opacity="0.67"/><circle cx="88.7%" cy="163" r="1.0" opacity="0.76"/><circle cx="90.9%" cy="138" r="1.0" opacity="0.83"/><circle cx="34.6%" cy="257" r="0.8" opacity="0.56"/></g></svg></div><p id="bell" hidden><i></i><b></b> <span class="soft"></span></p><div id="homebox"><div class="sk" style="height:120px"></div><div class="sk" style="height:110px;margin-top:30px"></div><div class="sk" style="height:380px;margin-top:30px"></div></div></section>
-<section id="v-picks" hidden><div class="looks" id="looks" role="group" aria-label="Kind of pick"></div><p class="soft" id="lookline" hidden></p><div class="shelf" id="hero" tabindex="-1"><div class="sk" style="width:86%;height:440px"></div><div class="sk" style="width:86%;height:440px"></div></div>
+<section id="v-home" hidden><div id="sky" aria-hidden="true"><svg><g><circle cx="89.6%" cy="86" r="1.7" opacity="0.32"/><circle cx="85.6%" cy="91" r="0.8" opacity="0.80"/><circle cx="76.8%" cy="79" r="0.9" opacity="0.51"/><circle cx="76.5%" cy="73" r="0.9" opacity="0.52"/><circle cx="78.6%" cy="89" r="1.3" opacity="0.39"/><circle cx="93.9%" cy="70" r="1.7" opacity="0.54"/><circle cx="77.3%" cy="92" r="0.8" opacity="0.42"/><circle cx="90.4%" cy="138" r="0.9" opacity="0.46"/><circle cx="98.6%" cy="117" r="0.9" opacity="0.40"/><circle cx="98.7%" cy="102" r="1.3" opacity="0.46"/><circle cx="92.0%" cy="100" r="0.9" opacity="0.45"/><circle cx="91.7%" cy="130" r="1.7" opacity="0.30"/><circle cx="85.2%" cy="161" r="1.0" opacity="0.50"/><circle cx="69.2%" cy="179" r="0.9" opacity="0.56"/><circle cx="86.3%" cy="147" r="0.8" opacity="0.82"/><circle cx="71.4%" cy="165" r="1.7" opacity="0.73"/><circle cx="71.7%" cy="173" r="0.8" opacity="0.55"/><circle cx="86.4%" cy="176" r="0.9" opacity="0.37"/><circle cx="66.6%" cy="185" r="1.3" opacity="0.49"/><circle cx="71.3%" cy="171" r="1.3" opacity="0.36"/><circle cx="88.2%" cy="184" r="1.0" opacity="0.32"/><circle cx="96.7%" cy="149" r="1.0" opacity="0.58"/><circle cx="71.6%" cy="152" r="1.0" opacity="0.81"/><circle cx="79.4%" cy="160" r="1.0" opacity="0.47"/><circle cx="90.3%" cy="176" r="1.0" opacity="0.85"/></g><g class="tw"><circle cx="85.3%" cy="92" r="0.9" opacity="0.84"/><circle cx="93.0%" cy="115" r="1.0" opacity="0.56"/><circle cx="68.5%" cy="165" r="0.9" opacity="0.36"/><circle cx="91.3%" cy="171" r="0.9" opacity="0.64"/><circle cx="77.5%" cy="161" r="0.8" opacity="0.57"/></g><g class="tw"><circle cx="86.9%" cy="81" r="1.7" opacity="0.50"/><circle cx="89.8%" cy="183" r="1.7" opacity="0.67"/><circle cx="88.7%" cy="163" r="1.0" opacity="0.76"/><circle cx="90.9%" cy="138" r="1.0" opacity="0.83"/></g><g class="day"><svg x="93%" y="67" width="15" height="15" viewBox="0 0 20 20" overflow="visible"><path d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0"/></svg><svg x="96%" y="118" width="9" height="9" viewBox="0 0 20 20" overflow="visible"><path d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0"/></svg><svg x="64%" y="156" width="9" height="9" viewBox="0 0 20 20" overflow="visible"><path d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0"/></svg><svg x="90%" y="171" width="10" height="10" viewBox="0 0 20 20" overflow="visible"><path d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0"/></svg><svg x="83%" y="148" width="7" height="7" viewBox="0 0 20 20" overflow="visible"><path d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0"/></svg></g><g class="day tw"><svg x="79%" y="79" width="9" height="9" viewBox="0 0 20 20" overflow="visible"><path d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0"/></svg><svg x="87%" y="115" width="7" height="7" viewBox="0 0 20 20" overflow="visible"><path d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0"/></svg><svg x="76%" y="161" width="14" height="14" viewBox="0 0 20 20" overflow="visible"><path d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0"/></svg><svg x="70%" y="183" width="6" height="6" viewBox="0 0 20 20" overflow="visible"><path d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0"/></svg></g></svg></div><p id="bell" hidden><i></i><b></b> <span class="soft"></span></p><div id="homebox"><div class="wave" style="height:420px" role="status" aria-label="Loading"></div></div></section>
+<section id="v-picks" hidden><div class="looks" id="looks" role="group" aria-label="Kind of pick"></div><p class="soft" id="lookline" hidden></p><div class="shelf" id="hero" tabindex="-1"><div class="wave" style="width:100%;height:440px" role="status" aria-label="Loading"></div></div>
 <button class="recap glass" id="to-plan"><span><b>I have money to invest</b><span class="soft small">Type an amount and see how to split it</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div id="bosses" hidden></div>
 <h3 id="rankhead">Full ranking</h3><p class="soft small" id="scanline"></p><div id="ranks"></div><div class="acts"><button id="more" hidden>Show more</button></div>
@@ -203,6 +207,15 @@ const pen = svg => (n, a, t) => { const x = document.createElementNS(NS, n); for
 const canvas = (label, cls) => { const s = document.createElementNS(NS, 'svg'); if (label) { s.setAttribute('role', 'img'); s.setAttribute('aria-label', label); } else s.setAttribute('aria-hidden', 'true'); if (cls) s.setAttribute('class', cls); return s; };
 // Small line chart that stretches to its box. fill adds a soft fade under the line.
 let hatches = 0;
+const waiting = () => el('div', { class: 'wave low', role: 'status', 'aria-label': 'Loading' });
+// Bends a chart line from the shape it had into its new one. `was` and `now` are lists of [how far along, height].
+const along = pts => { const p = pts.trim().split(' ').map(q => q.split(',').map(Number)), a = p[0][0], w = p.at(-1)[0] - a || 1; return p.map(([x, y]) => [(x - a) / w, y]); };
+function level(line, at) { let k = 1; while (k < line.length - 1 && line[k][0] < at) k++; const [x0, y0] = line[k - 1], [x1, y1] = line[k]; return x1 === x0 ? y1 : y0 + (y1 - y0) * (at - x0) / (x1 - x0); }
+function bend(was, now, x0, x1, set, done) {
+  const at = [...new Set([...was, ...now].map(q => q[0]))].sort((a, b) => a - b), a = at.map(q => level(was, q)), b = at.map(q => level(now, q)), t0 = performance.now(); let id;
+  const step = t => { const k = Math.min(1, Math.max(0, t - t0) / 480), e = 1 - (1 - k) ** 3; if (k === 1) return done(); const y = at.map((_, i) => a[i] + (b[i] - a[i]) * e); set(at.map((q, i) => `${(x0 + q * (x1 - x0)).toFixed(1)},${y[i].toFixed(1)}`).join(' '), y.at(-1), at.map((q, i) => [q, y[i]])); id = requestAnimationFrame(step); };
+  step(t0); return () => { cancelAnimationFrame(id); done(); };
+}
 function hatch(mk) { const id = 'fade' + ++hatches, d = mk('defs', {}), g = pen(d)('linearGradient', { id, x1: 0, y1: 0, x2: 0, y2: 1 }); pen(g)('stop', { offset: 0, 'stop-color': 'var(--ink)', 'stop-opacity': .36 }); pen(g)('stop', { offset: 1, 'stop-color': 'var(--ink)', 'stop-opacity': .02 }); return `url(#${id})`; }
 function spark(h, fill) {
   const s = canvas('', 'spark'), W = fill ? 400 : 74, H = fill ? 86 : 38, mk = pen(s); s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.setAttribute('preserveAspectRatio', 'none');
@@ -286,8 +299,14 @@ function drawHero() {
   const L = LOOKS[look];
   $('looks').replaceChildren(...Object.entries(LOOKS).map(([k, l]) => el('button', { 'aria-pressed': String(k === look), onclick: () => { look = k; shown = 10; $('hero').scrollLeft = 0; drawHero(); drawPicks(); } }, l.name)));
   $('lookline').textContent = L.line || ''; $('lookline').hidden = !L.line;
-  $('hero').replaceChildren(...ranked(true).slice(0, 5).map((x, i) => pickCard(x, L, i ? '' : 'shine')));
+  $('hero').replaceChildren(...ranked(true).slice(0, 5).map((x, i) => { const c = pickCard(x, L, i ? '' : 'shine'); c.append(el('span', { class: 'foil', 'aria-hidden': 'true' })); return c; }));
 }
+// The streak is out of sight while a card rests, and crosses it while the card moves in or out
+let gleam = 0;
+$('hero').addEventListener('scroll', () => { if (gleam || still.matches) return; gleam = requestAnimationFrame(() => {
+  gleam = 0; const box = $('hero'), cards = [...box.querySelectorAll('.slide')], w = cards[0]?.offsetWidth; if (!w) return; const at = box.scrollLeft + cards[0].offsetLeft;
+  const far = cards.map(c => Math.min(1, Math.max(0, (Math.abs(c.offsetLeft - at) / w - .2) / .75))); cards.forEach((c, i) => { c.lastChild.style.transform = `translateX(${(165 - far[i] * 325).toFixed(1)}%) skewX(-18deg)`; });
+}); }, { passive: true });
 function drawTop() {
   const all = [...scan.rows].sort((a, b) => (b.cap || 0) - (a.cap || 0)).slice(0, 60).map(f => ({ f, s: rate(f) })).filter(x => x.s.total !== null).sort((a, b) => b.s.total - a.s.total);
   $('wall').replaceChildren(...all.map(({ f, s }) => {
@@ -585,7 +604,7 @@ function saveWorth() {
   if (!old.length) { const n = Math.min(14, ...l.map(h => h.f.h.length)), at = store[l[0].t].bars; w.est = Array.from({ length: Math.max(0, n - 1) }, (_, i) => [at[n - 1 - i][0], Math.round(l.reduce((a, h) => a + h.shares * h.f.h.at(i - n), 0) * 100) / 100]).filter(x => x[0] < lead.day); }
   keepWorth(tidyWorth({ est: old.length >= 40 ? [] : w.est, days: [...old, [lead.day, Math.round(p.total * 100) / 100]] }));
 }
-let worthSpan = 0;
+let worthSpan = 0, worthLine = null;
 function worthBox() {
   const { est, days } = worth(); if (!days.length || est.length + days.length < 2) return '';
   const every = [...est.map(x => [...x, 1]), ...days], from = worthSpan ? plusDays(days.at(-1)[0], -worthSpan) : '', l = every.filter(x => x[0] >= from).length > 1 ? every.filter(x => x[0] >= from) : every.slice(-2);
@@ -593,8 +612,8 @@ function worthBox() {
   const draw = () => {
     const W = svg.clientWidth; if (!W) return; svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); const mk = pen(svg), v = l.map(x => x[1]), lo = Math.min(...v), hi = Math.max(...v), y = q => 12 + (hi - q) / (hi - lo || 1) * (H - 58), pts = (a, b) => l.slice(a, b).map((x, i) => `${xs[a + i].toFixed(1)},${y(x[1]).toFixed(1)}`).join(' '), one = { fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' };
     xs = l.map(x => 2 + (t(x) - t0) / (t1 - t0 || 1) * (W - 10));
-    mk('polygon', { points: `${xs[0]},${H - 24} ${pts(0)} ${xs.at(-1)},${H - 24}`, fill: hatch(mk) });
-    if (first > 0) mk('polyline', { points: pts(0, first + 1), ...one, 'stroke-dasharray': '5 6' }); mk('polyline', { points: pts(first), ...one });
+    const under = p => `${xs[0]},${H - 24} ${p} ${xs.at(-1)},${H - 24}`, area = mk('polygon', { points: under(pts(0)), fill: hatch(mk) });
+    if (first > 0) mk('polyline', { points: pts(0, first + 1), ...one, 'stroke-dasharray': '5 6' }); const main = mk('polyline', { points: pts(first), ...one });
     mk('text', { x: 0, y: H - 5 }, dated(l[0][0])); mk('text', { x: W, y: H - 5, 'text-anchor': 'end' }, dated(l.at(-1)[0]));
     const g = mk('line', { y1: 6, y2: H - 24, stroke: 'var(--ink)', class: 'g' }), dot = mk('circle', { r: 6, fill: 'var(--red)', stroke: 'var(--bg)', 'stroke-width': 2 });
     svg.point = i => {
@@ -603,14 +622,15 @@ function worthBox() {
       const real = l.filter(x => !x[2]), a = real[0], move = days.at(-1)[1] - a[1];
       out.replaceChildren(...(i !== null ? [el('b', {}, usd(l[k][1], 0)), ` on ${dated(l[k][0])}${l[k][2] ? ', estimated' : ''}`] : real.length > 1 ? [signed(move, `${move > 0 ? '+' : ''}${usd(move, 0)}`), ` since ${dated(a[0])}`] : [el('b', {}, usd(a[1], 0)), ` on ${dated(a[0])}, your first saved day`]));
     };
-    svg.point(null);
+    svg.point(null); const was = worthLine; worthLine = null; svg.line = first ? null : along(pts(0));
+    if (was && svg.line && !still.matches) svg.settle = bend(was, svg.line, xs[0], xs.at(-1), (p, end) => { main.setAttribute('points', p); area.setAttribute('points', under(p)); dot.setAttribute('cy', end); }, () => { svg.settle = null; main.setAttribute('points', pts(0)); area.setAttribute('points', under(pts(0))); dot.setAttribute('cy', y(l.at(-1)[1])); });
   };
   readable(svg, () => 201); new ResizeObserver(draw).observe(svg);
-  return el('div', {}, el('h3', {}, 'Your money over time'), long > 31 && days.length > 20 ? el('div', { class: 'ranges' }, [['1M', 31], ['6M', 183], ['All', 0]].map(([n, c]) => el('button', { 'aria-pressed': String(c === worthSpan), onclick: () => { worthSpan = c; drawFolio(); } }, n))) : '', out, svg,
+  return el('div', {}, el('h3', {}, 'Your money over time'), long > 31 && days.length > 20 ? el('div', { class: 'ranges' }, [['1M', 31], ['6M', 183], ['All', 0]].map(([n, c]) => el('button', { 'aria-pressed': String(c === worthSpan), onclick: () => { worthLine = svg.line; worthSpan = c; drawFolio(); } }, n))) : '', out, svg,
     el('p', { class: 'soft small' }, (l[0][2] ? 'The dashed part is an estimate from the shares you own now. ' : '') + 'The app saves your total each trading day you open it, only on this device. Adding or removing shares moves the line too.'));
 }
 // Your holdings against the S&P 500: today's share counts, valued week by week over the past year
-let span = 53;
+let span = 53, raced = null;  // raced: the lines as they were when another period was tapped
 function race({ l: every }) {
   const spy = store[LEAD]?.f.h, l = every.filter(h => h.f && h.f.h?.length >= Math.min(span, spy?.length || 99)), left = every.filter(h => h.f && !l.includes(h)).map(h => h.t);
   if (!spy || !every.some(h => h.f)) return '';
@@ -618,9 +638,10 @@ function race({ l: every }) {
   const s = canvas(l.length ? `Your holdings ${pct(a.at(-1))}, S&P 500 ${pct(b.at(-1))}` : 'S&P 500', 'race'), mk = pen(s), hi = Math.max(0, ...a, ...b), lo = Math.min(0, ...a, ...b); s.setAttribute('viewBox', '0 0 400 190'); s.setAttribute('preserveAspectRatio', 'none');
   const y = v => 6 + (hi - v) / (hi - lo || 1) * 178, pts = v => v.map((q, i) => `${(i / (n - 1) * 400).toFixed(1)},${y(q).toFixed(1)}`).join(' '), one = { fill: 'none', 'vector-effect': 'non-scaling-stroke', 'stroke-linejoin': 'round' };
   mk('line', { x1: 0, x2: 400, y1: y(0), y2: y(0), stroke: 'var(--line)', 'vector-effect': 'non-scaling-stroke' });
-  mk('polyline', { points: pts(b), stroke: 'var(--soft)', 'stroke-width': 2, 'stroke-dasharray': '5 4', ...one }); if (a.length) mk('polyline', { points: pts(a), stroke: 'var(--ink)', 'stroke-width': 3, ...one });
+  const lines = [[pts(b), mk('polyline', { points: pts(b), stroke: 'var(--soft)', 'stroke-width': 2, 'stroke-dasharray': '5 4', ...one })]]; if (a.length) lines.push([pts(a), mk('polyline', { points: pts(a), stroke: 'var(--ink)', 'stroke-width': 3, ...one })]);
+  if (raced?.length === lines.length && !still.matches) lines.forEach(([p, line], i) => bend(raced[i], along(p), 0, 400, q => line.setAttribute('points', q), () => line.setAttribute('points', p))); raced = null;
   const gap = a.length ? a.at(-1) - b.at(-1) : 0;
-  return el('div', {}, el('h3', {}, 'You against the S&P 500'), el('div', { class: 'ranges' }, [['3M', 14], ['6M', 27], ['1Y', 53]].map(([t, c]) => el('button', { 'aria-pressed': String(c === span), onclick: () => { span = c; drawFolio(); } }, t))), s,
+  return el('div', {}, el('h3', {}, 'You against the S&P 500'), el('div', { class: 'ranges' }, [['3M', 14], ['6M', 27], ['1Y', 53]].map(([t, c]) => el('button', { 'aria-pressed': String(c === span), onclick: () => { raced = lines.map(([p]) => along(p)); span = c; drawFolio(); raced = null; } }, t))), s,
     el('div', { class: 'key' }, a.length ? el('span', {}, '━ You ', el('b', {}, signed(a.at(-1), pct(a.at(-1))))) : null, el('span', { class: 'soft' }, '╌ S&P 500 ', signed(b.at(-1), pct(b.at(-1))))),
     el('p', { class: 'soft small' }, (a.length ? Math.abs(gap) < .005 ? 'You are level with the market. ' : `You are ${dec(Math.abs(gap) * 100)} points ${gap > 0 ? 'ahead of' : 'behind'} the market. ` : '') + 'This assumes you held the shares you have now for the whole period.' + (left.length ? ` Left out, because they are too new: ${left.join(', ')}.` : '')));
 }
@@ -710,7 +731,7 @@ let current = null;
 function readable(svg, count) {
   let idle, sx = 0, sy = 0, down = 0, drag = false;
   const rest = () => { clearTimeout(idle); svg.point?.(null); }, later = ms => { clearTimeout(idle); idle = setTimeout(rest, ms); };
-  svg.onpointerdown = svg.onpointermove = ev => { clearTimeout(idle); const q = svg.getBoundingClientRect(); svg.point?.(Math.max(0, Math.min(count() - 1, Math.round((ev.clientX - q.left) / (q.width - 9) * (count() - 1))))); };
+  svg.onpointerdown = svg.onpointermove = ev => { clearTimeout(idle); svg.settle?.(); const q = svg.getBoundingClientRect(); svg.point?.(Math.max(0, Math.min(count() - 1, Math.round((ev.clientX - q.left) / (q.width - 9) * (count() - 1))))); };
   svg.onpointercancel = rest; svg.onpointerleave = ev => { if (ev.pointerType === 'mouse') rest(); else later(3000); }; // after a tap the price stays long enough to read
   // A finger that moves sideways, or rests first, reads the chart; one that moves up or down right away scrolls the page
   svg.addEventListener('touchstart', ev => { sx = ev.touches[0].clientX; sy = ev.touches[0].clientY; down = Date.now(); drag = false; }, { passive: true });
@@ -722,14 +743,14 @@ function chart(e, cost, fresh) {
   const svg = canvas(`Weekly price over the past year, from ${usd(all[0][1])} to ${usd(all.at(-1)[1])}`, 'plot'), out = el('output', {}), day = s => new Date(s + 'T12:00').toLocaleDateString(LANG, { month: 'short', day: 'numeric', year: 'numeric' });
   let b = all, W = 0, first = fresh, x, y, marks = [], other = false; const H = 240, spy = e.f.t !== LEAD && store[LEAD] ? Object.fromEntries(store[LEAD].bars) : null;
   const market = () => { if (!other) return null; const base = spy[b[0][0]]; return base ? b.map(q => spy[q[0]] ? spy[q[0]] / base * b[0][1] : null) : null; };
-  const draw = () => {
-    W = svg.clientWidth; if (!W) return; svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); const mk = pen(svg);
+  const draw = anew => {
+    W = svg.clientWidth; if (!W) return; const was = svg.line; svg.settle?.(); svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); const mk = pen(svg);
     const v = b.map(q => q[1]), near = cost && cost > Math.min(...v) * .7 && cost < Math.max(...v) * 1.3 ? [cost] : [], m = market(), side = m ? m.filter(q => q !== null) : [], lo = Math.min(...v, ...near, ...side), hi = Math.max(...v, ...near, ...side);
     y = q => 26 + (hi - q) / (hi - lo || 1) * (H - 76); x = i => 1 + i / (v.length - 1) * (W - 9);
     const pts = v.map((q, i) => x(i).toFixed(1) + ',' + y(q).toFixed(1)).join(' ');
-    mk('polygon', { points: `${x(0)},${H - 24} ${pts} ${x(v.length - 1)},${H - 24}`, fill: hatch(mk), class: first ? 'appear' : '' });
+    const under = p => `${x(0)},${H - 24} ${p} ${x(v.length - 1)},${H - 24}`, area = mk('polygon', { points: under(pts), fill: hatch(mk), class: first ? 'appear' : '' });
     if (near.length) { mk('line', { x1: 0, x2: W, y1: y(cost), y2: y(cost), stroke: 'var(--red)', 'stroke-width': 1.5, 'stroke-dasharray': '6 5' }); mk('text', { x: W, y: y(cost) - 6, 'text-anchor': 'end', style: 'fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-weight:600' }, 'Your cost ' + usd(cost)); }
-    mk('polyline', { points: pts, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linejoin': 'round', pathLength: 1, class: first ? 'drawn' : '' }); first = false;
+    const main = mk('polyline', { points: pts, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linejoin': 'round', pathLength: 1, class: first ? 'drawn' : '' }); first = false;
     if (m) mk('polyline', { points: m.map((q, i) => q === null ? '' : x(i).toFixed(1) + ',' + y(q).toFixed(1)).join(' '), fill: 'none', stroke: 'var(--soft)', 'stroke-width': 2.5, 'stroke-dasharray': '3 5', 'stroke-linecap': 'round' });
     mk('text', { x: 0, y: 13 }, 'High ' + usd(Math.max(...v))); mk('text', { x: W, y: 13, 'text-anchor': 'end' }, 'Low ' + usd(Math.min(...v)));
     mk('text', { x: 0, y: H - 5 }, day(b[0][0])); mk('text', { x: W, y: H - 5, 'text-anchor': 'end' }, day(b.at(-1)[0]));
@@ -737,14 +758,18 @@ function chart(e, cost, fresh) {
     let px = -99, up = 0;
     if (!m) for (const q of marks) { const i = b.findIndex(z => z[0] === q.bar); if (i < 0) continue; const X = Math.max(11, Math.min(W - 11, x(i))); up = X - px < 22 ? up + 1 : 0; px = X; const Y = Math.max(28, y(v[i]) - up * 21); mk('circle', { cx: X, cy: Y, r: 10, class: 'no' }); mk('text', { x: X, y: Y + 4, 'text-anchor': 'middle', class: 'no' }, String(q.no)); }
     svg.point = i => { const rest = i === null, k = rest ? v.length - 1 : i; for (const a of ['x1', 'x2']) g.setAttribute(a, x(k)); g.setAttribute('visibility', rest ? 'hidden' : 'visible'); dot.setAttribute('cx', x(k)); dot.setAttribute('cy', y(v[k])); out.replaceChildren(m && m[k] ? el('span', {}, signed(v[k] - v[0], `${e.f.t} ${pct(v[k] / v[0] - 1)}`), ', ', signed(m[k] - m[0], `S&P 500 ${pct(m[k] / m[0] - 1)}`), rest ? '' : `, ${day(b[k][0])}`) : rest ? signed(v[k] - v[0], pct(v[k] / v[0] - 1) + ' over this period') : `${usd(v[k])}, ${day(b[k][0])}`); };
-    svg.point(null);
+    svg.point(null); svg.line = along(pts);
+    if (anew === true && was && !still.matches) {
+      const now = svg.line; svg.classList.add('bending');
+      svg.settle = bend(was, now, x(0), x(v.length - 1), (p, end, line) => { main.setAttribute('points', p); area.setAttribute('points', under(p)); dot.setAttribute('cy', end); svg.line = line; }, () => { svg.settle = null; svg.line = now; svg.classList.remove('bending'); main.setAttribute('points', pts); area.setAttribute('points', under(pts)); dot.setAttribute('cy', y(v.at(-1))); });
+    }
   };
   const rest = readable(svg, () => b.length), hold = () => rest(6000);
-  const tabs = [['3M', 14], ['6M', 27], ['1Y', 53]].map(([n, c]) => el('button', { 'aria-pressed': String(c === 53), onclick: ev => { b = all.slice(-c); for (const t of tabs) t.setAttribute('aria-pressed', String(t === ev.currentTarget)); draw(); } }, n));
-  const versus = spy ? el('button', { 'aria-pressed': 'false', onclick: ev => { other = !other; ev.currentTarget.setAttribute('aria-pressed', String(other)); draw(); } }, 'S&P 500') : null;
+  const tabs = [['3M', 14], ['6M', 27], ['1Y', 53]].map(([n, c]) => el('button', { 'aria-pressed': String(c === 53), onclick: ev => { b = all.slice(-c); for (const t of tabs) t.setAttribute('aria-pressed', String(t === ev.currentTarget)); draw(true); } }, n));
+  const versus = spy ? el('button', { 'aria-pressed': 'false', onclick: ev => { other = !other; ev.currentTarget.setAttribute('aria-pressed', String(other)); draw(true); } }, 'S&P 500') : null;
   const seen = new ResizeObserver(draw); seen.observe(svg); const whole = el('div', {}, el('div', { class: 'ranges' }, tabs, versus, out), svg);
   whole.mark = l => { marks = l; draw(); };
-  whole.show = bar => { if (other) versus.click(); if (!b.some(q => q[0] === bar)) tabs.at(-1).click(); svg.point?.(b.findIndex(q => q[0] === bar)); whole.scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' }); hold(); };
+  whole.show = bar => { if (other) versus.click(); if (!b.some(q => q[0] === bar)) tabs.at(-1).click(); svg.settle?.(); svg.point?.(b.findIndex(q => q[0] === bar)); whole.scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' }); hold(); };
   return whole;
 }
 // ---- what happened in the past year: only things the data records, never a guessed reason for a move
@@ -760,7 +785,7 @@ function moments(f, bars, d) {
   return l.sort((p, q) => p.day < q.day ? -1 : p.day > q.day ? 1 : 0).map((x, i) => ({ ...x, no: i + 1 }));
 }
 function momentsBox(f, e, plot) {
-  const box = el('div', {}, el('p', { class: 'soft' }, 'Loading.'));
+  const box = el('div', {}, waiting());
   load(`deep/${f.t}.json`).then(d => {
     const l = moments(f, e.bars, d); plot?.mark?.(l);
     box.replaceChildren(el('p', { class: 'small soft' }, 'The numbers match the chart. These are facts, not reasons why the price moved.'), ...(l.length ? [...l].reverse().map(x => el('button', { class: 'moment', onclick: () => plot?.show(x.bar) }, el('b', {}, String(x.no)), el('span', {}, el('span', { style: 'font-weight:700' }, x.text), el('span', { class: 'small soft' }, `${x.day === x.bar && x.text.startsWith('Biggest') ? 'Week of ' : ''}${dated(x.day)}. ${x.more}`)))) : [el('p', { class: 'soft' }, 'Nothing recorded in the past year.')]));
@@ -839,7 +864,7 @@ function bullBear(f, s, r) {
 // The last report in three plain lines: profit, sales, and what the stock did. Numbers only, never why.
 const size = (v, d = 0) => pct(Math.abs(v), d).replace('+', '');
 function recap(f) {
-  const box = el('div', { class: 'recapped' }, el('p', { class: 'soft' }, 'Loading.'));
+  const box = el('div', { class: 'recapped' }, waiting());
   load(`deep/${f.t}.json`).then(d => {
     const x = d?.reports?.[0]; if (!x) return box.replaceChildren(el('p', { class: 'soft' }, 'The date of the last report is missing, so there is no recap yet.'));
     const [day, real, want] = x, gap = want === null ? null : Math.round((real - want) * 100), part = want > 0 && gap && Math.abs(real - want) / want < 3 ? `${size((real - want) / want, Math.abs(real - want) / want < .01 ? 1 : 0)} ` : '', move = d.falls?.reacts?.find(q => q[0] === day) || null;
@@ -853,7 +878,7 @@ function recap(f) {
 }
 // What analysts expect from the next report, and how the price moved after the earlier ones
 function preview(f, next) {
-  if (!next) return ''; const box = el('div', {}, el('p', { class: 'soft' }, 'Loading.'));
+  if (!next) return ''; const box = el('div', {}, waiting());
   load(`deep/${f.t}.json`).then(d => {
     const [eps, sales] = d?.hopes || [], due = f.er, ago = (d?.reports || []).find(x => Math.abs(due - Date.parse(x[0]) - 365 * DAY) < 40 * DAY)?.[1], grow = !f.fx && eps > 0 && ago > 0 ? eps / ago - 1 : null;
     const jumps = (d?.falls?.reacts || []).slice(0, 8), mean = jumps.reduce((a, x) => a + Math.abs(x[2]), 0) / (jumps.length || 1), ups = jumps.filter(x => x[2] > 0).length, top = Math.max(...jumps.map(x => Math.abs(x[2])), .001);
@@ -874,7 +899,7 @@ function rank(f, s) {
 }
 // Stocks whose daily moves were most like this one's
 function together(f) {
-  const box = el('div', {}, el('p', { class: 'soft' }, 'Loading.'));
+  const box = el('div', {}, waiting());
   load(`deep/${f.t}.json`).then(d => {
     const l = (d?.moves || []).filter(x => x[2] >= .4 && store[x[0]]), mine = l.filter(x => owned(x[0])).map(x => x[0]);
     box.replaceChildren(...(l.length ? [el('p', { class: 'small soft' }, 'The stocks that behaved most like it over the past year. If you own several of them, they can all fall on the same day.'), ...l.map(([t, part]) => row(t, { sub: `Same direction on ${Math.round(part * 100)}% of days`, right: owned(t) ? el('span', { class: 'tag up' }, 'You own it') : tag(rate(store[t].f).rating) })), mine.length ? el('p', {}, `You already own ${mine.length > 1 ? mine.slice(0, -1).join(', ') + ' and ' + mine.at(-1) : mine[0]}, so ${owned(f.t) ? 'these can rise and fall together' : 'this one would add less variety'}.`) : '']
@@ -965,7 +990,7 @@ function pastBox(t) {
   return box;
 }
 function newsBox(t) {
-  const more = el('p', {}, el('a', { href: `https://finance.yahoo.com/quote/${t}/news/`, target: '_blank', rel: 'noopener' }, `More on ${t} at Yahoo Finance`)), list = el('div', { class: 'news' }, el('p', { class: 'soft small' }, 'Loading headlines.'));
+  const more = el('p', {}, el('a', { href: `https://finance.yahoo.com/quote/${t}/news/`, target: '_blank', rel: 'noopener' }, `More on ${t} at Yahoo Finance`)), list = el('div', { class: 'news' }, waiting());
   load(`news/${t}.json`).then(n => {
     const ago = d => { const h = (Date.now() - Date.parse(d)) / 36e5; return h < 1 ? 'Under an hour ago' : h < 24 ? `${Math.floor(h)} hour${h < 2 ? '' : 's'} ago` : new Date(d).toLocaleDateString(LANG, { month: 'short', day: 'numeric' }); };
     const l = (n?.items || []).filter(i => /^https:/.test(i.u));
@@ -985,7 +1010,7 @@ function rivals(f, s) {
 // ---- past crashes and owners, from deep/
 const lasted = (a, b) => { const m = Math.round((Date.parse(b) - Date.parse(a)) / DAY / 30.44); if (m < 1) return 'under a month'; const y = Math.floor(m / 12), r = m % 12; return [y ? `${y} year${y > 1 ? 's' : ''}` : '', r ? `${r} month${r > 1 ? 's' : ''}` : ''].filter(Boolean).join(' and '); };
 function fallsBox(f) {
-  const box = el('div', {}, el('p', { class: 'soft' }, 'Loading.')), month = s => new Date(s + 'T12:00').toLocaleDateString(LANG, { month: 'short', year: 'numeric' }), whole = v => `${Math.round(v * 100)}%`;
+  const box = el('div', {}, waiting()), month = s => new Date(s + 'T12:00').toLocaleDateString(LANG, { month: 'short', year: 'numeric' }), whole = v => `${Math.round(v * 100)}%`;
   load(`deep/${f.t}.json`).then(d => {
     const x = d?.falls; if (!x?.worst) return box.replaceChildren(el('p', { class: 'soft' }, x?.from ? `It has only traded since ${month(x.from)}, so there is no crash to look back on yet.` : 'No price history here yet.'));
     const market = Object.fromEntries((d.market || []).map(([n, v]) => [n, v])), same = x.named.find(q => q[2] === x.worst[1] && q[3] === x.worst[2]), under = x.top && f.px < x.top[1] * .995 ? 1 - f.px / x.top[1] : 0;
@@ -998,7 +1023,7 @@ function fallsBox(f) {
   return box;
 }
 function ownersBox(f) {
-  const box = el('div', {}, el('p', { class: 'soft' }, 'Loading.')), whole = v => v > 0 && v < .01 ? 'Under 1%' : `${Math.round(v * 100)}%`;
+  const box = el('div', {}, waiting()), whole = v => v > 0 && v < .01 ? 'Under 1%' : `${Math.round(v * 100)}%`;
   load(`deep/${f.t}.json`).then(d => {
     const o = d?.owners; if (!o || (o.fund === null && o.in === null)) return box.replaceChildren(el('p', { class: 'soft' }, 'Yahoo has no owner figures for this stock yet.'));
     const inside = Math.max(0, Math.min(1, o.in || 0)), fund = Math.max(0, Math.min(1 - inside, o.fund || 0)), rest = 1 - inside - fund, abroad = o.home && o.home !== HOME;
@@ -1017,7 +1042,7 @@ function removeButton(t) {
 function openStock(t, fresh) {
   current = t;
   if (store[t]) return drawStock(t, store[t], fresh);
-  $('stock').replaceChildren(el('div', { class: 'who' }, logo(t, 'lg'), el('h2', {}, t)), scan ? el('p', { style: 'margin-top:20px' }, missing(t)) : el('div', { class: 'sk', style: 'height:300px;margin-top:24px' }), scan ? el('p', {}, el('a', { href: `https://finance.yahoo.com/quote/${t}/`, target: '_blank', rel: 'noopener' }, `Look up ${t} at Yahoo Finance`)) : '');
+  $('stock').replaceChildren(el('div', { class: 'who' }, logo(t, 'lg'), el('h2', {}, t)), scan ? el('p', { style: 'margin-top:20px' }, missing(t)) : el('div', { class: 'wave', role: 'status', 'aria-label': 'Loading' }), scan ? el('p', {}, el('a', { href: `https://finance.yahoo.com/quote/${t}/`, target: '_blank', rel: 'noopener' }, `Look up ${t} at Yahoo Finance`)) : '');
 }
 // ---- an amount split across a few well-rated stocks
 const PARTS_SOLD = true;  // US brokers sell parts of a share
@@ -1047,7 +1072,7 @@ $('plan').onsubmit = e => { e.preventDefault(); const v = amount($('p-a').value)
 // ---- compare
 function duel() {
   const a = named($('c-a').value, true), b = named($('c-b').value, true), box = $('duel');
-  if (!scan || !a || !b) return box.replaceChildren(el('p', { class: 'soft' }, scan ? 'Enter two companies.' : 'Loading.'));
+  if (!scan || !a || !b) return box.replaceChildren(scan ? el('p', { class: 'soft' }, 'Enter two companies.') : waiting());
   const gone = [a, b].find(t => !store[t]); if (gone) return box.replaceChildren(el('p', { class: 'note' }, missing(gone)));
   const [x, y] = [a, b].map(t => { const f = store[t].f; return { f, s: rate(f) }; }), n = v => v === null || v === undefined ? 'n/a' : String(Math.round(v)), num = v => v === null || v === undefined ? 'n/a' : dec(v);
   const lead = x.f.fund || y.f.fund ? 'Funds are rated on price trend only, so the overall scores cannot be compared.' : Math.abs(x.s.total - y.s.total) < 3 ? 'Too close to call on score.' : x.s.total > y.s.total ? `${a} scores higher.` : `${b} scores higher.`;

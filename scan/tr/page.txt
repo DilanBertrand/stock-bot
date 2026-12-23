@@ -579,8 +579,8 @@
 + `BIST 100 ${pct(m[k] / m[0] - 1)}`
 - ' over this period'
 + ', bu sürede'
-- draw(); } }, 'S&P 500')
-+ draw(); } }, 'BIST 100')
+- draw(true); } }, 'S&P 500')
++ draw(true); } }, 'BIST 100')
 - const ratio = v => ⋯ : null;
 + const ratio = v => v > 1 ? `1 hisse ${dec(v, Number.isInteger(v) ? 0 : 2)} oldu` : null;
 - 'Reported earnings', want === null ? '' : Math.round((real - want) * 100) > 0 ? 'Beat what analysts expected.' : Math.round((real - want) * 100) < 0 ? 'Missed what analysts expected.' : 'Matched what analysts expected.'
@@ -827,8 +827,6 @@
 + `https://news.google.com/search?q=${t}%20hisse&hl=tr&gl=TR&ceid=TR:tr`
 - `More on ${t} at Yahoo Finance`
 + `Google Haberler’de ${t} için daha fazlası`
-- 'Loading headlines.'
-+ 'Haberler yükleniyor.'
 - 'Under an hour ago' : h < 24 ? `${Math.floor(h)} hour${h < 2 ? '' : 's'} ago`
 + 'bir saatten az önce' : h < 24 ? `${Math.floor(h)} saat önce`
 - 'No recent headlines here.'
@@ -914,8 +912,8 @@
 - 'Type an amount, such as 500.'
 + 'Bir tutar yaz, örneğin 10.000.'
 # ---- compare
-- 'Enter two companies.' : 'Loading.'
-+ 'İki şirket yaz.' : 'Yükleniyor.'
+- 'Enter two companies.'
++ 'İki şirket yaz.'
 - 'Funds are rated on price trend only, so the overall scores cannot be compared.' : Math.abs(x.s.total - y.s.total) < 3 ? 'Too close to call on score.' : x.s.total > y.s.total ? `${a} scores higher.` : `${b} scores higher.`
 + 'Endeks ve fonlarda not yalnızca fiyat eğilimine göredir, bu yüzden genel puanlar karşılaştırılamaz.' : Math.abs(x.s.total - y.s.total) < 3 ? 'Puanları birbirine çok yakın.' : `Puanı daha yüksek olan: ${x.s.total > y.s.total ? a : b}`
 - ['Rating', word(x.s.rating)
@@ -981,7 +979,9 @@
 + 'Uygulamada buna uyan şirket yok. Bunlardan birini dene.'
 - 'No match. Try a company name such as Apple, or a US ticker such as AAPL.'
 + 'Eşleşme yok. Aselsan gibi bir şirket adı ya da ASELS gibi bir kod dene.'
-- 'Loading.'
-+ 'Yükleniyor.'
+- 'aria-label': 'Loading' }
++ 'aria-label': 'Yükleniyor' }
+- role="status" aria-label="Loading"
++ role="status" aria-label="Yükleniyor"
 - 'n/a'
 + 'yok'
