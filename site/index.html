@@ -822,8 +822,10 @@ function chart(e, cost, fresh) {
     svg.busy();
     const g = mk('line', { y1: 20, y2: busy ? 268 : F, stroke: 'var(--ink)', class: 'g', visibility: 'hidden' }), dot = mk('circle', { r: 6, fill: 'var(--red)', stroke: 'var(--bg)', 'stroke-width': 2, visibility: bar ? 'hidden' : 'visible' });
     const above = (X, room) => Math.min(...top.filter((q, i) => Math.abs(x(i) - X) < room + gap / 2).map(y));  // clear of the candles beside it
-    let px = -99, up = 0;
-    if (!m && !short) for (const q of marks) { const i = b.findIndex(z => z[0] === q.bar); if (i < 0) continue; const X = Math.max(11, Math.min(W - 11, x(i))); up = X - px < 22 ? up + 1 : 0; px = X; const Y = Math.max(28, (bar ? above(X, 11) - 13 : y(v[i])) - up * 21); mk('circle', { cx: X, cy: Y, r: 10, class: 'no' }); mk('text', { x: X, y: Y + 4, 'text-anchor': 'middle', class: 'no' }, String(q.no)); }
+    const below = (X, room) => Math.max(...low.filter((q, i) => Math.abs(x(i) - X) < room + gap / 2).map(y));
+    // Numbers never cover each other: first upwards from the price, then downwards when the top is full
+    const set = [], place = (X, from, under) => { const free = Y => set.every(q => Math.hypot(q[0] - X, q[1] - Y) > 21); let Y = Math.max(28, from); while (Y >= 28 && !free(Y)) Y -= 3; if (Y < 28) { Y = Math.max(28, under); while (Y < F - 11 && !free(Y)) Y += 3; } set.push([X, Y]); return Y; };
+    if (!m && !short) for (const q of marks) { const i = b.findIndex(z => z[0] === q.bar); if (i < 0) continue; const X = Math.max(11, Math.min(W - 11, x(i))); const Y = bar ? place(X, above(X, 11) - 13, below(X, 11) + 13) : place(X, y(v[i]), y(v[i])); mk('circle', { cx: X, cy: Y, r: 10, class: 'no' }); mk('text', { x: X, y: Y + 4, 'text-anchor': 'middle', class: 'no' }, String(q.no)); }
     // Headlines of the day: a ring where each came out. Those too close together share one
     const rings = [];
     if (!m && span === 'day') for (const n of stories) {
