@@ -575,8 +575,8 @@
 + 'En yüksek ' + usd
 - 'Low ' + usd
 + 'En düşük ' + usd
-- `S&P 500 ${pct(m[k] / (short ? base : m[0]) - 1)}`
-+ `BIST 100 ${pct(m[k] / (short ? base : m[0]) - 1)}`
+- side === LEAD ? 'S&P 500' : side
++ side === LEAD ? 'BIST 100' : side
 - [['1 min', 'min'], ['1D', 'day'], ['1W', 'week'], ['3M', 14], ['6M', 27], ['1Y', 53]]
 + [['1 dk', 'min'], ['1 gün', 'day'], ['1 hf', 'week'], ['3 ay', 14], ['6 ay', 27], ['1 yıl', 53]]
 - ` in the last hour of ${date(b.at(-1)[0])}` : span === 'day' ? ` on ${date(b.at(-1)[0])}` : span === 'week' ? ' over 5 trading days'
@@ -585,8 +585,24 @@
 + 'Bu hissenin dakikalık fiyatları henüz yok.'
 - ' over this period'
 + ', bu sürede'
-- draw(true); } }, 'S&P 500')
-+ draw(true); } }, 'BIST 100')
+- beside(side === LEAD ? null : LEAD) }, 'S&P 500')
++ beside(side === LEAD ? null : LEAD) }, 'BIST 100')
+- draw(true); } }, 'Candles')
++ draw(true); } }, 'Mumlar')
+- 'Other stock'
++ 'Başka hisse'
+- 'Company to compare with', placeholder: 'Any company, such as Tesla'
++ 'Karşılaştırılacak şirket', placeholder: 'Bir şirket, örneğin Aselsan'
+- 'Draw another stock over this chart.'
++ 'Bu grafiğin üzerine başka bir hisse çiz.'
+- 'Each ring is a headline. Tap one to read it.'
++ 'Her halka bir haber. Okumak için birine dokun.'
+- { min: '1 minute', day: '10 minutes', week: '1 hour' }[span] || '1 week'
++ { min: '1 dakika', day: '10 dakika', week: '1 saat' }[span] || '1 hafta'
+- `Each candle is ${span1}. Red means it fell.` : busy && cs ? 'The bars show how many shares were traded.' : '' : bar && q ? `Open ${usd(q.o)}, high ${usd(q.h)}, low ${usd(q.l)}` : q?.v ? `${many(q.v)} shares traded in ${span1}`
++ `Her mum ${span1}. Kırmızı, düştü demek.` : busy && cs ? 'Çubuklar kaç hisse el değiştirdiğini gösterir.' : '' : bar && q ? `Açılış ${usd(q.o)}, yüksek ${usd(q.h)}, düşük ${usd(q.l)}` : q?.v ? `${span1} içinde ${many(q.v)} hisse el değiştirdi`
+- dec(v / 1e9) + 'B' : v >= 1e6 ? dec(v / 1e6) + 'M' : v >= 1e4 ? dec(v / 1e3, 0) + 'K'
++ dec(v / 1e9) + ' milyar' : v >= 1e6 ? dec(v / 1e6) + ' milyon' : v >= 1e4 ? dec(v / 1e3, 0) + ' bin'
 - const ratio = v => ⋯ : null;
 + const ratio = v => v > 1 ? `1 hisse ${dec(v, Number.isInteger(v) ? 0 : 2)} oldu` : null;
 - 'Reported earnings', want === null ? '' : Math.round((real - want) * 100) > 0 ? 'Beat what analysts expected.' : Math.round((real - want) * 100) < 0 ? 'Missed what analysts expected.' : 'Matched what analysts expected.'

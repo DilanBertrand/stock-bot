@@ -124,12 +124,18 @@ for (const [t, n] of Object.entries(news)) writeFileSync(`${SITE}/news/${t}.json
 mkdirSync(`${SITE}/deep`, { recursive: true });
 for (const f of rows) if (!f.fund) writeFileSync(`${SITE}/deep/${f.t}.json`, JSON.stringify({ falls: { ...falls[f.t], usual: undefined }, market: falls[BENCH]?.named, owners: owners[f.t], reports: reports[f.t]?.past, moves: moves[f.t], hopes: raw.companies[f.t]?.Forecast, told: f.bo?.includes(hand[f.t]?.[0]) ? hand[f.t][2] : undefined, since: falls[BENCH]?.at?.[falls[f.t]?.boss?.[0]], now: raw.indexes?.[BENCH]?.[0]?.[1] }));
 
-// ---- minute by minute, for the 1 minute, 1 day and 1 week charts as [times, prices]. The first time is in minutes since 1970, the others count from the one before
+// ---- minute by minute, for the 1 minute, 1 day and 1 week charts as [times, closes, opens, highs, lows, shares traded]. The first time is in minutes since 1970, the others count from the one before
 mkdirSync(`${SITE}/live`, { recursive: true });
-const packed = l => l && [l.map((p, i) => i ? p[0] - l[i - 1][0] : p[0]), l.map(p => p[1])], minutes = read(`${WORK}/live.json`) || {};
+const packed = l => l && [l.map((p, i) => i ? p[0] - l[i - 1][0] : p[0]), ...[1, 2, 3, 4, 5].filter(k => l[0].length > k).map(k => l.map(p => p[k]))], minutes = read(`${WORK}/live.json`) || {};
 // The day starts from the same close as the percentage beside the price, which leaves out a dividend paid that morning
 const closeBefore = t => { const b = raw.daily[t], d = minutes[t].d; return d && b?.[1] && b[0][0] === new Date(d.at(-1)[0] * 6e4).toISOString().slice(0, 10) ? b[1][1] : minutes[t].prev; };
-for (const f of rows) if (minutes[f.t]) writeFileSync(`${SITE}/live/${f.t}.json`, JSON.stringify({ prev: closeBefore(f.t), d: packed(minutes[f.t].d), w: packed(minutes[f.t].w) }));
+// The candles of the past year's weeks, newest first like the closes: [open, high, low, shares traded]. This week's comes from the last five days, which are never a day old
+const weeks = read(`${WORK}/candles.json`) || {};
+const candles = t => raw.weekly[t].slice(0, 53).map(([day], i) => {
+  const now = i ? [] : (minutes[t].w || []).filter(p => p.length > 5 && new Date(p[0] * 6e4).toISOString().slice(0, 10) >= monday && day >= monday);
+  return now.length ? [now[0][2], Math.max(...now.map(p => p[3])), Math.min(...now.map(p => p[4])), now.reduce((n, p) => n + p[5], 0)] : weeks[t]?.[day] || null;
+});
+for (const f of rows) if (minutes[f.t]) writeFileSync(`${SITE}/live/${f.t}.json`, JSON.stringify({ prev: closeBefore(f.t), d: packed(minutes[f.t].d), w: packed(minutes[f.t].w), y: candles(f.t) }));
 
 const LOGOS = `${WORK}/logos-4`;
 // ---- logos, already small and grey. A row says whether it has one, so the app never asks for a missing picture.

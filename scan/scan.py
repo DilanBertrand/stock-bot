@@ -144,8 +144,8 @@ def company(ticker):
     return None
 
 
-def closes(tickers, **span):
-    """{ticker: [[date, close], ...]} newest first, adjusted for splits and dividends."""
+def closes(tickers, candles=None, **span):
+    """{ticker: [[date, close], ...]} newest first, adjusted for splits and dividends. candles also gets {ticker: {date: [open, high, low, shares traded]}}."""
     out = {}
     for start in range(0, len(tickers), 100):
         part = tickers[start:start + 100]
@@ -157,6 +157,9 @@ def closes(tickers, **span):
                 continue
             if len(series):
                 out[t] = [[d.strftime("%Y-%m-%d"), round(float(v), 4)] for d, v in series.items()][::-1]
+                if candles is not None:
+                    full = table[t][["Open", "High", "Low", "Volume"]].dropna()
+                    candles[t] = {d.strftime("%Y-%m-%d"): [float(f"{o:.6g}"), float(f"{h:.6g}"), float(f"{l:.6g}"), int(v)] for d, o, h, l, v in full.itertuples()}
         time.sleep(1)
     return out
 
@@ -232,28 +235,37 @@ def with_last(bars, last):
     return bars
 
 
+def candle_line(ticker, span, step):
+    """[[minute, close, open, high, low, shares traded], ...] of one ticker, and the close before the first day."""
+    q = YfData().get_raw_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(ticker)}", params={"range": span, "interval": step, "includePrePost": "false"})["chart"]["result"][0]
+    z, short = q["indicators"]["quote"][0], lambda v: float(f"{v:.6g}")
+    line = [[at // 60, short(c), short(o or c), short(h or c), short(l or c), int(v or 0)]
+            for at, c, o, h, l, v in zip(q.get("timestamp") or [], *(z.get(k) or [] for k in ("close", "open", "high", "low", "volume"))) if c]
+    return line, q["meta"].get("previousClose") or q["meta"].get("chartPreviousClose")
+
+
 def collect_live(tickers):
-    """The last trading day minute by minute and the last five in steps of 15 minutes, for the short charts. 20 tickers fit in one request.
-    {ticker: {"d": [[minute, price], ...], "prev": close before that day, "w": [[minute, price], ...]}}, minutes since 1970."""
+    """The last trading day minute by minute and the last five in steps of 15 minutes, for the short charts.
+    {ticker: {"d": candle_line, "prev": close before that day, "w": candle_line}}, minutes since 1970."""
     path = WORK / "live.json"
     out = json.loads(path.read_text()) if path.exists() else {}
-    got = {"d": 0, "w": 0}
-    for key, span, step in ("d", "1d", "1m"), ("w", "5d", "15m"):
-        for start in range(0, len(tickers), 20):
-            try:
-                found = YfData().get_raw_json("https://query1.finance.yahoo.com/v8/finance/spark", params={"symbols": ",".join(tickers[start:start + 20]), "range": span, "interval": step})
-            except Exception as error:
-                print(f"live {span}: {type(error).__name__} {str(error)[:80]}")
-                continue
-            for t, q in found.items():
-                line = [[at // 60, float(f"{px:.6g}")] for at, px in zip(q.get("timestamp") or [], q.get("close") or []) if px]
-                if len(line) < 2:
-                    continue  # before the market opens there is nothing yet, so the last day stays
-                got[key] += 1
-                out.setdefault(t, {})[key] = line
-                if key == "d":
-                    out[t]["prev"] = q.get("previousClose") or q.get("chartPreviousClose")
-    print(f"live: {got['d']} days and {got['w']} weeks of {len(tickers)}")
+    got, wrong = {"d": 0, "w": 0}, {}
+    def one(job):
+        t, key, span, step = job
+        try:
+            return t, key, *candle_line(t, span, step)
+        except Exception as error:
+            wrong[t] = f"{type(error).__name__} {str(error)[:60]}"
+            return t, key, [], None
+    with ThreadPoolExecutor(12) as pool:
+        for t, key, line, before in pool.map(one, [(t, *what) for what in (("d", "1d", "1m"), ("w", "5d", "15m")) for t in tickers]):
+            if len(line) < 2:
+                continue  # before the market opens there is nothing yet, so the last day stays
+            got[key] += 1
+            out.setdefault(t, {})[key] = line
+            if key == "d":
+                out[t]["prev"] = before
+    print(f"live: {got['d']} days and {got['w']} weeks of {len(tickers)}", dict(list(wrong.items())[:3]))
     out = {t: v for t, v in out.items() if t in tickers}
     path.write_text(json.dumps(out, separators=(",", ":")))
     return out
@@ -728,8 +740,12 @@ def main(mode):
     monday = datetime.fromisoformat(daily[LEAD][0][0]) if LEAD in daily else datetime.now()
     monday = (monday - timedelta(days=monday.weekday())).strftime("%Y-%m-%d")
     current = old.get("weekly", {}).get(LEAD, [[""]])[0][0] >= monday
-    reuse = mode == "prices" and old.get("weekly_day") == today and current and all(t in old.get("weekly", {}) for t in daily)
-    weekly = old["weekly"] if reuse else all_closes(names, period="14mo", interval="1wk")
+    kept = WORK / "candles.json"
+    reuse = mode == "prices" and kept.exists() and old.get("weekly_day") == today and current and all(t in old.get("weekly", {}) for t in daily)
+    candles = {}
+    weekly = old["weekly"] if reuse else all_closes(names, candles=candles, period="14mo", interval="1wk")
+    if len(candles) > len(names) * .8:
+        kept.write_text(json.dumps(candles, separators=(",", ":")))
     for t in weekly:
         if t in daily:
             weekly[t][0][1] = daily[t][0][1]

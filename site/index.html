@@ -83,7 +83,7 @@ svg.ring{width:42px;height:42px}svg.ring text{font-size:13px;font-weight:800;fil
 .tale .bars{font-size:16px;gap:14px 12px;grid-template-columns:minmax(0,auto) minmax(40px,1fr) auto}
 #confetti{position:fixed;inset:0;width:100%;height:100%;z-index:12;pointer-events:none}
 .lead{font-size:18px;line-height:1.4;font-weight:550}
-.looks,.ranges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 14px}.looks button,.ranges button{padding:0 15px;font-size:15px}.looks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding:2px 18px}.looks::-webkit-scrollbar{display:none}.looks button{flex:none}.looks button[aria-pressed=true],.ranges button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.spans{display:grid;grid-template-columns:repeat(6,auto);gap:5px;margin-bottom:8px}.spans button{padding:0 4px;white-space:nowrap}@media(max-width:374px){.spans button{font-size:14px}}.ranges output{width:100%;font-weight:700;font-size:15px;margin-top:4px}
+.looks,.ranges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 14px}.looks button,.ranges button{padding:0 15px;font-size:15px}.looks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding:2px 18px}.looks::-webkit-scrollbar{display:none}.looks button{flex:none}.looks button[aria-pressed=true],.ranges button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.spans{display:grid;grid-template-columns:repeat(6,auto);gap:5px;margin-bottom:8px}.spans button{padding:0 4px;white-space:nowrap}@media(max-width:374px){.spans button{font-size:14px}}.ranges output{width:100%;font-weight:700;font-size:15px;margin-top:4px}.ranges .tell{width:100%;min-height:20px;margin:-4px 0 0;font-size:14px;color:var(--soft)}.against{border-radius:22px;padding:14px 16px;margin:0 0 14px;background:var(--fill)}.against[hidden]{display:none}.against p{margin:0 0 10px}.against input{width:100%;margin-top:10px}.against .guess{margin:0;flex-wrap:wrap}.against .guess+input+.guess{margin-top:10px}.quick{animation:appear .25s backwards}.wire .news a{padding:6px 0}
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:4px;margin:10px 0 18px}.wall button{min-height:46px;padding:0;border-radius:13px;font-size:13px;font-weight:700}
 .mix{display:flex;gap:3px;height:64px;margin:22px 0 0;border-radius:20px;overflow:hidden}.mix>*{border-radius:6px;padding:10px;font-size:13px;line-height:1.3;font-weight:700;overflow:hidden;text-align:left;background:var(--ink);color:var(--bg);flex-basis:0;min-width:3px}.mix>.alt{background:light-dark(#8a8a8a,#8f8f8f);color:#000}.mix>.down{background:var(--red);color:var(--onred)}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px 16px;margin:16px 0}.figs>div{font-size:14px;color:var(--soft)}.figs b{display:block;font-size:22px;font-stretch:110%;font-weight:750;line-height:1.2;color:var(--ink)}.figs b .neg{color:var(--red)}
@@ -760,7 +760,7 @@ let current = null;
 function readable(svg, count) {
   let idle, sx = 0, sy = 0, down = 0, drag = false;
   const rest = () => { clearTimeout(idle); svg.point?.(null); }, later = ms => { clearTimeout(idle); idle = setTimeout(rest, ms); };
-  svg.onpointerdown = svg.onpointermove = ev => { clearTimeout(idle); svg.settle?.(); const q = svg.getBoundingClientRect(); svg.point?.(Math.max(0, Math.min(count() - 1, Math.round((ev.clientX - q.left) / (q.width - 9) * (count() - 1))))); };
+  svg.onpointerdown = svg.onpointermove = ev => { clearTimeout(idle); svg.settle?.(); const q = svg.getBoundingClientRect(), at = ev.clientX - q.left; svg.point?.(Math.max(0, Math.min(count() - 1, svg.slots ? Math.floor(at / q.width * count()) : Math.round(at / (q.width - 9) * (count() - 1))))); };
   svg.onpointercancel = rest; svg.onpointerleave = ev => { if (ev.pointerType === 'mouse') rest(); else later(3000); }; // after a tap the price stays long enough to read
   // A finger that moves sideways, or rests first, reads the chart; one that moves up or down right away scrolls the page
   svg.addEventListener('touchstart', ev => { sx = ev.touches[0].clientX; sy = ev.touches[0].clientY; down = Date.now(); drag = false; }, { passive: true });
@@ -768,37 +768,82 @@ function readable(svg, count) {
   return later;
 }
 // The short spans come from live/: the last hour and the last trading day minute by minute, five trading days in steps of 15 minutes
-let chartSpan = 53;  // stays as chosen from one stock to the next
-const SHORT = { min: 1, day: 1, week: 1 }, clock = { hour: 'numeric', minute: '2-digit', timeZone: ZONE };
-const unpack = l => { let at = 0; return l ? l[0].map((m, i) => [(at += m) * 6e4, l[1][i]]) : []; };
+let chartSpan = 53, candled = false, against = null;  // stay as chosen when the prices refresh; against is { t: the stock, side: what it is compared with }
+const SHORT = { min: 1, day: 10, week: 60 }, clock = { hour: 'numeric', minute: '2-digit', timeZone: ZONE };  // minutes in one candle
+const unpack = l => { let at = 0; return l ? l[0].map((m, i) => [(at += m) * 6e4, ...l.slice(1).map(k => k[i])]) : []; };
 async function shortLine(t, span) {
   const d = await load(`live/${t}.json`); let l = unpack(d?.[span === 'week' ? 'w' : 'd']); if (span === 'min' && l.length) { const end = l.at(-1)[0]; l = l.filter(q => q[0] >= end - 36e5); }
   return l.length > 1 ? { l, from: span === 'day' && d.prev || l[0][1] } : null;
 }
+// Points of [time, close, open, high, low, shares] as candles of so many minutes. a and z are the first and last point inside
+function group(l, step) {
+  const out = []; if (l[0].length < 6) return null;
+  l.forEach(([at, c, o, h, low, v], i) => {
+    const k = Math.floor(at / 6e4 / step), was = out.at(-1), only = !v && h === low && was && at - l[i - 1][0] < 36e5;  // the closing price comes as a point of its own
+    if (was && (was.k === k || only)) { was.c = c; was.h = Math.max(was.h, h); was.l = Math.min(was.l, low); was.v += v; was.z = i; } else out.push({ k, at, o, c, h, l: low, v, a: i, z: i });
+  });
+  return out;
+}
+const many = v => v >= 1e9 ? dec(v / 1e9) + 'B' : v >= 1e6 ? dec(v / 1e6) + 'M' : v >= 1e4 ? dec(v / 1e3, 0) + 'K' : dec(v, 0);
 function chart(e, cost, fresh) {
   const all = [...e.bars].reverse(); if (all.length < 5) return null;
-  const svg = canvas(`Weekly price over the past year, from ${usd(all[0][1])} to ${usd(all.at(-1)[1])}`, 'plot'), out = el('output', {}), day = s => typeof s !== 'number' ? new Date(s + 'T12:00').toLocaleDateString(LANG, { month: 'short', day: 'numeric', year: 'numeric' }) : new Date(s).toLocaleString(LANG, span === 'week' ? { weekday: 'short', ...clock } : clock), date = s => new Date(s).toLocaleDateString(LANG, { month: 'short', day: 'numeric', timeZone: ZONE });
-  let span = 53, base = 0, lead = null, due = false, b = all, W = 0, first = fresh, x, y, marks = [], other = false; const H = 240, spy = e.f.t !== LEAD && store[LEAD] ? Object.fromEntries(store[LEAD].bars) : null;
-  const market = () => { if (!other) return null; if (SHORT[span]) { if (!lead) return null; let i = 0; return b.map(q => { while (lead.l[i + 1]?.[0] <= q[0]) i++; return lead.l[i][1] / lead.from * base; }); } const base0 = spy[b[0][0]]; return base0 ? b.map(q => spy[q[0]] ? spy[q[0]] / base0 * b[0][1] : null) : null; };
+  const svg = canvas(`Weekly price over the past year, from ${usd(all[0][1])} to ${usd(all.at(-1)[1])}`, 'plot'), out = el('output', {}), note = el('p', { class: 'tell' }), wire = el('div', { class: 'wire' }), day = s => typeof s !== 'number' ? new Date(s + 'T12:00').toLocaleDateString(LANG, { month: 'short', day: 'numeric', year: 'numeric' }) : new Date(s).toLocaleString(LANG, span === 'week' ? { weekday: 'short', ...clock } : clock), date = s => new Date(s).toLocaleDateString(LANG, { month: 'short', day: 'numeric', timeZone: ZONE });
+  let span = 53, base = 0, lead = null, due = false, line = all, b = all, W = 0, first = fresh, x, y, marks = [], years = null, cs = null, asked = true, stories = [], told = null;
+  let side = against?.t === e.f.t && store[against.side] ? against.side : null; const sideName = () => side === LEAD ? 'S&P 500' : side, F = 216;  // F: where the prices end and the bars begin
+  const market = () => {
+    if (!side) return null; if (SHORT[span]) { if (!lead) return null; let i = 0; return b.map(q => { while (lead.l[i + 1]?.[0] <= q[0]) i++; return lead.l[i][1] / lead.from * base; }); }
+    const its = Object.fromEntries(store[side].bars), base0 = its[b[0][0]]; return base0 ? b.map(q => its[q[0]] ? its[q[0]] / base0 * b[0][1] : null) : null;
+  };
+  const weeks = () => { const n = line.length; if (!years) return null; const l = line.map(([at, c], i) => { const q = years[n - 1 - i]; return q && { at, o: q[0], h: Math.max(q[1], c), l: Math.min(q[2], c), c, v: q[3], a: i, z: i }; }); return l.every(Boolean) ? l : l.filter(Boolean).length > n * .8 ? l.map((q, i) => q || { at: line[i][0], o: line[i][1], h: line[i][1], l: line[i][1], c: line[i][1], v: 0, a: i, z: i }) : null; };
   const draw = anew => {
-    W = svg.clientWidth; if (!W || due) return; const was = svg.line; svg.settle?.(); svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); const mk = pen(svg);
-    const v = b.map(q => q[1]), short = SHORT[span], v0 = short ? base : v[0], near = short ? span === 'day' ? [base] : [] : cost && cost > Math.min(...v) * .7 && cost < Math.max(...v) * 1.3 ? [cost] : [], m = market(), side = m ? m.filter(q => q !== null) : [], lo = Math.min(...v, ...near, ...side), hi = Math.max(...v, ...near, ...side);
-    y = q => 26 + (hi - q) / (hi - lo || 1) * (H - 76); x = i => 1 + i / (v.length - 1) * (W - 9);
-    const pts = v.map((q, i) => x(i).toFixed(1) + ',' + y(q).toFixed(1)).join(' ');
-    const under = p => `${x(0)},${H - 24} ${p} ${x(v.length - 1)},${H - 24}`, area = mk('polygon', { points: under(pts), fill: hatch(mk), class: first ? 'appear' : '' });
-    if (short && near.length) mk('line', { x1: 0, x2: W, y1: y(base), y2: y(base), stroke: 'var(--soft)', 'stroke-width': 1.5, 'stroke-dasharray': '2 5' }); else if (near.length) { mk('line', { x1: 0, x2: W, y1: y(cost), y2: y(cost), stroke: 'var(--red)', 'stroke-width': 1.5, 'stroke-dasharray': '6 5' }); mk('text', { x: W, y: y(cost) - 6, 'text-anchor': 'end', style: 'fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-weight:600' }, 'Your cost ' + usd(cost)); }
-    const main = mk('polyline', { points: pts, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linejoin': 'round', pathLength: 1, class: first ? 'drawn' : '' }); first = false;
+    W = svg.clientWidth; if (!W || due) return; const was = svg.line; svg.settle?.(); svg.replaceChildren();
+    cs = SHORT[span] ? group(line, SHORT[span]) : weeks(); const bar = candled && !side && !!cs, busy = cs ? cs.some(q => q.v) : asked, H = busy ? 288 : 240; b = bar ? cs.map(q => [q.at, q.c]) : line;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px'; svg.slots = bar; const mk = pen(svg), gap = W / b.length;
+    const v = b.map(q => q[1]), top = bar ? cs.map(q => q.h) : v, low = bar ? cs.map(q => q.l) : v, short = SHORT[span], v0 = short ? base : v[0], near = short ? span === 'day' ? [base] : [] : cost && cost > Math.min(...v) * .7 && cost < Math.max(...v) * 1.3 ? [cost] : [], m = market(), others = m ? m.filter(q => q !== null) : [], lo = Math.min(...low, ...near, ...others), hi = Math.max(...top, ...near, ...others);
+    const head = bar && !m && (short ? span === 'day' && stories.length : marks.length) ? 46 : 26; y = q => head + (hi - q) / (hi - lo || 1) * (F - 26 - head); x = i => bar ? gap * (i + .5) : 1 + i / (v.length - 1) * (W - 9);
+    const pts = v.map((q, i) => x(i).toFixed(1) + ',' + y(q).toFixed(1)).join(' '), under = p => `${x(0)},${F} ${p} ${x(v.length - 1)},${F}`;
+    if (short && near.length) mk('line', { x1: 0, x2: W, y1: y(base), y2: y(base), stroke: 'var(--soft)', 'stroke-width': 1.5, 'stroke-dasharray': '2 5' }); else if (near.length) { mk('line', { x1: 0, x2: W, y1: y(cost), y2: y(cost), stroke: 'var(--red)', 'stroke-width': 1.5, 'stroke-dasharray': '6 5' }); mk('text', { x: W / 2, y: H - 5, 'text-anchor': 'middle', style: 'fill:var(--ink);font-weight:600' }, 'Your cost ' + usd(cost)); }
+    let main, area;
+    if (bar) {
+      const wide = Math.max(2, Math.min(13, gap * .66)), stick = { up: '', down: '' }, body = { up: '', down: '' };
+      cs.forEach((q, i) => { const k = q.c < q.o ? 'down' : 'up', X = x(i), from = y(Math.max(q.o, q.c)), to = Math.max(from + 1.5, y(Math.min(q.o, q.c))); stick[k] += `M${X.toFixed(1)} ${y(q.h).toFixed(1)}V${y(q.l).toFixed(1)}`; body[k] += `M${(X - wide / 2).toFixed(1)} ${from.toFixed(1)}h${wide.toFixed(1)}V${to.toFixed(1)}h${(-wide).toFixed(1)}z`; });
+      for (const [k, color] of [['up', 'var(--ink)'], ['down', 'var(--red)']]) { mk('path', { d: stick[k], stroke: color, 'stroke-width': 1.4, class: anew === true ? 'quick' : '' }); mk('path', { d: body[k], fill: color, class: anew === true ? 'quick' : '' }); }
+    } else {
+      area = mk('polygon', { points: under(pts), fill: hatch(mk), class: first ? 'appear' : '' });
+      main = mk('polyline', { points: pts, fill: 'none', stroke: 'var(--ink)', 'stroke-width': span === 'day' ? 2 : 3, 'stroke-linejoin': 'round', pathLength: 1, class: first ? 'drawn' : '' });
+    }
+    first = false;
     if (m) mk('polyline', { points: m.map((q, i) => q === null ? '' : x(i).toFixed(1) + ',' + y(q).toFixed(1)).join(' '), fill: 'none', stroke: 'var(--soft)', 'stroke-width': 2.5, 'stroke-dasharray': '3 5', 'stroke-linecap': 'round' });
-    mk('text', { x: 0, y: 13 }, 'High ' + usd(Math.max(...v))); mk('text', { x: W, y: 13, 'text-anchor': 'end' }, 'Low ' + usd(Math.min(...v)));
+    mk('text', { x: 0, y: 13 }, 'High ' + usd(Math.max(...top))); mk('text', { x: W, y: 13, 'text-anchor': 'end' }, 'Low ' + usd(Math.min(...low)));
     const edge = span === 'week' ? date : day; mk('text', { x: 0, y: H - 5 }, edge(b[0][0])); mk('text', { x: W, y: H - 5, 'text-anchor': 'end' }, edge(b.at(-1)[0]));
-    const g = mk('line', { y1: 20, y2: H - 24, stroke: 'var(--ink)', class: 'g', visibility: 'hidden' }), dot = mk('circle', { r: 6, fill: 'var(--red)', stroke: 'var(--bg)', 'stroke-width': 2 });
+    // How many shares changed hands: one bar for each candle, whether or not the candles are shown
+    const strip = mk('g', { fill: 'var(--soft)' }), bars = pen(strip), at = i => bar ? i : cs.findIndex(q => i >= q.a && i <= q.z);
+    svg.busy = () => { strip.replaceChildren(); if (!cs || !busy) return; const most = Math.max(...cs.map(q => q.v)); cs.forEach((q, i) => { const from = bar ? gap * i : x(q.a), to = bar ? gap * (i + 1) : i + 1 < cs.length ? x(cs[i + 1].a) : W - 8, tall = Math.max(1, q.v / most * 40); bars('rect', { x: from + .6, width: Math.max(1.2, Math.min(18, to - from - 1.2)), y: 268 - tall, height: tall, opacity: .6 }); }); };
+    svg.busy();
+    const g = mk('line', { y1: 20, y2: busy ? 268 : F, stroke: 'var(--ink)', class: 'g', visibility: 'hidden' }), dot = mk('circle', { r: 6, fill: 'var(--red)', stroke: 'var(--bg)', 'stroke-width': 2, visibility: bar ? 'hidden' : 'visible' });
+    const above = (X, room) => Math.min(...top.filter((q, i) => Math.abs(x(i) - X) < room + gap / 2).map(y));  // clear of the candles beside it
     let px = -99, up = 0;
-    if (!m && !short) for (const q of marks) { const i = b.findIndex(z => z[0] === q.bar); if (i < 0) continue; const X = Math.max(11, Math.min(W - 11, x(i))); up = X - px < 22 ? up + 1 : 0; px = X; const Y = Math.max(28, y(v[i]) - up * 21); mk('circle', { cx: X, cy: Y, r: 10, class: 'no' }); mk('text', { x: X, y: Y + 4, 'text-anchor': 'middle', class: 'no' }, String(q.no)); }
-    svg.point = i => { const rest = i === null, k = rest ? v.length - 1 : i; for (const a of ['x1', 'x2']) g.setAttribute(a, x(k)); g.setAttribute('visibility', rest ? 'hidden' : 'visible'); dot.setAttribute('cx', x(k)); dot.setAttribute('cy', y(v[k])); out.replaceChildren(m && m[k] ? el('span', {}, signed(v[k] - v0, `${e.f.t} ${pct(v[k] / v0 - 1)}`), ', ', signed(m[k] - (short ? base : m[0]), `S&P 500 ${pct(m[k] / (short ? base : m[0]) - 1)}`), rest ? '' : `, ${day(b[k][0])}`) : rest ? signed(v[k] - v0, pct(v[k] / v0 - 1, short ? 2 : 1) + over()) : `${usd(v[k])}, ${day(b[k][0])}`); };
-    svg.point(null); svg.line = along(pts);
-    if (anew === true && was && !still.matches) {
+    if (!m && !short) for (const q of marks) { const i = b.findIndex(z => z[0] === q.bar); if (i < 0) continue; const X = Math.max(11, Math.min(W - 11, x(i))); up = X - px < 22 ? up + 1 : 0; px = X; const Y = Math.max(28, (bar ? above(X, 11) - 13 : y(v[i])) - up * 21); mk('circle', { cx: X, cy: Y, r: 10, class: 'no' }); mk('text', { x: X, y: Y + 4, 'text-anchor': 'middle', class: 'no' }, String(q.no)); }
+    // Headlines of the day: a ring where each came out. Those too close together share one
+    const rings = [];
+    if (!m && span === 'day') for (const n of stories) {
+      const i = b.findLastIndex(q => q[0] <= n.at); if (i < 0) continue; const X = Math.min(x(i), W - 26), last = rings.at(-1);
+      if (last && X - last.X < 17) last.l.push(n); else rings.push({ X, l: [n], Y: Math.max(28, bar ? above(X, 8) - 10 : y(v[i])) });
+    }
+    for (const r of rings) r.c = mk('circle', { cx: r.X, cy: r.Y, r: 6, fill: 'var(--sheet)', stroke: 'var(--ink)', 'stroke-width': 2.5, class: 'said' });
+    const show = r => { if (r === told) return; told = r; for (const q of rings) q.c.setAttribute('fill', q === r ? 'var(--ink)' : 'var(--sheet)'); wire.replaceChildren(r ? el('div', { class: 'news' }, r.l.slice(-3).reverse().map(n => el('a', { href: n.u, target: '_blank', rel: 'noopener' }, n.t, el('span', {}, [n.p, new Date(n.at).toLocaleString(LANG, clock)].filter(Boolean).join(', '))))) : rings.length ? el('p', { class: 'small soft' }, 'Each ring is a headline. Tap one to read it.') : ''); };
+    told = undefined; show(null);
+    const span1 = { min: '1 minute', day: '10 minutes', week: '1 hour' }[span] || '1 week';
+    svg.point = i => {
+      const rest = i === null, k = rest ? v.length - 1 : i, q = cs?.[at(k)]; for (const a of ['x1', 'x2']) g.setAttribute(a, x(k)); g.setAttribute('visibility', rest ? 'hidden' : 'visible'); dot.setAttribute('cx', x(k)); dot.setAttribute('cy', y(v[k]));
+      out.replaceChildren(m && m[k] ? el('span', {}, signed(v[k] - v0, `${e.f.t} ${pct(v[k] / v0 - 1)}`), ', ', signed(m[k] - (short ? base : m[0]), `${sideName()} ${pct(m[k] / (short ? base : m[0]) - 1)}`), rest ? '' : `, ${day(b[k][0])}`) : rest ? signed(v[k] - v0, pct(v[k] / v0 - 1, short ? 2 : 1) + over()) : `${usd(v[k])}, ${day(b[k][0])}`);
+      note.textContent = rest ? bar ? `Each candle is ${span1}. Red means it fell.` : busy && cs ? 'The bars show how many shares were traded.' : '' : bar && q ? `Open ${usd(q.o)}, high ${usd(q.h)}, low ${usd(q.l)}` : q?.v ? `${many(q.v)} shares traded in ${span1}` : '';
+      if (!rest) { const r = rings.map(r => [Math.abs(r.X - x(k)), r]).sort((p, z) => p[0] - z[0])[0]; if (r && r[0] < 13) show(r[1]); }
+    };
+    svg.point(null); svg.line = bar ? null : along(pts);
+    if (anew === true && was && !bar && !still.matches) {
       const now = svg.line; svg.classList.add('bending');
-      svg.settle = bend(was, now, x(0), x(v.length - 1), (p, end, line) => { main.setAttribute('points', p); area.setAttribute('points', under(p)); dot.setAttribute('cy', end); svg.line = line; }, () => { svg.settle = null; svg.line = now; svg.classList.remove('bending'); main.setAttribute('points', pts); area.setAttribute('points', under(pts)); dot.setAttribute('cy', y(v.at(-1))); });
+      svg.settle = bend(was, now, x(0), x(v.length - 1), (p, end, l) => { main.setAttribute('points', p); area.setAttribute('points', under(p)); dot.setAttribute('cy', end); svg.line = l; }, () => { svg.settle = null; svg.line = now; svg.classList.remove('bending'); main.setAttribute('points', pts); area.setAttribute('points', under(pts)); dot.setAttribute('cy', y(v.at(-1))); });
     }
   };
   const rest = readable(svg, () => b.length), hold = () => rest(6000);
@@ -807,18 +852,28 @@ function chart(e, cost, fresh) {
   const pick = async (c, move) => {
     chartSpan = c; for (const t of tabs) t.setAttribute('aria-pressed', String(t.span === c));
     if (SHORT[c]) {
-      const [mine, its] = await Promise.all([shortLine(e.f.t, c), e.f.t !== LEAD && store[LEAD] ? shortLine(LEAD, c) : null]); if (chartSpan !== c) return;
+      const beside = side, [mine, its, n] = await Promise.all([shortLine(e.f.t, c), side ? shortLine(side, c) : null, c === 'day' ? load(`news/${e.f.t}.json`) : null]); if (chartSpan !== c || side !== beside) return;
       if (!mine) { chartSpan = span; for (const t of tabs) t.setAttribute('aria-pressed', String(t.span === span)); if (due) { due = false; draw(); } out.replaceChildren('No minute prices for this stock yet.'); return; }
-      span = c; b = mine.l; base = mine.from; lead = its;
-    } else { span = c; b = all.slice(-c); }
+      span = c; line = mine.l; base = mine.from; lead = its; stories = (n?.items || []).map(i => ({ ...i, at: Date.parse(i.d) })).filter(i => /^https:/.test(i.u) && i.at >= line[0][0] && i.at < line.at(-1)[0] + 6e5).sort((p, q) => p.at - q.at);
+    } else { span = c; line = all.slice(-c); }
     due = false; draw(move);
   };
   const tabs = [['1 min', 'min'], ['1D', 'day'], ['1W', 'week'], ['3M', 14], ['6M', 27], ['1Y', 53]].map(([n, c]) => { const t = el('button', { 'aria-pressed': String(c === chartSpan), onclick: () => pick(c, true) }, n); t.span = c; return t; });
-  if (chartSpan !== 53) { if (SHORT[chartSpan]) { due = true; pick(chartSpan); } else { span = chartSpan; b = all.slice(-span); } }
-  const versus = spy ? el('button', { 'aria-pressed': 'false', onclick: ev => { other = !other; ev.currentTarget.setAttribute('aria-pressed', String(other)); draw(true); } }, 'S&P 500') : null;
-  const seen = new ResizeObserver(draw); seen.observe(svg); const whole = el('div', {}, el('div', { class: 'ranges spans' }, tabs), el('div', { class: 'ranges' }, versus, out), svg);
+  if (chartSpan !== 53) { if (SHORT[chartSpan]) { due = true; pick(chartSpan); } else { span = chartSpan; line = b = all.slice(-span); } }
+  // Candles, the market or any other stock. A comparison is in percent, so it always uses lines
+  const shape = el('button', { onclick: () => { candled = !candled; if (candled && side) { side = against = null; } paintKeys(); draw(true); } }, 'Candles');
+  const versus = e.f.t !== LEAD && store[LEAD] ? el('button', { onclick: () => beside(side === LEAD ? null : LEAD) }, 'S&P 500') : null;
+  const rival = el('button', { onclick: () => { if (side && side !== LEAD) return beside(null); box.hidden = !box.hidden; paintKeys(); } });
+  const beside = t => { side = t; against = t && { t: e.f.t, side: t }; candled = candled && !t; box.hidden = true; type.value = ''; found.replaceChildren(); type.blur(); paintKeys(); if (SHORT[span]) pick(span, true); else draw(true); };
+  const choice = f => el('button', { type: 'button', onclick: () => beside(f.t) }, logo(f.t), brief(f.n, f.t) || f.t);
+  const found = el('div', { class: 'guess' }), type = el('input', { 'aria-label': 'Company to compare with', placeholder: 'Any company, such as Tesla', maxlength: 40, autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', oninput: () => found.replaceChildren(...findStocks(type.value).filter(f => f.t !== e.f.t && f.t !== 'GOOG').slice(0, 4).map(choice)) });
+  const box = el('div', { class: 'against' }, el('p', { class: 'small soft' }, 'Draw another stock over this chart.'), el('div', { class: 'guess' }, (e.f.rv || []).filter(t => store[t]).slice(0, 4).map(t => choice(store[t].f))), type, found); box.hidden = true;
+  const paintKeys = () => { const other = side && side !== LEAD; shape.setAttribute('aria-pressed', String(candled && !side)); versus?.setAttribute('aria-pressed', String(side === LEAD)); rival.textContent = other ? `${side} ×` : 'Other stock'; rival.setAttribute('aria-pressed', String(!!other)); rival.setAttribute('aria-expanded', String(!box.hidden)); };
+  paintKeys();
+  load(`live/${e.f.t}.json`).then(d => { years = d?.y?.length ? d.y : null; asked = false; if (!SHORT[span] && !due && W) { const now = weeks(); if (candled && !side || !now || !now.some(q => q.v)) draw(); else { cs = now; svg.busy?.(); svg.point?.(null); } } });
+  const seen = new ResizeObserver(draw); seen.observe(svg); const whole = el('div', {}, el('div', { class: 'ranges spans' }, tabs), el('div', { class: 'ranges' }, shape, versus, rival, out, note), box, svg, wire);
   whole.mark = l => { marks = l; draw(); };
-  whole.show = bar => { if (other) versus.click(); if (!b.some(q => q[0] === bar)) pick(53); svg.settle?.(); svg.point?.(b.findIndex(q => q[0] === bar)); whole.scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' }); hold(); };
+  whole.show = bar => { if (side) beside(null); if (!b.some(q => q[0] === bar)) pick(53); svg.settle?.(); svg.point?.(b.findIndex(q => q[0] === bar)); whole.scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' }); hold(); };
   return whole;
 }
 // ---- what happened in the past year: only things the data records, never a guessed reason for a move
