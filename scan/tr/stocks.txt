@@ -1,0 +1,170 @@
+# Yahoo code | name shown in the app | other words people search for
+AEFES|Anadolu Efes|Bira
+AGESA|AgeSA|Emeklilik
+AGHOL|Anadolu Grubu Holding|
+AHGAZ|Ahlatcı Doğal Gaz|
+AKBNK|Akbank|
+AKCNS|Akçansa|Çimento
+AKFYE|Akfen Yenilenebilir Enerji|
+AKGRT|Aksigorta|
+AKSA|Aksa Akrilik|
+AKSEN|Aksa Enerji|
+ALARK|Alarko Holding|
+ALBRK|Albaraka Türk|Katılım Bankası
+ALFAS|Alfa Solar Enerji|Güneş
+ALTNY|Altınay Savunma|
+ANHYT|Anadolu Hayat Emeklilik|
+ANSGR|Anadolu Sigorta|
+ARCLK|Arçelik|Beko
+ARDYZ|ARD Bilişim|
+ASELS|Aselsan|Savunma
+ASTOR|Astor Enerji|
+ASUZU|Anadolu Isuzu|
+AYDEM|Aydem Enerji|
+AYGAZ|Aygaz|Tüpgaz
+BANVT|Banvit|Tavuk
+BERA|Bera Holding|
+BFREN|Bosch Fren|
+BIMAS|BİM|Market Birleşik Mağazalar
+BINBN|BinBin|Scooter Bin Ulaşım
+BIOEN|Biotrend Enerji|
+BJKAS|Beşiktaş|BJK Futbol
+BRISA|Brisa|Lastik Bridgestone Lassa
+BRSAN|Borusan Boru|
+BRYAT|Borusan Yatırım|
+BSOKE|Batısöke Çimento|
+BTCIM|Batıçim|Çimento
+BUCIM|Bursa Çimento|
+CANTE|Çan2 Termik|
+CCOLA|Coca-Cola İçecek|Kola
+CIMSA|Çimsa|Çimento
+CLEBI|Çelebi Hava Servisi|
+CRFSA|CarrefourSA|Market Carrefour
+CVKMD|CVK Maden|
+CWENE|CW Enerji|Güneş
+DESA|Desa|Deri
+DEVA|Deva Holding|İlaç
+DOAS|Doğuş Otomotiv|Volkswagen Audi
+DOCO|DO & CO|
+DOHOL|Doğan Holding|
+EBEBK|ebebek|
+ECILC|Eczacıbaşı İlaç|
+EGEEN|Ege Endüstri|
+EKGYO|Emlak Konut GYO|
+ENERY|Enerya Enerji|Gaz
+ENJSA|Enerjisa|Elektrik
+ENKAI|Enka İnşaat|
+ENTRA|IC Enterra|
+EREGL|Erdemir|Ereğli Demir Çelik
+EUPWR|Europower Enerji|
+FENER|Fenerbahçe|FB Futbol
+FROTO|Ford Otosan|Ford
+GARAN|Garanti BBVA|Bankası
+GENIL|Gen İlaç|
+GESAN|Girişim Elektrik|
+GLRMK|Gülermak|
+GLYHO|Global Yatırım Holding|
+GOODY|Goodyear|Lastik
+GRSEL|Gürsel Turizm|
+GSRAY|Galatasaray|GS Futbol
+GUBRF|Gübretaş|Gübre Fabrikaları
+GWIND|Galata Wind|Rüzgar
+HALKB|Halkbank|Halk Bankası
+HEKTS|Hektaş|
+HLGYO|Halk GYO|
+HTTBT|Hitit Bilgisayar|
+HURGZ|Hürriyet|Gazete
+INDES|Indeks Bilgisayar|
+ISCTR|İş Bankası|Türkiye
+ISDMR|İskenderun Demir Çelik|İsdemir
+ISGYO|İş GYO|
+ISMEN|İş Yatırım|
+KAREL|Karel|
+KARSN|Karsan|Otobüs
+KARTN|Kartonsan|
+KATMR|Katmerciler|
+KCAER|Kocaer Çelik|
+KCHOL|Koç Holding|
+KLKIM|Kalekim|
+KLRHO|Kiler Holding|
+KLSER|Kaleseramik|Kale
+KONTR|Kontrolmatik|
+KONYA|Konya Çimento|
+KORDS|Kordsa|
+KOTON|Koton|Giyim
+KRDMD|Kardemir|Karabük Demir Çelik
+KTLEV|Katılımevim|
+LMKDC|Limak Çimento|
+LOGO|Logo Yazılım|
+MACKO|Mackolik|
+MAGEN|Margün Enerji|
+MAVI|Mavi|Giyim Jeans
+MGROS|Migros|Market
+MIATK|MIA Teknoloji|
+MOGAN|Mogan Enerji|
+MPARK|MLP Sağlık|Medical Park Hastane
+NTHOL|Net Holding|
+NUHCM|Nuh Çimento|
+OBAMS|Oba Makarna|
+ODAS|Odaş Elektrik|
+ORGE|Orge Enerji|
+OTKAR|Otokar|
+OYAKC|OYAK Çimento|
+OZKGY|Özak GYO|
+PASEU|Pasifik Eurasia|
+PATEK|Pasifik Teknoloji|
+PENTA|Penta Teknoloji|
+PETKM|Petkim|
+PETUN|Pınar Et|
+PGSUS|Pegasus|Hava Yolları Uçak
+PNSUT|Pınar Süt|
+QNBTR|QNB Türkiye|Finansbank
+QUAGR|QUA Granite|
+RAYSG|Ray Sigorta|
+REEDR|Reeder|Telefon
+RGYAS|Rönesans Gayrimenkul|
+RYGYO|Reysaş GYO|
+RYSAS|Reysaş Lojistik|
+SAHOL|Sabancı Holding|
+SARKY|Sarkuysan|
+SASA|Sasa Polyester|
+SDTTR|SDT Uzay ve Savunma|
+SELEC|Selçuk Ecza Deposu|
+SISE|Şişecam|Paşabahçe Türkiye Şişe Cam
+SKBNK|Şekerbank|
+SMRTG|Smart Güneş Teknolojileri|
+SNGYO|Sinpaş GYO|
+SOKM|Şok Marketler|Market
+TABGD|TAB Gıda|Burger King Popeyes Arby's Sbarro
+TATGD|Tat Gıda|
+TAVHL|TAV Havalimanları|Havaalanı
+TBORG|Türk Tuborg|Bira
+TCELL|Turkcell|Telefon
+THYAO|Türk Hava Yolları|THY Turkish Airlines Uçak
+TKFEN|Tekfen Holding|
+TKNSA|Teknosa|
+TMSN|Tümosan|Traktör
+TOASO|Tofaş|Fiat Egea
+TRALT|Türk Altın İşletmeleri|Koza Altın
+TRENJ|TR Doğal Enerji|Koza İpek Enerji
+TRGYO|Torunlar GYO|Mall of İstanbul
+TRMET|TR Anadolu Metal|Koza Anadolu
+TSKB|TSKB|Türkiye Sınai Kalkınma Bankası
+TSPOR|Trabzonspor|TS Futbol
+TTKOM|Türk Telekom|Telefon İnternet
+TTRAK|Türk Traktör|New Holland
+TUKAS|Tukaş|Salça
+TUPRS|Tüpraş|Petrol Rafineri
+TURSG|Türkiye Sigorta|
+ULKER|Ülker|Bisküvi Çikolata
+VAKBN|VakıfBank|Vakıflar Bankası
+VAKKO|Vakko|Giyim
+VESBE|Vestel Beyaz Eşya|
+VESTL|Vestel|Televizyon
+VKGYO|Vakıf GYO|
+YATAS|Yataş|Yatak
+YEOTK|YEO Teknoloji|
+YGGYO|Yeni Gimat GYO|Ankamall
+YKBNK|Yapı Kredi|Bankası
+YYLGD|Yayla Agro|Bakliyat
+ZOREN|Zorlu Enerji|

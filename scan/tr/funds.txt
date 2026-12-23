@@ -1,0 +1,6 @@
+XU100|BIST 100|Borsa endeksi
+XU030|BIST 30|Borsa endeksi
+XBANK|BIST Banka|Bankacılık endeksi
+OPX30|BIST 30 Fonu|Osmanlı Portföy borsa yatırım fonu
+APMDL|BIST 100 Fonu|Ak Portföy borsa yatırım fonu
+USDTR|Dolar Fonu|Dolar tahvil borsa yatırım fonu

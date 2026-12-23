@@ -1,0 +1,113 @@
+# The Turkish texts of site/engine.js. See text.mjs for how this file works.
+- note = 'The business scores well enough to buy, but the price is still falling. Wait for it to steady.'
++ note = 'Şirketin puanı almaya yetiyor ama fiyat hâlâ düşüyor. Durulmasını beklemek daha iyi.'
+- note = 'High scores, but held at Buy because the price swings so much.'
++ note = 'Puanı yüksek ama fiyatı çok oynadığı için notu “Al” olarak kaldı.'
+- note = 'Scores well overall, but the price already looks stretched.'
++ note = 'Genel puanı iyi ama fiyatı şimdiden pahalı görünüyor.'
+- const pct = (v, d = 0) => (v > 0 ? '+' : '') + (v * 100).toFixed(d) + '%';
++ const dec = (v, d = 1) => v.toFixed(d).replace('.', ','), pct = (v, d = 0) => (v > 0 ? '+' : v < 0 ? '-' : '') + '%' + dec(Math.abs(v) * 100, d);
+- 'It lost money over the last 12 months.'
++ 'Son 12 ayda zarar etti.'
+- `Costs ${f.pe.toFixed(1)} times expected earnings, below the ${m.pe.toFixed(1)} typical for its sector.`
++ `Fiyatı beklenen yıllık kârın ${dec(f.pe)} katı. Sektöründe normali ${dec(m.pe)}, yani daha ucuz.`
+- `Costs ${f.pe.toFixed(1)} times expected earnings, above the ${m.pe.toFixed(1)} typical for its sector.`
++ `Fiyatı beklenen yıllık kârın ${dec(f.pe)} katı. Sektöründe normali ${dec(m.pe)}, yani daha pahalı.`
+- `Sales grew ${pct(f.rg).slice(1)} from the same quarter a year ago.`
++ `Satışları geçen yılın aynı çeyreğine göre ${pct(f.rg).slice(1)} arttı.`
+- `Sales fell ${pct(Math.abs(f.rg)).replace('+', '')} from the same quarter a year ago.`
++ `Satışları geçen yılın aynı çeyreğine göre ${pct(Math.abs(f.rg)).slice(1)} düştü.`
+- `Sales are flat compared with a year ago.`
++ `Satışları geçen yıla göre yerinde sayıyor.`
+- `Sales grew ${pct(f.rg).slice(1)}, less than inflation.`
++ `Gelirleri ${pct(f.rg).slice(1)} arttı ama bu enflasyonun altında.`
+- 'Profit has jumped so fast that it may be near a peak. A low price against earnings can mislead then.'
++ 'Kârı o kadar hızlı arttı ki zirveye yakın olabilir. Böyle zamanlarda kâra göre ucuz görünmesi yanıltabilir.'
+- `Profit per share fell ${(Math.abs(f.eg) * 100).toFixed(0)}% from the same quarter a year ago.`
++ `Hisse başına kârı geçen yılın aynı çeyreğine göre ${pct(Math.abs(f.eg)).slice(1)} düştü.`
+- `Keeps ${(f.nm * 100).toFixed(0)} cents of every sales dollar as profit.`
++ `Her 100 liralık satıştan ${dec(f.nm * 100, 0)} lira kâr ediyor.`
+- `Thin profits: ${(f.nm * 100).toFixed(1)} cents per sales dollar.`
++ `Kârı az: her 100 liralık satıştan ${dec(f.nm * 100)} lira.`
+- `Analysts' average target is ${pct(s.up)} above today's price.`.replace('+', '')
++ `Analistlerin ortalama hedefi bugünkü fiyatın ${pct(s.up).slice(1)} üzerinde.`
+- `Already trades above analysts' average target.`
++ `Fiyatı analistlerin ortalama hedefini şimdiden geçti.`
+- `Trades ${(d * 100).toFixed(0)}% above its 200 day average, so the long trend is up.`
++ `Fiyatı 200 günlük ortalamasının ${pct(d).slice(1)} üzerinde, yani uzun vadede yükseliyor.`
+- `Trades ${(-d * 100).toFixed(0)}% below its 200 day average, so the long trend is down.`
++ `Fiyatı 200 günlük ortalamasının ${pct(-d).slice(1)} altında, yani uzun vadede düşüyor.`
+- 'Has clearly beaten the S&P 500 over the past year.'
++ 'Son bir yılda BIST 100 endeksini açık farkla geçti.'
+- 'Has clearly lagged the S&P 500 over the past year.'
++ 'Son bir yılda BIST 100 endeksinin açık farkla gerisinde kaldı.'
+- `Swings a lot: a typical year moves it about ${(f.vol * 100).toFixed(0)}% either way.`
++ `Çok oynuyor: sıradan bir yılda yaklaşık ${pct(f.vol).slice(1)} aşağı ya da yukarı gidebiliyor.`
+- 'Its profit depends on oil and gas prices, which can fall quickly.'
++ 'Kârı petrol ve gaz fiyatlarına bağlı, bunlar da hızla düşebilir.'
+- 'A recession or a sharp change in interest rates could cut its profit.'
++ 'Ekonomide daralma ya da faizlerde sert bir değişim kârını azaltabilir.'
+- 'A rival product or a pullback in tech spending could slow it down.'
++ 'Rakip bir ürün ya da teknoloji harcamalarının kısılması işini yavaşlatabilir.'
+- 'A failed product, a lost patent or new price rules could hurt it.'
++ 'Başarısız bir ürün ya da yeni fiyat kuralları ona zarar verebilir.'
+- 'People cut this kind of spending first when money is tight.'
++ 'Para azalınca insanlar önce bu tür harcamaları kısar.'
+- 'Rising costs or shoppers switching to cheaper brands could squeeze it.'
++ 'Artan maliyetler ya da daha ucuz markalara yönelen müşteriler onu zorlayabilir.'
+- 'Orders tend to drop when the economy slows.'
++ 'Ekonomi yavaşlayınca siparişleri azalabilir.'
+- 'Its profit depends on raw material prices, which can fall quickly.'
++ 'Kârı hammadde fiyatlarına bağlı, bunlar da hızla düşebilir.'
+- 'Higher interest rates make its debt cost more and its dividend look less attractive.'
++ 'Faizler yükselirse borcu pahalılaşır, temettüsü de daha az cazip olur.'
+- 'Higher interest rates make its debt cost more and its buildings worth less.'
++ 'Faizler yükselirse borcu pahalılaşır, binalarının değeri düşer.'
+- 'Advertisers and subscribers can leave quickly when the economy slows.'
++ 'Ekonomi yavaşlayınca reklam verenler ve aboneler hızla azalabilir.'
+- n = v => Math.abs(v * 100).toFixed(0) + '%';
++ n = v => '%' + Math.abs(v * 100).toFixed(0);
+- `It swings a lot: about ${n(f.vol)} in a typical year.`
++ `Çok oynuyor: sıradan bir yılda yaklaşık ${n(f.vol)}.`
+- 'It falls when the market it follows falls.'
++ 'İzlediği piyasa düşünce o da düşer.'
+- 'It is losing money, so it may need to borrow or sell more shares.'
++ 'Zarar ediyor, bu yüzden borçlanması ya da yeni hisse satması gerekebilir.'
+- 'Profit has jumped so fast that it may be near a peak. If it drops back, the price could too.'
++ 'Kârı o kadar hızlı arttı ki zirveye yakın olabilir. Kâr geri çekilirse fiyat da düşebilir.'
+- `It swings about ${n(f.vol)} in a typical year, so sharp drops are normal for it.`
++ `Sıradan bir yılda yaklaşık ${n(f.vol)} oynuyor, yani sert düşüşler onun için normal.`
+- `Profit per share fell ${n(f.eg)} from a year ago. If that goes on, the price could follow.`
++ `Hisse başına kârı bir yılda ${n(f.eg)} düştü. Böyle sürerse fiyat da düşebilir.`
+- `Sales are ${n(f.rg) === '0%' ? 'slightly' : n(f.rg)} lower than a year ago. If that goes on, profit could follow.`
++ `Satışları bir yıl öncesine göre ${n(f.rg) === '%0' ? 'biraz' : n(f.rg)} düşük. Böyle sürerse kârı da düşebilir.`
+- "It already trades above analysts' average target, so good news may be priced in."
++ 'Fiyatı analistlerin ortalama hedefini şimdiden geçti, yani iyi haberler fiyata yansımış olabilir.'
+- 'It costs more than similar companies, so one weak quarter could hit the price hard.'
++ 'Benzer şirketlerden pahalı, bu yüzden tek bir kötü çeyrek fiyatı sert düşürebilir.'
+- 'The price has been falling, and it may not be done.'
++ 'Fiyat bir süredir düşüyor ve düşüş bitmemiş olabilir.'
+- 'Profits are thin, so a small rise in costs could wipe them out.'
++ 'Kârı çok az, maliyetlerdeki küçük bir artış onu silebilir.'
+- 'A weak market would likely pull it down too.'
++ 'Piyasa zayıflarsa büyük ihtimalle o da düşer.'
+- w = weight === null ? '' : Math.round(weight * 100) + '%';
++ w = weight === null ? '' : '%' + Math.round(weight * 100);
+- 'Weak on most measures.'
++ 'Çoğu ölçüde zayıf.'
+- 'More against it than for it.'
++ 'Eksileri artılarından fazla.'
+- `Rated ${rating.toLowerCase()}, but already ${w} of your portfolio.`
++ `Notu iyi ama portföyündeki payı şimdiden ${w}.`
+- 'Scores well and there is room for more.'
++ 'Puanı iyi ve portföyünde yer var.'
+- `Fine to own, but ${w} of your portfolio is a lot in one stock.`
++ `Elde tutulabilir ama tek hissenin payı ${w}, bu fazla.`
+- 'No strong reason to buy or sell.'
++ 'Almak ya da satmak için güçlü bir neden yok.'
+- 'This fund is in a downtrend.'
++ 'Bu fon düşüş eğiliminde.'
+- `Price trend only: ${rating.toLowerCase()}.`
++ `Yalnızca fiyat eğilimine bakılır: ${rating === 'Uptrend' ? 'yükseliş' : 'yatay'}.`
+- 'Not enough data to rate it.'
++ 'Not vermek için yeterli veri yok.'

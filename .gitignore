@@ -5,3 +5,5 @@ __pycache__/
 site/history.json
 site/news/
 site/logos/
+site/deep/
+site/tr/

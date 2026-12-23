@@ -9,8 +9,14 @@ on:
         type: choice
         options: [full, prices]
         default: full
-  schedule:
-    - cron: '23 10 * * 1-5'       # before the US market opens: everything. pace.yml handles the trading day
+      market:
+        description: which market to scan. Both are always published together
+        type: choice
+        options: [both, us, tr]
+        default: both
+  schedule:                       # before each market opens: everything. pace.yml handles the trading day
+    - cron: '23 5 * * 1-5'        # Istanbul
+    - cron: '23 10 * * 1-5'       # New York
 permissions:
   contents: read
   pages: write
@@ -34,12 +40,20 @@ jobs:
         with: { path: work, key: scan-none, restore-keys: scan- }
       - run: pip install -q -r scan/requirements.txt
       - name: Collect prices and figures
-        run: python scan/scan.py "$MODE"
+        run: |
+          if [ "$MARKET" != tr ]; then python scan/scan.py "$MODE"; fi
+          # The Turkish page is always published too, so it needs data once. After that, a failed Turkish scan does not hold back the US prices.
+          if [ ! -f work/tr/raw.json ]; then python scan/scan.py full tr
+          elif [ "$MARKET" != us ]; then python scan/scan.py "$MODE" tr || [ "$MARKET" = both ]; fi
         env:
           MODE: ${{ inputs.mode || (github.event_name == 'schedule' && 'full') || 'prices' }}
+          MARKET: ${{ inputs.market || (github.event.schedule == '23 5 * * 1-5' && 'tr') || (github.event_name == 'schedule' && 'us') || 'both' }}
       # The published score history is the backup copy, in case the cache was cleared
-      - run: curl -sf "https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/history.json" -o work/published.json || rm -f work/published.json
-      - run: node scan/build.mjs
+      - run: |
+          site="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}"
+          curl -sf "$site/history.json" -o work/published.json || rm -f work/published.json
+          curl -sf "$site/tr/history.json" -o work/tr/published.json || rm -f work/tr/published.json
+      - run: node scan/build.mjs tr && node scan/build.mjs    # the Turkish page first: the other build stamps the page that both start from
       - uses: actions/cache/save@v6
         with: { path: work, key: 'scan-${{ github.run_id }}-${{ github.run_attempt }}' }
       - uses: actions/upload-pages-artifact@v5

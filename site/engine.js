@@ -6,6 +6,11 @@ const Engine = (() => {
   const line = (v, lo, hi) => v === null ? null : Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100));
   const mean = parts => { let s = 0, w = 0; for (const [v, k] of parts) if (v !== null) { s += v * k; w += k; } return w ? s / w : null; };
   const median = a => { const b = a.filter(v => v !== null).sort((x, y) => x - y); if (!b.length) return null; const m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+  // What counts as dear, cheap or a good return differs by market. The Turkish values come from scan/tr/market.json.
+  let tune = { dear: 60, cheap: 10, bankReturn: [0, .18], inflation: 0 };
+  const use = t => { if (t) tune = { ...tune, ...t }; };
+  const real = v => v === null || !tune.inflation ? v : (1 + v) / (1 + tune.inflation) - 1;
+  const lender = f => /FINANC/i.test(f.sec || '');
   const WEIGHTS = { value: 25, quality: 25, growth: 20, trend: 20, analysts: 10 };
 
   // Close on or before a date that many days before the newest bar. bars: [[yyyy-mm-dd, adjusted close]], newest first.
@@ -52,22 +57,22 @@ const Engine = (() => {
     return out;
   }
   function score(f, med) {
-    const m = (med && (med[f.sec] || med.ALL)) || {}, bank = /FINANC/i.test(f.sec || '');
+    const m = (med && (med[f.sec] || med.ALL)) || {}, bank = lender(f), grew = v => bank ? real(v) : v;
     const versus = (v, mid) => v === null || !mid ? null : v <= 0 ? 0 : line(Math.log(v / mid), Math.log(2), Math.log(.5));
     const p = {};
     const lossMaking = f.eps !== null && f.eps <= 0;
     const pe = pos(f.pe);
     p.value = f.fund ? null : mean([
-      [pe === null ? (lossMaking ? 0 : null) : versus(pe, m.pe), 30], [pe === null ? null : line(Math.log(pe), Math.log(60), Math.log(10)), 30],
+      [pe === null ? (lossMaking ? 0 : null) : versus(pe, m.pe), 30], [pe === null ? null : line(Math.log(pe), Math.log(tune.dear), Math.log(tune.cheap)), 30],
       [bank ? null : versus(f.ev, m.ev), 20], [bank ? null : versus(f.ps, m.ps), 10], [pos(f.peg) === null ? null : line(f.peg, 4, .8), 10]]);
     // Return on equity means nothing when buybacks have pushed book value below zero
     const roe = f.bv !== null && f.bv <= 0 ? null : f.roe;
-    p.quality = f.fund ? null : mean([[line(roe, 0, bank ? .18 : .3), 30], [bank ? null : line(f.roa, 0, .15), 25], [line(f.om, 0, bank ? .45 : .35), 25], [line(f.nm, 0, .25), 20]]);
-    p.growth = f.fund ? null : mean([[line(f.rg, -.05, .25), 60], [line(f.eg, -.2, .4), 40]]);
+    p.quality = f.fund ? null : mean([[bank ? line(roe, ...tune.bankReturn) : line(roe, 0, .3), 30], [bank ? null : line(f.roa, 0, .15), 25], [line(f.om, 0, bank ? .45 : .35), 25], [line(f.nm, 0, .25), 20]]);
+    p.growth = f.fund ? null : mean([[line(grew(f.rg), -.05, .25), 60], [line(grew(f.eg), -.2, .4), 40]]);
     p.trend = mean([[line(change(f.px, f.ma200), -.2, .2), 35], [line(change(f.ma50, f.ma200), -.1, .1), 20], [line(f.rm, -.3, .4), 30], [line(f.rh, -.2, .25), 15]]);
     const na = f.an.reduce((a, b) => a + b, 0), up = f.fund ? null : change(f.tgt, f.px);
     const mix = f.mix ? f.mix : na >= 3 ? f.an.reduce((a, b, i) => a + b * (5 - i), 0) / na : null;
-    p.analysts = f.fund ? null : mean([[line(up, -.1, .3), 60], [line(mix, 3, 4.6), 40]]);
+    p.analysts = f.fund ? null : mean([[line(real(up), -.1, .3), 60], [line(mix, 3, 4.6), 40]]);
     const total = mean(Object.keys(WEIGHTS).map(k => [p[k], WEIGHTS[k]]));
     const covered = Object.keys(WEIGHTS).reduce((a, k) => a + (p[k] === null ? 0 : WEIGHTS[k]), 0);
     let r, note = null;
@@ -88,11 +93,12 @@ const Engine = (() => {
     if (!f.fund) {
       if (f.eps !== null && f.eps <= 0) bad.push('It lost money over the last 12 months.');
       if (pos(f.pe) && m.pe) { const r = f.pe / m.pe; if (r < .85) add(1, `Costs ${f.pe.toFixed(1)} times expected earnings, below the ${m.pe.toFixed(1)} typical for its sector.`); else if (r > 1.2) add(0, `Costs ${f.pe.toFixed(1)} times expected earnings, above the ${m.pe.toFixed(1)} typical for its sector.`); }
-      if (f.rg !== null) { if (f.rg >= .1) add(1, `Sales grew ${pct(f.rg).slice(1)} from the same quarter a year ago.`); else if (f.rg <= -.005) add(0, `Sales fell ${pct(Math.abs(f.rg)).replace('+', '')} from the same quarter a year ago.`); else if (f.rg < .03) add(0, `Sales are flat compared with a year ago.`); }
-      if (f.eg > 2 && pos(f.pe) && f.pe < 12) bad.push('Profit has jumped so fast that it may be near a peak. A low price against earnings can mislead then.');
+      if (f.rg !== null && !(tune.inflation && lender(f) && f.rg > 0 && real(f.rg) < 0)) { if (f.rg >= .1) add(1, `Sales grew ${pct(f.rg).slice(1)} from the same quarter a year ago.`); else if (f.rg <= -.005) add(0, `Sales fell ${pct(Math.abs(f.rg)).replace('+', '')} from the same quarter a year ago.`); else if (f.rg < .03) add(0, `Sales are flat compared with a year ago.`); }
+      else if (f.rg !== null) add(0, `Sales grew ${pct(f.rg).slice(1)}, less than inflation.`);
+      if (f.eg > 2 && pos(f.pe) && f.pe < tune.dear / 5) bad.push('Profit has jumped so fast that it may be near a peak. A low price against earnings can mislead then.');
       if (f.eg !== null && f.eg < -.1) add(0, `Profit per share fell ${(Math.abs(f.eg) * 100).toFixed(0)}% from the same quarter a year ago.`);
       if (f.nm !== null) { if (f.nm >= .2) add(1, `Keeps ${(f.nm * 100).toFixed(0)} cents of every sales dollar as profit.`); else if (f.nm >= 0 && f.nm < .05) add(0, `Thin profits: ${(f.nm * 100).toFixed(1)} cents per sales dollar.`); }
-      if (s.up !== null) { if (s.up >= .12) add(1, `Analysts' average target is ${pct(s.up)} above today's price.`.replace('+', '')); else if (s.up < 0) add(0, `Already trades above analysts' average target.`); }
+      if (s.up !== null) { if (real(s.up) >= .12) add(1, `Analysts' average target is ${pct(s.up)} above today's price.`.replace('+', '')); else if (s.up < 0) add(0, `Already trades above analysts' average target.`); }
     }
     const d = change(f.px, f.ma200);
     if (d !== null) { if (d > .02) add(1, `Trades ${(d * 100).toFixed(0)}% above its 200 day average, so the long trend is up.`); else if (d < -.02) add(0, `Trades ${(-d * 100).toFixed(0)}% below its 200 day average, so the long trend is down.`); }
@@ -106,7 +112,7 @@ const Engine = (() => {
     const m = (med && (med[f.sec] || med.ALL)) || {}, n = v => Math.abs(v * 100).toFixed(0) + '%';
     if (f.fund) return s.risk === 'High' ? `It swings a lot: about ${n(f.vol)} in a typical year.` : 'It falls when the market it follows falls.';
     if (f.eps !== null && f.eps <= 0) return 'It is losing money, so it may need to borrow or sell more shares.';
-    if (f.eg > 2 && pos(f.pe) && f.pe < 12) return 'Profit has jumped so fast that it may be near a peak. If it drops back, the price could too.';
+    if (f.eg > 2 && pos(f.pe) && f.pe < tune.dear / 5) return 'Profit has jumped so fast that it may be near a peak. If it drops back, the price could too.';
     if (s.risk === 'High') return `It swings about ${n(f.vol)} in a typical year, so sharp drops are normal for it.`;
     if (f.eg !== null && f.eg < -.1) return `Profit per share fell ${n(f.eg)} from a year ago. If that goes on, the price could follow.`;
     if (f.rg !== null && f.rg <= -.005) return `Sales are ${n(f.rg) === '0%' ? 'slightly' : n(f.rg)} lower than a year ago. If that goes on, profit could follow.`;
@@ -129,6 +135,6 @@ const Engine = (() => {
   }
   // Facts plus a year of weekly closes, oldest first, for the small charts
   const pack = (f, bars) => ({ ...f, h: (bars || []).slice(0, 53).map(b => Number(b[1].toPrecision(5))).reverse() });
-  return { pack, facts, medians, score, reasons, danger, action, closeAgo, WEIGHTS, num };
+  return { use, pack, facts, medians, score, reasons, danger, action, closeAgo, WEIGHTS, num };
 })();
 if (typeof module === 'object') module.exports = Engine;

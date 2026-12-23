@@ -2,10 +2,15 @@
 
   python scan/scan.py full     prices and company figures (slow, once a day)
   python scan/scan.py prices   prices only, keeps the last company figures
+
+Add tr for the Turkish market (Borsa Istanbul), which has its own lists in scan/tr and its own work/tr:
+  python scan/scan.py full tr
 """
-import io, json, math, random, re, sys, time, urllib.request
+import io, json, math, random, re, sys, time, unicodedata, urllib.request
+import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import quote, urlparse
 from zoneinfo import ZoneInfo
@@ -14,12 +19,26 @@ import pandas as pd
 import yfinance as yf
 from PIL import Image, ImageOps
 
+TR = sys.argv[2:3] == ["tr"]
 HERE, WORK = Path(__file__).parent, Path("work")
+if TR:
+    HERE, WORK = HERE / "tr", WORK / "tr"
 LOGOS = WORK / "logos-4"
-STOCKS = (HERE / "stocks.txt").read_text().split()
-FUNDS = (HERE / "funds.txt").read_text().split()
+ZONE = ZoneInfo("Europe/Istanbul" if TR else "America/New_York")
 
-INDEXES = ["^GSPC", "^DJI", "^IXIC"]  # S&P 500, Dow, Nasdaq: shown as they are, never rated
+
+def listed(name):
+    """The codes in one of the lists. The Turkish lists also hold the name to show and other search words: {code: [name, words]}."""
+    lines = [line.split("|") for line in (HERE / name).read_text().splitlines() if line.strip() and not line.startswith("#")]
+    return {x[0].strip() + ".IS": x[1:] for x in lines} if TR else {x[0].strip(): x[1:] for x in lines}
+
+
+STOCKS, FUNDS = list(listed("stocks.txt")), list(listed("funds.txt"))
+SHOWN = {**listed("stocks.txt"), **listed("funds.txt")}
+
+# Shown as they are, never rated: S&P 500, Dow, Nasdaq, or BIST 100, BIST 30 and BIST banks
+INDEXES = ["XU100.IS", "XU030.IS", "XBANK.IS"] if TR else ["^GSPC", "^DJI", "^IXIC"]
+LEAD, BENCH = ("XU100.IS", "XU100.IS") if TR else ("SPY", "^GSPC")  # what everything is compared with, and its long history
 
 # Our name for each figure (the scoring engine's input) and Yahoo's name for it.
 FIELDS = {
@@ -68,6 +87,19 @@ def forecast(stock):
         return [None, None]
 
 
+def tidy_turkish(c, price):
+    """Yahoo mixes up some Turkish figures, mostly after share splits. A figure that contradicts the others is left out, not guessed."""
+    if (c["DilutedEPSTTM"] or 0) <= 0 < (c["ProfitMargin"] or 0) or (c["DilutedEPSTTM"] or 0) > 0 > (c["ProfitMargin"] or 0):
+        c["DilutedEPSTTM"] = c["TrailingPE"] = None
+    ahead, past = c["ForwardPE"], c["TrailingPE"]
+    if ahead and (ahead < 1 or past and not 1 / 6 < ahead / past < 6):
+        c["ForwardPE"] = None
+    if price and c["AnalystTargetPrice"] and not .4 < c["AnalystTargetPrice"] / price < 3:
+        c["AnalystTargetPrice"] = c["AnalystTargetLow"] = c["AnalystTargetHigh"] = None
+    recent = (datetime.now() - timedelta(days=500)).strftime("%Y-%m-%d")
+    c["Earnings"] = [x for x in c["Earnings"] if x[0] > recent]
+
+
 def company(ticker):
     """Company figures for one ticker, or None when Yahoo will not give them."""
     for attempt in range(4):
@@ -100,6 +132,9 @@ def company(ticker):
                 out["Analysts"] = count
                 out["Earnings"] = earnings_record(stock) if ticker not in FUNDS else []
                 out["AnalystMix"] = round(6 - rec, 2) if rec and count >= 3 else None
+                if TR:
+                    tidy_turkish(out, clean(info.get("currentPrice")))
+                    out["Name"] = SHOWN[ticker][0]
                 return out
         except Exception as error:
             if attempt == 3:
@@ -125,6 +160,34 @@ def closes(tickers, **span):
     return out
 
 
+def last_trades(tickers):
+    """{ticker: [date, price]} of the last trade. Yahoo's daily table for Istanbul can miss a finished day for hours, its quotes do not."""
+    out = {}
+    try:
+        for start in range(0, 1000, 250):
+            page = yf.screen(yf.EquityQuery("eq", ["region", "tr"]), size=250, offset=start, sortField="intradaymarketcap", sortAsc=False)["quotes"]
+            out.update({q["symbol"]: [q.get("regularMarketTime"), q.get("regularMarketPrice")] for q in page})
+            if len(page) < 250:
+                break
+    except Exception as error:
+        print(f"quotes: {type(error).__name__} {str(error)[:80]}")
+    for t in FUNDS:
+        try:
+            info = yf.Ticker(t).info
+            out[t] = [info.get("regularMarketTime"), info.get("regularMarketPrice")]
+        except Exception as error:
+            print(f"quote {t}: {type(error).__name__} {str(error)[:80]}")
+    return {t: [datetime.fromtimestamp(at, ZONE).strftime("%Y-%m-%d"), round(float(px), 4)] for t, (at, px) in out.items() if t in tickers and at and px}
+
+
+def with_last(bars, last):
+    """The daily prices with the last trade put in."""
+    for t, (day, price) in last.items():
+        if t in bars and day >= bars[t][0][0]:
+            bars[t] = [[day, price], *(b for b in bars[t] if b[0] != day)]
+    return bars
+
+
 def all_closes(tickers, **span):
     """closes(), then a second try for the few that a busy download drops."""
     out = closes(tickers, **span)
@@ -132,6 +195,42 @@ def all_closes(tickers, **span):
     if missed and len(missed) < 100:
         out.update(closes(missed, **span))
     return out
+
+
+def google_news(query):
+    """Turkish headlines from Google News: [{t, u, p, d}, ...], newest first."""
+    url = f"https://news.google.com/rss/search?q={quote(query)}&hl=tr&gl=TR&ceid=TR:tr"
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as answer:
+        root = ET.fromstring(answer.read())
+    out = []
+    for x in root.iter("item"):
+        source, title = x.findtext("source") or "", x.findtext("title") or ""
+        day = parsedate_to_datetime(x.findtext("pubDate")).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        if (x.findtext("link") or "").startswith("https://"):
+            out.append({"t": title.removesuffix(f" - {source}").strip()[:200], "u": x.findtext("link"), "p": source, "d": day})
+    return sorted(out, key=lambda x: x["d"], reverse=True)
+
+
+def folded(text):
+    """Lower case without Turkish accents, so that ŞİŞECAM, Şişecam and Sisecam are the same."""
+    return unicodedata.normalize("NFD", text.replace("İ", "i").replace("I", "i").lower().replace("ı", "i")).encode("ascii", "ignore").decode()
+
+
+def turkish_headlines(ticker):
+    """As headlines(), for one Istanbul stock. The title has to name the company, and pages with only a chart or a long list of codes are not news."""
+    code, name = ticker.removesuffix(".IS"), SHOWN[ticker][0]
+    try:
+        found = google_news(f'({code} OR "{name}") (hisse OR borsa OR bilanço OR KAP) when:14d')
+    except Exception as error:
+        print(f"news {code}: {type(error).__name__} {str(error)[:80]}")
+        return None
+    named = re.compile(rf"\b{re.escape(folded(name))}")
+    news = [x for x in found if (re.search(rf"\b{code}\b", x["t"]) or named.search(folded(x["t"]))) and len(re.findall(r"\b[A-Z][A-Z0-9]{4}\b", x["t"])) < 4
+            and not re.search(r"canli grafik|hisse yorum|cfd|hisse senedi fiyati", folded(x["t"]))]
+    news = list({folded(x["t"]): x for x in reversed(news)}.values())[::-1]
+    day_ago = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    n = sum(x["d"] > day_ago for x in news)
+    return {"items": news[:5], "n": n, "pace": n}
 
 
 def headlines(ticker):
@@ -159,12 +258,12 @@ def collect_news(mode):
     """All tickers once a day, then on every price run the 25 most written about and the 60 with the oldest news."""
     path = WORK / "news.json"
     old = json.loads(path.read_text()) if path.exists() else {}
-    names = sorted(STOCKS + FUNDS, key=lambda t: old.get(t, {}).get("at", 0))
+    names = sorted(STOCKS if TR else STOCKS + FUNDS, key=lambda t: old.get(t, {}).get("at", 0))
     if mode != "full" and any("n" in x for x in old.values()):
         busy = sorted(STOCKS, key=lambda t: -old.get(t, {}).get("n", 0))[:25]
-        names = busy + [t for t in names if t not in busy][:60]
+        names = busy + [t for t in names if t not in busy][:30 if TR else 60]
     with ThreadPoolExecutor(4) as pool:
-        got = {t: {"at": int(time.time() * 1000), **n} for t, n in zip(names, pool.map(headlines, names)) if n is not None}
+        got = {t: {"at": int(time.time() * 1000), **n} for t, n in zip(names, pool.map(turkish_headlines if TR else headlines, names)) if n is not None}
     print(f"news: {len(got)} of {len(names)}, {sum(bool(v['items']) for v in got.values())} with headlines")
     path.write_text(json.dumps({**old, **got}))
     print("most written about:", sorted(((v["pace"], v["n"], t) for t, v in got.items()), reverse=True)[:25])
@@ -172,10 +271,12 @@ def collect_news(mode):
 
 def collect_ipos():
     """The well-known companies in ipos.json, with a listing date if Yahoo's calendar has one and the latest headline about each."""
-    listed, out = json.loads((HERE / "ipos.json").read_text()), []
+    expected, out = json.loads((HERE / "ipos.json").read_text()), []
     try:
         now = datetime.now(timezone.utc)
         calendar = []
+        if TR:
+            raise LookupError("Yahoo's calendar has no Turkish listings")
         for offset in range(0, 500, 100):  # most of it is funds, so well-known names can sit on any page
             table = yf.Calendars().get_ipo_info_calendar(start=now - timedelta(days=30), end=now + timedelta(days=60), limit=100, offset=offset)
             calendar += [(str(x.get("Company") or ""), t, x) for t, x in table.iterrows()]
@@ -185,14 +286,18 @@ def collect_ipos():
     except Exception as error:
         calendar = []
         print(f"ipo calendar: {type(error).__name__} {str(error)[:100]}")
-    for one in listed:
+    for one in expected:
         word = re.compile(rf"\b{re.escape(one['name'])}\b", re.I)
         for company_name, ticker, x in calendar:
             if word.match(company_name):
                 day = x.get("Date")
                 one.update({"t": str(ticker), "date": day.strftime("%Y-%m-%d") if hasattr(day, "strftime") and day == day else None})
         try:
-            news = [n for n in yf.Search(f"{one['name']} IPO", max_results=1, news_count=20).news if word.search(n.get("title") or "") and re.search(r"\bIPO\b|public|list(ing|s)?\b|debut", n["title"], re.I) and str(n.get("link")).startswith("https://")]
+            if TR:
+                news = [{"title": n["t"], "link": n["u"], "publisher": n["p"], "providerPublishTime": int(datetime.fromisoformat(n["d"]).timestamp())} for n in google_news(f'"{one["name"]}" "halka arz" when:180d')
+                        if folded(one["name"]) in folded(n["t"]) and "halka ar" in folded(n["t"])]
+            else:
+                news = [n for n in yf.Search(f"{one['name']} IPO", max_results=1, news_count=20).news if word.search(n.get("title") or "") and re.search(r"\bIPO\b|public|list(ing|s)?\b|debut", n["title"], re.I) and str(n.get("link")).startswith("https://")]
             if news:
                 n = max(news, key=lambda n: n.get("providerPublishTime") or 0)
                 one["news"] = {"t": n["title"][:200], "u": n["link"], "p": n.get("publisher") or "", "d": n.get("providerPublishTime")}
@@ -226,6 +331,8 @@ def insider_buys(ticker):
 
 def collect_insiders(mode):
     """All stocks once a day, and on price runs only those never answered yet, so a failed morning fills in by itself."""
+    if TR:
+        return  # Yahoo has none for Istanbul
     path = WORK / "insiders.json"
     old = json.loads(path.read_text()) if path.exists() else {}
     names = STOCKS if mode == "full" or not old else [t for t in STOCKS if t not in old][:60]
@@ -239,6 +346,9 @@ def collect_insiders(mode):
 # Days on which the whole market fell. Each stock is measured by its own biggest fall inside the dates.
 CRASHES = [["Dot-com crash", "2000-03-01", "2002-10-31"], ["Financial crisis", "2007-10-01", "2009-03-31"], ["Covid crash", "2020-02-12", "2020-04-03"],
            ["2022 bear market", "2021-11-15", "2022-12-30"], ["Tariff selloff", "2025-02-14", "2025-04-30"]]
+if TR:
+    CRASHES = [["2008 küresel kriz", "2007-10-01", "2009-03-31"], ["2018 kur krizi", "2018-01-22", "2018-10-31"], ["Covid çöküşü", "2020-01-20", "2020-04-03"],
+               ["Aralık 2021 kur şoku", "2021-12-13", "2021-12-31"], ["Mart 2025 satışı", "2025-03-14", "2025-04-30"]]
 
 
 def biggest_fall(days, start="", end="9999"):
@@ -263,11 +373,17 @@ def past_falls(series):
     raw = [(d.strftime("%Y-%m-%d"), float(v)) for d, v in series.dropna().items() if v > 0]
     # A single day far away from both of its neighbours is a typing error in old data, not a crash
     days = [x for i, x in enumerate(raw) if not (0 < i < len(raw) - 1 and (max(raw[i - 1][1], raw[i + 1][1]) < x[1] * .6 or min(raw[i - 1][1], raw[i + 1][1]) > x[1] * 1.6))]
+    cut = None
+    if TR:  # Prices from before the new lira are unreliable. A daily move past the exchange's own limits is an unrecorded share split, so older prices no longer compare.
+        days = [x for x in days if x[0] >= "2005-01-03"]
+        jumps = [i for i in range(1, len(days)) if not .75 < days[i][1] / days[i - 1][1] < 1.32]
+        if jumps:
+            cut, days = days[jumps[-1]][0], days[jumps[-1]:]
     if len(days) < 250:
-        return {"from": days[0][0] if days else None}
+        return {"from": days[0][0] if days else None, "cut": cut}
     named = [[name, *found] for name, start, end in CRASHES if days[0][0] <= start and (found := biggest_fall(days, start, end))]
     top = max(days, key=lambda x: x[1])
-    return {"from": days[0][0], "worst": biggest_fall(days), "named": named, "top": [top[0], round(top[1], 4)]}
+    return {"from": days[0][0], "worst": biggest_fall(days), "named": named, "top": [top[0], round(top[1], 4)], "cut": cut}
 
 
 def wikidata(query):
@@ -288,15 +404,15 @@ def collect_starts(companies):
     rows = wikidata("""PREFIX wd: <http://www.wikidata.org/entity/> PREFIX p: <http://www.wikidata.org/prop/> PREFIX ps: <http://www.wikidata.org/prop/statement/>
       PREFIX pq: <http://www.wikidata.org/prop/qualifier/> PREFIX pqv: <http://www.wikidata.org/prop/qualifier/value/> PREFIX wikibase: <http://wikiba.se/ontology#> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
       SELECT ?ticker ?ceoLabel ?start ?precision WHERE {
-      VALUES ?exchange { wd:Q13677 wd:Q82059 } ?company p:P414 ?listing. ?listing ps:P414 ?exchange. ?listing pq:P249 ?ticker.
+      VALUES ?exchange { EXCHANGES } ?company p:P414 ?listing. ?listing ps:P414 ?exchange. ?listing pq:P249 ?ticker.
       ?company p:P169 ?job. ?job ps:P169 ?ceo. ?job pqv:P580 ?when. ?when wikibase:timeValue ?start. ?when wikibase:timePrecision ?precision.
-      ?ceo rdfs:label ?ceoLabel. FILTER(LANG(?ceoLabel) = "en" || LANG(?ceoLabel) = "mul") FILTER NOT EXISTS { ?job pq:P582 ?end } }""")
+      ?ceo rdfs:label ?ceoLabel. FILTER(LANG(?ceoLabel) = "en" || LANG(?ceoLabel) = "mul") FILTER NOT EXISTS { ?job pq:P582 ?end } }""".replace("EXCHANGES", "wd:Q1407995" if TR else "wd:Q13677 wd:Q82059"))
     if rows is None and path.exists():
         return
-    family = lambda name: re.sub(r"[^a-z ]", "", re.sub(r",? (Jr|Sr|II|III|IV)\.?$", "", name).lower()).split()[-1:]
+    family = lambda name: re.sub(r"[^a-z ]", "", folded(re.sub(r",? (Jr|Sr|II|III|IV)\.?$", "", name))).split()[-1:]
     out = {}
     for x in rows or []:
-        t, name, start = x["ticker"]["value"].replace(".", "-"), x["ceoLabel"]["value"], x["start"]["value"][:10]
+        t, name, start = x["ticker"]["value"].removesuffix(".IS") + ".IS" if TR else x["ticker"]["value"].replace(".", "-"), x["ceoLabel"]["value"], x["start"]["value"][:10]
         for boss in (companies.get(t) or {}).get("Bosses") or []:
             if family(boss) and family(boss) == family(name) and int(x["precision"]["value"]) >= 10:
                 out.setdefault(t, {})[boss] = min(start, out.get(t, {}).get(boss, "9999"))
@@ -319,10 +435,10 @@ def daily_moves(series, reports):
     """Two sizes, from the past year of daily moves: two out of three days stay under the first, 19 out of 20 under the second.
     And the move on the first trading day after each earnings report, newest first. A day that is not over is left out."""
     days = [(d.strftime("%Y-%m-%d"), float(v)) for d, v in series.items()][-560:]
-    moves = {b[0]: b[1] / a[1] - 1 for a, b in zip(days, days[1:])}
+    moves = {b[0]: b[1] / a[1] - 1 for a, b in zip(days, days[1:]) if not TR or .75 < b[1] / a[1] < 1.32}
     sizes = sorted(abs(m) for m in list(moves.values())[-252:])
-    today = datetime.now(ZoneInfo("America/New_York"))
-    over = today.strftime("%Y-%m-%d") if today.hour >= 17 else (today - timedelta(days=1)).strftime("%Y-%m-%d")
+    today = datetime.now(ZONE)
+    over = today.strftime("%Y-%m-%d") if today.hour >= (19 if TR else 17) else (today - timedelta(days=1)).strftime("%Y-%m-%d")
     reacts = []
     for day, _, _, when in reports or []:
         first = next((d for d in moves if (d > day if when == "after" else d >= day)), None) if when and day >= days[0][0] else None
@@ -355,7 +471,7 @@ def collect_falls(mode):
     old = json.loads(path.read_text()) if path.exists() else {}
     starts = json.loads((WORK / "starts-2.json").read_text()) if (WORK / "starts-2.json").exists() else {}
     names = [t for t in STOCKS if mode == "full" or not (WORK / "moves.json").exists() or t not in old or "reacts" not in old[t] or (t in starts and (old[t].get("boss") or [""])[0] != min(starts[t].values()))]
-    names = ["^GSPC", *names] if names or "^GSPC" not in old else []
+    names = [BENCH, *names] if names or BENCH not in old else []
     got, year = {}, {}
     told = json.loads((WORK / "reports-3.json").read_text())
     for start in range(0, len(names), 50):
@@ -372,10 +488,12 @@ def collect_falls(mode):
                 continue
             if len(series):
                 got[t] = {**past_falls(series), **daily_moves(series, (told.get(t) or {}).get("past"))}
-                if t != "^GSPC":
+                if t != BENCH:
                     year[t] = series.iloc[-253:]
                 first = sorted(set((starts.get(t) or {}).values()))[:1]
-                if t == "^GSPC":  # the market on every day that a chief executive started
+                if first and first[0] < (got[t].get("cut") or ""):
+                    first = []
+                if t == BENCH:  # the market on every day that a chief executive started
                     wanted = {d for x in starts.values() for d in x.values()}
                     keep = [(d.strftime("%Y-%m-%d"), round(float(v), 2)) for d, v in series.items()]
                     got[t]["at"] = {w: next((v for d, v in keep if d >= w), None) for w in wanted}
@@ -389,7 +507,7 @@ def collect_falls(mode):
     path.write_text(json.dumps({**old, **got}))
     if len(year) > len(STOCKS) * .8:
         collect_moves(year)
-    print(f"falls: {len(got)} of {len(names)}", {t: got[t] for t in ("^GSPC", "AAPL", "NVDA", "KO", "GE", "ANT") if t in got})
+    print(f"falls: {len(got)} of {len(names)}", {t: got[t] for t in (BENCH, "AAPL", "NVDA", "KO", "GE", "ANT") if t in got})
 
 
 def owners(ticker):
@@ -426,9 +544,12 @@ def reports(ticker):
         table = yf.Ticker(ticker).get_earnings_dates(limit=16)
         if table is None or table.empty:
             return {"past": [], "next": None}
+        if TR:
+            table.index = table.index.tz_convert(ZONE)
         rows = [(d, clean(x.get("Reported EPS")), clean(x.get("EPS Estimate"))) for d, x in table.iterrows()]
         now = datetime.now(timezone.utc)
-        when = lambda d: "after" if d.hour >= 16 else "before" if d.hour * 60 + d.minute <= 570 and d.hour else None  # New York time
+        opens, closes = (600, 1080) if TR else (570, 960)  # minutes after midnight, on the exchange's own clock
+        when = lambda d: "after" if d.hour * 60 + d.minute >= closes else "before" if d.hour * 60 + d.minute <= opens and d.hour else None
         past = {d.strftime("%Y-%m-%d"): [d.strftime("%Y-%m-%d"), real, want, when(d)] for d, real, want in rows if d <= now and real is not None and (now - d).days < 760}
         ahead = [d.timestamp() for d, _, _ in rows if d > now]
         return {"past": sorted(past.values(), reverse=True), "next": min(ahead) if ahead else None}
@@ -519,26 +640,30 @@ def collect_logos(companies):
 
 
 def main(mode):
-    WORK.mkdir(exist_ok=True)
+    WORK.mkdir(parents=True, exist_ok=True)
     path = WORK / "raw.json"
     old = json.loads(path.read_text()) if path.exists() else {}
     names = STOCKS + FUNDS
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     daily = all_closes(names, period="7d", interval="1d")
     indexes = {**old.get("indexes", {}), **all_closes(INDEXES, period="3mo", interval="1d")}
+    if TR:
+        last = last_trades(names)
+        print(f"last trades: {len(last)}, {sum(t in daily and d > daily[t][0][0] for t, (d, _) in last.items())} newer than the daily table")
+        daily, indexes = with_last(daily, last), with_last(indexes, last)
     print("indexes:", {t: b[0] for t, b in indexes.items()})
     # The year of weekly prices only needs fetching once a day; its newest point follows today's price.
     # On a Monday, bars saved before the market opened still end with last week, so they are fetched again.
-    monday = datetime.fromisoformat(daily["SPY"][0][0]) if "SPY" in daily else datetime.now()
+    monday = datetime.fromisoformat(daily[LEAD][0][0]) if LEAD in daily else datetime.now()
     monday = (monday - timedelta(days=monday.weekday())).strftime("%Y-%m-%d")
-    current = old.get("weekly", {}).get("SPY", [[""]])[0][0] >= monday
+    current = old.get("weekly", {}).get(LEAD, [[""]])[0][0] >= monday
     reuse = mode == "prices" and old.get("weekly_day") == today and current and all(t in old.get("weekly", {}) for t in daily)
     weekly = old["weekly"] if reuse else all_closes(names, period="14mo", interval="1wk")
     for t in weekly:
         if t in daily:
             weekly[t][0][1] = daily[t][0][1]
     print(f"prices: {len(weekly)} weekly, {len(daily)} daily, of {len(names)}")
-    if "SPY" not in weekly or "SPY" not in daily or min(len(weekly), len(daily)) < len(names) * .8:
+    if LEAD not in weekly or LEAD not in daily or min(len(weekly), len(daily)) < len(names) * .8:
         sys.exit("Too few prices came back, so nothing was changed.")
 
     companies, figures_at = old.get("companies", {}), old.get("figures_at")
@@ -555,7 +680,7 @@ def main(mode):
             sys.exit("Too few company figures came back, so nothing was changed.")
 
     path.write_text(json.dumps({
-        "at": int(time.time() * 1000), "figures_at": figures_at, "weekly_day": today, "funds": FUNDS, "indexes": indexes, "companies": companies,
+        "at": int(time.time() * 1000), "shown": SHOWN if TR else {}, "figures_at": figures_at, "weekly_day": today, "funds": FUNDS, "indexes": indexes, "companies": companies,
         "weekly": {**{t: b for t, b in old.get("weekly", {}).items() if t in names}, **weekly},
         "daily": {**{t: b for t, b in old.get("daily", {}).items() if t in names}, **daily},
     }))

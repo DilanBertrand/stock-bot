@@ -3,20 +3,31 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 const Engine = createRequire(import.meta.url)('../site/engine.js');
-const raw = JSON.parse(readFileSync('work/raw.json')), spy = raw.weekly.SPY, funds = new Set(raw.funds);
+// node scan/build.mjs      the US market, into site/
+// node scan/build.mjs tr   the Turkish market, into site/tr/, with its page written in Turkish. Build it first: the US build stamps site/index.html, which both start from.
+const TR = process.argv[2] === 'tr', WORK = TR ? 'work/tr' : 'work', SITE = TR ? 'site/tr' : 'site', LISTS = TR ? 'scan/tr' : 'scan';
+const LEAD = TR ? 'XU100' : 'SPY', BENCH = TR ? 'XU100' : '^GSPC', ZONE = TR ? 'Europe/Istanbul' : 'America/New_York';
+const MARKETS = TR ? [['XU100', 'BIST 100', 'XU100'], ['XU030', 'BIST 30', 'XU030'], ['XBANK', 'BIST Banka', 'XBANK']] : [['^GSPC', 'S&P 500', 'SPY'], ['^DJI', 'Dow', 'DIA'], ['^IXIC', 'Nasdaq', 'QQQ']];
+const parse = text => JSON.parse(TR ? text.replace(/"([A-Z0-9]+)\.IS"/g, '"$1"') : text);  // Yahoo's THYAO.IS is THYAO in the app
+const read = f => { try { return parse(readFileSync(f, 'utf8')); } catch { return null; } };
+const tune = TR ? JSON.parse(readFileSync('scan/tr/market.json')) : undefined;
+if (TR) { for (const k of ['about', 'source', 'inflation_month']) delete tune[k]; Engine.use(tune); mkdirSync(SITE, { recursive: true }); }
+const raw = parse(readFileSync(`${WORK}/raw.json`, 'utf8')), falls = read(`${WORK}/falls.json`) || {}, funds = new Set(raw.funds);
+// A Turkish share split that Yahoo did not record: prices from before it no longer compare
+if (TR) for (const [t, { cut }] of Object.entries(falls)) if (cut) {
+  for (const list of [raw.weekly, raw.daily]) if (list[t]) list[t] = list[t].filter((b, i) => !i || b[0] >= cut);
+  for (const k of ['52WeekHigh', '52WeekLow', '50DayMovingAverage', '200DayMovingAverage']) if (raw.companies[t]) delete raw.companies[t][k];  // Yahoo's still mix both sides of the split
+}
+const spy = raw.weekly[LEAD];
 const short = v => typeof v === 'number' && !Number.isInteger(v) ? Number(v.toPrecision(5)) : v;
 const rows = [], skipped = [];
 // This week's move: from the last close before Monday
-const monday = (d => { d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); })(new Date(raw.daily.SPY[0][0]));
-const news = existsSync('work/news.json') ? JSON.parse(readFileSync('work/news.json')) : {};
-const insiders = existsSync('work/insiders.json') ? JSON.parse(readFileSync('work/insiders.json')) : {};
-const falls = existsSync('work/falls.json') ? JSON.parse(readFileSync('work/falls.json')) : {};
-const owners = existsSync('work/owners.json') ? JSON.parse(readFileSync('work/owners.json')) : {};
-const reports = existsSync('work/reports-3.json') ? JSON.parse(readFileSync('work/reports-3.json')) : {};
+const monday = (d => { d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); })(new Date(raw.daily[LEAD][0][0]));
+const [news, insiders, owners, reports, moves] = ['news', 'insiders', 'owners', 'reports-3', 'moves'].map(name => read(`${WORK}/${name}.json`) || {});
 for (const [t, bars] of Object.entries(raw.weekly)) {
   const c = raw.companies[t], fund = funds.has(t);
   const last = raw.daily[t]?.[0]?.[0] || bars[0][0];
-  if (Date.parse(raw.daily.SPY[0][0]) - Date.parse(last) > 7 * 864e5) { skipped.push(t); continue; }  // no longer trades under this ticker
+  if (Date.parse(raw.daily[LEAD][0][0]) - Date.parse(last) > 7 * 864e5) { skipped.push(t); continue; }  // no longer trades under this ticker
   if (!fund && !c) { skipped.push(t); continue; }  // a stock without figures must not be scored as a fund
   const day = raw.daily[t] || [], f = Engine.facts(t, fund ? null : c, bars, day[0]?.[1], spy);
   if (fund) Object.assign(f, { n: c?.Name || t, ma50: c?.['50DayMovingAverage'] || f.ma50, ma200: c?.['200DayMovingAverage'] || f.ma200 });
@@ -42,12 +53,11 @@ for (const [t, bars] of Object.entries(raw.weekly)) {
   rows.push(row);
 }
 rows.sort((a, b) => a.t < b.t ? -1 : 1);
-if (rows.filter(f => !f.fund).length < 300) throw new Error('Too few companies to publish');
+if (rows.filter(f => !f.fund).length < (TR ? 100 : 300)) throw new Error('Too few companies to publish');
 // ---- rivals: by hand from rivals.txt, otherwise the companies of the same industry closest in size
-const moves = existsSync('work/moves.json') ? JSON.parse(readFileSync('work/moves.json')) : {};
-const hand = JSON.parse(readFileSync('scan/bosses.json'));
+const hand = JSON.parse(readFileSync(`${LISTS}/bosses.json`));
 const rivals = {}, known = new Map(rows.filter(f => !f.fund).map(f => [f.t, f]));
-for (const line of readFileSync('scan/rivals.txt', 'utf8').split('\n')) {
+for (const line of readFileSync(`${LISTS}/rivals.txt`, 'utf8').split('\n')) {
   if (!line.trim() || line[0] === '#') continue;
   const [one, rest] = line.includes(':') ? line.split(':') : [null, line], names = rest.trim().split(/\s+/);
   if (one) rivals[one] = names; else for (const t of names) rivals[t] ||= names.filter(x => x !== t);
@@ -60,15 +70,15 @@ const med = Engine.medians(rows.filter(f => !f.fund));
 const mark = f => { const s = Engine.score(f, med); return [s.rating, s.total === null ? null : Math.round(s.total)]; };
 
 // ---- the last ratings of an earlier day, so the app can say what changed
-const HISTORY = 'work/ratings.json', days = existsSync(HISTORY) ? JSON.parse(readFileSync(HISTORY)) : {};
-const ny = new Date(new Date(raw.at).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }));
+const HISTORY = `${WORK}/ratings.json`, days = read(HISTORY) || {};
+const ny = new Date(new Date(raw.at).toLocaleDateString('en-CA', { timeZone: ZONE }));
 while ([0, 6].includes(ny.getUTCDay())) ny.setUTCDate(ny.getUTCDate() - 1);  // a weekend scan belongs to Friday
 const today = ny.toISOString().slice(0, 10);
 days[today] = Object.fromEntries(rows.map(f => [f.t, mark(f)]));
 let since = Object.keys(days).filter(d => d < today).sort().at(-1), before = days[since];
 if (!before) {  // nothing saved yet: rate the previous session's prices with the same company figures
-  const back = (t, bars) => [[bars[0][0], raw.daily[t]?.[1]?.[1] ?? bars[0][1]], ...bars.slice(1)], spyBack = back('SPY', spy);
-  since = raw.daily.SPY[1][0];
+  const back = (t, bars) => [[bars[0][0], raw.daily[t]?.[1]?.[1] ?? bars[0][1]], ...bars.slice(1)], spyBack = back(LEAD, spy);
+  since = raw.daily[LEAD][1][0];
   before = Object.fromEntries(rows.map(f => {
     const c = raw.companies[f.t], bars = back(f.t, raw.weekly[f.t]), old = Engine.facts(f.t, f.fund ? null : c, bars, bars[0][1], spyBack);
     return [f.t, mark({ ...old, ma50: f.ma50, ma200: f.ma200 })];
@@ -79,15 +89,14 @@ for (const f of rows) if (before[f.t]) f.was = before[f.t];
 const friday = Object.keys(days).filter(d => d < monday).sort().at(-1), close = (t, list) => (raw.daily[t] || []).find(b => b[0] < monday)?.[1] ?? list.find(b => b[0] < monday)?.[1];
 for (const f of rows) if (!f.fund) {
   if (friday) { if (days[friday][f.t]) f.lw = days[friday][f.t]; continue; }
-  const list = raw.weekly[f.t], px = close(f.t, list), spyPx = close('SPY', spy); if (!px || !spyPx) continue;
+  const list = raw.weekly[f.t], px = close(f.t, list), spyPx = close(LEAD, spy); if (!px || !spyPx) continue;
   const old = Engine.facts(f.t, raw.companies[f.t], [[list[0][0], px], ...list.slice(1)], px, [[spy[0][0], spyPx], ...spy.slice(1)]), scale = px / f.px;
   for (const k of ['pe', 'tpe', 'ev', 'ps', 'peg']) if (old[k]) old[k] *= scale;
   f.lw = [...mark({ ...old, ma50: f.ma50, ma200: f.ma200 }), 1];
 }
 writeFileSync(HISTORY, JSON.stringify(Object.fromEntries(Object.entries(days).sort().slice(-10))));
 // ---- score history: one real score a day, after a few weeks worked out from past prices so the chart does not start empty
-const read = f => { try { return JSON.parse(readFileSync(f)); } catch { return null; } };
-const past = [read('work/history.json'), read('work/published.json')].filter(h => h?.days?.length).sort((a, b) => b.days.length - a.days.length)[0];
+const past = [read(`${WORK}/history.json`), read(`${WORK}/published.json`)].filter(h => h?.days?.length).sort((a, b) => b.days.length - a.days.length)[0];
 const history = past || { est: [], days: [], s: {} };
 if (!past) {  // week by week: that week's price and trend, with today's company figures scaled to that price
   const weeks = [8, 7, 6, 5, 4, 3, 2, 1].filter(k => Engine.closeAgo(spy.slice(k), 364) !== null); history.est = weeks.map(k => spy[k][0]);
@@ -105,28 +114,30 @@ if (history.days.at(-1) !== today) { history.days.push(today); for (const t in h
 for (const f of rows) if (!f.fund) { const s = history.s[f.t] ||= [history.est.map(() => null), history.days.map(() => null)]; s[1][history.days.length - 1] = mark(f)[1]; }
 if (history.days.length > 180) { history.days.shift(); for (const t in history.s) history.s[t][1].shift(); }
 if (history.days.length > 60 && history.est.length) { history.est = []; for (const t in history.s) history.s[t][0] = []; }  // enough real days now
-for (const f of ['work/history.json', 'site/history.json']) writeFileSync(f, JSON.stringify(history));
+for (const f of [`${WORK}/history.json`, `${SITE}/history.json`]) writeFileSync(f, JSON.stringify(history));
 
 // ---- headlines, one small file for each ticker so the app only loads the one it shows
-mkdirSync('site/news', { recursive: true });
-for (const [t, n] of Object.entries(read('work/news.json') || {})) writeFileSync(`site/news/${t}.json`, JSON.stringify({ at: n.at, items: n.items.filter(i => Date.now() - Date.parse(i.d) < 30 * 864e5) }));
+mkdirSync(`${SITE}/news`, { recursive: true });
+for (const [t, n] of Object.entries(news)) writeFileSync(`${SITE}/news/${t}.json`, JSON.stringify({ at: n.at, items: n.items.filter(i => Date.now() - Date.parse(i.d) < 30 * 864e5) }));
 
 // ---- past crashes and owners, also one small file for each stock
-mkdirSync('site/deep', { recursive: true });
-for (const f of rows) if (!f.fund) writeFileSync(`site/deep/${f.t}.json`, JSON.stringify({ falls: { ...falls[f.t], usual: undefined }, market: falls['^GSPC']?.named, owners: owners[f.t], reports: reports[f.t]?.past, moves: moves[f.t], hopes: raw.companies[f.t]?.Forecast, told: f.bo?.includes(hand[f.t]?.[0]) ? hand[f.t][2] : undefined, since: falls['^GSPC']?.at?.[falls[f.t]?.boss?.[0]], now: raw.indexes?.['^GSPC']?.[0]?.[1] }));
+mkdirSync(`${SITE}/deep`, { recursive: true });
+for (const f of rows) if (!f.fund) writeFileSync(`${SITE}/deep/${f.t}.json`, JSON.stringify({ falls: { ...falls[f.t], usual: undefined }, market: falls[BENCH]?.named, owners: owners[f.t], reports: reports[f.t]?.past, moves: moves[f.t], hopes: raw.companies[f.t]?.Forecast, told: f.bo?.includes(hand[f.t]?.[0]) ? hand[f.t][2] : undefined, since: falls[BENCH]?.at?.[falls[f.t]?.boss?.[0]], now: raw.indexes?.[BENCH]?.[0]?.[1] }));
 
-const LOGOS = 'work/logos-4';
+const LOGOS = `${WORK}/logos-4`;
 // ---- logos, already small and grey. A row says whether it has one, so the app never asks for a missing picture.
-if (existsSync(LOGOS)) cpSync(LOGOS, 'site/logos', { recursive: true, filter: f => !f.endsWith('.json') });
-const drawn = new Set(existsSync(LOGOS) ? readdirSync(LOGOS) : []); for (const f of rows) if (drawn.has(f.t + '.png')) f.lg = 1;
+const drawn = new Set((existsSync(LOGOS) ? readdirSync(LOGOS) : []).filter(f => f.endsWith('.png')).map(f => { const name = f.replace(/\.IS\.png$/, '.png'); mkdirSync(`${SITE}/logos`, { recursive: true }); cpSync(`${LOGOS}/${f}`, `${SITE}/logos/${name}`); return name; }));
+for (const f of rows) if (drawn.has(f.t + '.png')) f.lg = 1;
 
 // The market itself: level, move since the close before, and three months of closes, oldest first
-const market = [['^GSPC', 'S&P 500', 'SPY'], ['^DJI', 'Dow', 'DIA'], ['^IXIC', 'Nasdaq', 'QQQ']].filter(([k]) => raw.indexes?.[k]?.length > 1)
+const market = MARKETS.filter(([k]) => raw.indexes?.[k]?.length > 1)
   .map(([k, name, fund]) => { const b = raw.indexes[k]; return { name, fund, px: b[0][1], cp: b[0][1] / b[1][1] - 1, wk: b[0][0] >= monday ? b[0][1] / b.find(x => x[0] < monday)[1] - 1 : null, day: b[0][0], h: b.map(x => Math.round(x[1])).reverse() }; });
 // Stamp the page with its version, so an open or saved copy can tell that a newer one is out
-const page = readFileSync('site/index.html', 'utf8'), version = createHash('sha256').update(page).update(readFileSync('site/engine.js')).digest('hex').slice(0, 12);
-writeFileSync('site/index.html', page.replaceAll('__VERSION__', version));
-writeFileSync('site/data.json', JSON.stringify({ version, at: raw.at, figures: raw.figures_at, since, monday, market, ipos: existsSync('work/ipos.json') ? JSON.parse(readFileSync('work/ipos.json')) : [], rows }));
+let page = readFileSync('site/index.html', 'utf8'), engine = readFileSync('site/engine.js', 'utf8');
+if (TR) { const { turkish, turkishEngine } = await import('./tr/text.mjs'); page = turkish(page, raw.shown); engine = turkishEngine(engine); writeFileSync('site/tr/engine.js', engine); }
+const version = createHash('sha256').update(page).update(engine).digest('hex').slice(0, 12);
+writeFileSync(`${SITE}/index.html`, page.replaceAll('__VERSION__', version));
+writeFileSync(`${SITE}/data.json`, JSON.stringify({ version, at: raw.at, figures: raw.figures_at, since, monday, market, tune, ipos: read(`${WORK}/ipos.json`) || [], rows }));
 console.log(`week from ${monday}: ${rows.filter(f => f.wk !== undefined).length} moves, new highs ${rows.filter(f => f.nh).map(f => f.t).join(' ')}, insiders ${rows.filter(f => f.ib).length}`);
 console.log('biggest score moves this week', rows.filter(f => f.lw).map(f => [f.t, f.lw[1], mark(f)[1]]).sort((a, b) => Math.abs(b[2] - b[1]) - Math.abs(a[2] - a[1])).slice(0, 12).map(x => x.join(' ')).join(', '));
 console.log(`ratings changed since ${since}: ${rows.filter(f => f.was && f.was[0] !== days[today][f.t][0]).length}`);

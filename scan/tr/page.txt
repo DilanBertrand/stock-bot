@@ -1,0 +1,944 @@
+# The Turkish version of site/index.html. See text.mjs for how this file works.
+# ---- the page itself
+- <html lang="en"><head><meta charset="utf-8"><title>Stock bot</title>
++ <html lang="tr"><head><meta charset="utf-8"><title>Borsa botu</title>
+- content="Stock picks, ratings and a private holdings tracker."
++ content="Hisse önerileri, notlar ve yalnızca sana ait bir portföy."
+- if (localStorage.getItem('stockbot.market') === 'tr') location.replace('tr/');
++ localStorage.setItem('stockbot.market', 'tr');
+- /* storage blocked: the US market */
++ /* storage blocked: it opens on the US market next time */
+- apple-mobile-web-app-title" content="Stock bot"
++ apple-mobile-web-app-title" content="Borsa botu"
+- href="manifest.webmanifest"
++ href="../manifest.webmanifest"
+- href="icon-180.png"
++ href="../icon-180.png"
+- href="icon-192.png"
++ href="../icon-192.png"
+- aria-label="Pause or resume the moving price strip"
++ aria-label="Kayan fiyat şeridini durdur ya da başlat"
+- <h1 id="title">Home</h1>
++ <h1 id="title">Ana sayfa</h1>
+- aria-label="Company name or ticker" placeholder="Company or ticker"
++ aria-label="Şirket adı ya da hisse kodu" placeholder="Şirket ya da kod"
+- id="s-gear" aria-label="Settings"
++ id="s-gear" aria-label="Ayarlar"
+- id="s-open" aria-label="Search"
++ id="s-open" aria-label="Ara"
+- aria-label="Kind of pick"
++ aria-label="Öneri türü"
+- <h3 id="rankhead">Full ranking</h3>
++ <h3 id="rankhead">Tüm sıralama</h3>
+- >Show more</button>
++ >Daha fazla göster</button>
+- <span>Sort and filter</span>
++ <span>Sırala ve filtrele</span>
+- <label>Rank by<select
++ <label>Sıralama<select
+- >Overall score</option>
++ >Genel puan</option>
+- >Cheapest for what you get</option>
++ >Değerine göre en ucuz</option>
+- >Most profitable</option>
++ >En kârlı</option>
+- >Fastest growing</option>
++ >En hızlı büyüyen</option>
+- >Strongest price trend</option>
++ >Fiyatı en güçlü yükselen</option>
+- >Weakest (stocks to avoid)</option>
++ >En zayıf (uzak durulacaklar)</option>
+- <label>Sector<select
++ <label>Sektör<select
+- >All sectors</option>
++ >Tüm sektörler</option>
+- 'All sectors'
++ 'Tüm sektörler'
+- <span>The 60 largest on one map</span>
++ <span>En büyük 60 şirket tek haritada</span>
+- Strongest first. Bright green is a buy, bright red is reduce or sell. Dim tiles are holds, green if they lean toward buy and red if they lean toward sell. Tap any tile.
++ En güçlüler başta. Parlak yeşil al, parlak kırmızı azalt ya da sat demek. Soluk kutular tut: yeşilse almaya, kırmızıysa satmaya yakın. İstediğine dokun.
+- <button id="to-compare">Compare two stocks</button>
++ <button id="to-compare">İki hisseyi karşılaştır</button>
+- <span>Earnings coming up</span>
++ <span>Yaklaşan bilançolar</span>
+- <summary><span>Watchlist</span>
++ <summary><span>İzleme listesi</span>
+- <label class="full">Company<input
++ <label class="full">Şirket<input
+- placeholder="Apple or AAPL"
++ placeholder="Aselsan ya da ASELS"
+- Price you'd buy at (optional)
++ Almak istediğin fiyat (isteğe bağlı)
+- placeholder="Such as $150"
++ placeholder="Örneğin ₺150"
+- >Add to watchlist</button>
++ >Listeye ekle</button>
+- <span id="formtitle">Add a holding</span>
++ <span id="formtitle">Hisse ekle</span>
+- <label>Shares you own<input
++ <label>Kaç hissen var<input
+- placeholder="Such as 10"
++ placeholder="Örneğin 10"
+- <label>Price you paid<input
++ <label>Alış fiyatın<input
+- The price you paid is per share, on average. You can leave it empty.
++ Alış fiyatı hisse başına ortalamadır. Boş bırakabilirsin.
+- >Save holding</button>
++ >Kaydet</button>
+- id="h-x" hidden>Cancel</button>
++ id="h-x" hidden>Vazgeç</button>
+- <span>Back up or restore</span>
++ <span>Yedekle ya da geri yükle</span>
+- Your holdings and watchlist are saved only on this device. Copy this text somewhere safe, or paste a saved copy and tap Restore.
++ Hisselerin ve izleme listen yalnızca bu cihazda kayıtlı. Bu metni güvenli bir yere kopyala ya da eski bir kopyayı yapıştırıp Geri yükle’ye dokun.
+- aria-label="Backup text" placeholder="Paste a saved copy here"
++ aria-label="Yedek metni" placeholder="Kayıtlı kopyayı buraya yapıştır"
+- id="b-c">Copy</button>
++ id="b-c">Kopyala</button>
+- id="b-r">Restore</button>
++ id="b-r">Geri yükle</button>
+- Ratings come from fixed scoring rules, not a prediction, and the rules have not been tested against past results. The app never places trades. Data comes from Yahoo Finance and can be late or wrong.
++ Notlar sabit puanlama kurallarından gelir, tahmin değildir ve bu kurallar geçmiş sonuçlarla sınanmadı. Uygulama hiçbir zaman alım satım yapmaz. Veriler Yahoo Finance’ten gelir, gecikmeli ya da hatalı olabilir.
+- role="dialog" aria-label="Stock"
++ role="dialog" aria-label="Hisse"
+- aria-label="Close"
++ aria-label="Kapat"
+- role="dialog" aria-label="Compare two stocks"
++ role="dialog" aria-label="İki hisseyi karşılaştır"
+- <h2>Compare two stocks</h2>
++ <h2>İki hisseyi karşılaştır</h2>
+- <label>First<input
++ <label>Birinci<input
+- <label>Second<input
++ <label>İkinci<input
+- value="NVDA"
++ value="GARAN"
+- value="AMD"
++ value="AKBNK"
+- <button class="main">Compare</button>
++ <button class="main">Karşılaştır</button>
+- aria-label="Weekly recap"
++ aria-label="Haftalık özet"
+- role="dialog" aria-label="Settings"
++ role="dialog" aria-label="Ayarlar"
+- <h2>Settings</h2><h3 style="margin-top:28px">Stock market</h3>
++ <h2>Ayarlar</h2><h3 style="margin-top:28px">Borsa</h3>
+- The whole app switches: companies, prices, news and language. Your holdings and watchlist are kept apart for each market.
++ Uygulamanın tamamı değişir: şirketler, fiyatlar, haberler ve dil. Hisselerin ve izleme listen her borsa için ayrı tutulur.
+- <button class="glass" data-market="us"><b>United States</b>
++ <button class="glass" data-market="us" lang="en"><b>United States</b>
+- BIST 100, fiyatlar lira, dil Türkçe</span></button></div>
++ BIST 100, fiyatlar lira, dil Türkçe</span></button></div>
++ <h3>Türkiye verilerinde eksik olanlar</h3><p class="soft" style="margin:0">Yahoo Finance, Türk hisseleri için yöneticilerin kendi şirketinden aldığı hisseleri ve açığa satış oranlarını vermiyor, bu yüzden o bölümler burada görünmüyor. Bazı şirketlerde geçmiş bilançolar, genel müdür bilgileri ve büyük fon listeleri de eksik. TÜFE tarihleri, TÜİK takvimini açıklayana kadar tahmindir.</p>
+- nav aria-label="Sections"
++ nav aria-label="Bölümler"
+- </svg>Home</span>
++ </svg>Ana sayfa</span>
+- </svg>Picks</span>
++ </svg>Öneriler</span>
+- </svg>Holdings</span>
++ </svg>Portföy</span>
+# ---- market, money and numbers. Indexes are points, not lira.
+- const signed = (v, text) =>
++ const money = f => f.t[0] === 'X' ? (v, d = 2) => dec(v, d) : usd;
++ const signed = (v, text) =>
+- function spots(f) {
++ function spots(f) { const usd = money(f);
+- function drawStock(t, e, fresh) {
++ function drawStock(t, e, fresh) { const usd = money(e.f);
+- function chart(e, cost, fresh) {
++ function chart(e, cost, fresh) { const usd = money(e.f);
+- row(f.t, { right: usd(f.px), side:
++ row(f.t, { right: money(f)(f.px), side:
+- const MARKET = 'us', ⋯ LISTED_UNTIL = '2028-12-31';
++ const MARKET = 'tr', STORE = 'stockbot.tr.', LANG = 'tr-TR', ZONE = 'Europe/Istanbul', LEAD = 'XU100', HOME = 'Turkey', OPENS = '10:00', CLOSES = '18:00', HALF = '12:30', LISTED_UNTIL = '2027-12-31';
+- const word = r => r, low = s => s.toLowerCase(), dec = (v, d = 1) => v.toFixed(d);
++ const WORDS = { 'Strong buy': 'Güçlü al', Buy: 'Al', Hold: 'Tut', Reduce: 'Azalt', Sell: 'Sat', 'No data': 'Veri yok', Uptrend: 'Yükseliş', Sideways: 'Yatay', Downtrend: 'Düşüş', 'Buy more': 'Ekle', Trim: 'Azalt', Review: 'İncele', High: 'Yüksek', Medium: 'Orta', Low: 'Düşük', Unknown: 'Bilinmeyen' };
++ const word = r => WORDS[r] || r, low = s => s.toLocaleLowerCase('tr'), dec = (v, d = 1) => v.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+- const amount = text => ⋯ typed = v => v ?? '';
++ // 1.234,56 and 1234.56 both work, because the phone's keypad may only have one of the two marks. A lone 1.234 is a thousand.
++ const amount = text => { const s = text.replace(/₺|TL|\s/gi, ''); return Number(s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : /^\d{1,3}(\.\d{3})+$/.test(s) ? s.replace(/\./g, '') : s.replace(/,/g, '')); }, typed = v => v === null || v === undefined ? '' : String(v).replace('.', ',');
+- '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
++ '₺' + dec(Math.abs(v), d);
+- return Number(s) ? (v > 0 ? '+' : '') + s + '%' : (0).toFixed(d) + '%'; };
++ return Number(s) ? (v > 0 ? '+' : '-') + '%' + dec(Math.abs(v) * 100, d) : '%' + dec(0, d); };
+- const plain = (v, d = 1) => v === null ? 'n/a' : (v * 100).toFixed(d) + '%';
++ const plain = (v, d = 1) => v === null ? 'n/a' : (v < 0 ? '-' : '') + '%' + dec(Math.abs(v) * 100, d);
+- v >= 1e12 ? '$' + (v / 1e12).toFixed(2) + 'T' : v >= 1e9 ? '$' + (v / 1e9).toFixed(1) + 'B' : '$' + (v / 1e6).toFixed(0) + 'M';
++ v >= 1e12 ? '₺' + dec(v / 1e12, 2) + ' trilyon' : v >= 1e9 ? '₺' + dec(v / 1e9) + ' milyar' : '₺' + dec(v / 1e6, 0) + ' milyon';
+- const nice = s => (s || '').toLowerCase().replace(/(^|[\s&-])\w/g, c => c.toUpperCase());
++ const TRADES = { 'Consumer Defensive': 'Temel tüketim', 'Financial Services': 'Finans', Industrials: 'Sanayi', Utilities: 'Elektrik, su ve gaz', 'Basic Materials': 'Hammadde', 'Consumer Cyclical': 'İsteğe bağlı tüketim', Technology: 'Teknoloji', 'Communication Services': 'İletişim', Healthcare: 'Sağlık', 'Real Estate': 'Gayrimenkul', Energy: 'Petrol ve gaz',
++   'Banks - Regional': 'Bankalar', 'Banks - Diversified': 'Bankalar', Conglomerates: 'Holdingler', 'Building Materials': 'Çimento ve yapı malzemeleri', 'Utilities - Renewable': 'Yenilenebilir enerji', 'Utilities - Regulated Electric': 'Elektrik dağıtımı', 'Utilities - Regulated Gas': 'Gaz dağıtımı', 'Utilities - Independent Power Producers': 'Elektrik üreticileri', Solar: 'Güneş enerjisi', 'Packaged Foods': 'Paketli gıda', Steel: 'Demir çelik', 'Electrical Equipment & Parts': 'Elektrik ekipmanları', 'Engineering & Construction': 'İnşaat ve mühendislik', 'Auto Parts': 'Otomotiv yan sanayi', 'Auto Manufacturers': 'Otomobil üreticileri', 'REIT - Diversified': 'Gayrimenkul yatırım ortaklıkları', Entertainment: 'Eğlence ve spor', 'Farm & Heavy Construction Machinery': 'Tarım ve iş makineleri', 'Insurance - Diversified': 'Sigorta', 'Insurance - Property & Casualty': 'Sigorta', 'Insurance - Life': 'Hayat sigortası ve emeklilik', 'Aerospace & Defense': 'Savunma ve havacılık', 'Software - Application': 'Yazılım', 'Information Technology Services': 'Bilişim hizmetleri', 'Specialty Chemicals': 'Özel kimyasallar', Chemicals: 'Kimya', 'Furnishings, Fixtures & Appliances': 'Mobilya ve beyaz eşya', 'Grocery Stores': 'Marketler', 'Real Estate - Development': 'Gayrimenkul geliştirme', 'Textile Manufacturing': 'Tekstil' };
++ const nice = s => TRADES[s] || s || '';
+- f.ind.replace(' - ', ', ')
++ nice(f.ind)
+- `${t} is not covered. The app follows the S&P 500, some popular names and the main index funds.`
++ `${t} bu listede yok. Uygulama Borsa İstanbul’un en büyük ve en bilinen 169 şirketini, ana endeksleri ve birkaç borsa yatırım fonunu izliyor.`
+- 'Updated ' + new Date(d.at).toLocaleTimeString(LANG, { hour: 'numeric', minute: '2-digit' })
++ 'Güncel: ' + new Date(d.at).toLocaleTimeString(LANG, { hour: '2-digit', minute: '2-digit' })
+- .toUpperCase().replace(/^\$/, '').replace('.', '-');
++ .toUpperCase().replace(/İ/g, 'I').replace(/\.IS$/, '');
+# ---- picks
+- 'last session'; };
++ 'son işlem günü'; };
+- === now ? 'today' :
++ === now ? 'bugün' :
+- === 'today'
++ === 'bugün'
+- { name: 'All' }
++ { name: 'Hepsi' }
+- { name: 'Safe', line: 'Large, profitable companies whose prices swing the least. They can still fall.', ok: x => x.s.risk === 'Low' && x.s.parts.quality >= 50 && x.f.cap > 1e10 && x.s.total >= 50, by:
++ { name: 'Güvenli', line: 'Fiyatı görece az oynayan, büyük ve kâr eden şirketler. Türk hisseleri genel olarak sert oynar, bunlar da düşebilir.', ok: x => x.s.risk !== 'High' && x.f.vol < .4 && x.f.nm > 0 && x.f.cap > 5e10 && x.s.total >= 45, by:
+- `Calm price: it swings about ${dec(x.f.vol * 100, 0)}% in a typical year.`
++ `Türk hisseleri arasında sakin: sıradan bir yılda yaklaşık ${plain(x.f.vol, 0)} oynuyor.`
+- { name: 'Growth', line: 'Sales and profit are rising quickly.', ok: x => x.s.parts.growth >= 70 && x.s.total >= 55,
++ { name: 'Büyüme', line: 'Satışları ve kârı hızla artıyor.', ok: x => x.s.parts.growth >= 70 && x.s.total >= 45,
+- `Sales grew ${plain(x.f.rg, 0)} from the same quarter a year ago.`
++ `Satışları geçen yılın aynı çeyreğine göre ${plain(x.f.rg, 0)} arttı.`
+- { name: 'Dividend', line: 'Pays you 2.5% or more a year, and earns a profit to pay it from.', ok: x => x.f.dy >= .025 && x.f.dy < .1 && x.f.nm > 0 && x.s.total >= 50,
++ { name: 'Temettü', line: 'Yılda %2,5 ya da daha fazla temettü veriyor ve bunu ödeyecek kadar kâr ediyor.', ok: x => x.f.dy >= .025 && x.f.dy < .15 && x.f.nm > 0 && x.s.total >= 42,
+- `Pays about ${plain(x.f.dy)} a year in dividends.`
++ `Yılda yaklaşık ${plain(x.f.dy)} temettü veriyor.`
+- { name: 'Bargain', line: 'Cheap for what the company earns.', ok: x => x.s.parts.value >= 65 && x.s.total >= 55,
++ { name: 'Ucuz', line: 'Şirketin kazancına göre fiyatı düşük.', ok: x => x.s.parts.value >= 65 && x.s.total >= 45,
+- `Costs ${dec(x.f.pe)} times expected earnings.`
++ `Fiyatı beklenen yıllık kârın ${dec(x.f.pe)} katı.`
+- `${word(s.risk || 'Unknown')} risk. `
++ `${word(s.risk || 'Unknown')} risk. `
+- , score ${Math.round(s.total)}`
++ , puan ${Math.round(s.total)}`
+- 'Today' : 'Last session'), ...moves
++ 'Bugün' : 'Son işlem günü'), ...moves
+- 'Loading the latest scan.' : 'The latest scan did not load. Check your connection and open the app again.'
++ 'Son tarama yükleniyor.' : 'Son tarama yüklenmedi. Bağlantını kontrol edip uygulamayı yeniden aç.'
+- `Out of ${scan.rows.length} US companies.`
++ `${scan.rows.length} Türk şirketi arasından.`
+- ' At most two per sector in the first ten.'
++ ' İlk onda her sektörden en fazla iki şirket var.'
+- 'Full ranking' : `${LOOKS[look].name} ranking`
++ 'Tüm sıralama' : `${LOOKS[look].name} sıralaması`
+- , score ${Math.round(v)}`
++ , puan ${Math.round(v)}`
+- `, ${low(word(s.risk))} risk`
++ `, ${low(word(s.risk))} risk`
+- 'No company fits that right now.'
++ 'Şu anda buna uyan şirket yok.'
+- flat ? (open ? 'are little changed today' : 'ended little changed') : open ? `are ${big ? 'sharply ' : ''}${c < 0 ? 'down' : 'up'} today` : `${c < 0 ? 'fell' : 'rose'}${big ? ' sharply' : ''} ${live ? 'today' : 'in the last session'}`;
++ flat ? (open ? 'bugün pek değişmedi' : 'günü yatay kapattı') : open ? `bugün ${big ? 'sert ' : ''}${c < 0 ? 'düşüyor' : 'yükseliyor'}` : `${live ? 'bugün' : 'son işlem gününde'} ${big ? 'sert ' : ''}${c < 0 ? 'düştü' : 'yükseldi'}`;
+- `Stocks ${what}.` + (sec.length > 1 ? ` ${nice(sec[0][0])} ${open ? 'is' : 'was'} strongest and ${nice(sec.at(-1)[0])} weakest.` : '')
++ `Borsa ${what}.` + (sec.length > 1 ? ` En güçlü grup: ${low(nice(sec[0][0]))}. En zayıf grup: ${low(nice(sec.at(-1)[0]))}.` : '')
+- const HOUSEHOLD = new Set(` ⋯ `.split(/\s+/));
++ const HOUSEHOLD = new Set(`THYAO PGSUS TAVHL CLEBI ASELS OTKAR ALTNY GARAN AKBNK ISCTR YKBNK HALKB VAKBN QNBTR ALBRK SKBNK KCHOL SAHOL DOHOL ALARK TKFEN ENKAI AGHOL BIMAS MGROS SOKM CRFSA TCELL TTKOM TUPRS PETKM EREGL KRDMD SISE ARCLK VESTL VESBE FROTO TOASO DOAS TTRAK KARSN ASUZU TMSN
++   AEFES CCOLA ULKER TATGD TUKAS PNSUT PETUN BANVT TABGD TBORG FENER GSRAY BJKAS TSPOR MAVI KOTON VAKKO DESA TKNSA EBEBK YATAS HURGZ LOGO MACKO BINBN REEDR SASA GUBRF ASTOR ENJSA ZOREN AYGAZ BRISA GOODY MPARK DEVA ECILC EKGYO ANSGR AKGRT TURSG ANHYT AGESA SELEC DOCO TRALT`.split(/\s+/));
+- const FAMOUS = [ ⋯ ];
++ const FAMOUS = ['THYAO', 'ASELS', 'BIMAS', 'KCHOL', 'TUPRS', 'GARAN', 'EREGL'];
+- const KNOWN = [ ⋯ ];
++ const KNOWN = ['ISCTR', 'AKBNK', 'YKBNK', 'SAHOL', 'FROTO', 'TOASO', 'TCELL', 'TTKOM', 'PGSUS', 'SISE', 'MGROS', 'ARCLK', 'FENER'];
+# ---- opening hours. Half days end at 12:30.
+- // ---- is the market open? New York hours, with the holidays and 1 PM closes from nyse.com, checked Dec 22, 2026. The list ends with 2028.
++ // ---- is the market open? Istanbul hours. Holidays worked out from the official public holidays (endeks24.com, checked Dec 22, 2026); compare with Borsa İstanbul's own 2027 table once it is out. The list ends with 2027.
+- const SHUT = new Set(' ⋯ '.split(' '));
++ const SHUT = new Set('2027-01-01 2027-03-09 2027-03-10 2027-03-11 2027-04-23 2027-05-17 2027-05-18 2027-05-19 2027-07-15 2027-08-30 2027-10-29'.split(' '));
+- const EARLY = new Set([ ⋯ ]);
++ const EARLY = new Set(['2027-03-08', '2027-10-28']);
+- `${Math.floor(s / 86400)}d ${Math.floor(s % 86400 / 3600)}h`
++ `${Math.floor(s / 86400)} gün ${Math.floor(s % 86400 / 3600)} saat`
+- 'Market open' : b.holiday ? 'Closed for the holiday' : 'Market closed'
++ 'Borsa açık' : b.holiday ? 'Tatil nedeniyle kapalı' : 'Borsa kapalı'
+- `${b.on ? b.early ? 'closes early in' : 'closes in' : 'opens in'} ${left}`
++ `${b.on ? b.early ? 'erken kapanışa' : 'kapanışa' : 'açılışa'} ${left}`
+# ---- the week
+- 'this week'
++ 'bu hafta'
+- 'last week'
++ 'geçen hafta'
+- [['Best', w.l[0]], ['Worst', w.l.at(-1)]]
++ [['En iyi', w.l[0]], ['En kötü', w.l.at(-1)]]
+- `${name} ${thisWeek()}`
++ `${name}, ${thisWeek()}`
+- `Your stocks ${when}`
++ `Hisselerin, ${when}`
+- `That is ${usd(Math.abs(w.made), 0)} ${w.made > 0 ? 'more' : 'less'} than at the end of the week before.` : 'No change from the week before.'
++ `Önceki haftanın sonuna göre ${usd(Math.abs(w.made), 0)} ${w.made > 0 ? 'fazla' : 'eksik'}.` : 'Önceki haftaya göre değişiklik yok.'
+- 'You are level with the S&P 500.' : `The S&P 500 moved ${pct(spy.wk)}, so you ${gap > 0 ? 'beat it' : 'trailed it'} by ${dec(Math.abs(gap) * 100)} points.`
++ 'BIST 100 ile aynı durumdasın.' : `BIST 100 ${pct(spy.wk)} hareket etti, yani endeksin ${dec(Math.abs(gap) * 100)} puan ${gap > 0 ? 'önündesin' : 'gerisindesin'}.`
+- 'This assumes you held the shares you have now all week.'
++ 'Hesap, şu anki hisselerin bütün hafta sende olduğunu varsayar.'
+- 'Best to worst'
++ 'En iyiden en kötüye'
+- 'Your four best and three worst.'
++ 'En iyi dördü ve en kötü üçü.'
+- `The market ${when}`
++ `Borsa, ${when}`
+- 'Not much change' : spy.wk > 0 ? 'Stocks went up' : 'Stocks went down'
++ 'Pek değişmedi' : spy.wk > 0 ? 'Borsa yükseldi' : 'Borsa düştü'
+- `${l.filter(f => f.wk > 0).length} of ${l.length} companies rose.`
++ `${l.length} şirketten ${l.filter(f => f.wk > 0).length} tanesi yükseldi.`
+- 'The lines show the last month.'
++ 'Çizgiler son bir ayı gösterir.'
+- `Groups ${when}`
++ `Gruplar, ${when}`
+- `${g[0][0]} did best`
++ `En iyisi: ${low(g[0][0])}`
+- 'The average move of the companies in each group.'
++ 'Her gruptaki şirketlerin ortalama hareketi.'
+- `Big names ${when}`
++ `Büyük şirketler, ${when}`
+- 'Up and down'
++ 'Yükselenler ve düşenler'
+- 'Coming up'
++ 'Sırada ne var'
+- 'What to watch'
++ 'Bunları takip et'
+- 'Reports earnings'
++ 'Bilanço açıklıyor'
+- 'No recap yet'
++ 'Henüz özet yok'
+- 'The week has no prices yet.' : 'Prices are still loading.'
++ 'Bu haftanın fiyatları henüz yok.' : 'Fiyatlar yükleniyor.'
+- 'Weekly recap'
++ 'Haftalık özet'
+- 'Your week and the market so far' : 'How last week went'
++ 'Haftan ve borsa, şimdiye kadar' : 'Geçen hafta nasıl geçti'
+- `${l.slice(0, -1).join(', ')} and ${l.at(-1)} are at their highest prices in a year.` : `${l[0]} is at its highest price in a year.`
++ `${l.slice(0, -1).join(', ')} ve ${l.at(-1)} son bir yılın en yüksek fiyatında.` : `${l[0]} son bir yılın en yüksek fiyatında.`
+# ---- home
+- hello = `Good ${h >= 5 && h < 12 ? 'morning' : h >= 12 && h < 17 ? 'afternoon' : 'evening'}`;
++ hello = h >= 5 && h < 12 ? 'Günaydın' : h >= 12 && h < 17 ? 'İyi günler' : 'İyi akşamlar';
+- 'aria-label': 'Your first name', placeholder: 'Your first name'
++ 'aria-label': 'Adın', placeholder: 'Adın'
+- 'Not saved: this browser is blocking storage.'
++ 'Kaydedilmedi: bu tarayıcı depolamayı engelliyor.'
+- { class: 'main' }, 'Save')
++ { class: 'main' }, 'Kaydet')
+- `${hello}, ${name}. Tap to change your name.`
++ `${hello}, ${name}. Adını değiştirmek için dokun.`
+- 'Add your name'
++ 'Adını ekle'
+- 'aria-label': 'Company or ticker to watch', placeholder: 'Company or ticker'
++ 'aria-label': 'İzlenecek şirket ya da kod', placeholder: 'Şirket ya da kod'
+- `${t} is on your watchlist.`
++ `${t} izleme listende.`
+- `${usd(f.px)}, rated ${low(word(rate(f).rating))}`
++ `${usd(f.px)}, not: ${low(word(rate(f).rating))}`
+- watching(f.t) ? 'Watching' : 'Add'
++ watching(f.t) ? 'Listende' : 'Ekle'
+- 'No company in the app matches that.'
++ 'Uygulamada buna uyan şirket yok.'
+- el('h3', {}, 'Watchlist')
++ el('h3', {}, 'İzleme listesi')
+- drawHome(); } }, 'Cancel')
++ drawHome(); } }, 'Vazgeç')
+- 'Watchlist'), el('span', {}, 'Keep an eye on stocks you might buy.')
++ 'İzleme listesi'), el('span', {}, 'Almayı düşündüğün hisseleri takip et.')
+- 'Add a stock'
++ 'Hisse ekle'
+- 'aria-label': 'Add a stock to your watchlist' }, '+ Add')
++ 'aria-label': 'İzleme listene hisse ekle' }, '+ Ekle')
+- 'At your price') : el
++ 'İstediğin fiyatta') : el
+- w.buy ? `Buy at ${usd(w.buy)}` : `Rated ${low(word(rate(f).rating))}`
++ w.buy ? `Hedefin ${usd(w.buy)}` : `Not: ${low(word(rate(f).rating))}`
+- [['up', 'Winners'], ['down', 'Losers'], ['leaps', 'Rating jumps']]
++ [['up', 'Yükselenler'], ['down', 'Düşenler'], ['leaps', 'Puan farkı']]
+- `Well-known companies whose score moved most ${thisWeek()}.${guess ? " Last week's scores are estimates, because the app only started saving them on Dec 22." : ''}`
++ `Puanı ${thisWeek()} en çok değişen tanınmış şirketler.${guess ? ' Geçen haftanın puanları tahmindir, çünkü uygulama bunları 22 Aralık’ta kaydetmeye başladı.' : ''}`
+- `${f.lw[1]} to ${Math.round(s.total)}`
++ `Önce ${f.lw[1]}, şimdi ${Math.round(s.total)}`
+- `Still ${low(word(s.rating))}` : `${word(f.lw[0])} to ${low(word(s.rating))}`
++ `Not hâlâ: ${low(word(s.rating))}` : `Not: ${low(word(f.lw[0]))} idi, ${low(word(s.rating))} oldu`
+- 'No well-known company has moved much yet.'
++ 'Henüz puanı çok değişen tanınmış şirket yok.'
+- `Biggest moves of well-known companies, ${session(lead) === 'bugün' ? 'today' : dated(lead.day)}.`
++ `Tanınmış şirketlerin en büyük hareketleri, ${session(lead) === 'bugün' ? 'bugün' : dated(lead.day)}.`
+- 'No well-known company is up.' : 'No well-known company is down.'
++ 'Yükselen tanınmış şirket yok.' : 'Düşen tanınmış şirket yok.'
+- o.state === 'Postponed'
++ o.state === 'Ertelendi'
+- o.date < today ? 'Listed' : 'Date set' : o.state
++ o.date < today ? 'Borsada' : 'Tarih belli' : o.state
+- ['Latest news', o.news.d
++ ['Son haber', o.news.d
+- `Checked ${dated(o.checked)}`
++ `Kontrol: ${dated(o.checked)}`
+- 'Sector race', `${g[0][0]} leads`
++ 'Sektör yarışı', `Önde: ${low(g[0][0])}`
+- `The average move of each group ${thisWeek()}. Tap one to see its stocks.`
++ `Her grubun ${thisWeek()} ortalama hareketi. Hisselerini görmek için dokun.`
+- 'Prices did not load'
++ 'Fiyatlar yüklenmedi'
+- 'Check your connection, then try again.'
++ 'Bağlantını kontrol edip yeniden dene.'
+- 'Try again'
++ 'Yeniden dene'
+- 'aria-label': `${m.name} ${dec(m.px, 0)}, ${pct(m.cp, 2)}. Opens ${m.fund}, a fund that follows ${m.name === 'Nasdaq' ? 'the 100 largest Nasdaq companies' : 'it'}.`
++ 'aria-label': `${m.name} ${dec(m.px, 0)}, ${pct(m.cp, 2)}. Sayfasını aç.`
+- Math.round(m.px).toLocaleString('en-US')
++ dec(m.px, 0)
+- 'Your money today' : 'Your money, last session'
++ 'Paran bugün' : 'Paran, son işlem günü'
+- 'Worth ', el('b', {}, roll('htotal', usd(p.total, 0), p.total)), ' in total'
++ 'Toplam ', el('b', {}, roll('htotal', usd(p.total, 0), p.total))
+- 'Add what you own'
++ 'Hisselerini ekle'
+- 'See your gain or loss each day, and what to do with each stock.'
++ 'Her gün kazancını ya da kaybını ve her hisseyle ne yapabileceğini gör.'
+- 'News on your stocks'
++ 'Hisselerinden haberler'
+- 'At its highest price in a year.'
++ 'Son bir yılın en yüksek fiyatında.'
+- 'New high'
++ 'Yeni zirve'
+- `Rating changed since ${dated(scan.since)}.`
++ `Notu ${dated(scan.since)} tarihinden beri değişti.`
+- 'Was ' + low(word(f.was[0]))
++ 'Önce: ' + low(word(f.was[0]))
+# Home features a well-known name; the full ranking, small companies included, stays on the picks page
+- top = ranked(true, 'all')[0];
++ all = ranked(true, 'all'), top = all.find(x => HOUSEHOLD.has(x.f.t) && kind(x.s.rating) === 'up') || all[0];
+- 'Top pick'
++ 'Tanınmış şirketlerin en iyisi'
+- 'See all picks'
++ 'Tüm önerileri gör'
+- [['big', 'Big names'], ['talk', 'Most talked about']]
++ [['big', 'Büyük şirketler'], ['talk', 'En çok konuşulanlar']]
+- `${f.np > f.nn ? f.nn + '+' : f.nn} headline${f.nn > 1 ? 's' : ''} today` : `Rated ${low(word(s.rating))}`
++ `Bugün ${f.np > f.nn ? f.nn + '+' : f.nn} haber` : `Not: ${low(word(s.rating))}`
+- ['dates', 'Key dates'], ...(scan.ipos.length ? [['ipos', 'New IPOs']] : [])
++ ['dates', 'Takvim'], ...(scan.ipos.length ? [['ipos', 'Halka arzlar']] : [])
+# ---- key dates
+- // ---- dates that move the whole market. From federalreserve.gov (revised Nov 12, 2026) and bls.gov, checked Dec 22, 2026.
++ // ---- dates that move the whole market. Rate decisions and inflation reports from the central bank's 2027 calendar, checked Dec 22, 2026. TÜİK had not published its 2027 calendar yet: the TÜFE dates follow its rule (the 3rd, or the next working day).
+- const EVENTS = [ ⋯ ].sort((a, b) => a[0] < b[0] ? -1 : 1);
++ const EVENTS = [
++   ...['2027-01-21', '2027-03-18', '2027-04-22', '2027-06-10', '2027-07-22', '2027-09-16', '2027-10-21', '2027-12-16'].map(d => [d, 'Merkez Bankası faiz kararı', 'TSİ 14:00', 'Merkez Bankası faizi belirler. Faizin düşmesi genelde borsaya yarar.']),
++   ...['2027-02-11', '2027-05-13', '2027-08-12', '2027-11-18'].map(d => [d, 'Merkez Bankası enflasyon raporu', 'gün içinde', 'Merkez Bankası yeni enflasyon tahminlerini açıklar. Faizin yönü için ipucu verir.']),
++   ...['2027-01-04', '2027-02-03', '2027-03-03', '2027-04-05', '2027-05-03', '2027-06-03', '2027-07-05', '2027-08-03', '2027-09-03', '2027-10-04', '2027-11-03', '2027-12-03'].map(d => [d, 'Enflasyon (TÜFE)', 'TSİ 10:00, beklenen tarih', 'Fiyatların ne kadar arttığını gösterir. Beklenenden yüksek gelmesi borsayı genelde düşürür.']),
++ ].sort((a, b) => a[0] < b[0] ? -1 : 1);
+- day === plusDays(today, 1) ? 'Tomorrow'
++ day === plusDays(today, 1) ? 'Yarın'
+- 'Expected, not confirmed' : h < 10 ? 'Before the market opens' : h >= parseInt(CLOSES) ? 'After the market closes' : 'During the day'
++ 'Bekleniyor, kesin değil' : h < 10 ? 'Borsa açılmadan önce' : h >= parseInt(CLOSES) ? 'Borsa kapandıktan sonra' : 'Gün içinde'
+- '. The market closes early, at 1 PM ET'
++ '. Borsa yarım gün açık, 12:30’da kapanıyor'
+- 'Earnings'), el('span', { class: 'small soft' }, hour(f))
++ 'Bilanço'), el('span', { class: 'small soft' }, hour(f))
+- owned(t) ? 'You own it' : watching(t) ? 'You watch it'
++ owned(t) ? 'Sende var' : watching(t) ? 'İzliyorsun'
+- 'A quiet day'
++ 'Sakin bir gün'
+- `No big economic report and no well-known company reporting earnings.${ahead ? ` Next up is ${brief(ahead.n, ahead.t) || ahead.t}, ${ahead.ee ? 'expected ' : ''}on ${dated(nyDay(ahead.er))}.` : ''}`
++ `Önemli bir ekonomi verisi ya da bilanço açıklayan tanınmış bir şirket yok.${ahead ? ` Sıradaki bilanço: ${brief(ahead.n, ahead.t) || ahead.t}, ${dated(nyDay(ahead.er))}${ahead.ee ? ' (bekleniyor)' : ''}.` : ''}`
+- 'No dates yet.'
++ 'Henüz tarih yok.'
+- days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : `In ${days} days`
++ days === 0 ? 'Bugün' : days === 1 ? 'Yarın' : `${days} gün sonra`
+- 'Prices often jump or drop when a company reports. Expected dates are estimates and can move.'
++ 'Bir şirket bilanço açıklayınca fiyatı sık sık sıçrar ya da düşer. Beklenen tarihler tahmindir ve değişebilir.'
+- `${r.date}, ${r.sure ? 'confirmed' : 'expected'}`
++ `${r.date}, ${r.sure ? 'kesin' : 'bekleniyor'}`
+- `No date yet for ${none.join(', ')}.`
++ `Henüz tarihi olmayanlar: ${none.join(', ')}.`
+# ---- watchlist
+- `${near} at your price` : watch.length ? `${watch.length} saved`
++ `${near} hisse istediğin fiyatta` : watch.length ? `${watch.length} hisse`
+- 'Not covered' : '') : !w.buy ? 'No buy price set' : hit ? `You wanted ${usd(w.buy)} or less` : `Buy at ${usd(w.buy)}, ${plain(1 - w.buy / f.px)} to go`
++ 'Listede yok' : '') : !w.buy ? 'Hedef fiyat yok' : hit ? `Hedefin ${usd(w.buy)} ya da altıydı` : `Hedefin ${usd(w.buy)}, ${plain(1 - w.buy / f.px)} kaldı`
+- 'At your price') : tag
++ 'İstediğin fiyatta') : tag
+- 'Nothing here yet. Add a stock below, or tap Watch on any stock page.'
++ 'Burada henüz bir şey yok. Aşağıdan hisse ekle ya da bir hissenin sayfasında İzle’ye dokun.'
+- '☆ Watch'
++ '☆ İzle'
+- placeholder: 'Such as $150'
++ placeholder: 'Örneğin ₺150'
+- 'Enter the buy price as a dollar amount, or leave it empty.'
++ 'Hedef fiyatı lira olarak yaz ya da boş bırak.'
+- 'Save price'
++ 'Fiyatı kaydet'
+- 'aria-label': 'Stop watching', onclick: () => put(others) }, '★ Watching'
++ 'aria-label': 'İzlemeyi bırak', onclick: () => put(others) }, '★ İzliyorsun'
+- "Price you'd buy at"
++ 'Almak istediğin fiyat'
+- 'It is at your price now.' : w.buy ? `Saved at ${usd(w.buy)}. The app marks it when the price gets there. It cannot send alerts to your phone.`
++ 'Şu anda istediğin fiyatta.' : w.buy ? `Hedefin ${usd(w.buy)} olarak kayıtlı. Fiyat oraya gelince uygulama işaretler. Telefonuna bildirim gönderemez.`
+# ---- holdings
+- `Your holdings ${pct(a.at(-1))}, S&P 500 ${pct(b.at(-1))}` : 'S&P 500', 'race'
++ `Hisselerin ${pct(a.at(-1))}, BIST 100 ${pct(b.at(-1))}` : 'BIST 100', 'race'
+- 'You against the S&P 500'
++ 'Sen ve BIST 100'
+- [['3M', 14], ['6M', 27], ['1Y', 53]]
++ [['3 ay', 14], ['6 ay', 27], ['1 yıl', 53]]
+- '━ You '
++ '━ Sen '
+- '╌ S&P 500 '
++ '╌ BIST 100 '
+- 'You are level with the market. ' : `You are ${dec(Math.abs(gap) * 100)} points ${gap > 0 ? 'ahead of' : 'behind'} the market. `
++ 'Borsayla aynı durumdasın. ' : `Borsanın ${dec(Math.abs(gap) * 100)} puan ${gap > 0 ? 'önündesin' : 'gerisindesin'}. `
+- 'This assumes you held the shares you have now for the whole period.' + (left.length ? ` Left out, because they are too new: ${left.join(', ')}.` : '')
++ 'Hesap, şu anki hisselerin bu sürenin tamamında sende olduğunu varsayar.' + (left.length ? ` Çok yeni olduğu için dışarıda kalanlar: ${left.join(', ')}.` : '')
+- const NARROW = { ⋯ };
++ const NARROW = { XBANK: 'Finans', USDTR: 'Dolar' };
+- 'Broad funds'
++ 'Geniş fonlar'
+- nice(h.f.sec) || 'Other'
++ nice(h.f.sec) || 'Diğer'
+- !== 'Other'
++ !== 'Diğer'
+- whole = v => Math.round(v * 100) + '%', sum
++ whole = v => '%' + Math.round(v * 100), sum
+- `${top.t} is ${whole(top.w)} of your money. One bad quarter there would hurt. Many investors keep any one stock under 25%.`] : [1, `No single stock is too big. The largest is ${top.t} at ${whole(top.w)}.`]
++ `Paranın ${whole(top.w)} kadarı ${top.t} hissesinde. Orada kötü bir çeyrek canını yakar. Çoğu yatırımcı tek hisseyi %25’in altında tutar.`] : [1, `Tek bir hisse çok büyük değil. En büyüğü ${top.t}, payı ${whole(top.w)}.`]
+- `${whole(big[1])} is in ${big[0]}, so those holdings tend to fall together. Under 40% is safer.`] : [1, `No sector is too big. The largest is ${big[0]} at ${whole(big[1])}.`]
++ `Paranın ${whole(big[1])} kadarı tek sektörde (${low(big[0])}), bunlar birlikte düşebilir. %40’ın altı daha güvenli.`] : [1, `Tek bir sektör çok büyük değil. En büyüğü ${low(big[0])}, payı ${whole(big[1])}.`]
+- `You own ${l.length} positions. More names, or a broad index fund, would spread the risk.`] : [1, l.some(broad) ? 'A broad fund helps spread your risk.' : `You own ${l.length} positions, which spreads the risk.`]
++ `${l.length} hissen var. Daha çok şirket ya da geniş bir endeks fonu riski dağıtır.`] : [1, l.some(broad) ? 'Geniş bir fon riskini dağıtmaya yardım ediyor.' : `${l.length} hissen var, bu riski dağıtıyor.`]
+- `${whole(wild)} is in holdings with large price swings.`
++ `Paranın ${whole(wild)} kadarı fiyatı çok oynayan hisselerde.`
+- `${whole(poor)} is in stocks rated reduce or sell: ${weak.map(h => h.t).join(', ')}.`
++ `Paranın ${whole(poor)} kadarı notu azalt ya da sat olan hisselerde: ${weak.map(h => h.t).join(', ')}.`
+- 'Portfolio checkup', flags ? el('span', { class: 'tag down' }, `${flags} to look at`) : 'All fine'
++ 'Portföy kontrolü', flags ? el('span', { class: 'tag down' }, `${flags} uyarı`) : 'Her şey yolunda'
+- ok ? 'Fine' : 'Look'
++ ok ? 'İyi' : 'Dikkat'
+- 'Loading your holdings.' : 'This browser is blocking storage, so holdings cannot be saved here.'
++ 'Hisselerin yükleniyor.' : 'Bu tarayıcı depolamayı engelliyor, hisseler burada kaydedilemez.'
+- 'Nothing here yet'), el('p'
++ 'Burada henüz bir şey yok'), el('p'
+- 'Add what you own below. Each stock gets a rating, a suggested action and its gain or loss for the day.'
++ 'Hisselerini aşağıdan ekle. Her biri için bir not, bir öneri ve günlük kazancını ya da kaybını görürsün.'
+- "Today's gain or loss" : "Last session's gain or loss"
++ 'Bugünkü kazancın ya da kaybın' : 'Son işlem gününün kazancı ya da kaybı'
+- 'Total value'
++ 'Toplam değer'
+- today ? ' today' : ''
++ today ? ' bugün' : ''
+- 'Total gain'
++ 'Toplam kazanç'
+- `${h.t}, ${Math.round(h.w * 100)}% of your portfolio`
++ `${h.t}, portföyündeki payı %${Math.round(h.w * 100)}`
+- Math.round(h.w * 100) + '%'
++ '%' + Math.round(h.w * 100)
+- 'What you own'
++ 'Hisselerin'
+- today ? ', today ' : ', last session '
++ today ? ', bugün ' : ', son işlem günü '
+- 'Not covered, so the totals leave it out'
++ 'Listede yok, toplamlara katılmadı'
+- 'That backup belongs to the other market. Switch in the settings first.'
++ 'Bu yedek öteki borsaya ait. Önce ayarlardan borsayı değiştir.'
+- 'Copied'; setTimeout(() => { $('b-c').textContent = 'Copy';
++ 'Kopyalandı'; setTimeout(() => { $('b-c').textContent = 'Kopyala';
+- 'That text is not a saved backup.'
++ 'Bu metin kayıtlı bir yedek değil.'
+- `Restored ${l.length} holdings and ${w.length} watched stocks.`
++ `${l.length} hisse ve izleme listesinden ${w.length} hisse geri yüklendi.`
+- 'More than one company fits that name. Tap the right one under the box.'
++ 'Bu ada birden fazla şirket uyuyor. Kutunun altından doğru olana dokun.'
+- 'Tap the right company under the box. If you meant a ticker, type it in capital letters.'
++ 'Kutunun altından doğru şirkete dokun. Hisse kodu yazdıysan büyük harfle yaz.'
+- 'No company matches that. Try its name, such as Apple, or its ticker, such as AAPL.'
++ 'Buna uyan şirket yok. Aselsan gibi adını ya da ASELS gibi kodunu dene.'
+- 'Change ' + h.t : 'Add a holding'
++ h.t + ' kaydını değiştir' : 'Hisse ekle'
+- 'Enter how many shares you own, above zero.'
++ 'Kaç hissen olduğunu yaz, sıfırdan büyük olmalı.'
+- 'Enter the price you paid as a dollar amount, or leave it empty.'
++ 'Alış fiyatını lira olarak yaz ya da boş bırak.'
+- `${t} is already in your list. Open it to change the shares or cost.`
++ `${t} zaten listende. Adedini ya da alış fiyatını değiştirmek için onu aç.`
+- ' It is saved, but it has no rating.' : `${t} saved.`
++ ' Kaydedildi ama notu yok.' : `${t} kaydedildi.`
+# ---- the chart and the big moments
+- `Weekly price over the past year, from ${usd(all[0][1])} to ${usd(all.at(-1)[1])}`
++ `Son bir yılın haftalık fiyatı, başta ${usd(all[0][1])}, sonda ${usd(all.at(-1)[1])}`
+- 'Your cost ' +
++ 'Alış fiyatın ' +
+- 'High ' + usd
++ 'En yüksek ' + usd
+- 'Low ' + usd
++ 'En düşük ' + usd
+- `S&P 500 ${pct(m[k] / m[0] - 1)}`
++ `BIST 100 ${pct(m[k] / m[0] - 1)}`
+- ' over this period'
++ ', bu sürede'
+- draw(); } }, 'S&P 500')
++ draw(); } }, 'BIST 100')
+- const ratio = v => ⋯ : null;
++ const ratio = v => v > 1 ? `1 hisse ${dec(v, Number.isInteger(v) ? 0 : 2)} oldu` : null;
+- 'Reported earnings', want === null ? '' : Math.round((real - want) * 100) > 0 ? 'Beat what analysts expected.' : Math.round((real - want) * 100) < 0 ? 'Missed what analysts expected.' : 'Matched what analysts expected.'
++ 'Bilanço açıkladı', want === null ? '' : Math.round((real - want) * 100) > 0 ? 'Analistlerin beklediğinden iyiydi.' : Math.round((real - want) * 100) < 0 ? 'Analistlerin beklediğinden kötüydü.' : 'Analistlerin beklediği gibiydi.'
+- `Split its shares ${ratio(v)}`, 'The chart already allows for it.'
++ `Hisseleri bölündü: ${ratio(v)}`, 'Grafik buna göre düzeltilmiştir.'
+- 'It reported earnings the same week.'
++ 'Aynı hafta bilanço açıkladı.'
+- 'Biggest weekly jump'
++ 'Haftanın en büyük sıçraması'
+- 'Biggest weekly drop'
++ 'Haftanın en büyük düşüşü'
+- x.text.startsWith('Biggest') ? 'Week of ' : ''}${dated(x.day)}. ${x.more}`
++ x.text.startsWith('Haftanın') ? 'Hafta: ' : ''}${dated(x.day)}. ${x.more}`
+- 'The numbers match the chart. These are facts, not reasons why the price moved.'
++ 'Numaralar grafikteki noktalardır. Bunlar olan şeylerdir, fiyatın neden oynadığını söylemez.'
+- 'Nothing recorded in the past year.'
++ 'Son bir yılda kayıtlı bir şey yok.'
+# ---- is now a good time
+- v >= 60 ? 'Cheap' : v >= 35 ? 'Fair' : 'Expensive'
++ v >= 60 ? 'Ucuz' : v >= 35 ? 'Makul' : 'Pahalı'
+- v >= 60 ? 'Rising' : v >= 35 ? 'Flat' : 'Falling'
++ v >= 60 ? 'Yükseliyor' : v >= 35 ? 'Yatay' : 'Düşüyor'
+- 'The trend is on its side.' : k === 'down' ? 'Not by its trend.' : 'No clear sign either way.'
++ 'Eğilim ondan yana.' : k === 'down' ? 'Eğilimine göre hayır.' : 'Net bir işaret yok.'
+- 'It looks good, but you own a lot of it.' : soon ? 'It looks good, but earnings are close.' : way === 'Falling' ? 'It looks good, but the price is falling.' : cost === 'Expensive' ? "It looks good, but it isn't cheap." : 'By the numbers, yes.' : k === 'down' ? 'By the numbers, no.' : s.note ? 'Not yet.' : 'Not clearly.'
++ 'İyi görünüyor ama sende zaten çok var.' : soon ? 'İyi görünüyor ama bilançosu yakın.' : way === 'Düşüyor' ? 'İyi görünüyor ama fiyatı düşüyor.' : cost === 'Pahalı' ? 'İyi görünüyor ama ucuz değil.' : 'Rakamlara göre evet.' : k === 'down' ? 'Rakamlara göre hayır.' : s.note ? 'Henüz değil.' : 'Net değil.'
+- 'Funds are only judged on where their price is heading.' : `The app rates it ${low(word(s.rating))}, with ${Math.round(s.total)} out of 100.${s.note ? ' ' + s.note : k === '' ? ' There is no strong reason to buy or to sell.' : ''}`
++ 'Endeks ve fonlarda yalnızca fiyatın yönüne bakılır.' : `Uygulamanın notu “${low(word(s.rating))}”, puanı 100 üzerinden ${Math.round(s.total)}.${s.note ? ' ' + s.note : k === '' ? ' Almak ya da satmak için güçlü bir neden yok.' : ''}`
+- 'Is now a good time?'
++ 'Şimdi iyi bir zaman mı?'
+- ` It ${next.sure ? 'reports' : 'should report'} earnings ${low(next.away)}, and the price often jumps or drops then.`
++ ` Bilançosu ${low(next.away)}${next.sure ? '' : ' bekleniyor'}, fiyat o sırada sık sık sıçrar ya da düşer.`
+- [cost && ['Price', cost], way && ['Trend', way], next && ['Earnings', next.away]]
++ [cost && ['Fiyat', cost], way && ['Eğilim', way], next && ['Bilanço', next.away]]
+- 'This comes from fixed rules that have not been tested against past results, so treat it as a starting point.'
++ 'Bu, geçmiş sonuçlarla sınanmamış sabit kurallardan gelir. Onu bir başlangıç noktası olarak gör.'
+# ---- debt. Koç and Sabancı add a bank's figures to their own.
+- const LENDS = new Set([ ⋯ .split(' '));
++ const LENDS = new Set(['KCHOL', 'SAHOL']), NOBANK = new Set();
+- 'Banks, insurers and lenders borrow as part of their business, so a debt check like this would be misleading for them.'
++ 'Bankalar, sigortacılar ve finans şirketleri işleri gereği borçlanır, bu yüzden böyle bir borç kontrolü onlar için yanıltıcı olur.'
+- 'Much of its debt belongs to its lending arm, which gives loans to customers. That makes a simple debt check misleading here.'
++ 'Hesaplarında bir bankanın borçları da var. Bu yüzden basit bir borç kontrolü burada yanıltıcı olur.'
+- `It owes ${large(owes)} and has ${large(cash || 0)} in cash.`
++ `Borcu ${large(owes)}, nakdi ${large(cash || 0)}.`
+- { word: 'Light', money, at: 0, say: 'It has more cash than debt.' }
++ { word: 'Hafif', money, at: 0, say: 'Nakdi borcundan fazla.' }
+- { word: 'Risky', money, at: 100, say: 'It owes more than its cash, and its business does not earn money to pay it back yet.' }
++ { word: 'Riskli', money, at: 100, say: 'Borcu nakdinden fazla ve işi henüz bunu ödeyecek para kazanmıyor.' }
+- y < a ? 'Light' : y < b ? 'Manageable' : 'Heavy'
++ y < a ? 'Hafif' : y < b ? 'İdare eder' : 'Ağır'
+- `Paying off everything beyond its cash would take about ${y < 1 ? `${Math.max(1, Math.round(y * 12))} month${Math.round(y * 12) > 1 ? 's' : ''}` : `${dec(y)} years`} of earnings before interest, tax and wear on equipment.${heavy ? ' Companies with buildings or power lines usually carry more debt, so it is judged less strictly.' : ''}`
++ `Nakdinden fazla olan borcunu ödemek, faiz, vergi ve amortisman öncesi kârıyla yaklaşık ${y < 1 ? `${Math.max(1, Math.round(y * 12))} ay` : `${dec(y)} yıl`} sürer.${heavy ? ' Binaları ya da elektrik hatları olan şirketler genelde daha borçludur, bu yüzden daha yumuşak değerlendirilir.' : ''}`
+- 'Little debt'), el('span', {}, 'A lot'
++ 'Az borç'), el('span', {}, 'Çok borç'
+# ---- the chief executive
+- 'They share the job of chief executive.' : 'Chief executive'
++ 'Genel müdürlüğü birlikte yürütüyorlar.' : 'Genel müdür'
+- 'There is no reliable start date for this chief executive, so the app does not show how the stock did since then.'
++ 'Göreve başlama tarihi için güvenilir bir kaynak yok, bu yüzden hissenin o günden beri ne yaptığı gösterilmiyor.'
+- `In charge since ${month(start)}.${d.told ? ' ' + d.told : ''}`
++ `Göreve başlama: ${month(start)}.${d.told ? ' ' + d.told : ''}`
+- `The stock is ${mine < 0 ? 'down' : 'up'} `, el('b', {}, signed(mine, pct(Math.abs(mine), 0).replace('+', ''))), late ? ` since it started trading in ${month(first)}.` : ' since then.', market !== null ? ` The S&P 500 is ${market < 0 ? 'down' : 'up'} ${pct(Math.abs(market), 0).replace('+', '')}.` : ''
++ late ? `Hisse, kayıtların başladığı ${month(first)} ayından beri ` : 'Hisse o günden beri ', el('b', {}, signed(mine, pct(mine, 0))), '.', market !== null ? ` BIST 100 ise ${pct(market, 0)}.` : ''
+- 'Without dividends. A chief executive is only one of many things that move a stock.'
++ 'Temettüler hariç. Genel müdür, hisseyi oynatan pek çok şeyden yalnızca biridir.'
+# ---- the score and where the price sits
+- 'Scores out of 100: '
++ '100 üzerinden puanlar: '
+- 'not available'
++ 'yok'
+- const PARTS = { value: 'Value', quality: 'Quality', growth: 'Growth', trend: 'Trend', analysts: 'Analysts' };
++ const PARTS = { value: 'Değer', quality: 'Kalite', growth: 'Büyüme', trend: 'Eğilim', analysts: 'Analistler' };
+- `Normal day: up to ${size(some, 1)} either way`, 'No move', 'Very unusual', `Two out of three days stay within that. Only about 1 day in 20 goes past ${size(rare, 1)}.${f.cp === null ? '' : ` ${session(f) === 'bugün' ? "Today's" : 'The last'} ${pct(f.cp, 1)} is ${now <= some ? 'a normal move' : now <= rare ? 'bigger than usual' : 'very unusual'}.`}`
++ `Normal gün: en fazla ${size(some, 1)} aşağı ya da yukarı`, 'Hareketsiz', 'Çok sıra dışı', `Her üç günden ikisi bunun içinde kalır. Yaklaşık 20 günde bir ${size(rare, 1)} aşılır.${f.cp === null ? '' : ` ${session(f) === 'bugün' ? 'Bugünkü' : 'Son'} hareket ${pct(f.cp, 1)}: ${now <= some ? 'normal' : now <= rare ? 'her zamankinden büyük' : 'çok sıra dışı'}.`}`
+- 'Past year', `Low ${usd(lo)}`, `High ${usd(hi)}`, y >= 97 ? "Today's price is at the top of its year." : y <= 3 ? "Today's price is at the bottom of its year." : `${usd(f.px)} is ${pct(1 - f.px / hi, 0).replace('+', '')} below the high and ${pct(f.px / lo - 1, 0).replace('+', '')} above the low.`
++ 'Son bir yıl', `En düşük ${usd(lo)}`, `En yüksek ${usd(hi)}`, y >= 97 ? 'Bugünkü fiyat son bir yılın tepesinde.' : y <= 3 ? 'Bugünkü fiyat son bir yılın dibinde.' : `${usd(f.px)}, en yüksek fiyatın ${size(1 - f.px / hi)} altında, en düşük fiyatın ${size(f.px / lo - 1)} üzerinde.`
+- 'What analysts expect in a year', `${f.px < f.tl ? 'Now' : 'Lowest'} ${usd(a, 0)}`, `${f.px > f.th ? 'Now' : 'Highest'} ${usd(b, 0)}`, `${f.tn} analysts expect ${usd(f.tgt, 0)} on average, ${Math.abs(up) < .005 ? 'about the same as today' : `${pct(Math.abs(up), 0).replace('+', '')} ${up > 0 ? 'above' : 'below'} today`}. The thin mark is their average. They are often wrong.`
++ 'Analistlerin bir yıl sonraki beklentisi', `${f.px < f.tl ? 'Şimdi' : 'En düşük'} ${usd(a, f.px < 20 ? 1 : 0)}`, `${f.px > f.th ? 'Şimdi' : 'En yüksek'} ${usd(b, f.px < 20 ? 1 : 0)}`, `${f.tn} analist ortalama ${usd(f.tgt, f.px < 20 ? 1 : 0)} bekliyor, ${Math.abs(up) < .005 ? 'yani bugünküyle aynı' : `yani bugünün ${size(up)} ${up > 0 ? 'üzerinde' : 'altında'}`}. İnce çizgi onların ortalaması. Sık sık yanılırlar. Hedefin bir kısmı yalnızca enflasyondur.`
+- `What you're paying for: ${low(costs(v))}`, 'Cheap', 'Expensive', f.pe > 0 && mid ? `It costs ${dec(f.pe)} times the profit expected for a year. The middle company in its sector costs ${dec(mid)}.` : f.eps !== null && f.eps <= 0 ? 'It makes no profit yet, so you are paying for what it may become.' : 'Judged by its price against its sales and earnings.'
++ `Fiyatı kazancına göre: ${low(costs(v))}`, 'Ucuz', 'Pahalı', f.pe > 0 && mid ? `Fiyatı bir yıllık beklenen kârının ${dec(f.pe)} katı. Sektörünün ortasındaki şirkette bu ${dec(mid)}.` : f.eps !== null && f.eps <= 0 ? 'Şu anda kâr etmiyor, yani ileride ne olabileceğine para ödüyorsun.' : 'Fiyatı satışlarına ve kazancına göre değerlendirildi.'
+- 'Where the price sits'
++ 'Fiyat nerede duruyor'
+- const SAME = [ ⋯ ]];
++ const SAME = [['Sıradan bir yılda', 'Çok oynuyor'], ['Kârı o kadar', 'Kârı o kadar'], ['Hisse başına', 'Hisse başına'], ['Satışları bir yıl', 'Satışları geçen yıl'], ['Fiyatı analistlerin', 'Fiyatı analistlerin'], ['Benzer şirketlerden', 'Fiyatı beklenen'], ['Zarar ediyor', 'Son 12 ayda zarar'], ['Fiyat bir süredir', 'Fiyatı 200']];
+- /200 day/
++ /200 günlük/
+- x.startsWith('Thin')
++ x.startsWith('Kârı az')
+- 'Beat what analysts expected in each of its last 4 earnings reports.'
++ 'Son 4 bilançosunun hepsi analistlerin beklediğinden iyiydi.'
+- 'Nothing stands out right now.'
++ 'Şu anda öne çıkan bir şey yok.'
+- 'Bull vs. bear'
++ 'Boğa ve ayı'
+- `Score ${Math.round(s.total)} out of 100`
++ `100 üzerinden ${Math.round(s.total)} puan`
+- side('Bull', bull), side('Bear', bear)
++ side('Boğa (artılar)', bull), side('Ayı (eksiler)', bear)
+# ---- earnings
+- 'The date of the last report is missing, so there is no recap yet.'
++ 'Son bilançonun tarihi bilinmiyor, bu yüzden henüz özet yok.'
+- f.fx ? 'Profit per share was' : real < 0 ? `It lost ${usd(-real)} per share,` : `It earned ${usd(real)} per share,`} ${gap === null ? '' : gap > 0 ? `${part}better than analysts expected` : gap < 0 ? `${part}worse than analysts expected` : 'as analysts expected'}`
++ f.fx ? 'Hisse başına kâr' : real < 0 ? `Hisse başına ${usd(-real)} zarar etti,` : `Hisse başına ${usd(real)} kazandı,`} ${gap === null ? '' : gap > 0 ? `analistlerin beklediğinden ${part}daha iyi` : gap < 0 ? `analistlerin beklediğinden ${part}daha kötü` : 'analistlerin beklediği gibi'}`
+- ' That is a much bigger move than usual.' : Math.abs(move[2]) > f.nd[0] ? ' That is a bigger move than usual.' : ' That is a normal move for it.'
++ ' Bu, her zamankinden çok daha büyük bir hareket.' : Math.abs(move[2]) > f.nd[0] ? ' Bu, her zamankinden büyük bir hareket.' : ' Bu, onun için normal bir hareket.'
+- ['Profit', profit], fits && f.rg !== null ? ['Sales', Math.abs(f.rg) < .005 ? 'Sales were about the same as a year earlier.' : `Sales ${f.rg > 0 ? 'grew' : 'fell'} ${size(f.rg)} from the same quarter a year earlier.`]
++ ['Kâr', profit], fits && f.rg !== null ? ['Satış', Math.abs(f.rg) < .005 ? 'Satışları bir yıl öncesiyle aynıydı.' : `Satışları bir yıl önceki aynı çeyreğe göre ${size(f.rg)} ${f.rg > 0 ? 'arttı' : 'düştü'}.`]
+- ['Stock', move ? `${Math.abs(move[2]) < .0005 ? 'The price barely moved' : `The price ${move[2] > 0 ? 'rose' : 'fell'} ${size(move[2], 1)}`} on the first trading day after the news.${usual}` : 'How the price reacted is not known yet.']
++ ['Hisse', move ? `Haberden sonraki ilk işlem gününde ${Math.abs(move[2]) < .0005 ? 'fiyat pek değişmedi' : `fiyat ${size(move[2], 1)} ${move[2] > 0 ? 'yükseldi' : 'düştü'}`}.${usual}` : 'Fiyatın nasıl tepki verdiği henüz bilinmiyor.']
+- `Reported ${dated(day)}`
++ `Açıklandı: ${dated(day)}`
+- ['Profit', `Analysts expect ${eps < 0 ? `a loss of ${usd(-eps)}` : usd(eps)} per share${grow === null ? '' : Math.abs(grow) < .01 ? ', about the same as a year earlier' : `, ${size(grow)} ${grow > 0 ? 'more' : 'less'} than a year earlier`}.`]
++ ['Kâr', `Analistler hisse başına ${eps < 0 ? `${usd(-eps)} zarar` : `${usd(eps)} kâr`} bekliyor${grow === null ? '' : Math.abs(grow) < .01 ? ', bir yıl öncesiyle aynı' : `, bir yıl öncesinden ${size(grow)} ${grow > 0 ? 'fazla' : 'az'}`}.`]
+- ['Sales', `They expect ${large(sales)} for the quarter.`]
++ ['Satış', `Çeyrek için ${large(sales)} satış bekliyorlar.`]
+- ['Stock', `After its last ${jumps.length} reports the price moved ${size(mean, 1)} on average the next trading day. It rose ${ups === 1 ? 'once' : ups + ' times'} and fell ${jumps.length - ups === 1 ? 'once' : jumps.length - ups + ' times'}. A move like that would be about ${usd(f.px * mean, f.px * mean < 10 ? 2 : 0)} a share today.`]
++ ['Hisse', `Son ${jumps.length} bilançodan sonraki işlem gününde fiyat ortalama ${size(mean, 1)} oynadı. ${ups} kez yükseldi, ${jumps.length - ups} kez düştü. Böyle bir hareket bugün hisse başına yaklaşık ${usd(f.px * mean, f.px * mean < 10 ? 2 : 0)} eder.`]
+- `${next.date}, ${next.sure ? 'confirmed' : 'expected, so the date can still move'}`
++ `${next.date}, ${next.sure ? 'kesin' : 'beklenen tarih, değişebilir'}`
+- 'No forecast is available yet.'
++ 'Henüz bir tahmin yok.'
+- 'Move after each report, oldest first: '
++ 'Her bilançodan sonraki hareket, eskiden yeniye: '
+- `One bar for each report, oldest first. The biggest was ${pct(jumps.find(x => Math.abs(x[2]) === top)[2], 1)}. Past jumps don't tell you which way the next one goes.`
++ `Her bilanço için bir çubuk, eskiden yeniye. En büyüğü ${pct(jumps.find(x => Math.abs(x[2]) === top)[2], 1)}. Geçmiş hareketler sıradakinin yönünü söylemez.`
+- 'Next earnings', next.away
++ 'Sıradaki bilanço', next.away
+- const nth = n => ⋯ || 'th');
++ const nth = n => n + '.';
+- side: l[i].t === f.t ? 'This one' : ''
++ side: l[i].t === f.t ? 'Bu hisse' : ''
+- few ? 'Rank in its sector' : 'Rank in its industry', `${nth(at + 1)} of ${l.length}`
++ few ? 'Sektöründeki sırası' : 'Kendi alanındaki sırası', `${l.length} şirkette ${nth(at + 1)}`
+- 'Ranked by score, among the companies this app covers.'
++ 'Uygulamadaki şirketler arasında puana göre sıralanır.'
+- 'The stocks that behaved most like it over the past year. If you own several of them, they can all fall on the same day.'
++ 'Son bir yılda ona en çok benzeyen hisseler. Birkaçına birden sahipsen hepsi aynı gün düşebilir.'
+- `Same direction on ${Math.round(part * 100)}% of days`
++ `Günlerin %${Math.round(part * 100)} kadarında aynı yön`
+- 'You own it') : tag
++ 'Sende var') : tag
+- `You already own ${mine.length > 1 ? mine.slice(0, -1).join(', ') + ' and ' + mine.at(-1) : mine[0]}, so ${owned(f.t) ? 'these can rise and fall together' : 'this one would add less variety'}.`
++ `Sende zaten ${mine.length > 1 ? mine.slice(0, -1).join(', ') + ' ve ' + mine.at(-1) : mine[0]} var, yani ${owned(f.t) ? 'bunlar birlikte yükselip düşebilir' : 'bu hisse çeşitliliğe az katkı yapar'}.`
+- 'No stock in the app follows it closely.' : 'It has not traded long enough to tell.'
++ 'Uygulamada onu yakından izleyen bir hisse yok.' : 'Bunu söylemek için yeterince uzun işlem görmedi.'
+- 'Earnings recap', `Beat ${e.won} of ${e.l.length}`
++ 'Bilanço özeti', `${e.l.length} bilançonun ${e.won} tanesi beklentiyi aştı`
+- `Last ${e.l.length} reports`
++ `Son ${e.l.length} bilanço`
+- 'Profit per share in the last quarters, next to what analysts expected.'
++ 'Son çeyreklerde hisse başına kâr ve analistlerin beklentisi.'
+- `${pct(Math.abs((x.real - x.want) / x.want), 0).replace('+', '')} ${x.d > 0 ? 'more' : 'less'} than expected` : 'As expected' : `${usd(x.real)}, expected ${usd(x.want)}`
++ `Beklenenden ${size((x.real - x.want) / x.want)} ${x.d > 0 ? 'fazla' : 'az'}` : 'Beklendiği gibi' : `${usd(x.real)}, beklenen ${usd(x.want)}`
+- x.d > 0 ? 'Beat' : x.d < 0 ? 'Missed' : 'Met'
++ x.d > 0 ? 'Aştı' : x.d < 0 ? 'Altında' : 'Tuttu'
+# ---- the stock page
+- [['Company value', large(f.cap)], ['Price to expected earnings', f.pe === null
++ [['Şirketin değeri', large(f.cap)], ['Fiyat / beklenen kâr', f.pe === null
+- ['Price to past earnings', f.tpe
++ ['Fiyat / geçmiş kâr', f.tpe
+- ['Sales growth, year on year', pct(f.rg)], ['Profit margin', plain(f.nm)], ['Dividend yield', plain(f.dy, 2)], ...(f.tl ? [] : [['Analyst target', usd(f.tgt)]])
++ ['Yıllık satış artışı', pct(f.rg)], ['Kâr marjı', plain(f.nm)], ['Temettü verimi', plain(f.dy, 2)], ...(f.tl ? [] : [['Analist hedefi', usd(f.tgt)]])
+- f.fund ? 'Fund' : '–')
++ f.fund ? (t[0] === 'X' ? 'Endeks' : 'Fon') : '–')
+- (f.fund ? 'Fund' : '')].filter
++ (f.fund ? t[0] === 'X' ? 'Borsa endeksi' : 'Borsa yatırım fonu' : '')].filter
+- 'Funds are rated on price trend only.' : 'Score out of 100'
++ 'Endeks ve fonlarda not yalnızca fiyat eğilimine göredir.' : '100 üzerinden puan'
+- [['Sell', 0], ['Hold', 42], ['Buy', 60], ['Strong', 70]]
++ [['Sat', 0], ['Tut', 42], ['Al', 60], ['Güçlü', 70]]
+- `Rating changed from ${low(word(f.was[0]))} to ${low(word(s.rating))} since ${dated(scan.since)}.`
++ `Notu ${dated(scan.since)} tarihinde “${low(word(f.was[0]))}” idi, şimdi “${low(word(s.rating))}”.`
+- share(f, s, ev.currentTarget) }, 'Share')
++ share(f, s, ev.currentTarget) }, 'Paylaş')
+- $('c-b').focus(), 60); } }, 'Compare')
++ $('c-b').focus(), 60); } }, 'Karşılaştır')
+- 'I own this'
++ 'Bende var'
+- 'Your position'
++ 'Senin payın'
+- `${h.shares.toLocaleString(LANG)} shares worth ${usd(h.val)}`
++ `${h.shares.toLocaleString(LANG)} hisse, değeri ${usd(h.val)}`
+- `${pct(h.gain)} on your cost of ${usd(h.cost)}`
++ `alış fiyatın ${usd(h.cost)}, sonuç ${pct(h.gain)}`
+- edit(h) }, 'Change')
++ edit(h) }, 'Değiştir')
+- timing(f, s, h), el('h3', {}, 'Price')
++ timing(f, s, h), el('h3', {}, 'Fiyat')
+- 'Big moments', 'Past year'
++ 'Önemli anlar', 'Son bir yıl'
+- 'Past crashes', f.wf ? `Worst fall ${Math.round(f.wf * 100)}%` : ''
++ 'Geçmiş çöküşler', f.wf ? `En kötüsü %${Math.round(f.wf * 100)}` : ''
+- 'Moves with'
++ 'Birlikte hareket edenler'
+- 'The score'
++ 'Puan'
+- 'Why this score'
++ 'Bu puan neden'
+- 'The solid shape is this stock. The dashed line is the middle company in the scan. Bigger is better.'
++ 'Dolu şekil bu hisse. Kesikli çizgi listenin ortasındaki şirket. Büyük olması daha iyi.'
+- 'Score history'
++ 'Puan geçmişi'
+- 'The company'
++ 'Şirket'
+- 'Key numbers'
++ 'Temel rakamlar'
+- `Price from ${when(quoteAt)}${f.q ? `, financials to ${f.q}` : ''}.`
++ `Fiyat: ${when(quoteAt)}${f.q ? `. Mali veriler: ${new Date(f.q + 'T12:00').toLocaleDateString(LANG, { day: 'numeric', month: 'long', year: 'numeric' })} itibarıyla` : ''}.`
+- 'Debt check'
++ 'Borç kontrolü'
+- 'Who runs it'
++ 'Kim yönetiyor'
+- 'Who owns it'
++ 'Kimin elinde'
+- fold('news', 'Latest news'
++ fold('news', 'Son haberler'
+# ---- the picture to share
+- word(s.risk) + ' risk'
++ word(s.risk) + ' risk'
+- put('Score out of 100', x
++ put('100 üzerinden puan', x
+- `${pct(f.r12)} in a year`
++ `bir yılda ${pct(f.r12)}`
+- put('Stock bot', 72
++ put('Borsa botu', 72
+- `${when(quoteAt)}. Fixed scoring rules, not advice.`
++ `${when(quoteAt)}. Sabit puanlama kuralları, yatırım tavsiyesi değildir.`
+- button.textContent = 'Saved'; setTimeout(() => { button.textContent = 'Share';
++ button.textContent = 'Kaydedildi'; setTimeout(() => { button.textContent = 'Paylaş';
+# ---- history, news, rivals
+- 'No history for this stock yet.'
++ 'Bu hissenin henüz geçmişi yok.'
+- `Score went from ${pts[0][1]} to ${pts.at(-1)[1]}`
++ `Puan ${pts[0][1]} idi, ${pts.at(-1)[1]} oldu`
+- 'Holding steady' : d > 0 ? 'Improving' : 'Fading'
++ 'Pek değişmedi' : d > 0 ? 'İyileşiyor' : 'Zayıflıyor'
+- `It was ${v[0]} on ${dated(pts[0][0])} and is ${v.at(-1)} now.`
++ `${dated(pts[0][0])} tarihinde ${v[0]} idi, şimdi ${v.at(-1)}.`
+- `The dashed part is an estimate from past prices and today's company figures. Real daily scores start ${dated(h.days[0])}.`
++ `Kesikli bölüm, geçmiş fiyatlardan ve bugünkü şirket verilerinden yapılan bir tahmindir. Gerçek günlük puanlar ${dated(h.days[0])} tarihinde başlıyor.`
+- `https://finance.yahoo.com/quote/${t}/news/`
++ `https://news.google.com/search?q=${t}%20hisse&hl=tr&gl=TR&ceid=TR:tr`
+- `More on ${t} at Yahoo Finance`
++ `Google Haberler’de ${t} için daha fazlası`
+- 'Loading headlines.'
++ 'Haberler yükleniyor.'
+- 'Under an hour ago' : h < 24 ? `${Math.floor(h)} hour${h < 2 ? '' : 's'} ago`
++ 'bir saatten az önce' : h < 24 ? `${Math.floor(h)} saat önce`
+- 'No recent headlines here.'
++ 'Burada yeni haber yok.'
+- 'Main rivals', `${tied ? 'Tied ' : ''}${['1st', '2nd', '3rd', '4th', '5th'][place - 1]} of ${l.length}`
++ 'Başlıca rakipler', `${l.length} şirkette ${place}.${tied ? ' (eşit)' : ''}`
+- 'Scores out of 100. The best in each line is bold. Tap a rival to open it.'
++ '100 üzerinden puanlar. Her satırda en iyisi kalın yazılır. Açmak için bir rakibe dokun.'
+- `Open ${x.t}`
++ `${x.t} sayfasını aç`
+- line('Score', x =>
++ line('Puan', x =>
+# ---- crashes and owners
+- return 'under a month'
++ return 'bir aydan kısa bir süre sonra'
+- `${y} year${y > 1 ? 's' : ''}`
++ `${y} yıl`
+- `${r} month${r > 1 ? 's' : ''}`
++ `${r} ay`
+- .filter(Boolean).join(' and '); };
++ .filter(Boolean).join(' ') + ' sonra'; };
+- whole = v => `${Math.round(v * 100)}%`;
++ whole = v => `%${Math.round(v * 100)}`;
+- `It has only traded since ${month(x.from)}, so there is no crash to look back on yet.` : 'No price history here yet.'
++ `Kayıtlar ${month(x.from)} ayında başlıyor, bu yüzden henüz geriye bakılacak bir çöküş yok.` : 'Burada henüz fiyat geçmişi yok.'
+- back ? `Back at its old price after ${lasted(high, back)}.` : `Still below its old price after ${lasted(high, nyDay(Date.now()))}.`
++ back ? `Eski fiyatına ${lasted(high, back)} döndü.` : `${month(high)} ayından beri eski fiyatının altında.`
+- `The S&P 500 fell ${whole(other)}.` : `${month(high)} to ${month(low)}.`
++ `BIST 100 ${whole(other)} düştü.` : `${month(high)} ile ${month(low)} arasında.`
+- 'How far the price fell from its high to its low, and how long it then took from that high to get back there. The thin mark is the S&P 500.'
++ 'Fiyatın en yükseğinden en düşüğüne ne kadar düştüğü ve o yüksek noktaya ne kadar sürede geri döndüğü. İnce çizgi BIST 100.'
+- `Worst fall since ${x.from.slice(0, 4)}${same ? `: ${same[0].replace(/^[A-Z](?=[a-z])/, c => same[0].startsWith('Covid') ? c : c.toLowerCase())}` : ''}`
++ `${x.from.slice(0, 4)} yılından beri en kötüsü${same ? `: ${same[0]}` : ''}`
+- `It started trading in ${month(x.from)}, so earlier crashes are missing.`
++ `Kayıtlar ${month(x.from)} ayında başlıyor, daha önceki çöküşler burada yok.`
+- `Today it is ${whole(under)} below its highest closing price ever, ${usd(x.top[1])} in ${month(x.top[0])}.` : 'Today it is at or near its highest price ever.'
++ `Bugün, kayıtlardaki en yüksek kapanışının ${whole(under)} altında (${month(x.top[0])}, ${usd(x.top[1])}).` : 'Bugün kayıtlardaki en yüksek fiyatında ya da ona çok yakın.'
+- v > 0 && v < .01 ? 'Under 1%' : `${Math.round(v * 100)}%`;
++ v > 0 && v < .01 ? '%1’den az' : `%${Math.round(v * 100)}`;
+- 'Yahoo has no owner figures for this stock yet.'
++ 'Yahoo’da bu hissenin sahipleriyle ilgili veri yok.'
+- ['Big funds and banks', fund, 'var(--ink)'], ['Insiders', inside, 'var(--soft)'], [abroad ? 'Everyone else' : 'Regular people and others', rest,
++ ['Büyük fonlar ve bankalar', fund, 'var(--ink)'], ['Ana ortaklar ve yönetim', inside, 'var(--soft)'], [abroad ? 'Diğer herkes' : 'Bireysel yatırımcılar ve diğerleri', rest,
+- `Insiders are founders, bosses, directors and large outside owners.${abroad ? ` This company is based in ${o.home}, so owners there can be counted under everyone else.` : ''}`
++ `Ana ortaklar; kurucu aileler, holdingler, devlet ve yöneticiler gibi büyük pay sahipleridir.${abroad ? ` Bu şirketin merkezi yurt dışında${o.home === 'Austria' ? ' (Avusturya)' : ''}, oradaki sahipler “diğer herkes” içinde sayılmış olabilir.` : ''}`
+- 'Biggest funds'
++ 'En büyük fonlar'
+- 'Funds report what they own every three months, so this can be a few months old.'
++ 'Bu veriler birkaç aylık olabilir.'
+- 'Tap again to remove'; setTimeout(() => { armed = false; b.textContent = 'Remove';
++ 'Silmek için yeniden dokun'; setTimeout(() => { armed = false; b.textContent = 'Sil';
+- show('holdings'); } }, 'Remove')
++ show('holdings'); } }, 'Sil')
+- `https://finance.yahoo.com/quote/${t}/`
++ `https://finance.yahoo.com/quote/${t}.IS/`
+- `Look up ${t} at Yahoo Finance`
++ `${t} hissesine Yahoo Finance’te bak`
+# ---- compare
+- 'Enter two companies.' : 'Loading.'
++ 'İki şirket yaz.' : 'Yükleniyor.'
+- 'Funds are rated on price trend only, so the overall scores cannot be compared.' : Math.abs(x.s.total - y.s.total) < 3 ? 'Too close to call on score.' : x.s.total > y.s.total ? `${a} scores higher.` : `${b} scores higher.`
++ 'Endeks ve fonlarda not yalnızca fiyat eğilimine göredir, bu yüzden genel puanlar karşılaştırılamaz.' : Math.abs(x.s.total - y.s.total) < 3 ? 'Puanları birbirine çok yakın.' : `Puanı daha yüksek olan: ${x.s.total > y.s.total ? a : b}`
+- ['Rating', word(x.s.rating)
++ ['Not', word(x.s.rating)
+- ['Score', x.f.fund
++ ['Puan', x.f.fund
+- ['Price', usd(x.f.px), usd(y.f.px)], ['Past year', pct
++ ['Fiyat', usd(x.f.px), usd(y.f.px)], ['Son bir yıl', pct
+- ['Price to expected earnings', num(x.f.pe)
++ ['Fiyat / beklenen kâr', num(x.f.pe)
+- ['Sales growth', pct(x.f.rg)
++ ['Satış artışı', pct(x.f.rg)
+- ['Profit margin', plain(x.f.nm)
++ ['Kâr marjı', plain(x.f.nm)
+- ['Price risk', word
++ ['Fiyat riski', word
+- `Solid shape: ${a}. Dashed line: ${b}. The labels show ${a}.`
++ `Dolu şekil: ${a}. Kesikli çizgi: ${b}. Yazılar ${a} için.`
+- 'Open ' + a
++ a + ' sayfası'
+- 'Open ' + b
++ b + ' sayfası'
+- NAMES = { home: 'Home', picks: 'Picks', holdings: 'Holdings' }
++ NAMES = { home: 'Ana sayfa', picks: 'Öneriler', holdings: 'Portföy' }
+- PAGES = { us: './', tr: 'tr/' }
++ PAGES = { us: '../', tr: './' }
+- 'Showing now'
++ 'Şu an açık'
+- 'This browser is blocking storage, so the market cannot be switched.'
++ 'Bu tarayıcı depolamayı engelliyor, borsa değiştirilemiyor.'
+# ---- search
+- const ALSO = { ⋯ };
++ const ALSO = %ALSO%;
+- 'Switch to dark mode' : 'Switch to light mode'
++ 'Koyu görünüme geç' : 'Açık görünüme geç'
+- on ? 'Close search' : 'Search'
++ on ? 'Aramayı kapat' : 'Ara'
+- const THEMES = [ ⋯ ]];
++ const THEMES = [['Bankalar', 'banka faiz finans para', 'GARAN AKBNK ISCTR YKBNK VAKBN HALKB QNBTR ALBRK SKBNK TSKB'], ['Holdingler', 'holding', 'KCHOL SAHOL DOHOL ALARK TKFEN ENKAI AGHOL GLYHO'], ['Havacılık', 'uçak havayolu havalimanı seyahat turizm tatil', 'THYAO PGSUS TAVHL CLEBI DOCO'], ['Otomotiv', 'araba otomobil traktör lastik', 'FROTO TOASO DOAS TTRAK KARSN OTKAR ASUZU TMSN BRISA'], ['Savunma', 'silah uzay askeri', 'ASELS OTKAR ALTNY SDTTR KATMR PATEK'],
++   ['Market ve gıda', 'süpermarket yemek içecek restoran', 'BIMAS MGROS SOKM CRFSA AEFES CCOLA ULKER TATGD TABGD PNSUT'], ['Mağazalar', 'giyim alışveriş moda perakende', 'MAVI KOTON VAKKO DESA TKNSA EBEBK YATAS'], ['Futbol', 'spor kulüp', 'FENER GSRAY BJKAS TSPOR'], ['Enerji', 'elektrik petrol gaz güneş rüzgar', 'TUPRS ASTOR ENJSA AKSEN ZOREN AYGAZ ENERY GWIND ODAS'], ['Teknoloji', 'yazılım telefon telekom internet bilgisayar', 'TCELL TTKOM LOGO MIATK ARDYZ HTTBT KAREL INDES REEDR'],
++   ['Sanayi', 'çelik cam kimya beyaz eşya fabrika', 'EREGL KRDMD SISE ARCLK VESTL VESBE PETKM SASA GUBRF'], ['Altın ve maden', 'maden', 'TRALT TRMET CVKMD'], ['Gayrimenkul', 'gyo konut emlak ev avm', 'EKGYO TRGYO HLGYO ISGYO RYGYO OZKGY SNGYO'], ['Sağlık', 'ilaç hastane', 'MPARK DEVA ECILC GENIL SELEC'], ['Sigorta', 'emeklilik', 'TURSG ANSGR AKGRT ANHYT AGESA RAYSG'], ['Endeks ve fonlar', 'bist etf dolar endeks fon', 'XU100 XU030 XBANK APMDL OPX30 USDTR']];
+- nice(f.sec) || 'Fund', on:
++ nice(f.sec) || (f.t[0] === 'X' ? 'Endeks' : 'Fon'), on:
+- f.fund ? `Fund, ${low(word(rate(f).rating))}` : `Rated ${low(word(rate(f).rating))}`
++ f.fund ? `${f.t[0] === 'X' ? 'Endeks' : 'Fon'}, ${low(word(rate(f).rating))}` : `Not: ${low(word(rate(f).rating))}`
+- onclick: ideas }, 'Back')
++ onclick: ideas }, 'Geri')
+- 'Prices are still loading.'
++ 'Fiyatlar yükleniyor.'
+- 'Recent'), el('button'
++ 'Son aramalar'), el('button'
+- ideas(); } }, 'Clear')
++ ideas(); } }, 'Temizle')
+- 'Browse'
++ 'Gruplar'
+- el('h4', {}, 'Most talked about')
++ el('h4', {}, 'En çok konuşulanlar')
+- `${f.np > f.nn ? f.nn + '+' : f.nn} headlines in a day`
++ `Bir günde ${f.np > f.nn ? f.nn + '+' : f.nn} haber`
+- 'Well known and highly rated'
++ 'Tanınmış ve notu yüksek'
+- 'No company in the app matches that. Try one of these.'
++ 'Uygulamada buna uyan şirket yok. Bunlardan birini dene.'
+- 'No match. Try a company name such as Apple, or a US ticker such as AAPL.'
++ 'Eşleşme yok. Aselsan gibi bir şirket adı ya da ASELS gibi bir kod dene.'
+- 'Loading.'
++ 'Yükleniyor.'
+- 'n/a'
++ 'yok'
