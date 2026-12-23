@@ -12,7 +12,7 @@ const news = existsSync('work/news.json') ? JSON.parse(readFileSync('work/news.j
 const insiders = existsSync('work/insiders.json') ? JSON.parse(readFileSync('work/insiders.json')) : {};
 const falls = existsSync('work/falls.json') ? JSON.parse(readFileSync('work/falls.json')) : {};
 const owners = existsSync('work/owners.json') ? JSON.parse(readFileSync('work/owners.json')) : {};
-const reports = existsSync('work/reports-2.json') ? JSON.parse(readFileSync('work/reports-2.json')) : {};
+const reports = existsSync('work/reports-3.json') ? JSON.parse(readFileSync('work/reports-3.json')) : {};
 for (const [t, bars] of Object.entries(raw.weekly)) {
   const c = raw.companies[t], fund = funds.has(t);
   const last = raw.daily[t]?.[0]?.[0] || bars[0][0];
@@ -44,6 +44,7 @@ for (const [t, bars] of Object.entries(raw.weekly)) {
 rows.sort((a, b) => a.t < b.t ? -1 : 1);
 if (rows.filter(f => !f.fund).length < 300) throw new Error('Too few companies to publish');
 // ---- rivals: by hand from rivals.txt, otherwise the companies of the same industry closest in size
+const moves = existsSync('work/moves.json') ? JSON.parse(readFileSync('work/moves.json')) : {};
 const hand = JSON.parse(readFileSync('scan/bosses.json'));
 const rivals = {}, known = new Map(rows.filter(f => !f.fund).map(f => [f.t, f]));
 for (const line of readFileSync('scan/rivals.txt', 'utf8').split('\n')) {
@@ -74,6 +75,15 @@ if (!before) {  // nothing saved yet: rate the previous session's prices with th
   }));
 }
 for (const f of rows) if (before[f.t]) f.was = before[f.t];
+// The score at the end of last week, so the app can show the biggest jumps. Without a saved one, last week's price is rated with today's company figures.
+const friday = Object.keys(days).filter(d => d < monday).sort().at(-1), close = (t, list) => (raw.daily[t] || []).find(b => b[0] < monday)?.[1] ?? list.find(b => b[0] < monday)?.[1];
+for (const f of rows) if (!f.fund) {
+  if (friday) { if (days[friday][f.t]) f.lw = days[friday][f.t]; continue; }
+  const list = raw.weekly[f.t], px = close(f.t, list), spyPx = close('SPY', spy); if (!px || !spyPx) continue;
+  const old = Engine.facts(f.t, raw.companies[f.t], [[list[0][0], px], ...list.slice(1)], px, [[spy[0][0], spyPx], ...spy.slice(1)]), scale = px / f.px;
+  for (const k of ['pe', 'tpe', 'ev', 'ps', 'peg']) if (old[k]) old[k] *= scale;
+  f.lw = [...mark({ ...old, ma50: f.ma50, ma200: f.ma200 }), 1];
+}
 writeFileSync(HISTORY, JSON.stringify(Object.fromEntries(Object.entries(days).sort().slice(-10))));
 // ---- score history: one real score a day, after a few weeks worked out from past prices so the chart does not start empty
 const read = f => { try { return JSON.parse(readFileSync(f)); } catch { return null; } };
@@ -103,7 +113,7 @@ for (const [t, n] of Object.entries(read('work/news.json') || {})) writeFileSync
 
 // ---- past crashes and owners, also one small file for each stock
 mkdirSync('site/deep', { recursive: true });
-for (const f of rows) if (!f.fund) writeFileSync(`site/deep/${f.t}.json`, JSON.stringify({ falls: { ...falls[f.t], usual: undefined }, market: falls['^GSPC']?.named, owners: owners[f.t], reports: reports[f.t]?.past, told: f.bo?.includes(hand[f.t]?.[0]) ? hand[f.t][2] : undefined, since: falls['^GSPC']?.at?.[falls[f.t]?.boss?.[0]], now: raw.indexes?.['^GSPC']?.[0]?.[1] }));
+for (const f of rows) if (!f.fund) writeFileSync(`site/deep/${f.t}.json`, JSON.stringify({ falls: { ...falls[f.t], usual: undefined }, market: falls['^GSPC']?.named, owners: owners[f.t], reports: reports[f.t]?.past, moves: moves[f.t], hopes: raw.companies[f.t]?.Forecast, told: f.bo?.includes(hand[f.t]?.[0]) ? hand[f.t][2] : undefined, since: falls['^GSPC']?.at?.[falls[f.t]?.boss?.[0]], now: raw.indexes?.['^GSPC']?.[0]?.[1] }));
 
 const LOGOS = 'work/logos-4';
 // ---- logos, already small and grey. A row says whether it has one, so the app never asks for a missing picture.
@@ -118,6 +128,7 @@ const page = readFileSync('site/index.html', 'utf8'), version = createHash('sha2
 writeFileSync('site/index.html', page.replaceAll('__VERSION__', version));
 writeFileSync('site/data.json', JSON.stringify({ version, at: raw.at, figures: raw.figures_at, since, monday, market, ipos: existsSync('work/ipos.json') ? JSON.parse(readFileSync('work/ipos.json')) : [], rows }));
 console.log(`week from ${monday}: ${rows.filter(f => f.wk !== undefined).length} moves, new highs ${rows.filter(f => f.nh).map(f => f.t).join(' ')}, insiders ${rows.filter(f => f.ib).length}`);
+console.log('biggest score moves this week', rows.filter(f => f.lw).map(f => [f.t, f.lw[1], mark(f)[1]]).sort((a, b) => Math.abs(b[2] - b[1]) - Math.abs(a[2] - a[1])).slice(0, 12).map(x => x.join(' ')).join(', '));
 console.log(`ratings changed since ${since}: ${rows.filter(f => f.was && f.was[0] !== days[today][f.t][0]).length}`);
 console.log(`${rows.length} rows, skipped ${skipped.length}: ${skipped.join(' ')}`);
 const count = {};
