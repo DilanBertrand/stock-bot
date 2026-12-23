@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 import yfinance as yf
+from yfinance.data import YfData
 from PIL import Image, ImageOps
 
 TR = sys.argv[2:3] == ["tr"]
@@ -161,8 +162,17 @@ def closes(tickers, **span):
 
 
 def last_trades(tickers):
-    """{ticker: [date, price]} of the last trade. Yahoo's daily table for Istanbul can miss a finished day for hours, its quotes do not."""
+    """{ticker: [date, price]} of the last trade. Yahoo's daily table can miss a finished day for hours (Istanbul in the
+    evening, New York from about 9 PM), its quotes do not."""
     out = {}
+    if not TR:
+        for start in range(0, len(tickers), 150):
+            try:
+                found = YfData().get_raw_json("https://query1.finance.yahoo.com/v7/finance/quote", params={"symbols": ",".join(tickers[start:start + 150])})
+                out.update({q["symbol"]: [q.get("regularMarketTime"), q.get("regularMarketPrice")] for q in found["quoteResponse"]["result"]})
+            except Exception as error:
+                print(f"quotes: {type(error).__name__} {str(error)[:80]}")
+        return dated(out, tickers)
     try:
         for start in range(0, 1000, 250):
             page = yf.screen(yf.EquityQuery("eq", ["region", "tr"]), size=250, offset=start, sortField="intradaymarketcap", sortAsc=False)["quotes"]
@@ -177,7 +187,19 @@ def last_trades(tickers):
             out[t] = [info.get("regularMarketTime"), info.get("regularMarketPrice")]
         except Exception as error:
             print(f"quote {t}: {type(error).__name__} {str(error)[:80]}")
-    return {t: [datetime.fromtimestamp(at, ZONE).strftime("%Y-%m-%d"), round(float(px), 4)] for t, (at, px) in out.items() if t in tickers and at and px}
+    return dated(out, tickers)
+
+
+def dated(quotes, tickers):
+    return {t: [datetime.fromtimestamp(at, ZONE).strftime("%Y-%m-%d"), round(float(px), 4)] for t, (at, px) in quotes.items() if t in tickers and at and px}
+
+
+def not_older(bars, before):
+    """Puts back a day we already had when Yahoo's table has dropped it again."""
+    for t, had in before.items():
+        if t in bars and had and had[0][0] > bars[t][0][0]:
+            bars[t] = [had[0], *bars[t]]
+    return bars
 
 
 def with_last(bars, last):
@@ -647,10 +669,10 @@ def main(mode):
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     daily = all_closes(names, period="7d", interval="1d")
     indexes = {**old.get("indexes", {}), **all_closes(INDEXES, period="3mo", interval="1d")}
-    if TR:
-        last = last_trades(names)
-        print(f"last trades: {len(last)}, {sum(t in daily and d > daily[t][0][0] for t, (d, _) in last.items())} newer than the daily table")
-        daily, indexes = with_last(daily, last), with_last(indexes, last)
+    daily, indexes = not_older(daily, old.get("daily", {})), not_older(indexes, old.get("indexes", {}))
+    last = last_trades(names if TR else names + INDEXES)
+    print(f"last trades: {len(last)}, {sum(t in daily and d > daily[t][0][0] for t, (d, _) in last.items())} newer than the daily table")
+    daily, indexes = with_last(daily, last), with_last(indexes, last)
     print("indexes:", {t: b[0] for t, b in indexes.items()})
     # The year of weekly prices only needs fetching once a day; its newest point follows today's price.
     # On a Monday, bars saved before the market opened still end with last week, so they are fetched again.
