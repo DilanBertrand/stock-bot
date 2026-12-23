@@ -10,4 +10,4 @@ jobs:
       - uses: actions/setup-python@v7
         with: { python-version: '3.13' }
       - run: pip install -q -r scan/requirements.txt openpyxl
-      - run: python probe.py
+      - run: python probe.py us & python probe.py tr > tr.log 2>&1; wait; echo TRLOG; cat tr.log

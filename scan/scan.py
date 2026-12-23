@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 import yfinance as yf
+from yfinance.data import YfData
 from PIL import Image, ImageOps
 
 TR = sys.argv[2:3] == ["tr"]
@@ -143,8 +144,8 @@ def company(ticker):
     return None
 
 
-def closes(tickers, **span):
-    """{ticker: [[date, close], ...]} newest first, adjusted for splits and dividends."""
+def closes(tickers, candles=None, **span):
+    """{ticker: [[date, close], ...]} newest first, adjusted for splits and dividends. candles also gets {ticker: {date: [open, high, low, shares traded]}}."""
     out = {}
     for start in range(0, len(tickers), 100):
         part = tickers[start:start + 100]
@@ -156,13 +157,25 @@ def closes(tickers, **span):
                 continue
             if len(series):
                 out[t] = [[d.strftime("%Y-%m-%d"), round(float(v), 4)] for d, v in series.items()][::-1]
+                if candles is not None:
+                    full = table[t][["Open", "High", "Low", "Volume"]].dropna()
+                    candles[t] = {d.strftime("%Y-%m-%d"): [float(f"{o:.6g}"), float(f"{h:.6g}"), float(f"{l:.6g}"), int(v)] for d, o, h, l, v in full.itertuples()}
         time.sleep(1)
     return out
 
 
 def last_trades(tickers):
-    """{ticker: [date, price]} of the last trade. Yahoo's daily table for Istanbul can miss a finished day for hours, its quotes do not."""
+    """{ticker: [date, price]} of the last trade. Yahoo's daily table can miss a finished day for hours (Istanbul in the
+    evening, New York from about 9 PM), its quotes do not."""
     out = {}
+    if not TR:
+        for start in range(0, len(tickers), 150):
+            try:
+                found = YfData().get_raw_json("https://query1.finance.yahoo.com/v7/finance/quote", params={"symbols": ",".join(tickers[start:start + 150])})
+                out.update({q["symbol"]: [q.get("regularMarketTime"), q.get("regularMarketPrice")] for q in found["quoteResponse"]["result"]})
+            except Exception as error:
+                print(f"quotes: {type(error).__name__} {str(error)[:80]}")
+        return dated(out, tickers)
     try:
         for start in range(0, 1000, 250):
             page = yf.screen(yf.EquityQuery("eq", ["region", "tr"]), size=250, offset=start, sortField="intradaymarketcap", sortAsc=False)["quotes"]
@@ -177,7 +190,41 @@ def last_trades(tickers):
             out[t] = [info.get("regularMarketTime"), info.get("regularMarketPrice")]
         except Exception as error:
             print(f"quote {t}: {type(error).__name__} {str(error)[:80]}")
-    return {t: [datetime.fromtimestamp(at, ZONE).strftime("%Y-%m-%d"), round(float(px), 4)] for t, (at, px) in out.items() if t in tickers and at and px}
+    return dated(out, tickers)
+
+
+def dated(quotes, tickers):
+    return {t: [datetime.fromtimestamp(at, ZONE).strftime("%Y-%m-%d"), round(float(px), 4)] for t, (at, px) in quotes.items() if t in tickers and at and px}
+
+
+def restored(bars, before):
+    """Puts back the days we already had when Yahoo's table has dropped them again, in line with later splits and dividends."""
+    for t, had in before.items():
+        if t not in bars or not had:
+            continue
+        now, was = dict(bars[t]), dict(had)
+        lost = [day for day in was if day not in now and day > min(now)]
+        for day in lost:
+            both = [d for d in now if d in was and d < day]
+            now[day] = round(was[day] * (now[max(both)] / was[max(both)] if both else 1), 4)
+        bars[t] = [[day, now[day]] for day in sorted(now, reverse=True)]
+    return bars
+
+
+def with_yesterday(bars, live):
+    """Puts in the trading day before the newest one when Yahoo's table lacks it, sometimes until long after the next open.
+    Without it the move of two days would pass for today's."""
+    added, day_of = 0, lambda q: datetime.fromtimestamp(q[0] * 60, ZONE).strftime("%Y-%m-%d")
+    for t, b in bars.items():
+        q = live.get(t, {})
+        if not q.get("prev") or not q.get("d") or not q.get("w") or day_of(q["d"][-1]) != b[0][0]:
+            continue
+        before = max((day for day in map(day_of, q["w"]) if day < b[0][0]), default="")
+        if before and (len(b) < 2 or b[1][0] < before):
+            bars[t] = [b[0], [before, round(float(q["prev"]), 4)], *b[1:]]
+            added += 1
+    print(f"the day before was missing for {added} of {len(bars)}")
+    return bars
 
 
 def with_last(bars, last):
@@ -186,6 +233,42 @@ def with_last(bars, last):
         if t in bars and day >= bars[t][0][0]:
             bars[t] = [[day, price], *(b for b in bars[t] if b[0] != day)]
     return bars
+
+
+def candle_line(ticker, span, step):
+    """[[minute, close, open, high, low, shares traded], ...] of one ticker, and the close before the first day."""
+    q = YfData().get_raw_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(ticker)}", params={"range": span, "interval": step, "includePrePost": "false"})["chart"]["result"][0]
+    z, short = q["indicators"]["quote"][0], lambda v: float(f"{v:.6g}")
+    line = [[at // 60, short(c), short(o or c), short(h or c), short(l or c), int(v or 0)]
+            for at, c, o, h, l, v in zip(q.get("timestamp") or [], *(z.get(k) or [] for k in ("close", "open", "high", "low", "volume"))) if c]
+    return line, q["meta"].get("previousClose") or q["meta"].get("chartPreviousClose")
+
+
+def collect_live(tickers):
+    """The last trading day minute by minute and the last five in steps of 15 minutes, for the short charts.
+    {ticker: {"d": candle_line, "prev": close before that day, "w": candle_line}}, minutes since 1970."""
+    path = WORK / "live.json"
+    out = json.loads(path.read_text()) if path.exists() else {}
+    got, wrong = {"d": 0, "w": 0}, {}
+    def one(job):
+        t, key, span, step = job
+        try:
+            return t, key, *candle_line(t, span, step)
+        except Exception as error:
+            wrong[t] = f"{type(error).__name__} {str(error)[:60]}"
+            return t, key, [], None
+    with ThreadPoolExecutor(12) as pool:
+        for t, key, line, before in pool.map(one, [(t, *what) for what in (("d", "1d", "1m"), ("w", "5d", "15m")) for t in tickers]):
+            if len(line) < 2:
+                continue  # before the market opens there is nothing yet, so the last day stays
+            got[key] += 1
+            out.setdefault(t, {})[key] = line
+            if key == "d":
+                out[t]["prev"] = before
+    print(f"live: {got['d']} days and {got['w']} weeks of {len(tickers)}", dict(list(wrong.items())[:3]))
+    out = {t: v for t, v in out.items() if t in tickers}
+    path.write_text(json.dumps(out, separators=(",", ":")))
+    return out
 
 
 def all_closes(tickers, **span):
@@ -525,6 +608,148 @@ def owners(ticker):
         return None
 
 
+def bare_name(name):
+    """A company's name without its legal ending, to recognise it in a fund's own list."""
+    words = re.sub(r"[^a-z0-9 ]", " ", folded(re.sub(r"[.'’]", "", name)).replace("&", " and ")).split()
+    ending = {"the", "inc", "incorporated", "corp", "corporation", "co", "company", "companies", "plc", "ltd", "limited", "nv", "sa", "se", "ag", "ab", "lp", "llc", "class", "cl", "a", "b", "c", "adr", "ads", "sponsored", "ordinary", "common", "shares", "share", "stock", "and"}
+    return " ".join(w for w in words if w not in ending)
+
+
+def fetched(url, agent="Mozilla/5.0"):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": agent}), timeout=40) as answer:
+        return answer.read()
+
+
+def state_street(ticker):
+    """(date, [[name, ticker, cusip, percent], ...]) from the list State Street publishes every day for its own funds."""
+    rows = pd.read_excel(io.BytesIO(fetched(f"https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-{ticker.lower()}.xlsx")), header=None, dtype=str).values.tolist()
+    head = next(i for i, x in enumerate(rows) if x[0] == "Name")
+    at = {name: i for i, name in enumerate(rows[head])}
+    day = datetime.strptime(next(x[1] for x in rows[:head] if str(x[0]).startswith("Holdings")).removeprefix("As of ").strip(), "%d-%b-%Y").strftime("%Y-%m-%d")
+    pick = lambda x, key: "" if pd.isna(x[at[key]]) else str(x[at[key]]).strip()
+    return day, [[pick(x, "Name"), pick(x, "Ticker").replace(".", "-"), pick(x, "Identifier"), float(x[at["Weight"]])] for x in rows[head + 1:] if len(x) > at["Weight"] and re.fullmatch(r"-?[\d.]+(e-?\d+)?", str(x[at["Weight"]]), re.I) and pick(x, "Name")]
+
+
+def official(series):
+    """(date, holdings, kinds) from the fund's latest report to the SEC. Funds send one every three months, and it is public about 60 days later."""
+    agent = "stock-bot-scan/1.0"
+    found = fetched(f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={series}&type=NPORT-P&dateb=&owner=include&count=10&output=atom", agent).decode("latin-1")
+    root = ET.fromstring(fetched(re.search(r"<filing-href>(.*?)</filing-href>", found)[1].rsplit("/", 1)[0] + "/primary_doc.xml", agent))
+    n, out, kinds = {"n": "http://www.sec.gov/edgar/nport"}, [], {}
+    for x in root.iterfind(".//n:invstOrSec", n):
+        issuer, part = x.findtext("n:issuerCat", "", n), float(x.findtext("n:pctVal", "0", n))
+        if issuer == "RF":
+            continue  # its own cash, parked in another fund
+        kind = {"UST": "gov", "USGA": "home", "USGSE": "home", "CORP": "firms"}.get(issuer, "other")
+        kinds[kind] = kinds.get(kind, 0) + part
+        out.append([x.findtext("n:name", "", n), "", x.findtext("n:cusip", "", n), part])
+    return root.findtext(".//n:repPdDate", "", n), out, kinds
+
+
+def fund_figures(ticker):
+    try:
+        stock = yf.Ticker(ticker)
+        info, share = stock.info or {}, lambda key: clean(info.get(key))
+        if share("netExpenseRatio") is None:
+            return None
+        try:
+            sectors = {k: round(float(v), 4) for k, v in stock.funds_data.sector_weightings.items() if v}
+        except Exception:
+            sectors = {}
+        return {"fee": round(share("netExpenseRatio") / 100, 6), "size": share("totalAssets"), "yield": share("yield"), "y3": share("threeYearAverageReturn"), "y5": share("fiveYearAverageReturn"), "by": info.get("fundFamily"), "name": info.get("longName"),
+                "since": info.get("fundInceptionDate") and datetime.fromtimestamp(info["fundInceptionDate"], timezone.utc).strftime("%Y-%m-%d"), "sectors": sectors}
+    except Exception as error:
+        print(f"fund {ticker}: {type(error).__name__} {str(error)[:80]}")
+        return None
+
+
+def collect_funds(mode, companies):
+    """Fees and figures daily; what is inside once a week, because most funds only report it every three months."""
+    path = WORK / "funds.json"
+    old = json.loads(path.read_text()) if path.exists() else {}
+    names = FUNDS if mode == "full" else [t for t in FUNDS if t not in old]
+    if not names:
+        return
+    if TR:
+        return collect_turkish_funds(path, old, names)
+    with ThreadPoolExecutor(4) as pool:
+        for t, got in zip(names, pool.map(fund_figures, names)):
+            if got:
+                old[t] = {**old.get(t, {}), **got}
+    week = time.time() - 6 * 86400
+    due = [t for t in names if t in old and old[t].get("read", 0) < week and t not in ("GLD", "SLV", "IBIT")]
+    try:
+        # Reports name a company by its CUSIP number. State Street's lists give the ticker for about 1,500 of them
+        known = {}
+        for own in ("SPTM", "SPY"):
+            known.update({x[2]: x[1] for x in state_street(own)[1] if x[1] and x[1] != "-"})
+        by_name = {bare_name(companies.get(t, {}).get("Name") or t): t for t in reversed(STOCKS)}
+        series = {x[3]: x[1] for x in json.loads(fetched("https://www.sec.gov/files/company_tickers_mf.json", "stock-bot-scan/1.0"))["data"]}
+    except Exception as error:
+        print(f"fund lists: {type(error).__name__} {str(error)[:80]}")
+        due = []
+    ours = set(STOCKS)
+    for t in due:
+        try:
+            if t in ("SPY", "DIA", "SPYM") or t.startswith("XL"):
+                (day, held), kinds = state_street(t), {}
+                held = [x for x in held if x[1] and x[1] != "-" or x[3] > .05]
+            else:
+                day, held, kinds = official(series[t])
+            inside, top = {}, []
+            for name, ticker, cusip, part in sorted(held, key=lambda x: -x[3]):
+                code = ticker or known.get(cusip) or by_name.get(bare_name(name))
+                if code in ours:
+                    inside[code] = round(inside.get(code, 0) + part / 100, 6)
+                if len(top) < 10:
+                    top.append([code if code in ours else None, name, round(part / 100, 5)])
+            old[t].update({"read": int(time.time()), "day": day, "n": len(held), "top": top, "in": inside, "kinds": {k: round(v / 100, 4) for k, v in kinds.items()}})
+            time.sleep(.3)
+        except Exception as error:
+            print(f"inside {t}: {type(error).__name__} {str(error)[:100]}")
+    path.write_text(json.dumps({t: v for t, v in old.items() if t in FUNDS}, separators=(",", ":")))
+    print(f"funds: {len(old)} of {len(FUNDS)}, read {len(due)},", {t: (v.get("fee"), v.get("day"), v.get("n"), len(v.get("in", {})), round(sum(v.get("in", {}).values()), 2)) for t, v in old.items()})
+
+
+def collect_turkish_funds(path, old, names):
+    """Members of the index a fund follows from Borsa Istanbul (without weights), and the yearly fee from the official disclosure site, KAP."""
+    facts, members = json.loads((HERE / "funds.json").read_text()), {}
+    try:
+        for line in fetched("https://www.borsaistanbul.com/datum/hisse_endeks_ds.csv").decode("utf-8", "replace").splitlines()[2:]:
+            x = line.split(";")
+            if len(x) > 5:
+                members.setdefault(x[2], []).append(x[0].removesuffix(".E") + ".IS")
+    except Exception as error:
+        print(f"index members: {type(error).__name__} {str(error)[:80]}")
+    try:
+        page = fetched("https://www.kap.org.tr/tr/YatirimFonlari/BYF").decode("utf-8", "replace").replace('\\"', '"')
+        title = dict(re.findall(r'"fundCode":"([A-Z0-9]+)","fundName":"([^"]*)"', page))
+    except Exception as error:
+        title = {}
+        print(f"fund names: {type(error).__name__} {str(error)[:80]}")
+    for t in names:
+        code = t.removesuffix(".IS")
+        now = old.setdefault(t, {})
+        index = facts.get(code, [None, None, None])[2]
+        if index and members.get(index):
+            now.update({"in": members[index], "n": len(members[index])})
+        if code in title:
+            try:
+                now["by"] = title[code].split(" PORTFÖY")[0]
+                slug = re.sub(r"[^a-z0-9]+", "-", folded(f"{code} {title[code]}")).strip("-")
+                text = fetched(f"https://www.kap.org.tr/tr/fon-bilgileri/genel/{slug}").decode("utf-8", "replace").replace('\\"', '"')
+                fees = [float(v.replace(",", ".")) for v in re.findall(r'"uygulananYonetimUcretiOranYillikYuzde":"?([\d.,]+)', text)]
+                if fees and 0 < fees[-1] < 6:
+                    now["fee"] = round(fees[-1] / 100, 6)
+                else:
+                    print(f"fee {code}: {fees}")
+            except Exception as error:
+                print(f"fee {code}: {type(error).__name__} {str(error)[:80]}")
+            time.sleep(.5)
+    path.write_text(json.dumps({t: v for t, v in old.items() if t in FUNDS}, separators=(",", ":")))
+    print(f"funds: {len(old)}", {t: (v.get("fee"), v.get("n"), v.get("by")) for t, v in old.items()})
+
+
 def collect_owners(mode):
     """Funds only report every three months, so the daily full scan renews the fifth with the oldest answer."""
     path = WORK / "owners.json"
@@ -647,18 +872,22 @@ def main(mode):
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     daily = all_closes(names, period="7d", interval="1d")
     indexes = {**old.get("indexes", {}), **all_closes(INDEXES, period="3mo", interval="1d")}
-    if TR:
-        last = last_trades(names)
-        print(f"last trades: {len(last)}, {sum(t in daily and d > daily[t][0][0] for t, (d, _) in last.items())} newer than the daily table")
-        daily, indexes = with_last(daily, last), with_last(indexes, last)
+    last = last_trades(names if TR else names + INDEXES)
+    print(f"last trades: {len(last)}, {sum(t in daily and d > daily[t][0][0] for t, (d, _) in last.items())} newer than the daily table")
+    live = collect_live([*dict.fromkeys(names + INDEXES)])
+    daily, indexes = (restored(with_yesterday(with_last(bars, last), live), old.get(name, {})) for name, bars in (("daily", daily), ("indexes", indexes)))
     print("indexes:", {t: b[0] for t, b in indexes.items()})
     # The year of weekly prices only needs fetching once a day; its newest point follows today's price.
     # On a Monday, bars saved before the market opened still end with last week, so they are fetched again.
     monday = datetime.fromisoformat(daily[LEAD][0][0]) if LEAD in daily else datetime.now()
     monday = (monday - timedelta(days=monday.weekday())).strftime("%Y-%m-%d")
     current = old.get("weekly", {}).get(LEAD, [[""]])[0][0] >= monday
-    reuse = mode == "prices" and old.get("weekly_day") == today and current and all(t in old.get("weekly", {}) for t in daily)
-    weekly = old["weekly"] if reuse else all_closes(names, period="14mo", interval="1wk")
+    kept = WORK / "candles.json"
+    reuse = mode == "prices" and kept.exists() and old.get("weekly_day") == today and current and all(t in old.get("weekly", {}) for t in daily)
+    candles = {}
+    weekly = old["weekly"] if reuse else all_closes(names, candles=candles, period="14mo", interval="1wk")
+    if len(candles) > len(names) * .8:
+        kept.write_text(json.dumps(candles, separators=(",", ":")))
     for t in weekly:
         if t in daily:
             weekly[t][0][1] = daily[t][0][1]
@@ -691,6 +920,7 @@ def main(mode):
     collect_reports(mode)
     collect_falls(mode)
     collect_owners(mode)
+    collect_funds(mode, companies)
     collect_ipos()
     collect_logos(companies)
 

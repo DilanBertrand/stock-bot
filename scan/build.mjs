@@ -14,7 +14,10 @@ const tune = TR ? JSON.parse(readFileSync('scan/tr/market.json')) : undefined;
 if (TR) { for (const k of ['about', 'source', 'inflation_month']) delete tune[k]; Engine.use(tune); mkdirSync(SITE, { recursive: true }); }
 const raw = parse(readFileSync(`${WORK}/raw.json`, 'utf8')), falls = read(`${WORK}/falls.json`) || {}, funds = new Set(raw.funds);
 // A Turkish share split that Yahoo did not record: prices from before it no longer compare
-if (TR) for (const [t, { cut }] of Object.entries(falls)) if (cut) for (const list of [raw.weekly, raw.daily]) if (list[t]) list[t] = list[t].filter((b, i) => !i || b[0] >= cut);
+if (TR) for (const [t, { cut }] of Object.entries(falls)) if (cut) {
+  for (const list of [raw.weekly, raw.daily]) if (list[t]) list[t] = list[t].filter((b, i) => !i || b[0] >= cut);
+  for (const k of ['52WeekHigh', '52WeekLow', '50DayMovingAverage', '200DayMovingAverage']) if (raw.companies[t]) delete raw.companies[t][k];  // Yahoo's still mix both sides of the split
+}
 const spy = raw.weekly[LEAD];
 const short = v => typeof v === 'number' && !Number.isInteger(v) ? Number(v.toPrecision(5)) : v;
 const rows = [], skipped = [];
@@ -120,6 +123,26 @@ for (const [t, n] of Object.entries(news)) writeFileSync(`${SITE}/news/${t}.json
 // ---- past crashes and owners, also one small file for each stock
 mkdirSync(`${SITE}/deep`, { recursive: true });
 for (const f of rows) if (!f.fund) writeFileSync(`${SITE}/deep/${f.t}.json`, JSON.stringify({ falls: { ...falls[f.t], usual: undefined }, market: falls[BENCH]?.named, owners: owners[f.t], reports: reports[f.t]?.past, moves: moves[f.t], hopes: raw.companies[f.t]?.Forecast, told: f.bo?.includes(hand[f.t]?.[0]) ? hand[f.t][2] : undefined, since: falls[BENCH]?.at?.[falls[f.t]?.boss?.[0]], now: raw.indexes?.[BENCH]?.[0]?.[1] }));
+
+// ---- funds: the fee and what it is go in the list, what is inside in its own file
+const about = JSON.parse(readFileSync(TR ? 'scan/tr/funds.json' : 'scan/funds.json')), inside = read(`${WORK}/funds.json`) || {};
+for (const f of rows) if (f.fund && about[f.t]) {
+  const a = about[f.t], i = inside[f.t] || {}; f.fg = a[0]; if (!TR) f.fn = a[1]; if (typeof i.fee === 'number') f.fe = i.fee;
+  writeFileSync(`${SITE}/deep/${f.t}.json`, JSON.stringify({ fund: { ...i, read: undefined, what: TR ? a[1] : a[2] } }));
+}
+
+// ---- minute by minute, for the 1 minute, 1 day and 1 week charts as [times, closes, opens, highs, lows, shares traded]. The first time is in minutes since 1970, the others count from the one before
+mkdirSync(`${SITE}/live`, { recursive: true });
+const packed = l => l && [l.map((p, i) => i ? p[0] - l[i - 1][0] : p[0]), ...[1, 2, 3, 4, 5].filter(k => l[0].length > k).map(k => l.map(p => p[k]))], minutes = read(`${WORK}/live.json`) || {};
+// The day starts from the same close as the percentage beside the price, which leaves out a dividend paid that morning
+const closeBefore = t => { const b = raw.daily[t], d = minutes[t].d; return d && b?.[1] && b[0][0] === new Date(d.at(-1)[0] * 6e4).toISOString().slice(0, 10) ? b[1][1] : minutes[t].prev; };
+// The candles of the past year's weeks, newest first like the closes: [open, high, low, shares traded]. This week's comes from the last five days, which are never a day old
+const weeks = read(`${WORK}/candles.json`) || {};
+const candles = t => raw.weekly[t].slice(0, 53).map(([day], i) => {
+  const now = i ? [] : (minutes[t].w || []).filter(p => p.length > 5 && new Date(p[0] * 6e4).toISOString().slice(0, 10) >= monday && day >= monday);
+  return now.length ? [now[0][2], Math.max(...now.map(p => p[3])), Math.min(...now.map(p => p[4])), now.reduce((n, p) => n + p[5], 0)] : weeks[t]?.[day] || null;
+});
+for (const f of rows) if (minutes[f.t]) writeFileSync(`${SITE}/live/${f.t}.json`, JSON.stringify({ prev: closeBefore(f.t), d: packed(minutes[f.t].d), w: packed(minutes[f.t].w), y: candles(f.t) }));
 
 const LOGOS = `${WORK}/logos-4`;
 // ---- logos, already small and grey. A row says whether it has one, so the app never asks for a missing picture.
