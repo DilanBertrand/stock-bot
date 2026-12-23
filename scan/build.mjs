@@ -18,6 +18,10 @@ if (TR) for (const [t, { cut }] of Object.entries(falls)) if (cut) {
   for (const list of [raw.weekly, raw.daily]) if (list[t]) list[t] = list[t].filter((b, i) => !i || b[0] >= cut);
   for (const k of ['52WeekHigh', '52WeekLow', '50DayMovingAverage', '200DayMovingAverage']) if (raw.companies[t]) delete raw.companies[t][k];  // Yahoo's still mix both sides of the split
 }
+// Yahoo mixes old prices from another scale into a few Turkish funds. A fund there can't move by half between two closes, so everything before such a jump goes
+if (TR) for (const t of funds) for (const list of [raw.weekly, raw.daily]) {
+  const at = (list[t] || []).findIndex((b, i, l) => i && Math.abs(l[i - 1][1] / b[1] - 1) > .5); if (at > 0) list[t] = list[t].slice(0, at);
+}
 const spy = raw.weekly[LEAD];
 const short = v => typeof v === 'number' && !Number.isInteger(v) ? Number(v.toPrecision(5)) : v;
 const rows = [], skipped = [];
