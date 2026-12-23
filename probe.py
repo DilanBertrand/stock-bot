@@ -1,22 +1,38 @@
-import time, json, collections
-from datetime import datetime, timezone
+import io,json,re,urllib.request,traceback,time
 from concurrent.futures import ThreadPoolExecutor as P
-from yfinance.data import YfData
-Y=YfData()
-stocks=[l.split()[0].split('|')[0].strip(',') for l in open('scan/stocks.txt') if l.strip() and l[0]!='#']+['SPY','QQQ','DIA']
-try: tr=[l.split('|')[0].strip()+'.IS' for l in open('scan/tr/stocks.txt') if l.strip() and l[0]!='#']
-except Exception: tr=['THYAO.IS','ORGE.IS','XU100.IS','GARAN.IS']
-def one(a):
-    s,r,i=a
+import yfinance as yf
+def fund(t):
     try:
-        return s,Y.get_raw_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{s}",params={"range":r,"interval":i,"includePrePost":"false"})["chart"]["result"][0]
-    except Exception as e: return s,type(e).__name__+str(e)[:70]
-f=lambda x: datetime.fromtimestamp(x,timezone.utc).strftime("%d %H:%M:%S")
-def show(s,q):
-    ts=q.get('timestamp') or []; z=q['indicators']['quote'][0]
-    print(s,len(ts),{k:sum(x is None for x in v) for k,v in z.items()},f(ts[0]),f(ts[-1]))
-    for i in (0,1,len(ts)//2,-2,-1): print("   ",f(ts[i]),{k:v[i] for k,v in z.items()})
-for s,r,i in [('AAPL','1d','1m'),('AAPL','5d','15m'),('AAPL','1y','1wk'),('SPY','1d','1m'),('THYAO.IS','1d','1m'),('ORGE.IS','1d','1m'),('XU100.IS','1d','1m'),('XU100.IS','5d','15m')]:
-    s2,q=one((s,r,i)); print(r,i); show(s,q) if isinstance(q,dict) else print(s,q)
-for n,lst,r,i in ((16,stocks,'1d','1m'),(16,stocks,'5d','15m'),(16,tr,'1d','1m'),(16,tr,'5d','15m'),(16,stocks,'1d','1m')):
-    t=time.time(); x=list(P(n).map(one,[(s,r,i) for s in lst])); print(n,r,i,len(lst),"ok",sum(isinstance(q,dict) for _,q in x),"%.1fs"%(time.time()-t),collections.Counter(q for _,q in x if isinstance(q,str)).most_common(3))
+        x=yf.Ticker(t); i=x.info; f=x.funds_data
+        o={k:i.get(k) for k in('longName','category','fundFamily','netExpenseRatio','annualReportExpenseRatio','totalAssets','yield','dividendYield','ytdReturn','threeYearAverageReturn','fiveYearAverageReturn','fundInceptionDate','legalType','quoteType','beta3Year','trailingAnnualDividendYield','trailingPE')}
+        try:
+            h=f.top_holdings; o['top']=[(s,round(float(r['Holding Percent']),4)) for s,r in h.iterrows()]
+        except Exception as e: o['top']=repr(e)[:80]
+        for k in('sector_weightings','asset_classes'):
+            try:o[k]=getattr(f,k)
+            except Exception as e:o[k]=repr(e)[:80]
+        return t,o
+    except Exception as e: return t,repr(e)[:120]
+US="SPY VOO QQQ VTI SCHD ARKK VXUS BND GLD SMH XLK JEPI IWM IBIT VYM".split()
+TR="GLDTR.IS ZPX30.IS USDTR.IS OPX30.IS APMDL.IS ZGOLD.IS APX30.IS ZRE20.IS QNBGL.IS ZSR25.IS APBDL.IS ZPBDL.IS ZPLIB.IS GMSTR.IS QNBSL.IS ISGLK.IS APLIB.IS ZELOT.IS ZPT10.IS ZTM15.IS OPT25.IS".split()
+with P(6) as p:
+    for t,o in p.map(fund,US+TR): print(t,json.dumps(o,default=str)[:1400] if t in("SPY","SCHD","BND","GLD","GLDTR.IS","ZPX30.IS") else json.dumps(o,default=str)[:330])
+UA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"}
+def get(n,u,h=UA):
+    t=time.time()
+    try:
+        r=urllib.request.urlopen(urllib.request.Request(u,headers=h),timeout=25); b=r.read(); print("OK",n,r.status,len(b),"%.1fs"%(time.time()-t),r.headers.get('content-type'),b[:160]); return b
+    except Exception as e: print("NO",n,repr(e)[:140])
+get("ssga","https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx")
+get("ishares","https://www.ishares.com/us/products/239726/ishares-core-sp-500-etf/1467271812596.ajax?fileType=csv&fileName=IVV_holdings&dataType=fund")
+get("vanguard","https://investor.vanguard.com/investment-products/etfs/profile/api/VOO/portfolio-holding/stock?start=1&count=500")
+get("invesco","https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/QQQ/holdings/fund?idType=ticker&interval=monthly&productType=ETF")
+get("schwab","https://www.schwabassetmanagement.com/sites/g/files/eyrktu361/files/product_files/SCHD/SCHD_FundHoldings.CSV")
+S={"User-Agent":"stock-bot-scan/1.0"}
+b=get("sec map","https://www.sec.gov/files/company_tickers_mf.json",S); 
+get("sec map2","https://www.sec.gov/files/company_tickers_mf.json",UA)
+if b:
+    d=json.loads(b); m={r[3]:r for r in d['data']}; print(d['fields'],[m.get(t) for t in US])
+    get("sec list",f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={m['VOO'][1]}&type=NPORT-P&output=atom&count=3",S)
+get("tefas","https://www.tefas.gov.tr/api/DB/BindHistoryInfo")
+get("kap","https://www.kap.org.tr/tr/YatirimFonlari/BYF")
