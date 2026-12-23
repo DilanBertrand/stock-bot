@@ -1046,7 +1046,7 @@
 + 'İçinde hangi şirketlerin olduğu burada bilinmiyor, bu yüzden ortak olanlar bulunamıyor.'
 - 'Add the stocks you own, and this shows how many of them are already in the fund.'
 + 'Sahip olduğun hisseleri ekle, kaçının zaten bu fonda olduğu burada görünsün.'
-- `${hit.length === 1 && stocks.length === 1 ? 'The stock you own is' : hit.length === stocks.length ? `All ${hit.length} of your stocks are` : `${hit.length} of your ${stocks.length} stocks ${hit.length > 1 ? 'are' : 'is'}`} in this fund.${weighed ? ` Together they are ${plain(part)} of it.` : ''}`
+- `${hit.length === 1 && stocks.length === 1 ? 'The stock you own is' : hit.length === stocks.length ? `${hit.length === 2 ? 'Both' : 'All ' + hit.length} of your stocks are` : `${hit.length} of your ${stocks.length} stocks ${hit.length > 1 ? 'are' : 'is'}`} in this fund.${weighed ? ` Together they are ${plain(part)} of it.` : ''}`
 + (stocks.length === 1 ? 'Hissen bu fonda da var.' : hit.length === stocks.length ? `${hit.length} hissenin hepsi bu fonda.` : `${stocks.length} hissenden ${hit.length} tanesi bu fonda.`)
 - 'None of your stocks are in this fund, so it would add something new.'
 + 'Hisselerinin hiçbiri bu fonda yok. Yani sana yeni şirketler katar.'
