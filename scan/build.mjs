@@ -18,6 +18,10 @@ if (TR) for (const [t, { cut }] of Object.entries(falls)) if (cut) {
   for (const list of [raw.weekly, raw.daily]) if (list[t]) list[t] = list[t].filter((b, i) => !i || b[0] >= cut);
   for (const k of ['52WeekHigh', '52WeekLow', '50DayMovingAverage', '200DayMovingAverage']) if (raw.companies[t]) delete raw.companies[t][k];  // Yahoo's still mix both sides of the split
 }
+// Yahoo mixes old prices from another scale into a few Turkish funds. A fund there can't move by half between two closes, so everything before such a jump goes
+if (TR) for (const t of funds) for (const list of [raw.weekly, raw.daily]) {
+  const at = (list[t] || []).findIndex((b, i, l) => i && Math.abs(l[i - 1][1] / b[1] - 1) > .5); if (at > 0) list[t] = list[t].slice(0, at);
+}
 const spy = raw.weekly[LEAD];
 const short = v => typeof v === 'number' && !Number.isInteger(v) ? Number(v.toPrecision(5)) : v;
 const rows = [], skipped = [];
@@ -128,7 +132,7 @@ for (const f of rows) if (!f.fund) writeFileSync(`${SITE}/deep/${f.t}.json`, JSO
 const about = JSON.parse(readFileSync(TR ? 'scan/tr/funds.json' : 'scan/funds.json')), inside = read(`${WORK}/funds.json`) || {};
 for (const f of rows) if (f.fund && about[f.t]) {
   const a = about[f.t], i = inside[f.t] || {}; f.fg = a[0]; if (!TR) f.fn = a[1]; if (typeof i.fee === 'number') f.fe = i.fee;
-  writeFileSync(`${SITE}/deep/${f.t}.json`, JSON.stringify({ fund: { ...i, read: undefined, what: TR ? a[1] : a[2] } }));
+  writeFileSync(`${SITE}/deep/${f.t}.json`, JSON.stringify({ fund: { ...i, read: undefined, what: TR ? a[1] : a[2], ...(['Bonds', 'Gold and Bitcoin', 'Altın ve döviz', 'Faiz'].includes(a[0]) ? { none: true, in: undefined, top: undefined } : {}) } }));
 }
 
 // ---- minute by minute, for the 1 minute, 1 day and 1 week charts as [times, closes, opens, highs, lows, shares traded]. The first time is in minutes since 1970, the others count from the one before
@@ -143,6 +147,13 @@ const candles = t => raw.weekly[t].slice(0, 53).map(([day], i) => {
   return now.length ? [now[0][2], Math.max(...now.map(p => p[3])), Math.min(...now.map(p => p[4])), now.reduce((n, p) => n + p[5], 0)] : weeks[t]?.[day] || null;
 });
 for (const f of rows) if (minutes[f.t]) writeFileSync(`${SITE}/live/${f.t}.json`, JSON.stringify({ prev: closeBefore(f.t), d: packed(minutes[f.t].d), w: packed(minutes[f.t].w), y: candles(f.t) }));
+
+// ---- crypto, a section of its own. The weekly prices are in dollars, `lira` holds the dollar's price in lira for the same weeks
+const coins = JSON.parse(readFileSync('work/coins.json', { encoding: 'utf8', flag: 'a+' }) || 'null'), told = JSON.parse(readFileSync('scan/coins.json'));
+if (coins) {
+  writeFileSync(`${SITE}/coins.json`, JSON.stringify({ at: coins.at, lira: TR ? coins.lira : undefined, coins: Object.entries(told).filter(([t]) => coins.coins[t]?.h).map(([t, [, n, en, tr]]) => ({ t, n, what: TR ? tr : en, lg: existsSync(`work/coin-logos/c-${t}.png`) ? 1 : undefined, ...coins.coins[t] })) }));
+  mkdirSync(`${SITE}/logos`, { recursive: true }); if (existsSync('work/coin-logos')) cpSync('work/coin-logos', `${SITE}/logos`, { recursive: true });
+}
 
 const LOGOS = `${WORK}/logos-4`;
 // ---- logos, already small and grey. A row says whether it has one, so the app never asks for a missing picture.

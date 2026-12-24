@@ -712,7 +712,7 @@ def collect_funds(mode, companies):
 
 
 def collect_turkish_funds(path, old, names):
-    """Members of the index a fund follows from Borsa Istanbul (without weights), and the yearly fee from the official disclosure site, KAP."""
+    """Members of the index a fund follows from Borsa Istanbul (without weights). The yearly fee is typed by hand from the fund companies' own pages (December 2026), because no list of them can be read."""
     facts, members = json.loads((HERE / "funds.json").read_text()), {}
     try:
         for line in fetched("https://www.borsaistanbul.com/datum/hisse_endeks_ds.csv").decode("utf-8", "replace").splitlines()[2:]:
@@ -721,31 +721,16 @@ def collect_turkish_funds(path, old, names):
                 members.setdefault(x[2], []).append(x[0].removesuffix(".E") + ".IS")
     except Exception as error:
         print(f"index members: {type(error).__name__} {str(error)[:80]}")
-    try:
-        page = fetched("https://www.kap.org.tr/tr/YatirimFonlari/BYF").decode("utf-8", "replace").replace('\\"', '"')
-        title = dict(re.findall(r'"fundCode":"([A-Z0-9]+)","fundName":"([^"]*)"', page))
-    except Exception as error:
-        title = {}
-        print(f"fund names: {type(error).__name__} {str(error)[:80]}")
     for t in names:
-        code = t.removesuffix(".IS")
+        _, _, index, fee, by = facts.get(t.removesuffix(".IS"), [None] * 5)
         now = old.setdefault(t, {})
-        index = facts.get(code, [None, None, None])[2]
+        now.pop("fee", None)
+        if fee:
+            now["fee"] = round(fee / 100, 6)
+        if by:
+            now["by"] = by
         if index and members.get(index):
             now.update({"in": members[index], "n": len(members[index])})
-        if code in title:
-            try:
-                now["by"] = title[code].split(" PORTFÖY")[0]
-                slug = re.sub(r"[^a-z0-9]+", "-", folded(f"{code} {title[code]}")).strip("-")
-                text = fetched(f"https://www.kap.org.tr/tr/fon-bilgileri/genel/{slug}").decode("utf-8", "replace").replace('\\"', '"')
-                fees = [float(v.replace(",", ".")) for v in re.findall(r'"uygulananYonetimUcretiOranYillikYuzde":"?([\d.,]+)', text)]
-                if fees and 0 < fees[-1] < 6:
-                    now["fee"] = round(fees[-1] / 100, 6)
-                else:
-                    print(f"fee {code}: {fees}")
-            except Exception as error:
-                print(f"fee {code}: {type(error).__name__} {str(error)[:80]}")
-            time.sleep(.5)
     path.write_text(json.dumps({t: v for t, v in old.items() if t in FUNDS}, separators=(",", ":")))
     print(f"funds: {len(old)}", {t: (v.get("fee"), v.get("n"), v.get("by")) for t, v in old.items()})
 
@@ -827,6 +812,17 @@ def icon_at(url, least=40):
     return ImageOps.autocontrast(grey)
 
 
+def circle(grey, path):
+    """Save a grey picture so that it fits the round logos in the app."""
+    w, h = grey.size
+    corners = [grey.getpixel(at) for at in ((1, 1), (w - 2, 1), (1, h - 2), (w - 2, h - 2))]
+    filled = max(corners) < 215 and max(corners) - min(corners) < 40  # a solid square: let its colour fill the circle
+    round_one = Image.new("L", (96, 96), sum(corners) // 4 if filled else 255)
+    art = ImageOps.contain(grey, (72, 72) if filled else (62, 62))
+    round_one.paste(art, ((96 - art.width) // 2, (96 - art.height) // 2))
+    round_one.quantize(16).save(path)
+
+
 def logo(ticker, site):
     """Save the company's icon as a small grey picture that fits a circle. False when there is no usable one."""
     host = urlparse(SITES.get(ticker) or site or "").hostname
@@ -840,13 +836,7 @@ def logo(ticker, site):
     grey = grey or icon_at(found, 32)  # a little soft, but better than a letter
     if not grey:
         return False
-    w, h = grey.size
-    corners = [grey.getpixel(at) for at in ((1, 1), (w - 2, 1), (1, h - 2), (w - 2, h - 2))]
-    filled = max(corners) < 215 and max(corners) - min(corners) < 40  # a solid square: let its colour fill the circle
-    round_one = Image.new("L", (96, 96), sum(corners) // 4 if filled else 255)
-    art = ImageOps.contain(grey, (72, 72) if filled else (62, 62))
-    round_one.paste(art, ((96 - art.width) // 2, (96 - art.height) // 2))
-    round_one.quantize(16).save(LOGOS / f"{ticker}.png")
+    circle(grey, LOGOS / f"{ticker}.png")
     return True
 
 
