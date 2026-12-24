@@ -11,6 +11,6 @@ To cover another stock, add its ticker to `scan/stocks.txt` (or `scan/tr/stocks.
 
 Holdings are stored only in the browser on your own device. They are never sent anywhere.
 
-A separate Crypto section covers 55 coins. The phone asks Binance for their prices directly, always for all of them at once, so nobody can see which ones you own. The list is in `scan/coins.json`.
+A separate Crypto section covers 55 coins. The phone asks Binance for their prices directly, always for all of them at once, so the request never shows which ones you own. Opening a coin's chart asks for that coin only. The list is in `scan/coins.json`.
 
 Ratings come from fixed rules that have not been tested against past results. They are not financial advice.
