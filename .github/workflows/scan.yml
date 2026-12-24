@@ -45,6 +45,7 @@ jobs:
           # The Turkish page is always published too, so it needs data once. After that, a failed Turkish scan does not hold back the US prices.
           if [ ! -f work/tr/raw.json ]; then python scan/scan.py full tr
           elif [ "$MARKET" != us ]; then python scan/scan.py "$MODE" tr || [ "$MARKET" = both ]; fi
+          python scan/coins.py || echo "The coins stay as they were."
         env:
           MODE: ${{ inputs.mode || (github.event_name == 'schedule' && 'full') || 'prices' }}
           MARKET: ${{ inputs.market || (github.event.schedule == '23 5 * * 1-5' && 'tr') || (github.event_name == 'schedule' && 'us') || 'both' }}

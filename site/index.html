@@ -127,14 +127,14 @@ table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:10px 0}
 @keyframes rollin{from{transform:translateY(105%)}}@keyframes rollout{to{transform:translateY(-105%)}}@keyframes rollin2{from{transform:translateY(-105%)}}@keyframes rollout2{to{transform:translateY(105%)}}
 @keyframes left{from{transform:translateX(26px)}}@keyframes right{from{transform:translateX(-26px)}}.from-left{animation:right .16s ease-out}.from-right{animation:left .16s ease-out}
 @keyframes pulse{to{opacity:.45}}
-/* tabs: three dark islands, one white pill that glides under the labels */
+/* tabs: four dark islands, one white pill that glides under the labels */
 nav{position:fixed;transform:translateZ(0);inset:auto 0 0;z-index:5;padding:34px 16px max(26px,calc(env(safe-area-inset-bottom) + 10px));background:linear-gradient(transparent,var(--bg) 78%);pointer-events:none}
-nav div{position:relative;isolation:isolate;max-width:440px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-nav a{position:relative;height:52px;display:grid;place-items:center;color:#fff;text-decoration:none;font-weight:650;font-size:15px;pointer-events:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:color .2s}
+nav div{position:relative;isolation:isolate;max-width:440px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+nav a{position:relative;height:58px;display:grid;place-items:center;color:#fff;text-decoration:none;font-weight:650;font-size:14px;line-height:1.1;pointer-events:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:color .2s}
 nav a::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:26px;background:linear-gradient(165deg,#343434,#161616 60%);box-shadow:inset 0 1px 0 #ffffff38,inset 0 0 0 1px #ffffff14}nav a::after{content:'';position:absolute;inset:-14px -4px -18px}
-nav a[aria-current]{color:#000}nav a span{display:flex;align-items:center;gap:7px;position:relative;transition:transform .18s var(--spring)}nav a:active span{transform:scale(.9)}nav svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#glide{position:absolute;inset:0 auto 0 0;width:calc((100% - 16px)/3);border-radius:26px;background:#fff;transform:translateX(calc(var(--i,0)*(100% + 8px)));transition:transform .34s var(--spring)}
-@media(max-width:350px){nav svg{display:none}.verdict .big{font-size:112px}.row.pick{grid-template-columns:20px 40px minmax(0,1fr) 42px}.pick svg.spark{display:none}}
+nav a[aria-current]{color:#000}nav a span{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;transition:transform .18s var(--spring)}nav a:active span{transform:scale(.9)}nav svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#glide{position:absolute;inset:0 auto 0 0;width:calc((100% - 21px)/4);border-radius:26px;background:#fff;transform:translateX(calc(var(--i,0)*(100% + 7px)));transition:transform .34s var(--spring)}
+@media(max-width:350px){nav a{font-size:13px}.verdict .big{font-size:112px}.row.pick{grid-template-columns:20px 40px minmax(0,1fr) 42px}.pick svg.spark{display:none}}
 /* opening */
 #splash{position:fixed;inset:0;z-index:20;background:#000;display:grid;place-items:center;pointer-events:none;animation:gone .3s 1s forwards}#splash svg{width:132px;height:132px}#splash path{fill:none;stroke:#fff;stroke-width:16;stroke-dasharray:1;animation:drawn .6s .1s cubic-bezier(.5,0,.2,1) backwards}#splash circle{fill:#ff3b57;transform-origin:157px 50px;animation:dot .35s .62s var(--spring) backwards}
 @keyframes dot{from{transform:scale(0)}}@keyframes gone{to{opacity:0;transform:scale(1.12);visibility:hidden}}
@@ -172,6 +172,7 @@ footer{margin:52px 0 10px}
 <form id="w-add"><div class="duoform"><label class="full">Company<input id="w-t" required maxlength="40" placeholder="Apple or AAPL" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false"></label><div class="guess" id="w-g"></div><label class="full">Price you'd buy at (optional)<input id="w-b" inputmode="decimal" autocomplete="off" placeholder="Such as $150"></label></div><div class="acts"><button>Add to watchlist</button></div></form></details>
 <details class="fold" id="f-own"><summary><span id="formtitle">Add a holding</span></summary><form id="add"><div class="duoform"><label class="full">Company<input id="h-t" required maxlength="40" placeholder="Apple or AAPL" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false"></label><div class="guess" id="h-g"></div><label>Shares you own<input id="h-s" required inputmode="decimal" autocomplete="off" placeholder="Such as 10"></label><label>Price you paid<input id="h-c" inputmode="decimal" autocomplete="off" placeholder="Such as $150"></label></div><p class="soft small" style="margin:8px 0 14px">The price you paid is per share, on average. You can leave it empty.</p><div class="acts"><button class="main" id="h-go">Save holding</button><button type="button" id="h-x" hidden>Cancel</button></div></form></details>
 <details class="fold" id="f-back"><summary><span>Back up or restore</span></summary><p class="soft small">Your holdings and watchlist are saved only on this device. Copy this text somewhere safe, or paste a saved copy and tap Restore.</p><textarea id="b-t" rows="4" aria-label="Backup text" placeholder="Paste a saved copy here" spellcheck="false"></textarea><div class="acts"><button type="button" id="b-c">Copy</button><button type="button" id="b-r">Restore</button></div></details></section>
+<section id="v-crypto" hidden><div id="coinhome"></div></section>
 <footer class="small soft">Ratings come from fixed scoring rules, not a prediction, and the rules have not been tested against past results. The app never places trades. Data comes from Yahoo Finance and can be late or wrong.</footer>
 </main>
 <div id="shade" class="off"></div>
@@ -180,10 +181,12 @@ footer{margin:52px 0 10px}
 <section class="sheet" id="v-week" role="dialog" aria-label="Weekly recap" hidden><div class="grab"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="week"></div></section>
 <section class="sheet" id="v-plan" role="dialog" aria-label="Split an amount" hidden><div class="grab"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div><h2>I have money to invest</h2><form id="plan" style="margin-top:22px"><label>How much?<input id="p-a" required inputmode="decimal" autocomplete="off" maxlength="14" placeholder="Such as $500"></label><div class="acts"><button class="main">Split it for me</button></div></form><div id="planned"></div></div></section>
 <section class="sheet" id="v-funds" role="dialog" aria-label="Funds" hidden><div class="grab"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div><h2>Funds</h2><p class="soft">A fund holds many companies or bonds at once, so one purchase spreads your money. You pay for it with a small yearly fee.</p><div class="looks" id="fundkinds" role="group" aria-label="Kind of fund" style="margin-top:20px"></div><div id="fundlist"></div></div></section>
+<section class="sheet" id="v-coin" role="dialog" aria-label="Coin" hidden><div class="grab"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="coin"></div></section>
+<section class="sheet" id="v-mycoin" role="dialog" aria-label="Coins you own" hidden><div class="grab"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div><h2 id="mc-h">Add a coin</h2><form id="mycoin" style="margin-top:22px"><div class="duoform"><label class="full">Coin<select id="mc-t"></select></label><label>How many you own<input id="mc-n" required inputmode="decimal" autocomplete="off" maxlength="20" placeholder="Such as 0.05"></label><label>Price you paid<input id="mc-c" inputmode="decimal" autocomplete="off" maxlength="20" placeholder="Such as $40,000"></label></div><p class="soft small" style="margin:8px 0 14px">The price you paid is for one whole coin, on average. You can leave it empty.</p><div class="acts"><button class="main">Save coin</button><button type="button" id="mc-x">Remove</button></div></form></div></section>
 <section class="sheet" id="v-settings" role="dialog" aria-label="Settings" hidden><div class="grab"><button class="round" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div><h2>Settings</h2><h3 style="margin-top:28px">Stock market</h3><p class="soft" style="margin:0">The whole app switches: companies, prices, news and language. Your holdings and watchlist are kept apart for each market.</p>
 <div class="land"><button class="glass" data-market="us"><b>United States</b><span class="tag"></span><span class="soft">S&amp;P 500, prices in dollars, in English</span></button><button class="glass" data-market="tr" lang="tr"><b>Türkiye</b><span class="tag"></span><span class="soft">BIST 100, fiyatlar lira, dil Türkçe</span></button></div></div></section>
 <div id="alert" class="toast" role="status" hidden></div>
-<nav aria-label="Sections"><div><i id="glide"></i><a href="#home"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</span></a><a href="#picks"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-7 4 4 8-9M15 5h6v6"/></svg>Picks</span></a><a href="#holdings"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9h9A9 9 0 1 1 12 3zM16 3.5A9 9 0 0 1 20.5 8H16z"/></svg>Holdings</span></a></div></nav>
+<nav aria-label="Sections"><div><i id="glide"></i><a href="#home"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</span></a><a href="#picks"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-7 4 4 8-9M15 5h6v6"/></svg>Picks</span></a><a href="#holdings"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9h9A9 9 0 1 1 12 3zM16 3.5A9 9 0 0 1 20.5 8H16z"/></svg>Holdings</span></a><a href="#crypto"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M9.5 8v8M9.5 8h3.6a2 2 0 0 1 0 4H9.5h4.2a2 2 0 0 1 0 4H9.5"/></svg>Crypto</span></a></div></nav>
 <script src="engine.js?v=__VERSION__"></script>
 <script>
 {
@@ -225,7 +228,7 @@ function spark(h, fill) {
   if (fill) mk('polygon', { points: `0,${H} ${pt} ${W},${H}`, fill: hatch(mk) });
   mk('polyline', { points: pt, fill: 'none', stroke: 'var(--ink)', 'stroke-width': fill ? 2.5 : 1.7, 'vector-effect': 'non-scaling-stroke', 'stroke-linejoin': 'round' }); return s;
 }
-let scan = null, med = null, scanState = 'loading', shown = 10, holdings = [], watch = [], holdState = 'loading', quotes = {}, quoteAt = 0, store = {};
+let stockTime = '', scan = null, med = null, scanState = 'loading', shown = 10, holdings = [], watch = [], holdState = 'loading', quotes = {}, quoteAt = 0, store = {};
 
 let hush = 0;
 const say = text => { const a = $('alert'); clearTimeout(hush); a.hidden = true; a.textContent = text || ''; if (text) { a.hidden = false; hush = setTimeout(() => { a.hidden = true; }, 6000); } };
@@ -280,7 +283,7 @@ function setScan(d) {
   scan = d; med = Engine.medians(d.rows); scanState = 'ready';
   const sel = $('sector'), keep = sel.value;
   sel.replaceChildren(el('option', { value: '' }, 'All sectors'), ...[...new Set(d.rows.map(f => f.sec).filter(Boolean))].sort().map(s => el('option', { value: s }, nice(s)))); sel.value = keep;
-  $('fresh').textContent = 'Updated ' + new Date(d.at).toLocaleTimeString(LANG, { hour: 'numeric', minute: '2-digit' });
+  stockTime = 'Updated ' + new Date(d.at).toLocaleTimeString(LANG, { hour: 'numeric', minute: '2-digit' }); if (tab !== 'crypto') $('fresh').textContent = stockTime;
   saveWorth(); drawTop(); drawHero(); drawInsiders(); drawRace(); drawPicks(); drawFolio(); drawHome(); celebrate(); if (view === 'stock' && current && !$('stock').contains(document.activeElement?.closest('input'))) openStock(current); if (view === 'compare') duel(); if (view === 'plan') drawPlan(); if (view === 'funds') drawFunds(); if (view === 'week' && !$('week').querySelector('.pips i:nth-child(2)')) drawWeek();
 }
 // Kinds of pick. Each one filters the ranking and puts what matters for it first.
@@ -314,9 +317,13 @@ function drawTop() {
     const k = kind(s.rating), hold = k !== 'up' && k !== 'down', color = `var(--${k === 'down' || hold && s.total < 51 ? 'red' : 'green'})`; // 51 is the middle of the hold range
     return el('button', { onclick: () => go(f.t), 'aria-label': `${f.n}, ${word(s.rating)}, score ${Math.round(s.total)}`, style: hold ? `background:color-mix(in srgb,${color} 36%,var(--bg));color:var(--ink)` : `background:${color};color:var(--onred)` }, f.t);
   }));
-  const moves = [...scan.market.map(m => [m.name, m.cp]), ...[...FAMOUS, ...KNOWN].filter(t => store[t] && store[t].f.cp !== null).map(t => [t, store[t].f.cp])];
+  const moves = stockMoves = [...scan.market.map(m => [m.name, m.cp]), ...[...FAMOUS, ...KNOWN].filter(t => store[t] && store[t].f.cp !== null).map(t => [t, store[t].f.cp])];
+  const lead = scan.market[0] || quotes[LEAD]; stockDay = lead && session(lead) === 'today' ? 'Today' : 'Last session'; if (tab !== 'crypto') drawTape(moves, stockDay);
+}
+let stockMoves = [], stockDay = '';
+function drawTape(moves, label) {
   $('tape').hidden = !moves.length; $('tape').style.setProperty('--time', moves.length * 2.5 + 's');
-  const lead = scan.market[0] || quotes[LEAD], strip = () => [el('i', {}, lead && session(lead) === 'today' ? 'Today' : 'Last session'), ...moves.map(([t, m]) => el('i', {}, t, el('em', { class: !/[1-9]/.test(pct(m, 2)) ? '' : m < 0 ? 'neg' : 'pos' }, pct(m, 2))))];
+  const strip = () => [el('i', {}, label), ...moves.map(([t, m]) => el('i', {}, t, el('em', { class: !/[1-9]/.test(pct(m, 2)) ? '' : m < 0 ? 'neg' : 'pos' }, pct(m, 2))))];
   $('tape').replaceChildren(el('span', { 'aria-hidden': 'true' }, strip(), strip()));
 }
 new IntersectionObserver(([e]) => $('tape').classList.toggle('off', !e.isIntersecting)).observe($('tape'));  // nothing moves off screen
@@ -711,13 +718,14 @@ const KEY = STORE + 'holdings';
 const tidy = l => (Array.isArray(l) ? l : []).filter(h => h && okTicker(h.t || '') && h.shares > 0).map(h => ({ t: h.t, shares: Number(h.shares), cost: h.cost > 0 ? Number(h.cost) : null }));
 const WATCH = STORE + 'watch', tidyWatch = l => (Array.isArray(l) ? l : []).filter(w => w && okTicker(w.t || '')).map(w => ({ t: w.t, buy: w.buy > 0 ? Number(w.buy) : null }));
 const price = text => { if (!text.trim()) return null; const v = amount(text); return v > 0 ? v : undefined; };  // undefined: not a price
-function readHoldings() { try { holdings = tidy(JSON.parse(localStorage.getItem(KEY) || '[]')); watch = tidyWatch(JSON.parse(localStorage.getItem(WATCH) || '[]')); holdState = 'ready'; } catch { holdState = 'error'; } $('b-t').value = holdings.length || watch.length ? JSON.stringify({ market: MARKET, holdings, watch, worth: worth() }) : ''; }
+function readHoldings() { try { holdings = tidy(JSON.parse(localStorage.getItem(KEY) || '[]')); watch = tidyWatch(JSON.parse(localStorage.getItem(WATCH) || '[]')); holdState = 'ready'; } catch { holdState = 'error'; } const c = readCoins(); $('b-t').value = holdings.length || watch.length || c.own.length || c.watch.length ? JSON.stringify({ market: MARKET, holdings, watch, worth: worth(), coins: c }) : ''; }
 function keep(l) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { say('Not saved: this browser is blocking storage.'); return false; } readHoldings(); saveWorth(); drawFolio(); drawHome(); celebrate(); return true; }
 function keepWatch(l) { try { localStorage.setItem(WATCH, JSON.stringify(l)); } catch { say('Not saved: this browser is blocking storage.'); return false; } readHoldings(); drawFolio(); drawHome(); return true; }
 $('b-c').onclick = async () => { try { await navigator.clipboard.writeText($('b-t').value); $('b-c').textContent = 'Copied'; setTimeout(() => { $('b-c').textContent = 'Copy'; }, 2000); } catch { $('b-t').select(); } };
 $('b-r').onclick = () => {
-  let l = [], w = [], past = null; try { const d = JSON.parse($('b-t').value); if ((d.market || 'us') !== MARKET) return say('That backup belongs to the other market. Switch in the settings first.'); l = tidy(Array.isArray(d) ? d : d.holdings); w = tidyWatch(d.watch); past = d.worth && tidyWorth(d.worth); } catch { /* reported below */ }
-  if (!l.length && !w.length) return say('That text is not a saved backup.');
+  let l = [], w = [], c = null, past = null; try { const d = JSON.parse($('b-t').value); if ((d.market || 'us') !== MARKET) return say('That backup belongs to the other market. Switch in the settings first.'); l = tidy(Array.isArray(d) ? d : d.holdings); w = tidyWatch(d.watch); past = d.worth && tidyWorth(d.worth); c = d.coins && tidyCoins(d.coins); } catch { /* reported below */ }
+  const coined = c && c.own.length + c.watch.length; if (!l.length && !w.length && !coined) return say('That text is not a saved backup.');
+  if (coined && !keepCoins(c)) return;
   if (past?.days.length) { const now = worth(), all = Object.fromEntries([...past.days, ...now.days]); keepWorth(tidyWorth({ est: past.est, days: Object.entries(all) })); }
   if ((!l.length || keep(l)) && (!w.length || keepWatch(w))) say(`Restored ${l.length} holdings and ${w.length} watched stocks.`);
 };
@@ -1152,6 +1160,136 @@ function fundBox(f) {
   });
   return box;
 }
+// ---- crypto: a section of its own, apart from the stocks. Names, history and figures come from coins.json; the prices come straight from Binance, day and night
+const COINS = STORE + 'coins', BINANCE = 'https://data-api.binance.vision/api/v3/', LIRA = MARKET === 'tr' ? 'USDTTRY' : null;  // coins trade in digital dollars, so the Turkish prices are converted
+let coinList = [], coinBy = 'big', coinMore = 15, coinLive = 0, coinMade = 0, coinSpan = '1D', coinCandles = false, coinPick = null, ticks = [], coinStars = null;
+const coinOf = t => coinList.find(c => c.t === t);
+const tidyCoins = d => ({ own: (Array.isArray(d?.own) ? d.own : []).filter(x => x && /^[A-Z0-9]{1,12}$/.test(x.t || '') && x.n > 0).map(x => ({ t: x.t, n: Number(x.n), cost: x.cost > 0 ? Number(x.cost) : null })), watch: (Array.isArray(d?.watch) ? d.watch : []).filter(t => /^[A-Z0-9]{1,12}$/.test(t)) });
+function readCoins() { try { return tidyCoins(JSON.parse(localStorage.getItem(COINS) || '{}')); } catch { return { own: [], watch: [] }; } }
+function keepCoins(c) { try { localStorage.setItem(COINS, JSON.stringify(c)); } catch { say('Not saved: this browser is blocking storage.'); return false; } readHoldings(); drawCoins(); return true; }
+// Small prices need more digits: Shiba Inu costs a tiny part of a cent
+const coinUsd = v => v === null || v === undefined ? 'n/a' : usd(v, v >= 1e4 ? 0 : v >= 1 ? 2 : v > 0 ? Math.min(10, (v < 1e-4 ? 2 : 3) - Math.floor(Math.log10(v))) : 2);
+const coinMany = v => v >= 1e12 ? dec(v / 1e12) + 'T' : many(v), coinCount = n => n.toLocaleString(LANG, { maximumFractionDigits: 8 });
+async function coinPull() {
+  try {
+    if (!coinList.length || Date.now() - coinMade > 36e5) {
+      const d = await fetch(`coins.json?m=${Math.floor(Date.now() / 6e5)}`).then(r => { if (!r.ok) throw 0; return r.json(); }), rate = (d.lira || []).map(x => x[1]);
+      coinList = d.coins.map(c => {
+        const h = LIRA ? c.h.map((p, i) => p * (rate.at(i - c.h.length) || rate[0])) : c.h, end = Date.parse(c.end), was = coinOf(c.t);
+        return { ...c, usd: c.h.at(-1), ch: null, h, px: h.at(-1), was: h.at(-1), ...(was ? { px: was.px, ch: was.ch, usd: was.usd } : {}), bars: h.map((p, i) => [new Date(end - (h.length - 1 - i) * 7 * DAY).toISOString().slice(0, 10), p]).reverse() };
+      }).sort((a, b) => (b.cap || 0) - (a.cap || 0)); coinMade = Date.now(); if (!coinLive) coinLive = -d.at; preload(coinList.slice(0, 20).map(c => c.lg && 'c-' + c.t)); drawCoins(); if (view === 'coin') drawCoin(coinPick); if (view === 'mycoin') drawMyCoin();
+    }
+    const now = await fetch(`${BINANCE}ticker/24hr?type=MINI&symbols=${encodeURIComponent(JSON.stringify([...coinList.map(c => c.t + 'USDT'), ...(LIRA ? [LIRA] : [])]))}`).then(r => { if (!r.ok) throw 0; return r.json(); });
+    const by = Object.fromEntries(now.map(q => [q.symbol, q])), rate = LIRA ? [Number(by[LIRA].lastPrice), Number(by[LIRA].openPrice)] : [1, 1], first = !(coinLive > 0);
+    for (const c of coinList) { const q = by[c.t + 'USDT'], px = Number(q?.lastPrice), from = Number(q?.openPrice); if (!px || !from) continue; c.usd = px; c.px = px * rate[0]; c.ch = c.px / (from * rate[1]) - 1; }
+    coinLive = Date.now(); if (first || coinBy !== 'big' && !coinBusy()) drawCoins(); else for (const f of ticks) f(); if (view === 'coin') $('coin').tick?.(); if (tab === 'crypto') coinTop();
+  } catch { /* no connection: the last known prices stay */ }
+}
+const coinBusy = () => view !== 'crypto' || scrollY > 300;  // the order of the list only changes while it is not being read
+// The bar at the top belongs to the coins while their section is open
+function coinTop() {
+  const on = tab === 'crypto', l = coinList.filter(c => c.ch !== null); $('q').placeholder = on ? 'Coin, such as Bitcoin' : 'Company or ticker';
+  $('fresh').textContent = !on ? stockTime : coinLive > 0 ? 'Live prices' : coinLive ? 'Updated ' + when(-coinLive) : '';
+  if (on !== coinTop.on || !coinTop.set) { coinTop.on = on; coinTop.set = !on || l.length > 0; if (on) drawTape(l.slice(0, 20).map(c => [c.t, c.ch]), '24 hours'); else if (scan) drawTape(stockMoves, stockDay); }
+}
+const coinLogo = (c, cls) => badge(c.lg && 'c-' + c.t, c.t[0], cls), coinMove = c => c.ch === null ? '' : signed(c.ch, pct(c.ch, 2));
+const coinLine = (c, on, own) => {
+  const right = el('span', {}), side = el('span', { class: 'small soft' }), draw = () => { right.replaceChildren(own ? el('b', {}, usd(own.n * c.px)) : roll('c' + c.t, coinUsd(c.px), c.px)); side.replaceChildren(coinMove(c)); }; draw(); if (!own) said['c' + c.t] = { text: coinUsd(c.px), v: c.px };
+  const b = el('button', { class: 'row', onclick: on || (() => show('c-' + c.t)) }, coinLogo(c), el('span', { class: 'mid' }, el('span', {}, el('b', {}, brief(c.n, c.t) || c.n)), el('span', { class: 'small soft' }, own ? `${coinCount(own.n)} ${c.t}` : c.t)), el('span', { class: 'end' }, right, side)); b.tick = draw; return b;
+};
+const findCoins = text => { const q = words(text), t = text.trim().toUpperCase(); return q.length ? coinList.map(c => [c.t === t ? 0 : q.every(w => words(c.n).some(n => n.startsWith(w))) ? 1 : t.length > 1 && c.t.startsWith(t) ? 2 : 9, c]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).map(x => x[1]) : []; };
+// What the coins you own are worth, and what the past 24 hours did to that
+function coinWorth() { const l = readCoins().own.map(x => ({ ...x, c: coinOf(x.t) })).filter(x => x.c), total = l.reduce((a, x) => a + x.n * x.c.px, 0), day = l.reduce((a, x) => a + (x.c.ch === null ? 0 : x.n * (x.c.px - x.c.px / (1 + x.c.ch))), 0); return { l: l.sort((a, b) => b.n * b.c.px - a.n * a.c.px), total, day }; }
+function drawCoins() {
+  const box = $('coinhome'); if (!coinList.length) return; if (!coinStars) { coinStars = starGroup(); coinStars.style.cssText = 'width:108px;height:84px'; } const { own, watch: eye } = readCoins(), w = coinWorth(), seen = eye.map(coinOf).filter(Boolean), at = $('coinhome').querySelector('.shelf')?.scrollLeft || 0; ticks = [];
+  const line = (...a) => { const b = coinLine(...a); ticks.push(b.tick); return b; };
+  const card = c => { const px = el('b', {}), ch = el('span', {}), draw = () => { px.replaceChildren(roll('m' + c.t, coinUsd(c.px), c.px)); ch.replaceChildren(coinMove(c)); }; draw(); ticks.push(draw); return el('button', { class: 'mini glass', onclick: () => show('c-' + c.t) }, el('span', { style: 'display:flex;align-items:center;gap:9px' }, coinLogo(c), el('b', {}, c.t)), spark(c.h), px, ch, el('span', { class: 'small soft' }, brief(c.n, c.t) || c.n)); };
+  const add = () => { coinPick = null; show('mycoin'); }, sum = w.l.length ? el('div', { class: 'money glass' }) : el('div', { class: 'eye' }, el('div', { class: 'none glass' }, el('div', {}, el('b', { style: 'font-size:20px;display:block' }, 'Your coins'), el('span', {}, 'Kept apart from your stocks, only on this device.')), el('button', { class: 'main', onclick: add }, 'Add a coin'))), total = () => {
+    const p = coinWorth(); if (p.l.length) sum.replaceChildren(el('span', { class: 'soft' }, 'Your coins'), el('span', { class: 'big' }, roll('ctotal', usd(p.total, p.total < 1e4 ? 2 : 0), p.total)), el('span', {}, signed(p.day, `${p.day > 0 ? '+' : ''}${usd(p.day)}`), ' in the past 24 hours'));
+  }; total(); ticks.push(total);
+  const by = { big: ['Biggest', (a, b) => (b.cap || 0) - (a.cap || 0)], up: ['Rising', (a, b) => (b.ch ?? -9) - (a.ch ?? -9)], down: ['Falling', (a, b) => (a.ch ?? 9) - (b.ch ?? 9)] }, l = [...coinList].sort(by[coinBy][1]).filter(c => coinBy === 'big' || (coinBy === 'up' ? c.ch > 0 : c.ch < 0));
+  box.replaceChildren(el('div', { class: 'shelf' }, coinList.slice(0, 8).map(card)), sum, ...w.l.map(x => line(x.c, null, x)), w.l.length ? el('div', { class: 'acts' }, el('button', { onclick: add }, 'Add a coin')) : '',
+    ...(seen.length ? [el('h3', {}, 'Watchlist'), ...seen.map(c => line(c))] : []),
+    el('div', { style: 'position:relative' }, coinStars, el('h3', {}, 'All coins'), el('div', { class: 'ranges' }, Object.entries(by).map(([k, [name]]) => el('button', { 'aria-pressed': String(k === coinBy), onclick: () => { coinBy = k; coinMore = 15; drawCoins(); } }, name)))),
+    l.length ? '' : el('p', { class: 'soft' }, 'None right now.'), ...l.slice(0, coinMore).map(c => line(c)), l.length > coinMore ? el('div', { class: 'acts' }, el('button', { onclick: () => { coinMore += 20; drawCoins(); } }, 'Show more')) : '',
+    el('p', { class: 'small soft' }, 'Prices come from Binance, day and night. Changes cover the past 24 hours. Other figures come from CoinGecko.'));
+  box.querySelector('.shelf').scrollLeft = at;
+}
+function drawMyCoin() {
+  const { own } = readCoins(), pick = $('mc-t'); if (!coinList.length) return;
+  pick.replaceChildren(...[...coinList].map(c => el('option', { value: c.t }, `${brief(c.n, c.t) || c.n} (${c.t})`))); pick.value = coinOf(coinPick) ? coinPick : coinList[0].t;
+  const fill = () => { const x = own.find(x => x.t === pick.value); $('mc-h').textContent = x ? 'Change this coin' : 'Add a coin'; $('mc-n').value = typed(x?.n); $('mc-c').value = typed(x?.cost); $('mc-x').hidden = !x; }; pick.onchange = fill; fill();
+}
+$('mycoin').onsubmit = e => {
+  e.preventDefault(); const t = $('mc-t').value, n = amount($('mc-n').value), cost = $('mc-c').value.trim() ? amount($('mc-c').value) : null, c = readCoins(); if (!t) return;
+  if (!(n > 0)) return say('Enter how many coins you own, above zero.'); if (cost !== null && !(cost > 0)) return say('Enter the price you paid for one coin, or leave it empty.');
+  const old = c.own.findIndex(x => x.t === t), it = { t, n, cost }; if (old < 0) c.own.push(it); else c.own[old] = it; if (keepCoins(c)) { closeSheet(); say(`${t} saved.`); }
+};
+$('mc-x').onclick = () => { const c = readCoins(); c.own = c.own.filter(x => x.t !== $('mc-t').value); if (keepCoins(c)) closeSheet(); };
+function drawCoin(t) {
+  const box = $('coin'), c = coinOf(coinPick = t); box.tick = null; if (!c) return box.replaceChildren(coinList.length ? el('p', {}, 'This coin is not in the app.') : '');
+  const f = Engine.facts(c.t, null, [[c.bars[0][0], c.px], ...c.bars.slice(1)], c.px, null), s = Engine.score(f, null), kept = readCoins(), x = kept.own.find(q => q.t === t), eye = kept.watch.includes(t), month = d => new Date(d + 'T12:00').toLocaleDateString(LANG, { month: 'long', year: 'numeric' });
+  const px = el('p', { style: 'margin-top:18px' }), plot = coinChart(c), here = el('p', {}), then = c.h.length > 52 ? c.h[0] : null, was = el('b', {}), low = c.ath?.[0] && c.usd ? Math.max(0, 1 - c.usd / c.ath[0]) : null, year = c.h.slice(-52);
+  const prices = () => {
+    px.replaceChildren(el('b', { class: 'big cost' }, roll('coin' + t, coinUsd(c.px), c.px)), ' ', c.ch === null ? '' : signed(c.ch, `${pct(c.ch, 2)} in 24 hours`));
+    if (x) here.replaceChildren(`${coinCount(x.n)} ${t}, worth ${usd(x.n * c.px)}`, ...(x.cost ? [', ', signed(c.px - x.cost, `${pct(c.px / x.cost - 1)} on your cost of ${coinUsd(x.cost)}`)] : []), '.');
+    if (then) was.textContent = usd(SAMPLE / 10 * c.px / then);
+  }; prices();
+  const facts = [['Worth of all coins together', c.cap ? large(c.cap * (c.usd ? c.px / c.usd : 1)) : null], ['Place by size', c.rank ? String(c.rank) : null], ['Coins that exist', c.sup ? coinMany(c.sup) : null], ['Most there can ever be', c.max ? coinMany(c.max) : 'No limit'], ['Highest in a year', coinUsd(Math.max(...year, c.px))], ['Lowest in a year', coinUsd(Math.min(...year, c.px))]].filter(q => q[1]);
+  box.replaceChildren(el('div', { class: 'who' }, coinLogo(c, 'lg'), el('div', {}, el('h2', {}, brief(c.n, t) || c.n), el('span', { class: 'soft' }, t))), px,
+    el('p', { style: 'display:flex;flex-wrap:wrap;gap:8px' }, s.rating === 'No data' ? '' : tag(s.rating), s.risk ? el('span', { class: 'tag' }, word(s.risk) + ' risk') : ''),
+    el('div', { class: 'acts' }, el('button', { onclick: () => { coinPick = t; show('mycoin'); } }, x ? 'Change what I own' : 'I own this'), el('button', { 'aria-pressed': String(eye), onclick: () => { const k = readCoins(); k.watch = eye ? k.watch.filter(q => q !== t) : [...k.watch, t]; if (keepCoins(k)) drawCoin(t); } }, eye ? '★ Watching' : '☆ Watch')),
+    x ? el('h3', {}, 'How much you own') : '', x ? here : '', el('h3', {}, 'Price'), plot,
+    el('h3', {}, 'What it is'), el('p', {}, c.what),
+    then ? el('h3', {}, 'If you had bought a year ago') : '', then ? el('p', {}, `${usd(SAMPLE / 10, 0)} put in then would be `, was, ' now.') : '',
+    el('h3', {}, 'How rough it gets'), el('p', {}, f.vol ? `In a typical year the price moves about ${Math.round(f.vol * 100)}% either way. ` : '', c.fall?.[0] > Math.max(.1, low || 0) ? `Its worst fall was ${Math.round(c.fall[0] * 100)}%, from ${month(c.fall[1])} to ${month(c.fall[2])}.` : ''),
+    low === null ? '' : el('div', { class: 'spot' }, el('b', {}, low < .01 ? 'At its highest price ever' : `${Math.round(low * 100)}% below its highest price ever`), el('div', { class: 'track', 'aria-hidden': 'true' }, el('i', { style: `width:${(1 - low) * 100}%` }), el('b', { style: `left:${Math.max(3, Math.min(97, (1 - low) * 100))}%` })), el('div', { class: 'ends' }, el('span', {}, 'Zero'), el('span', {}, `Highest, ${month(c.ath[1])}`))),
+    fold('coinfacts', 'Key numbers', '', el('div', { class: 'figs' }, facts.map(([k, v]) => el('div', {}, k, el('b', {}, v))))),
+    el('p', { class: 'small soft' }, 'The label only says where the price has been heading, from fixed rules that have not been tested. Nobody can work out what a coin should be worth, so only use money you could lose. Prices from Binance, other figures from CoinGecko.'));
+  box.tick = () => { prices(); plot.tick(); };
+}
+// The coin chart. Every span is asked from Binance when it is opened: [name, minutes in one step, Binance's name for it, how many]
+const COIN_SPANS = [['1H', '1m', 60], ['1D', '5m', 288], ['1W', '1h', 168], ['1M', '4h', 180], ['1Y', '1d', 365], ['All', '1w', 1000]], coinFiles = {};
+const candlesOf = (pair, step, n) => { const k = pair + step, was = coinFiles[k]; if (was && Date.now() - was.at < 6e4) return was.l; const l = fetch(`${BINANCE}klines?symbol=${pair}&interval=${step}&limit=${n}`).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => d.map(q => [q[0], ...q.slice(1, 6).map(Number)])); coinFiles[k] = { at: Date.now(), l }; l.catch(() => { delete coinFiles[k]; }); return l; };
+async function coinHistory(c, name) {
+  const [, step, n] = COIN_SPANS.find(q => q[0] === name), [l, rate] = await Promise.all([candlesOf(c.t + 'USDT', step, n), LIRA ? candlesOf(LIRA, step, n) : null]); if (!rate) return l;
+  const by = new Map(rate.map(q => [q[0], q[4]])); return l.filter(q => by.has(q[0])).map(([at, o, h, low, z, v]) => { const k = by.get(at); return [at, o * k, h * k, low * k, z * k, v]; });
+}
+function coinChart(c) {
+  const svg = canvas(`Price of ${c.n}`, 'plot'), out = el('output', {}), tell = el('p', { class: 'tell' }), F = 216, H = 288; let line = [], b = [], x, y, W = 0; svg.style.height = H + 'px';
+  const day = at => new Date(at).toLocaleString(LANG, coinSpan === '1H' || coinSpan === '1D' ? { hour: 'numeric', minute: '2-digit' } : coinSpan === '1W' ? { weekday: 'short', hour: 'numeric', minute: '2-digit' } : coinSpan === '1M' ? { month: 'short', day: 'numeric' } : { month: 'short', day: 'numeric', year: 'numeric' });
+  const groups = n => { const size = Math.max(1, Math.ceil(line.length / n)), g = []; for (let i = line.length; i > 0; i -= size) { const l = line.slice(Math.max(0, i - size), i); g.unshift([l[0][0], l[0][1], Math.max(...l.map(q => q[2])), Math.min(...l.map(q => q[3])), l.at(-1)[4], l.reduce((a, q) => a + q[5], 0)]); } return g; };
+  const draw = move => {
+    W = svg.clientWidth; if (!W || line.length < 2) return; const was = svg.line; svg.settle?.(); svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.slots = coinCandles;
+    const cs = groups(60), mk = pen(svg); b = coinCandles ? cs : line; const gap = W / b.length, v = b.map(q => q[4]), hi = Math.max(...b.map(q => coinCandles ? q[2] : q[4])), lo = Math.min(...b.map(q => coinCandles ? q[3] : q[4]));
+    y = q => 26 + (hi - q) / (hi - lo || 1) * (F - 52); x = i => coinCandles ? gap * (i + .5) : 1 + i / (v.length - 1) * (W - 9); const pts = v.map((q, i) => x(i).toFixed(1) + ',' + y(q).toFixed(1)).join(' '), under = p => `${x(0)},${F} ${p} ${x(v.length - 1)},${F}`; let main, area;
+    if (coinCandles) { const wide = Math.max(2, Math.min(13, gap * .66)); for (const [up, color] of [[true, 'var(--ink)'], [false, 'var(--red)']]) { let stick = '', body = ''; b.forEach((q, i) => { if (q[4] >= q[1] !== up) return; const X = x(i), top = y(Math.max(q[1], q[4])), end = Math.max(top + 1.5, y(Math.min(q[1], q[4]))); stick += `M${X.toFixed(1)} ${y(q[2]).toFixed(1)}V${y(q[3]).toFixed(1)}`; body += `M${(X - wide / 2).toFixed(1)} ${top.toFixed(1)}h${wide.toFixed(1)}V${end.toFixed(1)}h${(-wide).toFixed(1)}z`; }); mk('path', { d: stick, stroke: color, 'stroke-width': 1.4 }); mk('path', { d: body, fill: color }); } }
+    else { area = mk('polygon', { points: under(pts), fill: hatch(mk) }); main = mk('polyline', { points: pts, fill: 'none', stroke: 'var(--ink)', 'stroke-width': line.length > 200 ? 2 : 2.6, 'stroke-linejoin': 'round' }); }
+    mk('text', { x: 0, y: 13 }, 'High ' + coinUsd(hi)); mk('text', { x: W, y: 13, 'text-anchor': 'end' }, 'Low ' + coinUsd(lo)); mk('text', { x: 0, y: H - 5 }, day(b[0][0])); mk('text', { x: W, y: H - 5, 'text-anchor': 'end' }, 'Now');
+    const most = Math.max(...cs.map(q => q[5])) || 1, bars = pen(mk('g', { fill: 'var(--soft)' })), w = W / cs.length; cs.forEach((q, i) => { const tall = Math.max(1, q[5] / most * 40); bars('rect', { x: w * i + .6, width: Math.max(1.2, w - 1.4), y: 268 - tall, height: tall, opacity: .6 }); });
+    const g = mk('line', { y1: 20, y2: 268, stroke: 'var(--ink)', class: 'g', visibility: 'hidden' }), dot = mk('circle', { r: 6, fill: 'var(--red)', stroke: 'var(--bg)', 'stroke-width': 2, visibility: coinCandles ? 'hidden' : 'visible' });
+    svg.point = i => {
+      const rest = i === null, k = rest ? v.length - 1 : i, q = b[k], from = coinSpan === '1D' && c.ch !== null ? c.px / (1 + c.ch) : b[0][1]; svg.held = !rest; for (const a of ['x1', 'x2']) g.setAttribute(a, x(k)); g.setAttribute('visibility', rest ? 'hidden' : 'visible'); dot.setAttribute('cx', x(k)); dot.setAttribute('cy', y(v[k]));
+      out.replaceChildren(rest ? signed(v[k] - from, `${pct(v[k] / from - 1, v[k] > 10 * from ? 0 : 2)} ${COIN_OVER[coinSpan]}`) : `${coinUsd(v[k])}, ${day(q[0])}`);
+      tell.textContent = rest ? coinCandles ? 'Red candles mean it fell.' : 'The bars show how much was traded.' : coinCandles ? `Open ${coinUsd(q[1])}, high ${coinUsd(q[2])}, low ${coinUsd(q[3])}` : '';
+    };
+    svg.point(null); svg.line = coinCandles ? null : along(pts);
+    if (move && was && main && !still.matches) { const now = svg.line; svg.classList.add('bending'); svg.settle = bend(was, now, x(0), x(v.length - 1), (p, end, l) => { main.setAttribute('points', p); area.setAttribute('points', under(p)); dot.setAttribute('cy', end); svg.line = l; }, () => { svg.settle = null; svg.line = now; svg.classList.remove('bending'); main.setAttribute('points', pts); area.setAttribute('points', under(pts)); dot.setAttribute('cy', y(v.at(-1))); }); }
+  };
+  readable(svg, () => b.length);
+  const pick = async (name, move) => {
+    coinSpan = name; paintAll(); let l; try { l = await coinHistory(c, name); } catch { l = null; } if (coinSpan !== name) return;
+    if (!l || l.length < 2) { if (!line.length) { coinSpan = '1Y'; line = c.bars.slice(0, 53).reverse().map(([d, p]) => [Date.parse(d), p, p, p, p, 0]); paintAll(); draw(); } tell.textContent = 'The live chart cannot be reached right now.'; return; }
+    line = l; fresh(); draw(move);
+  };
+  const fresh = () => { const q = line.at(-1); if (q && c.ch !== null) line[line.length - 1] = [q[0], q[1], Math.max(q[2], c.px), Math.min(q[3], c.px), c.px, q[5]]; };
+  const tabs = COIN_SPANS.map(([n]) => { const t = el('button', { onclick: () => pick(n, true) }, COIN_NAMES[n]); t.span = n; return t; }), shape = el('button', { onclick: () => { coinCandles = !coinCandles; paintAll(); draw(); } }, 'Candles');
+  const paintAll = () => { for (const t of tabs) t.setAttribute('aria-pressed', String(t.span === coinSpan)); shape.setAttribute('aria-pressed', String(coinCandles)); }; paintAll();
+  const box = el('div', {}, el('div', { class: 'ranges spans' }, tabs), el('div', { class: 'ranges' }, shape), out, tell, svg); new ResizeObserver(() => { if (svg.clientWidth !== W) draw(); }).observe(svg); pick(coinSpan);
+  box.tick = () => { if (svg.held || svg.settle || !line.length) return; if (Date.now() - (coinFiles[c.t + 'USDT' + COIN_SPANS.find(q => q[0] === coinSpan)[1]]?.at || 0) > 6e4) return pick(coinSpan); fresh(); draw(); };
+  return box;
+}
+const COIN_NAMES = { '1H': '1H', '1D': '1D', '1W': '1W', '1M': '1M', '1Y': '1Y', All: 'All' }, COIN_OVER = { '1H': 'in the past hour', '1D': 'in the past 24 hours', '1W': 'in the past week', '1M': 'in the past month', '1Y': 'in the past year', All: 'since it came to Binance' };
 // ---- rivals: this stock and up to four others, score for score
 function rivals(f, s) {
   if (f.fund || s.total === null) return ''; const l = [f.t, ...(f.rv || []).filter(t => store[t])].map(t => ({ t, s: t === f.t ? s : rate(store[t].f) })).filter(x => x.s.total !== null); if (l.length < 2) return '';
@@ -1241,7 +1379,7 @@ $('versus').onsubmit = e => { e.preventDefault(); document.activeElement?.blur()
 // ---- moving around
 const go = t => show('s-' + t);
 // Stock and compare pages are sheets that rise over a tab, so the tab underneath keeps its place and never has to redraw
-let tab = null, view = null; const places = {}, TABS = ['home', 'picks', 'holdings'], NAMES = { home: 'Home', picks: 'Picks', holdings: 'Holdings' }, SHEETS = ['stock', 'compare', 'week', 'settings', 'plan', 'funds'];
+let tab = null, view = null; const places = {}, TABS = ['home', 'picks', 'holdings', 'crypto'], NAMES = { home: 'Home', picks: 'Picks', holdings: 'Holdings', crypto: 'Crypto' }, SHEETS = ['stock', 'compare', 'week', 'settings', 'plan', 'funds', 'coin', 'mycoin'];
 const sheetGone = {};
 function lift(k, smooth) {
   const s = $('v-' + k); clearTimeout(sheetGone[k]); s.style.transition = s.style.transform = ''; s.classList.remove('in'); s.hidden = false; s.scrollTop = 0; if (smooth) { void s.offsetWidth; s.classList.add('in'); }
@@ -1252,23 +1390,23 @@ function lower(k, smooth) {
   if (!smooth || still.matches) return end(); void s.offsetWidth; s.style.transition = 'transform .22s ease-in'; s.style.transform = 'translateY(100%)'; sheetGone[k] = setTimeout(end, 230);
 }
 function route() {
-  const h = location.hash.slice(1), t = /^s-(.+)$/.exec(h)?.[1], v = t && okTicker(t) ? 'stock' : [...TABS, ...SHEETS.slice(1)].includes(h) ? h : 'home', was = view, sheet = SHEETS.includes(v), over = SHEETS.includes(was);
+  const h = location.hash.slice(1), t = /^s-(.+)$/.exec(h)?.[1], one = /^c-([A-Z0-9]+)$/.exec(h)?.[1], v = one ? 'coin' : h === 'coin' ? 'crypto' : t && okTicker(t) ? 'stock' : [...TABS, ...SHEETS.slice(1)].includes(h) ? h : 'home', was = view, sheet = SHEETS.includes(v), over = SHEETS.includes(was);
   view = v; if (v !== 'stock') current = null;
   if (!sheet || !tab) {
-    const next = sheet ? 'home' : v;
+    const next = v === 'coin' || v === 'mycoin' ? 'crypto' : sheet ? 'home' : v, was = tab;
     if (next !== tab) {
-      tab = next; for (const k of TABS) $('v-' + k).hidden = k !== tab; $('title').textContent = NAMES[tab]; $('glide').style.setProperty('--i', TABS.indexOf(tab)); scrollTo(0, places[tab] || 0);
+      tab = next; if (was === 'crypto' || tab === 'crypto') coinTop(); for (const k of TABS) $('v-' + k).hidden = k !== tab; $('title').textContent = NAMES[tab]; $('glide').style.setProperty('--i', TABS.indexOf(tab)); scrollTo(0, places[tab] || 0);
       for (const a of document.querySelectorAll('nav a')) a.getAttribute('href') === '#' + tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
     }
   }
   document.documentElement.classList.toggle('locked', sheet); $('shade').classList.toggle('off', !sheet);
   for (const k of SHEETS) if (k !== v) lower(k, !sheet);
-  if (v === 'stock') { openStock(t, true); lift('stock', !over); } else if (v === 'compare') { duel(); if (was !== 'compare') lift('compare', !over); } else if (v === 'week') { drawWeek(); lift('week', !over); } else if (v === 'settings') lift('settings', !over); else if (v === 'plan') { drawPlan(); lift('plan', !over); } else if (v === 'funds') { drawFunds(); lift('funds', !over); }
+  if (v === 'stock') { openStock(t, true); lift('stock', !over); } else if (v === 'compare') { duel(); if (was !== 'compare') lift('compare', !over); } else if (v === 'week') { drawWeek(); lift('week', !over); } else if (v === 'settings') lift('settings', !over); else if (v === 'plan') { drawPlan(); lift('plan', !over); } else if (v === 'funds') { drawFunds(); lift('funds', !over); } else if (v === 'coin') { drawCoin(one); lift('coin', !over); } else if (v === 'mycoin') { drawMyCoin(); lift('mycoin', !over); }
   if (!sheet) drawBell();
 }
 history.scrollRestoration = 'manual';
 function show(h) {
-  const over = SHEETS.includes(view), sheet = SHEETS.includes(h) || h.startsWith('s-'); if (location.hash === '#' + h) return;
+  const over = SHEETS.includes(view), sheet = SHEETS.includes(h) || /^[sc]-/.test(h); if (location.hash === '#' + h) return;
   if (!over) places[tab] = scrollY;
   if (!sheet && !over) { const root = document.documentElement; root.style.overflow = 'hidden'; requestAnimationFrame(() => { root.style.overflow = ''; }); }  // stops a page that is still gliding
   if (sheet && over) history.replaceState(history.state, '', '#' + h); else history.pushState(sheet ? { sheet: 1 } : null, '', '#' + h);
@@ -1340,9 +1478,9 @@ $('s-theme').onclick = () => {
   document.startViewTransition(turn).ready.catch(() => { /* skipped by a second tap: the theme has changed anyway */ });
 };
 paint();
-for (const k of ['holdings', 'stock', 'compare', 'settings', 'plan', 'funds']) $('v-' + k).prepend(starGroup());
+for (const k of ['holdings', 'stock', 'compare', 'settings', 'plan', 'funds', 'coin', 'mycoin']) $('v-' + k).prepend(starGroup());
 const starWatch = new MutationObserver(l => { if (l.some(m => !m.target.parentElement?.closest('#bell,.stars,#sky,output') && !m.target.closest?.('#bell,.stars,#sky,output'))) checkStars(); });
-for (const k of ['v-home', 'hero', 'v-holdings', 'v-stock', 'v-compare', 'v-settings', 'v-plan', 'v-funds']) starWatch.observe($(k), { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] });
+for (const k of ['v-home', 'hero', 'v-holdings', 'v-stock', 'v-compare', 'v-settings', 'v-plan', 'v-funds', 'v-crypto', 'v-coin', 'v-mycoin']) starWatch.observe($(k), { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] });
 starWatch.observe($('v-picks'), { attributes: true, attributeFilter: ['hidden'] }); addEventListener('resize', checkStars); document.fonts?.ready.then(checkStars);
 const seek = on => { const root = document.documentElement, head = document.querySelector('header'); if (on !== root.classList.contains('seeking')) document.body.style.paddingTop = on ? parseFloat(getComputedStyle(document.body).paddingTop) + head.offsetHeight + 'px' : ''; root.classList.toggle('seeking', on); $('bar').classList.toggle('searching', on); $('s-open').setAttribute('aria-expanded', String(on)); $('s-open').setAttribute('aria-label', on ? 'Close search' : 'Search'); $('s-icon').setAttribute('d', on ? 'M6 6l12 12M18 6L6 18' : 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13M15.5 15.5L20 20'); if (on) $('q').focus(); };
 const leave = () => { $('q').value = ''; $('q').blur(); $('hints').replaceChildren(); fits(); seek(false); };
@@ -1366,25 +1504,29 @@ function ideas() {
   panel(...(old.length ? [el('div', { class: 'head' }, el('h4', {}, 'Recent'), el('button', { onclick: () => { try { localStorage.removeItem(RECENT); } catch { /* storage blocked */ } ideas(); } }, 'Clear')), el('div', { class: 'chips', style: 'margin-top:8px' }, old.map(t => el('button', { onclick: () => pickOne(t) }, logo(t), t)))] : []),
     el('h4', {}, 'Browse'), browse(), hot.length ? el('h4', {}, 'Most talked about') : '', ...hot.map(f => found(f, `${f.np > f.nn ? f.nn + '+' : f.nn} headlines in a day`)), best.length ? el('h4', {}, 'Well known and highly rated') : '', ...best.map(f => found(f, rated(f))));
 }
+const coinRow = c => coinLine(c, () => { leave(); show('c-' + c.t); });
 $('q').oninput = () => {
-  const text = $('q').value.trim(); if (!text) return ideas(); if (!scan) return; const q = bare(text), l = findStocks(text).slice(0, 5), i = q.length > 1 ? THEMES.findIndex(([name, also]) => [bare(name), ...also.split(' ')].some(w => w.startsWith(q) || q === w + 's')) : -1;
+  const text = $('q').value.trim(), cs = text ? findCoins(text) : coinList.slice(0, 12);
+  if (tab === 'crypto') return panel(el('h4', {}, text ? 'Coins' : 'The biggest coins'), ...cs.map(coinRow), cs.length ? '' : el('p', { class: 'soft' }, 'No coin in the app matches that.'));
+  if (!text) return ideas(); if (!scan) return; const q = bare(text), l = findStocks(text).slice(0, 5), i = q.length > 1 ? THEMES.findIndex(([name, also]) => [bare(name), ...also.split(' ')].some(w => w.startsWith(q) || q === w + 's')) : -1;
   const more = i < 0 ? [] : themed(i).filter(f => !l.includes(f)).slice(0, 6);
-  panel(...l.map(f => found(f)), ...(more.length ? [el('h4', {}, THEMES[i][0]), ...more.map(f => found(f, rated(f)))] : []), ...(l.length || more.length ? [] : [el('p', { class: 'soft', style: 'margin:0 0 12px' }, 'No company in the app matches that. Try one of these.'), browse()]));
+  panel(...l.map(f => found(f)), ...(more.length ? [el('h4', {}, THEMES[i][0]), ...more.map(f => found(f, rated(f)))] : []), ...(cs.length ? [el('h4', {}, 'Coins'), ...cs.slice(0, 3).map(coinRow)] : []), ...(l.length || more.length || cs.length ? [] : [el('p', { class: 'soft', style: 'margin:0 0 12px' }, 'No company in the app matches that. Try one of these.'), browse()]));
 };
 $('q').onfocus = $('q').onclick = () => { if (!$('hints').firstElementChild) $('q').oninput(); };
 window.visualViewport?.addEventListener('resize', fits);
 addEventListener('popstate', () => { if ($('bar').classList.contains('searching')) leave(); });
 $('q').onkeydown = e => { if (e.key === 'Escape') leave(); };
 $('find').onsubmit = e => {
-  e.preventDefault(); const text = $('q').value, t = clean(text), first = findStocks(text)[0];
+  e.preventDefault(); const text = $('q').value, t = clean(text), first = tab === 'crypto' ? null : findStocks(text)[0], one = findCoins(text)[0];
+  if (!first && one) { leave(); return show('c-' + one.t); } if (tab === 'crypto') return $('q').blur();
   if (!text.trim() || (!first && $('hints').querySelector('.row'))) return $('q').blur();  // a group such as chips: its list is already open
   if (!first && !okTicker(t)) return say('No match. Try a company name such as Apple, or a US ticker such as AAPL.');
   say(''); if (first) pickOne(first.t); else { leave(); go(t); }
 };
 $('style').onchange = $('sector').onchange = () => { shown = 10; drawPicks(); };
 $('more').onclick = () => { shown += 20; drawPicks(); };
-addEventListener('visibilitychange', () => { if (!document.hidden) { sky(); pull(); } });
+addEventListener('visibilitychange', () => { if (!document.hidden) { sky(); pull(); coinPull(); } });
 setInterval(() => { if (!document.hidden) pull(); }, 12e4);  // picks up new prices while the app stays open
-readHoldings(); drawFolio(); route(); pull();
+readHoldings(); drawFolio(); route(); pull(); coinPull(); setInterval(() => { if (!document.hidden && (tab === 'crypto' || view === 'coin')) coinPull(); }, 15e3);
 }
 </script></body></html>

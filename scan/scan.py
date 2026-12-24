@@ -812,6 +812,17 @@ def icon_at(url, least=40):
     return ImageOps.autocontrast(grey)
 
 
+def circle(grey, path):
+    """Save a grey picture so that it fits the round logos in the app."""
+    w, h = grey.size
+    corners = [grey.getpixel(at) for at in ((1, 1), (w - 2, 1), (1, h - 2), (w - 2, h - 2))]
+    filled = max(corners) < 215 and max(corners) - min(corners) < 40  # a solid square: let its colour fill the circle
+    round_one = Image.new("L", (96, 96), sum(corners) // 4 if filled else 255)
+    art = ImageOps.contain(grey, (72, 72) if filled else (62, 62))
+    round_one.paste(art, ((96 - art.width) // 2, (96 - art.height) // 2))
+    round_one.quantize(16).save(path)
+
+
 def logo(ticker, site):
     """Save the company's icon as a small grey picture that fits a circle. False when there is no usable one."""
     host = urlparse(SITES.get(ticker) or site or "").hostname
@@ -825,13 +836,7 @@ def logo(ticker, site):
     grey = grey or icon_at(found, 32)  # a little soft, but better than a letter
     if not grey:
         return False
-    w, h = grey.size
-    corners = [grey.getpixel(at) for at in ((1, 1), (w - 2, 1), (1, h - 2), (w - 2, h - 2))]
-    filled = max(corners) < 215 and max(corners) - min(corners) < 40  # a solid square: let its colour fill the circle
-    round_one = Image.new("L", (96, 96), sum(corners) // 4 if filled else 255)
-    art = ImageOps.contain(grey, (72, 72) if filled else (62, 62))
-    round_one.paste(art, ((96 - art.width) // 2, (96 - art.height) // 2))
-    round_one.quantize(16).save(LOGOS / f"{ticker}.png")
+    circle(grey, LOGOS / f"{ticker}.png")
     return True
 
 

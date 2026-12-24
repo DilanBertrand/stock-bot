@@ -148,6 +148,13 @@ const candles = t => raw.weekly[t].slice(0, 53).map(([day], i) => {
 });
 for (const f of rows) if (minutes[f.t]) writeFileSync(`${SITE}/live/${f.t}.json`, JSON.stringify({ prev: closeBefore(f.t), d: packed(minutes[f.t].d), w: packed(minutes[f.t].w), y: candles(f.t) }));
 
+// ---- crypto, a section of its own. The weekly prices are in dollars, `lira` holds the dollar's price in lira for the same weeks
+const coins = existsSync('work/coins.json') && JSON.parse(readFileSync('work/coins.json')), told = JSON.parse(readFileSync('scan/coins.json'));
+if (coins) {
+  writeFileSync(`${SITE}/coins.json`, JSON.stringify({ at: coins.at, lira: TR ? coins.lira : undefined, coins: Object.entries(told).filter(([t]) => coins.coins[t]?.h).map(([t, [, n, en, tr]]) => ({ t, n, what: TR ? tr : en, lg: existsSync(`work/coin-logos/c-${t}.png`) ? 1 : undefined, ...coins.coins[t] })) }));
+  mkdirSync(`${SITE}/logos`, { recursive: true }); if (existsSync('work/coin-logos')) cpSync('work/coin-logos', `${SITE}/logos`, { recursive: true });
+}
+
 const LOGOS = `${WORK}/logos-4`;
 // ---- logos, already small and grey. A row says whether it has one, so the app never asks for a missing picture.
 const drawn = new Set((existsSync(LOGOS) ? readdirSync(LOGOS) : []).filter(f => f.endsWith('.png')).map(f => { const name = f.replace(/\.IS\.png$/, '.png'); mkdirSync(`${SITE}/logos`, { recursive: true }); cpSync(`${LOGOS}/${f}`, `${SITE}/logos/${name}`); return name; }));

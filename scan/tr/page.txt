@@ -208,8 +208,8 @@
 + `${word(s.risk || 'Unknown')} risk. `
 - , score ${Math.round(s.total)}`
 + , puan ${Math.round(s.total)}`
-- 'Today' : 'Last session'), ...moves
-+ 'Bugün' : 'Son işlem günü'), ...moves
+- 'Today' : 'Last session'; if (tab
++ 'Bugün' : 'Son işlem günü'; if (tab
 - 'Loading the latest scan.' : 'The latest scan did not load. Check your connection and open the app again.'
 + 'Son tarama yükleniyor.' : 'Son tarama yüklenmedi. Bağlantını kontrol edip uygulamayı yeniden aç.'
 - `Out of ${scan.rows.length} US companies.`
@@ -958,8 +958,8 @@
 + a + ' sayfası'
 - 'Open ' + b
 + b + ' sayfası'
-- NAMES = { home: 'Home', picks: 'Picks', holdings: 'Holdings' }
-+ NAMES = { home: 'Ana sayfa', picks: 'Öneriler', holdings: 'Portföy' }
+- NAMES = { home: 'Home', picks: 'Picks', holdings: 'Holdings', crypto: 'Crypto' }
++ NAMES = { home: 'Ana sayfa', picks: 'Öneriler', holdings: 'Portföy', crypto: 'Kripto' }
 - PAGES = { us: './', tr: 'tr/' }
 + PAGES = { us: '../', tr: './' }
 - 'Showing now'
@@ -1003,6 +1003,139 @@
 + 'Eşleşme yok. Aselsan gibi bir şirket adı ya da ASELS gibi bir kod dene.'
 - 'n/a'
 + 'yok'
+# ---- crypto
+- </svg>Crypto</span>
++ </svg>Kripto</span>
+- id="v-coin" role="dialog" aria-label="Coin"
++ id="v-coin" role="dialog" aria-label="Kripto para"
+- id="v-mycoin" role="dialog" aria-label="Coins you own"
++ id="v-mycoin" role="dialog" aria-label="Sahip olduğun kripto paralar"
+- <h2 id="mc-h">Add a coin</h2>
++ <h2 id="mc-h">Kripto para ekle</h2>
+- <label class="full">Coin<select
++ <label class="full">Kripto para<select
+- How many you own<input id="mc-n"
++ Kaç tane var<input id="mc-n"
+- placeholder="Such as 0.05"
++ placeholder="Örneğin 0,05"
+- placeholder="Such as $40,000"
++ placeholder="Örneğin ₺2.000.000"
+- The price you paid is for one whole coin, on average. You can leave it empty.
++ Alış fiyatı, bir tam para için ödediğin ortalama liradır. Boş bırakabilirsin.
+- <button class="main">Save coin</button><button type="button" id="mc-x">Remove</button>
++ <button class="main">Kaydet</button><button type="button" id="mc-x">Sil</button>
+- dec(v / 1e12) + 'T' : many(v)
++ dec(v / 1e12) + ' trilyon' : many(v)
+- 'Coin, such as Bitcoin' : 'Company or ticker'
++ 'Bitcoin gibi bir kripto para' : 'Şirket ya da kod'
+- 'Live prices' : coinLive ? 'Updated ' + when(-coinLive)
++ 'Canlı fiyatlar' : coinLive ? 'Güncel: ' + when(-coinLive)
+- c.ch]), '24 hours')
++ c.ch]), '24 saat')
+- 'Your coins'
++ 'Kripto paraların'
+- ' in the past 24 hours'
++ ', son 24 saatte'
+- 'Kept apart from your stocks, only on this device.'
++ 'Hisselerinden ayrı, yalnızca bu cihazda.'
+- 'Add a coin'
++ 'Kripto para ekle'
+- big: ['Biggest',
++ big: ['En büyük',
+- up: ['Rising',
++ up: ['Yükselen',
+- down: ['Falling',
++ down: ['Düşen',
+- 'All coins'
++ 'Tüm kripto paralar'
+- 'None right now.'
++ 'Şu an yok.'
+- coinMore += 20; drawCoins(); } }, 'Show more')
++ coinMore += 20; drawCoins(); } }, 'Daha fazla göster')
+- 'Prices come from Binance, day and night. Changes cover the past 24 hours. Other figures come from CoinGecko.'
++ 'Fiyatlar gece gündüz Binance’ten gelir ve o anki dolar kuruyla liraya çevrilir. Değişimler son 24 saati gösterir. Diğer rakamlar CoinGecko’dan.'
+- 'Change this coin'
++ 'Kaydı değiştir'
+- 'Enter how many coins you own, above zero.'
++ 'Kaç tane olduğunu yaz, sıfırdan büyük olmalı.'
+- 'Enter the price you paid for one coin, or leave it empty.'
++ 'Bir tanesinin alış fiyatını lira olarak yaz ya da boş bırak.'
+- closeSheet(); say(`${t} saved.`)
++ closeSheet(); say(`${t} kaydedildi.`)
+- 'This coin is not in the app.'
++ 'Bu kripto para uygulamada yok.'
+- `${pct(c.ch, 2)} in 24 hours`
++ `24 saatte ${pct(c.ch, 2)}`
+- `${coinCount(x.n)} ${t}, worth ${usd(x.n * c.px)}`
++ `${coinCount(x.n)} ${t}, değeri ${usd(x.n * c.px)}`
+- `${pct(c.px / x.cost - 1)} on your cost of ${coinUsd(x.cost)}`
++ `alış fiyatın ${coinUsd(x.cost)} ile arası ${pct(c.px / x.cost - 1)}`
+- 'Worth of all coins together'
++ 'Hepsinin toplam değeri'
+- 'Place by size'
++ 'Büyüklük sırası'
+- 'Coins that exist'
++ 'Dolaşımdaki miktar'
+- 'Most there can ever be'
++ 'En fazla olabilecek miktar'
+- : 'No limit']
++ : 'Sınır yok']
+- ['Highest in a year', coinUsd
++ ['Yılın en yükseği', coinUsd
+- ['Lowest in a year', coinUsd
++ ['Yılın en düşüğü', coinUsd
+- 'Change what I own'
++ 'Kaydımı değiştir'
+- eye ? '★ Watching'
++ eye ? '★ İzliyorsun'
+- 'How much you own'
++ 'Sende olan'
+- here : '', el('h3', {}, 'Price')
++ here : '', el('h3', {}, 'Fiyat')
+- 'What it is'), el('p', {}, c.what)
++ 'Nedir'), el('p', {}, c.what)
+- 'If you had bought a year ago'
++ 'Bir yıl önce alsaydın'
+- `${usd(SAMPLE / 10, 0)} put in then would be `, was, ' now.'
++ `O gün yatırılan ${usd(SAMPLE / 10, 0)} bugün `, was, ' olurdu.'
+- 'How rough it gets'
++ 'Ne kadar oynak'
+- `In a typical year the price moves about ${Math.round(f.vol * 100)}% either way. `
++ `Fiyat sıradan bir yılda yukarı ya da aşağı yaklaşık %${Math.round(f.vol * 100)} oynuyor. `
+- `Its worst fall was ${Math.round(c.fall[0] * 100)}%, from ${month(c.fall[1])} to ${month(c.fall[2])}.`
++ `Dolar olarak en büyük düşüşü %${Math.round(c.fall[0] * 100)} oldu (${month(c.fall[1])} ile ${month(c.fall[2])} arası).`
+- 'At its highest price ever' : `${Math.round(low * 100)}% below its highest price ever`
++ 'Dolar olarak tarihinin en yükseğinde' : `Dolar olarak tarihinin en yükseğinin %${Math.round(low * 100)} altında`
+- 'Zero'), el('span', {}, `Highest, ${month(c.ath[1])}`)
++ 'Sıfır'), el('span', {}, `En yüksek, ${month(c.ath[1])}`)
+- 'The label only says where the price has been heading, from fixed rules that have not been tested. Nobody can work out what a coin should be worth, so only use money you could lose. Prices from Binance, other figures from CoinGecko.'
++ 'Etiket yalnızca fiyatın gittiği yönü söyler ve denenmemiş sabit kurallara dayanır. Bir kripto paranın gerçekte kaç para etmesi gerektiğini kimse hesaplayamaz. Bu yüzden yalnızca kaybetmeyi göze aldığın parayı kullan. Fiyatlar Binance’ten, diğer rakamlar CoinGecko’dan.'
+- canvas(`Price of ${c.n}`, 'plot')
++ canvas(`${c.n} fiyatı`, 'plot')
+- 'High ' + coinUsd(hi)
++ 'En yüksek ' + coinUsd(hi)
+- 'Low ' + coinUsd(lo)
++ 'En düşük ' + coinUsd(lo)
+- 'text-anchor': 'end' }, 'Now');
++ 'text-anchor': 'end' }, 'Şimdi');
+- 'Red candles mean it fell.' : 'The bars show how much was traded.'
++ 'Kırmızı mumlar düştüğünü gösterir.' : 'Çubuklar ne kadar alınıp satıldığını gösterir.'
+- `Open ${coinUsd(q[1])}, high ${coinUsd(q[2])}, low ${coinUsd(q[3])}`
++ `Açılış ${coinUsd(q[1])}, en yüksek ${coinUsd(q[2])}, en düşük ${coinUsd(q[3])}`
+- 'The live chart cannot be reached right now.'
++ 'Canlı grafiğe şu an ulaşılamıyor.'
+- paintAll(); draw(); } }, 'Candles')
++ paintAll(); draw(); } }, 'Mumlar')
+- { '1H': '1H', '1D': '1D', '1W': '1W', '1M': '1M', '1Y': '1Y', All: 'All' }
++ { '1H': '1 sa', '1D': '1 gün', '1W': '1 hf', '1M': '1 ay', '1Y': '1 yıl', All: 'Tümü' }
+- { '1H': 'in the past hour', '1D': 'in the past 24 hours', '1W': 'in the past week', '1M': 'in the past month', '1Y': 'in the past year', All: 'since it came to Binance' }
++ { '1H': 'son bir saatte', '1D': 'son 24 saatte', '1W': 'son bir haftada', '1M': 'son bir ayda', '1Y': 'son bir yılda', All: 'Binance’e geldiğinden beri' }
+- text ? 'Coins' : 'The biggest coins'
++ text ? 'Kripto paralar' : 'En büyük kripto paralar'
+- [el('h4', {}, 'Coins'), ...cs
++ [el('h4', {}, 'Kripto paralar'), ...cs
+- 'No coin in the app matches that.'
++ 'Uygulamada buna uyan kripto para yok.'
 # ---- funds
 - <b>Funds</b><span class="soft small">Many companies in one purchase</span>
 + <b>Fonlar</b><span class="soft small">Tek alımda birçok şirket</span>
