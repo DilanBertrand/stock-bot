@@ -46,6 +46,7 @@ def weeks(pair):
 
 
 def main():
+    WORK.mkdir(exist_ok=True)
     old = json.loads(PATH.read_text()) if PATH.exists() else {}
     coins = old.get("coins", {})
     with ThreadPoolExecutor(6) as pool:
