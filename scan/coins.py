@@ -48,6 +48,8 @@ def weeks(pair):
 def main():
     WORK.mkdir(exist_ok=True)
     old = json.loads(PATH.read_text()) if PATH.exists() else {}
+    if time.time() * 1000 - old.get("at", 0) < 50 * 60e3:
+        return print("coins: less than an hour old, kept")
     coins = old.get("coins", {})
     with ThreadPoolExecutor(6) as pool:
         lines = dict(zip([*COINS, "USDT"], pool.map(weeks, [*(f"{t}USDT" for t in COINS), "USDTTRY"])))
