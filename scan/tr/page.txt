@@ -60,8 +60,6 @@
 + En güçlüler başta. Parlak yeşil al, parlak kırmızı azalt ya da sat demek. Soluk kutular tut: yeşilse almaya, kırmızıysa satmaya yakın. İstediğine dokun.
 - <button id="to-compare">Compare two stocks</button>
 + <button id="to-compare">İki hisseyi karşılaştır</button>
-- <span>Earnings coming up</span>
-+ <span>Yaklaşan bilançolar</span>
 - <summary><span>Watchlist</span>
 + <summary><span>İzleme listesi</span>
 - <label class="full">Company<input
@@ -94,16 +92,10 @@
 + placeholder="Örneğin 10"
 - <label>Price you paid<input
 + <label>Alış fiyatın<input
-- The price you paid is per share, on average. Fees are the total for this stock, on top of what you put in, and come off your profit. You can leave both empty.
-+ Alış fiyatı hisse başına ortalamadır. Komisyon bu hisse için ödediğin toplamdır, yatırdığın paraya dahil değildir ve kârından düşülür. İkisini de boş bırakabilirsin.
-- <label class="full">Fees you paid<input
-+ <label class="full">Ödediğin komisyon<input
 - placeholder="Such as $1.50"
 + placeholder="Örneğin ₺15"
 - `After ${usd(fees, 2)} in fees`
 + `${usd(fees, 2)} komisyon düşüldü`
-- ` after ${usd(h.fee, 2)} in fees`
-+ ` (${usd(h.fee, 2)} komisyon düşüldü)`
 - 'Enter the fees you paid as a dollar amount, or leave the box empty.'
 + 'Ödediğin komisyonu lira olarak yaz ya da kutuyu boş bırak.'
 - 'Also enter the price you paid, so the fees can come off your profit.'
@@ -307,6 +299,8 @@
 + `Büyük şirketler, ${when}`
 - 'Up and down'
 + 'Yükselenler ve düşenler'
+- 'soon', 'Coming up'
++ 'soon', 'Yaklaşanlar'
 - 'Coming up'
 + 'Sırada ne var'
 - 'What to watch'
@@ -454,8 +448,6 @@
 + 'Henüz tarih yok.'
 - days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : `In ${days} days`
 + days === 0 ? 'Bugün' : days === 1 ? 'Yarın' : `${days} gün sonra`
-- 'Prices often jump or drop when a company reports. Expected dates are estimates and can move.'
-+ 'Bir şirket bilanço açıklayınca fiyatı sık sık sıçrar ya da düşer. Beklenen tarihler tahmindir ve değişebilir.'
 - `${r.date}, ${r.sure ? 'confirmed' : 'expected'}`
 + `${r.date}, ${r.sure ? 'kesin' : 'bekleniyor'}`
 - `No date yet for ${none.join(', ')}.`
@@ -534,8 +526,6 @@
 + `Paranın ${whole(wild)} kadarı fiyatı çok oynayan hisselerde.`
 - `${whole(poor)} is in stocks rated reduce or sell: ${weak.map(h => h.t).join(', ')}.`
 + `Paranın ${whole(poor)} kadarı notu azalt ya da sat olan hisselerde: ${weak.map(h => h.t).join(', ')}.`
-- 'Portfolio checkup', flags ? el('span', { class: 'tag down' }, `${flags} to look at`) : 'All fine'
-+ 'Portföy kontrolü', flags ? el('span', { class: 'tag down' }, `${flags} uyarı`) : 'Her şey yolunda'
 - ok ? 'Fine' : 'Look'
 + ok ? 'İyi' : 'Dikkat'
 - 'Loading your holdings.' : 'This browser is blocking storage, so holdings cannot be saved here.'
@@ -589,7 +579,7 @@
 # ---- the chart and the big moments
 - `Weekly price over the past year, from ${usd(all[0][1])} to ${usd(all.at(-1)[1])}`
 + `Son bir yılın haftalık fiyatı, başta ${usd(all[0][1])}, sonda ${usd(all.at(-1)[1])}`
-- 'Your cost ' +
+- 'You bought at ' +
 + 'Alış fiyatın ' +
 - 'High ' + usd
 + 'En yüksek ' + usd
@@ -805,10 +795,6 @@
 + 'Bende var'
 - 'Your position'
 + 'Senin payın'
-- `${h.shares.toLocaleString(LANG)} shares worth ${usd(h.val)}`
-+ `${h.shares.toLocaleString(LANG)} hisse, değeri ${usd(h.val)}`
-- `${pct(h.gain)} on your cost of ${usd(h.cost)}`
-+ `alış fiyatın ${usd(h.cost)}, sonuç ${pct(h.gain)}`
 - edit(h) }, 'Change')
 + edit(h) }, 'Değiştir')
 - timing(f, s, h), el('h3', {}, 'Price')
@@ -1247,3 +1233,173 @@
 + 'Nakdini tutar olarak yaz ya da boş bırak.'
 - say('Cash saved.')
 + say('Nakit kaydedildi.')
+- <label>Fees you paid<input
++ <label>Ödediğin komisyon<input
+- <label>Day you bought<input
++ <label>Aldığın gün<input
+- content:'Tap to choose'
++ content:'Seçmek için dokun'
+- The price you paid is per share, on average. Fees are the total for this stock, on top of what you put in, and come off your profit. Everything after the shares can stay empty.
++ Alış fiyatı hisse başına ortalamadır. Komisyon bu hisse için ödediğin toplamdır, yatırdığın paraya dahil değildir ve kârından düşülür. Adetten sonraki kutular boş kalabilir.
+- aria-label="A stock you sold"
++ aria-label="Sattığın hisse"
+- <h2 id="so-h">Sold</h2>
++ <h2 id="so-h">Satış</h2>
+- Shares you sold<input
++ Kaç hisse sattın<input
+- Price you sold at<input
++ Satış fiyatın<input
+- Fee for selling<input
++ Satış komisyonu<input
+- Day you sold<input
++ Sattığın gün<input
+- Add the money to my dollar cash
++ Parayı nakit lirama ekle
+- >Save sale</button>
++ >Kaydet</button>
+- 'These rules have not been tested against past years, so treat this as a rough guide.'
++ 'Bu kurallar geçmiş yıllarla sınanmadı, bu yüzden kabaca bir fikir olarak gör.'
+- 'In profit' : `${size(breakEven(h) / h.px - 1, 1)} to go`
++ 'Kârda' : `${size(breakEven(h) / h.px - 1, 1)} kaldı`
+- 'Since today' : days === 1 ? '1 day' : days < 61 ? `${days} days` : months < 23.5 ? `${Math.round(months)} months` : `${dec(months / 12)} years`
++ 'Bugünden beri' : days < 61 ? `${days} gün` : months < 23.5 ? `${Math.round(months)} ay` : `${dec(months / 12)} yıl`
+- `It has to rise ${size(breakEven(h) / h.px - 1, 1)} before you are in profit${h.fee ? ', with your fees counted' : ''}.`
++ `Kâra geçmen için ${size(breakEven(h) / h.px - 1, 1)} yükselmesi gerekiyor${h.fee ? ', komisyon dahil' : ''}.`
+- `So far it has made ${cash(time.each)} a month on average.`
++ `Şimdiye kadar aylık ortalama sonuç ${cash(time.each)}.`
+- `Analysts expect ${usd(h.f.tgt)} a share within a year. They are often wrong.`
++ `Analistler bir yıl içinde hisse başına ${usd(h.f.tgt)} bekliyor. Sık sık yanılırlar.`
+- `${count(h.shares)} shares`
++ `${count(h.shares)} hisse`
+- h.fee ? 'Gain after fees' : 'Gain'
++ h.fee ? 'Komisyon sonrası kazanç' : 'Kazanç'
+- fig('Break-even price'
++ fig('Başabaş fiyatı'
+- fig('Held for'
++ fig('Elde tutma'
+- fig('If analysts are right'
++ fig('Analistler haklıysa'
+- 'I sold some'
++ 'Sattım'
+- 'Add buy date'
++ 'Alış gününü ekle'
+- 'Break-even prices', `${up} of ${has.length} in profit`
++ 'Başabaş fiyatları', `${up}/${has.length} kârda`
+- 'The price each stock has to reach before you make money. The fees you entered are counted.'
++ 'Para kazanman için her hissenin ulaşması gereken fiyat. Girdiğin komisyonlar dahildir.'
+- `Now ${usd(h.px)}`
++ `Şimdi ${usd(h.px)}`
+- `Add the price you paid to see it for ${none.join(', ')}.`
++ `Şunlar için de görmek istersen alış fiyatını ekle: ${none.join(', ')}.`
+- 'Why this advice'
++ 'Neden bu öneri'
+- fold('targets', 'If analysts are right'
++ fold('targets', 'Analistler haklıysa'
+- `These stocks are worth ${usd(now)} now and would be worth ${usd(then)} at the average analyst target.`
++ `Bu hisseler şimdi ${usd(now)} ediyor. Ortalama analist hedefinde ${usd(then)} eder.`
+- `Target ${usd(h.f.tgt)}, now ${usd(h.px)}`
++ `Hedef ${usd(h.f.tgt)}, şimdi ${usd(h.px)}`
+- `Targets look about a year ahead and are often too hopeful.${none.length ? ` No target for ${none.join(', ')}.` : ''}`
++ `Hedefler yaklaşık bir yıl sonrası içindir ve çoğu zaman fazla iyimserdir.${none.length ? ` Hedefi olmayanlar: ${none.join(', ')}.` : ''}`
+- ` ${l.join(', ')} left out, because the price history is too short.`
++ ` Fiyat geçmişi çok kısa olduğu için dahil değil: ${l.join(', ')}.`
+- 'A normal week', `Within ${cents(w.normal)}`
++ 'Normal bir hafta', `İki yöne de ${cents(w.normal)}`
+- ['Two weeks out of three', `Within ${cents(w.normal)}`], ['About 1 week in 20', `More than ${cents(w.rare)}`], ['Worst week in a year', cents(w.worst)]
++ ['Üç haftanın ikisinde en çok', cents(w.normal)], ['20 haftanın birinde şundan fazla', cents(w.rare)], ['Yılın en kötü haftası', cents(w.worst)]
+- `This is how much the stocks you own now would have moved over the past year.${leftOut(w.left)} The next year can be rougher.`
++ `Şu an elindeki hisseler geçen yıl bu kadar oynardı.${leftOut(w.left)} Gelecek yıl daha sert olabilir.`
+- 'Weakest link'
++ 'En zayıf halka'
+- `${h.t} is ${p(share)} of your stocks but causes ${p(part)} of the ups and downs.${kind(h.s.rating) === 'down' ? ` It is also rated ${low(word(h.s.rating))}.` : ''}`
++ `Hisselerinin ${p(share)} kadarı ${h.t}, ama iniş çıkışların ${p(part)} kadarı ondan geliyor.${kind(h.s.rating) === 'down' ? ` Notu da "${low(word(h.s.rating))}".` : ''}`
+- `Each bar is a stock's part of your total ups and downs over the past year.${leftOut(w.left)}`
++ `Her çubuk, bir hissenin geçen yılki toplam iniş çıkışındaki payıdır.${leftOut(w.left)}`
+- ['Quality', .5
++ ['Kalite', .5
+- ['Spread', .25
++ ['Dağılım', .25
+- ['Calm', .25
++ ['Sakinlik', .25
+- 'Portfolio score', `${score} of 100`
++ 'Portföy puanı', `100 üzerinden ${score}`
+- 'That is strong.' : score >= 50 ? 'That is fair, with room to improve.' : 'That is weak. The bars show where it loses points.'
++ 'Bu güçlü bir puan.' : score >= 50 ? 'Bu orta bir puan, daha iyi olabilir.' : 'Bu zayıf bir puan. Çubuklar nerede puan kaybettiğini gösteriyor.'
+- `Quality is the average score of your stocks and counts for half. Spread is how well your money is divided. Calm is how little it swings in a week. ${untested}`
++ `Kalite, hisselerinin ortalama puanıdır ve yarısını oluşturur. Dağılım, paranın ne kadar iyi bölündüğüdür. Sakinlik, bir haftada ne kadar az oynadığıdır. ${untested}`
+- 'Prices often jump or drop when a company reports earnings. Expected dates are estimates and can move.'
++ 'Bir şirket bilançosunu açıkladığında fiyat sık sık sıçrar ya da düşer. Beklenen tarihler tahmindir ve değişebilir.'
+- `. Usually jumps ${size(jump, 1)} up or down${h ? `, about ${cents(jump * h.shares * store[t].f.px)} for you` : ''}`
++ `. Genelde iki yöne de ${size(jump, 1)} oynar${h ? `, bu senin için yaklaşık ${cents(jump * h.shares * store[t].f.px)}` : ''}`
+- 'Rating changes', fresh ? el('span', { class: 'tag up' }, `${fresh} new`) : 'None lately'
++ 'Not değişiklikleri', fresh ? el('span', { class: 'tag up' }, `${fresh} yeni`) : 'Son günlerde yok'
+- 'No rating has changed on a stock you own. When one does, it shows up here.'
++ 'Elindeki hiçbir hissenin notu değişmedi. Değişirse burada görünür.'
+- `Was ${low(word(a))}`
++ `Önceki: ${low(word(a))}`
+- `Since ${dated(d)}`
++ `${dated(d)} tarihinden beri`
+- placeholder: 'Such as $1.50'
++ placeholder: 'Örneğin ₺15'
+- 'Enter the fee for one buy as a dollar amount. Type 0 if there is none.'
++ 'Bir alımın komisyonunu lira olarak yaz. Yoksa 0 yaz.'
+- 'Fee saved.'
++ 'Komisyon kaydedildi.'
+- 'Save fee'
++ 'Kaydet'
+- 'Fee your broker takes for one buy'
++ 'Aracı kurumunun bir alımda aldığı komisyon'
+- 'Add your cash with the buttons above the list, and ideas for it show up here.'
++ 'Listenin üstündeki düğmelerle nakdini ekle, fikirler burada görünür.'
+- 'Enter the fee for one buy first, so the ideas can count it.'
++ 'Önce bir alımın komisyonunu yaz, fikirler onu da hesaba katsın.'
+- `Your ${usd(money)} would not cover the ${usd(fee)} fee.`
++ `${usd(money)} nakdin ${usd(fee)} komisyonu karşılamıyor.`
+- 'Waiting may be better. '), `A ${usd(fee)} fee is ${size(fee / each, 1)} of ${usd(each)}, so the stock has to rise about that much before you are even. With ${usd(Math.ceil(fee / .02), 0)} or more, the fee stays under 2%.`
++ 'Beklemek daha iyi olabilir. '), `${usd(fee)} komisyon, ${usd(each)} içinde ${size(fee / each, 1)} eder. Başa baş gelmen için hissenin yaklaşık bu kadar yükselmesi gerekir. ${usd(Math.ceil(fee / .02), 0)} ve üzerinde komisyon %2 altında kalır.`
+- `Your ${usd(money)} is enough for ${buys} buys of ${usd(each)} with the fee under 2% each time.` : `One buy with your ${usd(money)} keeps the fee under 2%.`
++ `${usd(money)} ile her biri ${usd(each)} olan ${buys} alım yapabilirsin, komisyon her seferinde %2 altında kalır.` : `${usd(money)} ile tek alım yaparsan komisyon %2 altında kalır.`
+- `Best rated for this, from different industries. You could pick ${buys}:` : 'Best rated for this, from different industries. You could pick one:'
++ `Bunun için en yüksek notlular, farklı sektörlerden. ${buys} tanesini seçebilirsin:` : 'Bunun için en yüksek notlular, farklı sektörlerden. Birini seçebilirsin:'
+- `Even at ${usd((n * f.px + fee) / n)}`
++ `Başabaş ${usd((n * f.px + fee) / n)}`
+- `Stocks with high risk are left out, and industries you already own a lot of come last. Selling usually costs a fee too. ${untested}`
++ `Riski yüksek hisseler dahil değil, zaten çok sahip olduğun sektörler en sonda. Satarken de genelde komisyon ödenir. ${untested}`
+- 'Ideas for your cash', money ? usd(money) : 'No cash added'
++ 'Nakdin için fikirler', money ? usd(money) : 'Nakit eklenmedi'
+- 'Monthly results'
++ 'Aylık sonuçlar'
+- `Counted since ${dayYear(d.from)}, so the first month is not a full one. A stock with a buy date this month counts from the day you bought it. Moves while the app was closed count in the month you open it again.`
++ `${dayYear(d.from)} tarihinden beri sayılıyor, bu yüzden ilk ay tam değil. Bu ay aldığın bir hissenin alış günü varsa o günden itibaren sayılır. Uygulama kapalıyken olan değişimler, yeniden açtığın aya yazılır.`
+- v < 0 ? 'You lost ' : 'You made ', el('b', {}, signed(v, usd(Math.abs(v)))), ' on these, with fees counted.'
++ v < 0 ? 'Bunlardan kaybın ' : 'Bunlardan kazancın ', el('b', {}, signed(v, usd(Math.abs(v)))), ', komisyon dahil.'
+- `Sold ${h.t}`
++ `${h.t} satışı`
+- `Enter how many shares you sold, up to ${count(h.shares)}.`
++ `Kaç hisse sattığını yaz, en çok ${count(h.shares)}.`
+- 'Enter the price you sold at, and the fee if there was one.'
++ 'Satış fiyatını ve varsa komisyonu yaz.'
+- 'That day has not come yet.'
++ 'O gün henüz gelmedi.'
+- `Sale of ${h.t} saved.`
++ `${h.t} satışı kaydedildi.`
+- `${x.t} is back in your list.`
++ `${x.t} yeniden listende.`
+- 'Stocks you sold'
++ 'Sattığın hisseler'
+- `${count(x.shares)} at ${usd(x.price)}, ${dated(x.on)}`
++ `${count(x.shares)} adet, ${usd(x.price)}, ${dated(x.on)}`
+- 'No price paid'
++ 'Alış fiyatı yok'
+- 'Undo'
++ 'Geri al'
+- 'Fees are counted. This profit is also part of your "All time" number at the top.'
++ 'Komisyonlar dahildir. Bu kâr yukarıdaki "Tümü" sayısına da eklenir.'
+- `${cash(taken)} from sales`
++ `satışlardan ${cash(taken)}`
+- "What's next"
++ 'Sırada ne var'
+- 'A closer look'
++ 'Daha yakından'
+- 'Your risk'
++ 'Riskin'
