@@ -857,6 +857,9 @@ def collect_logos(companies):
     print(f"logos: tried {len(todo)}, have {len(list(LOGOS.glob('*.png')))}")
 
 
+FX = "USDTRY=X"  # lira for a dollar: the page values cash with it
+
+
 def main(mode):
     WORK.mkdir(parents=True, exist_ok=True)
     path = WORK / "raw.json"
@@ -865,6 +868,8 @@ def main(mode):
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     daily = all_closes(names, period="7d", interval="1d")
     indexes = {**old.get("indexes", {}), **all_closes(INDEXES, period="3mo", interval="1d")}
+    fx = closes([FX], period="7d", interval="1d").get(FX, [[None, old.get("fx")]])[0][1]
+    print("lira for a dollar:", fx)
     last = last_trades(names if TR else names + INDEXES)
     print(f"last trades: {len(last)}, {sum(t in daily and d > daily[t][0][0] for t, (d, _) in last.items())} newer than the daily table")
     live = collect_live([*dict.fromkeys(names + INDEXES)])
@@ -902,7 +907,7 @@ def main(mode):
             sys.exit("Too few company figures came back, so nothing was changed.")
 
     path.write_text(json.dumps({
-        "at": int(time.time() * 1000), "shown": SHOWN if TR else {}, "figures_at": figures_at, "weekly_day": today, "funds": FUNDS, "indexes": indexes, "companies": companies,
+        "at": int(time.time() * 1000), "shown": SHOWN if TR else {}, "figures_at": figures_at, "weekly_day": today, "funds": FUNDS, "fx": fx, "indexes": indexes, "companies": companies,
         "weekly": {**{t: b for t, b in old.get("weekly", {}).items() if t in names}, **weekly},
         "daily": {**{t: b for t, b in old.get("daily", {}).items() if t in names}, **daily},
     }))

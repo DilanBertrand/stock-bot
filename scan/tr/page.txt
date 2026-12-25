@@ -398,8 +398,8 @@
 + dec(m.px, 0)
 - 'Your money today' : 'Your money, last session'
 + 'Paran bugün' : 'Paran, son işlem günü'
-- 'Worth ', el('b', {}, roll('htotal', cents(p.total), p.total)), ' in total'
-+ 'Toplam ', el('b', {}, roll('htotal', cents(p.total), p.total))
+- 'Worth ', el('b', {}, roll('htotal', cents(p.total + cashTotal()), p.total + cashTotal())), ' in total'
++ 'Toplam ', el('b', {}, roll('htotal', cents(p.total + cashTotal()), p.total + cashTotal()))
 - 'Add what you own'
 + 'Hisselerini ekle'
 - 'See your gain or loss each day, and what to do with each stock.'
@@ -486,22 +486,22 @@
 # ---- holdings
 - `Your holdings ${pct(a.at(-1))}, S&P 500 ${pct(b.at(-1))}` : 'S&P 500', 'race'
 + `Hisselerin ${pct(a.at(-1))}, BIST 100 ${pct(b.at(-1))}` : 'BIST 100', 'race'
-- `Your total went from ${cents(l[0][1])} to ${cents(l.at(-1)[1])}`
-+ `Toplamın ${cents(l[0][1])} idi, ${cents(l.at(-1)[1])} oldu`
+- `Your stocks went from ${cents(l[0][1])} to ${cents(l.at(-1)[1])}`
++ `Hisselerinin değeri ${cents(l[0][1])} idi, ${cents(l.at(-1)[1])} oldu`
 - ` on ${dated(l[k][0])}${l[k][2] ? ', estimated' : ''}`
 + `, ${dated(l[k][0])}${l[k][2] ? ' (tahmini)' : ''}`
 - ` since ${dated(a[0])}`
 + `, ${dated(a[0])} tarihinden beri`
 - ` on ${dated(a[0])}, your first saved day`
 + `, ${dated(a[0])}. Kaydedilen ilk gün`
-- 'Your money over time'
-+ 'Paranın zaman içindeki hâli'
+- 'Your stocks over time'
++ 'Hisselerinin zaman içindeki değeri'
 - [['1M', 31], ['6M', 183], ['All', 0]]
 + [['1 ay', 31], ['6 ay', 183], ['Hepsi', 0]]
 - 'The dashed part is an estimate from the shares you own now. '
 + 'Kesikli bölüm, şu anki hisselerine göre bir tahmindir. '
-- 'The app saves your total each trading day you open it, only on this device. Adding or removing shares moves the line too.'
-+ 'Uygulama, açtığın her işlem gününde toplamını yalnızca bu cihaza kaydeder. Hisse eklemen ya da çıkarman da çizgiyi oynatır.'
+- 'The app saves what your stocks are worth each trading day you open it, only on this device. Cash is left out. Adding or removing shares moves the line too.'
++ 'Uygulama, açtığın her işlem gününde hisselerinin değerini yalnızca bu cihaza kaydeder. Nakit buna dahil değildir. Hisse eklemen ya da çıkarman da çizgiyi oynatır.'
 - 'You against the S&P 500'
 + 'Sen ve BIST 100'
 - [['3M', 14], ['6M', 27], ['1Y', 53]]
@@ -554,8 +554,8 @@
 + && !today ? 'Son işlem günü' :
 - ? 'Last week' : SINCE
 + ? 'Geçen hafta' : SINCE
-- `Your stocks are worth ${usd(p.total)}`
-+ `Hisselerinin değeri ${usd(p.total)}`
+- `Your total is ${usd(p.total + inCash)}`
++ `Toplamın ${usd(p.total + inCash)}`
 - `${label}. Tap for another period.`
 + `${label}. Başka bir dönem için dokun.`
 - 'What you own'
@@ -1225,3 +1225,27 @@
 + ['Kuruluş', a.since
 - ['Run by', a.by || null]
 + ['Yöneten', a.by || null]
+- aria-label="Your cash"
++ aria-label="Nakdin"
+- <h2 id="ca-h">Your cash</h2>
++ <h2 id="ca-h">Nakdin</h2>
+- How much you have now<input
++ Şu anda ne kadar var<input
+- It counts in your total, but never as a gain or a loss. Leave it empty if you have none.
++ Toplamına eklenir ama kazanç ya da kayıp sayılmaz. Yoksa boş bırak.
+- >Save cash</button>
++ >Kaydet</button>
+- ['Turkish lira', '₺'
++ ['Türk lirası', '₺'
+- ['US dollars', '$'
++ ['ABD doları', '$'
+- el('span', {}, 'Cash')
++ el('span', {}, 'Nakit')
+- 'Tap to add' : k === HOMEMONEY ? 'Tap to change' : each ? `About ${usd(v * each)}` : 'No exchange rate now, so the total leaves it out'
++ 'Eklemek için dokun' : k === HOMEMONEY ? 'Değiştirmek için dokun' : each ? `Yaklaşık ${usd(v * each)}` : 'Şu anda kur yok, bu yüzden toplama girmiyor'
+- `Such as ${sign}100`
++ `Örneğin ${sign}100`
+- 'Enter the cash you have as an amount, or leave it empty.'
++ 'Nakdini tutar olarak yaz ya da boş bırak.'
+- say('Cash saved.')
++ say('Nakit kaydedildi.')

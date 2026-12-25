@@ -169,7 +169,7 @@ let page = readFileSync('site/index.html', 'utf8'), engine = readFileSync('site/
 if (TR) { const { turkish, turkishEngine } = await import('./tr/text.mjs'); page = turkish(page, raw.shown); engine = turkishEngine(engine); writeFileSync('site/tr/engine.js', engine); }
 const version = createHash('sha256').update(page).update(engine).digest('hex').slice(0, 12);
 writeFileSync(`${SITE}/index.html`, page.replaceAll('__VERSION__', version));
-writeFileSync(`${SITE}/data.json`, JSON.stringify({ version, at: raw.at, figures: raw.figures_at, since, monday, market, tune, ipos: read(`${WORK}/ipos.json`) || [], rows }));
+writeFileSync(`${SITE}/data.json`, JSON.stringify({ version, at: raw.at, figures: raw.figures_at, since, monday, market, tune, fx: raw.fx, ipos: read(`${WORK}/ipos.json`) || [], rows }));
 console.log(`week from ${monday}: ${rows.filter(f => f.wk !== undefined).length} moves, new highs ${rows.filter(f => f.nh).map(f => f.t).join(' ')}, insiders ${rows.filter(f => f.ib).length}`);
 console.log('biggest score moves this week', rows.filter(f => f.lw).map(f => [f.t, f.lw[1], mark(f)[1]]).sort((a, b) => Math.abs(b[2] - b[1]) - Math.abs(a[2] - a[1])).slice(0, 12).map(x => x.join(' ')).join(', '));
 console.log(`ratings changed since ${since}: ${rows.filter(f => f.was && f.was[0] !== days[today][f.t][0]).length}`);
