@@ -11,6 +11,9 @@ const Engine = (() => {
   const use = t => { if (t) tune = { ...tune, ...t }; };
   const real = v => v === null || !tune.inflation ? v : (1 + v) / (1 + tune.inflation) - 1;
   const lender = f => /FINANC/i.test(f.sec || '');
+  // Oil and gas profits come in booms. How far one has just jumped: 0 up to 50% more than a year ago, 1 from 150% more
+  const boom = f => !f.fund && /^Oil & Gas/.test(f.ind || '') && f.eg !== null ? line(f.eg, .5, 1.5) / 100 : 0;
+  const RULES = 2;  // goes up when the scoring itself changes, so that a new rule is not shown as news about a company
   const WEIGHTS = { value: 25, quality: 25, growth: 20, trend: 20, analysts: 10 };
 
   // Close on or before a date that many days before the newest bar. bars: [[yyyy-mm-dd, adjusted close]], newest first.
@@ -73,6 +76,9 @@ const Engine = (() => {
     const na = f.an.reduce((a, b) => a + b, 0), up = f.fund ? null : change(f.tgt, f.px);
     const mix = f.mix ? f.mix : na >= 3 ? f.an.reduce((a, b, i) => a + b * (5 - i), 0) / na : null;
     p.analysts = f.fund ? null : mean([[line(real(up), -.1, .3), 60], [line(mix, 3, 4.6), 40]]);
+    // After a boom, looking cheap and growing fast says little about the years ahead: the points above average fade
+    const hot = boom(f), calm = v => v === null || v <= 50 ? v : v - (v - 50) * hot, eased = hot > 0 && (p.value > 50 || p.growth > 50);
+    p.value = calm(p.value); p.growth = calm(p.growth);
     const total = mean(Object.keys(WEIGHTS).map(k => [p[k], WEIGHTS[k]]));
     const covered = Object.keys(WEIGHTS).reduce((a, k) => a + (p[k] === null ? 0 : WEIGHTS[k]), 0);
     let r, note = null;
@@ -85,7 +91,7 @@ const Engine = (() => {
       else if (total >= 60 && p.value !== null && p.value < 15) { r = 'Hold'; note = 'Scores well overall, but the price already looks stretched.'; }
     }
     const risk = f.vol === null ? null : f.vol > .45 ? 'High' : f.vol > .27 ? 'Medium' : 'Low';
-    return { parts: p, total, rating: r, note, up, mix, risk };
+    return { parts: p, total, rating: r, note, up, mix, risk, eased };
   }
   const pct = (v, d = 0) => (v > 0 ? '+' : '') + (v * 100).toFixed(d) + '%';
   function reasons(f, s, med) {
@@ -95,7 +101,8 @@ const Engine = (() => {
       if (pos(f.pe) && m.pe) { const r = f.pe / m.pe; if (r < .85) add(1, `Costs ${f.pe.toFixed(1)} times expected earnings, below the ${m.pe.toFixed(1)} typical for its sector.`); else if (r > 1.2) add(0, `Costs ${f.pe.toFixed(1)} times expected earnings, above the ${m.pe.toFixed(1)} typical for its sector.`); }
       if (f.rg !== null && !(tune.inflation && lender(f) && f.rg > 0 && real(f.rg) < 0)) { if (f.rg >= .1) add(1, `Sales grew ${pct(f.rg).slice(1)} from the same quarter a year ago.`); else if (f.rg <= -.005) add(0, `Sales fell ${pct(Math.abs(f.rg)).replace('+', '')} from the same quarter a year ago.`); else if (f.rg < .03) add(0, `Sales are flat compared with a year ago.`); }
       else if (f.rg !== null) add(0, `Sales grew ${pct(f.rg).slice(1)}, less than inflation.`);
-      if (f.eg > 2 && pos(f.pe) && f.pe < tune.dear / 5) bad.push('Profit has jumped so fast that it may be near a peak. A low price against earnings can mislead then.');
+      if (s.eased) bad.push('Profit has just jumped, and oil and gas booms often fade. So its low price and fast growth count for less in the score.');
+      else if (f.eg > 2 && pos(f.pe) && f.pe < tune.dear / 5) bad.push('Profit has jumped so fast that it may be near a peak. A low price against earnings can mislead then.');
       if (f.eg !== null && f.eg < -.1) add(0, `Profit per share fell ${(Math.abs(f.eg) * 100).toFixed(0)}% from the same quarter a year ago.`);
       if (f.nm !== null) { if (f.nm >= .2) add(1, `Keeps ${(f.nm * 100).toFixed(0)} cents of every sales dollar as profit.`); else if (f.nm >= 0 && f.nm < .05) add(0, `Thin profits: ${(f.nm * 100).toFixed(1)} cents per sales dollar.`); }
       if (s.up !== null) { if (real(s.up) >= .12) add(1, `Analysts' average target is ${pct(s.up)} above today's price.`.replace('+', '')); else if (s.up < 0) add(0, `Already trades above analysts' average target.`); }
@@ -135,6 +142,6 @@ const Engine = (() => {
   }
   // Facts plus a year of weekly closes, oldest first, for the small charts
   const pack = (f, bars) => ({ ...f, h: (bars || []).slice(0, 53).map(b => Number(b[1].toPrecision(5))).reverse() });
-  return { use, pack, facts, medians, score, reasons, danger, action, closeAgo, WEIGHTS, num };
+  return { RULES, use, pack, facts, medians, score, reasons, danger, action, closeAgo, WEIGHTS, num };
 })();
 if (typeof module === 'object') module.exports = Engine;

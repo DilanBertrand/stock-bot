@@ -1136,6 +1136,10 @@
 + [el('h4', {}, 'Kripto paralar'), ...cs
 - 'No coin in the app matches that.'
 + 'Uygulamada buna uyan kripto para yok.'
+- strict ? 'Scored more strictly now' :
++ strict ? 'Artık daha sıkı puanlanıyor' :
+- `Since ${dated('2026-12-25')}, a sudden jump in an oil company's profit counts for less. The drop comes from that rule, not from news about the company.`
++ `${dated('2026-12-25')} tarihinden beri petrol şirketlerinin kârındaki ani sıçramalar puanda daha az sayılıyor. Düşüş bu kuraldan geliyor, şirketle ilgili bir haberden değil.`
 # ---- funds
 - <b>Funds</b><span class="soft small">Many companies in one purchase</span>
 + <b>Fonlar</b><span class="soft small">Tek alımda birçok şirket</span>

@@ -21,6 +21,8 @@
 + `Satışları geçen yıla göre yerinde sayıyor.`
 - `Sales grew ${pct(f.rg).slice(1)}, less than inflation.`
 + `Gelirleri ${pct(f.rg).slice(1)} arttı ama bu enflasyonun altında.`
+- 'Profit has just jumped, and oil and gas booms often fade. So its low price and fast growth count for less in the score.'
++ 'Kârı yeni sıçradı, petrol ve gazdaki yükselişler ise çoğu zaman kalıcı olmaz. Bu yüzden ucuzluğu ve hızlı büyümesi puanda daha az sayılıyor.'
 - 'Profit has jumped so fast that it may be near a peak. A low price against earnings can mislead then.'
 + 'Kârı o kadar hızlı arttı ki zirveye yakın olabilir. Böyle zamanlarda kâra göre ucuz görünmesi yanıltabilir.'
 - `Profit per share fell ${(Math.abs(f.eg) * 100).toFixed(0)}% from the same quarter a year ago.`

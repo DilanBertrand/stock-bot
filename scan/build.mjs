@@ -78,7 +78,8 @@ const HISTORY = `${WORK}/ratings.json`, days = read(HISTORY) || {};
 const ny = new Date(new Date(raw.at).toLocaleDateString('en-CA', { timeZone: ZONE }));
 while ([0, 6].includes(ny.getUTCDay())) ny.setUTCDate(ny.getUTCDate() - 1);  // a weekend scan belongs to Friday
 const today = ny.toISOString().slice(0, 10);
-days[today] = Object.fromEntries(rows.map(f => [f.t, mark(f)]));
+days[today] = { ...Object.fromEntries(rows.map(f => [f.t, mark(f)])), $: Engine.RULES };
+const newRule = (f, day) => day && (day.$ || 1) < Engine.RULES && Engine.score(f, med).eased;  // the scoring changed since then, not the company
 let since = Object.keys(days).filter(d => d < today).sort().at(-1), before = days[since];
 if (!before) {  // nothing saved yet: rate the previous session's prices with the same company figures
   const back = (t, bars) => [[bars[0][0], raw.daily[t]?.[1]?.[1] ?? bars[0][1]], ...bars.slice(1)], spyBack = back(LEAD, spy);
@@ -88,11 +89,11 @@ if (!before) {  // nothing saved yet: rate the previous session's prices with th
     return [f.t, mark({ ...old, ma50: f.ma50, ma200: f.ma200 })];
   }));
 }
-for (const f of rows) if (before[f.t]) f.was = before[f.t];
+for (const f of rows) if (before[f.t] && !newRule(f, days[since])) f.was = before[f.t];
 // The score at the end of last week, so the app can show the biggest jumps. Without a saved one, last week's price is rated with today's company figures.
 const friday = Object.keys(days).filter(d => d < monday).sort().at(-1), close = (t, list) => (raw.daily[t] || []).find(b => b[0] < monday)?.[1] ?? list.find(b => b[0] < monday)?.[1];
 for (const f of rows) if (!f.fund) {
-  if (friday) { if (days[friday][f.t]) f.lw = days[friday][f.t]; continue; }
+  if (friday) { if (days[friday][f.t] && !newRule(f, days[friday])) f.lw = days[friday][f.t]; continue; }
   const list = raw.weekly[f.t], px = close(f.t, list), spyPx = close(LEAD, spy); if (!px || !spyPx) continue;
   const old = Engine.facts(f.t, raw.companies[f.t], [[list[0][0], px], ...list.slice(1)], px, [[spy[0][0], spyPx], ...spy.slice(1)]), scale = px / f.px;
   for (const k of ['pe', 'tpe', 'ev', 'ps', 'peg']) if (old[k]) old[k] *= scale;

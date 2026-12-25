@@ -1096,8 +1096,8 @@ function pastBox(t) {
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none');
     for (const g of [42, 60, 70]) if (g > lo && g < hi) { const y = 6 + (hi - g) / (hi - lo) * (H - 12); mk('line', { x1: 0, x2: W, y1: y, y2: y, stroke: 'var(--line)', 'vector-effect': 'non-scaling-stroke' }); }
     mk('polyline', { points: pts.slice(0, first < 0 ? undefined : first + 1).map(xy).join(' '), ...one, 'stroke-dasharray': '6 5' }); if (first >= 0 && first < pts.length - 1) mk('polyline', { points: pts.slice(first).map(xy).join(' '), ...one });
-    const d = v.at(-1) - v[0], say = Math.abs(d) < 4 ? 'Holding steady' : d > 0 ? 'Improving' : 'Fading';
-    box.replaceChildren(el('p', {}, el('b', {}, say + '. '), `It was ${v[0]} on ${dated(pts[0][0])} and is ${v.at(-1)} now.`), svg, h.est.length ? el('p', { class: 'soft small' }, `The dashed part is an estimate from past prices and today's company figures. Real daily scores start ${dated(h.days[0])}.`) : '');
+    const d = v.at(-1) - v[0], strict = d < 0 && pts[0][0] < '2026-12-25' && rate(store[t].f).eased, say = strict ? 'Scored more strictly now' : Math.abs(d) < 4 ? 'Holding steady' : d > 0 ? 'Improving' : 'Fading';
+    box.replaceChildren(el('p', {}, el('b', {}, say + '. '), `It was ${v[0]} on ${dated(pts[0][0])} and is ${v.at(-1)} now.`), strict ? el('p', { class: 'soft' }, `Since ${dated('2026-12-25')}, a sudden jump in an oil company's profit counts for less. The drop comes from that rule, not from news about the company.`) : '', svg, h.est.length ? el('p', { class: 'soft small' }, `The dashed part is an estimate from past prices and today's company figures. Real daily scores start ${dated(h.days[0])}.`) : '');
   });
   return box;
 }
