@@ -785,6 +785,9 @@ def collect_reports(mode):
 SITES = {"GOOGL": "https://google.com", "GOOG": "https://google.com"}  # where the listed site is not the one people know
 
 
+SHARP = {"IREN"}  # drawn so simply that they are taken for an enlarged picture, checked by eye
+
+
 def blown_up(grey):
     """True for a tiny icon that was only enlarged: many shades, yet the picture changes at just a few lines."""
     def steps(image):
@@ -793,7 +796,7 @@ def blown_up(grey):
     return len(grey.getcolors(256)) > 8 and max(steps(grey), steps(grey.transpose(Image.Transpose.ROTATE_90))) <= 32
 
 
-def icon_at(url, least=40):
+def icon_at(url, least=40, sharp=False):
     """A sharp enough icon from this address, on white, or None."""
     try:
         request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -807,7 +810,7 @@ def icon_at(url, least=40):
     flat.alpha_composite(icon)
     grey = flat.convert("L")
     low, high = grey.getextrema()
-    if high - low < 30 or blown_up(grey):
+    if high - low < 30 or (blown_up(grey) and not sharp):
         return None
     return ImageOps.autocontrast(grey)
 
@@ -830,7 +833,7 @@ def logo(ticker, site):
         return False
     bare = host.removeprefix("www.")
     found = f"https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url={quote('https://' + host, safe='')}"
-    grey = icon_at(found)
+    grey = icon_at(found, sharp=ticker in SHARP)
     for url in (f"https://www.{bare}/apple-touch-icon.png", f"https://{bare}/apple-touch-icon.png", f"https://icons.duckduckgo.com/ip3/{bare}.ico"):
         grey = grey or icon_at(url)
     grey = grey or icon_at(found, 32)  # a little soft, but better than a letter
@@ -845,7 +848,7 @@ def collect_logos(companies):
     LOGOS.mkdir(exist_ok=True)
     path = LOGOS / "none.json"
     none = json.loads(path.read_text()) if path.exists() else {}
-    todo = [t for t in STOCKS if (companies.get(t) or {}).get("Website") and not (LOGOS / f"{t}.png").exists() and time.time() - none.get(t, 0) > 30 * 86400]
+    todo = [t for t in STOCKS if (companies.get(t) or {}).get("Website") and not (LOGOS / f"{t}.png").exists() and (t in SHARP or time.time() - none.get(t, 0) > 30 * 86400)]
     with ThreadPoolExecutor(16) as pool:
         for t, ok in zip(todo, pool.map(lambda t: logo(t, companies[t]["Website"]), todo)):
             if not ok:
