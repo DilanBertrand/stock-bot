@@ -253,14 +253,10 @@
 + 'bu hafta'
 - 'last week'
 + 'geçen hafta'
-- [['Best', w.l[0]], ['Worst', w.l.at(-1)]]
-+ [['En iyi', w.l[0]], ['En kötü', w.l.at(-1)]]
-- `${name} ${thisWeek()}`
-+ `${name}, ${thisWeek()}`
 - `Your stocks ${when}`
 + `Hisselerin, ${when}`
-- `That is ${usd(Math.abs(w.made), 0)} ${w.made > 0 ? 'more' : 'less'} than at the end of the week before.` : 'No change from the week before.'
-+ `Önceki haftanın sonuna göre ${usd(Math.abs(w.made), 0)} ${w.made > 0 ? 'fazla' : 'eksik'}.` : 'Önceki haftaya göre değişiklik yok.'
+- `That is ${cents(Math.abs(w.made))} ${w.made > 0 ? 'more' : 'less'} than at the end of the week before.` : 'No change from the week before.'
++ `Önceki haftanın sonuna göre ${cents(Math.abs(w.made))} ${w.made > 0 ? 'fazla' : 'eksik'}.` : 'Önceki haftaya göre değişiklik yok.'
 - 'You are level with the S&P 500.' : `The S&P 500 moved ${pct(spy.wk)}, so you ${gap > 0 ? 'beat it' : 'trailed it'} by ${dec(Math.abs(gap) * 100)} points.`
 + 'BIST 100 ile aynı durumdasın.' : `BIST 100 ${pct(spy.wk)} hareket etti, yani endeksin ${dec(Math.abs(gap) * 100)} puan ${gap > 0 ? 'önündesin' : 'gerisindesin'}.`
 - 'This assumes you held the shares you have now all week.'
@@ -378,8 +374,8 @@
 + dec(m.px, 0)
 - 'Your money today' : 'Your money, last session'
 + 'Paran bugün' : 'Paran, son işlem günü'
-- 'Worth ', el('b', {}, roll('htotal', usd(p.total, 0), p.total)), ' in total'
-+ 'Toplam ', el('b', {}, roll('htotal', usd(p.total, 0), p.total))
+- 'Worth ', el('b', {}, roll('htotal', cents(p.total), p.total)), ' in total'
++ 'Toplam ', el('b', {}, roll('htotal', cents(p.total), p.total))
 - 'Add what you own'
 + 'Hisselerini ekle'
 - 'See your gain or loss each day, and what to do with each stock.'
@@ -466,8 +462,8 @@
 # ---- holdings
 - `Your holdings ${pct(a.at(-1))}, S&P 500 ${pct(b.at(-1))}` : 'S&P 500', 'race'
 + `Hisselerin ${pct(a.at(-1))}, BIST 100 ${pct(b.at(-1))}` : 'BIST 100', 'race'
-- `Your total went from ${usd(l[0][1], 0)} to ${usd(l.at(-1)[1], 0)}`
-+ `Toplamın ${usd(l[0][1], 0)} idi, ${usd(l.at(-1)[1], 0)} oldu`
+- `Your total went from ${cents(l[0][1])} to ${cents(l.at(-1)[1])}`
++ `Toplamın ${cents(l[0][1])} idi, ${cents(l.at(-1)[1])} oldu`
 - ` on ${dated(l[k][0])}${l[k][2] ? ', estimated' : ''}`
 + `, ${dated(l[k][0])}${l[k][2] ? ' (tahmini)' : ''}`
 - ` since ${dated(a[0])}`
@@ -524,22 +520,22 @@
 + 'Burada henüz bir şey yok'), el('p'
 - 'Add what you own below. Each stock gets a rating, a suggested action and its gain or loss for the day.'
 + 'Hisselerini aşağıdan ekle. Her biri için bir not, bir öneri ve günlük kazancını ya da kaybını görürsün.'
-- "Today's gain or loss" : "Last session's gain or loss"
-+ 'Bugünkü kazancın ya da kaybın' : 'Son işlem gününün kazancı ya da kaybı'
-- 'Total value'
-+ 'Toplam değer'
-- today ? ' today' : ''
-+ today ? ' bugün' : ''
-- 'Total gain'
-+ 'Toplam kazanç'
-- `${h.t}, ${Math.round(h.w * 100)}% of your portfolio`
-+ `${h.t}, portföyündeki payı %${Math.round(h.w * 100)}`
-- Math.round(h.w * 100) + '%'
-+ '%' + Math.round(h.w * 100)
+- all: ['All time', h
++ all: ['Tümü', h
+- day: ['Today', h
++ day: ['Bugün', h
+- week: ['This week', h
++ week: ['Bu hafta', h
+- && !today ? 'Last session' :
++ && !today ? 'Son işlem günü' :
+- ? 'Last week' : SINCE
++ ? 'Geçen hafta' : SINCE
+- `Your stocks are worth ${usd(p.total)}`
++ `Hisselerinin değeri ${usd(p.total)}`
+- `${label}. Tap for another period.`
++ `${label}. Başka bir dönem için dokun.`
 - 'What you own'
 + 'Hisselerin'
-- today ? ', today ' : ', last session '
-+ today ? ', bugün ' : ', son işlem günü '
 - 'Not covered, so the totals leave it out'
 + 'Listede yok, toplamlara katılmadı'
 - 'That backup belongs to the other market. Switch in the settings first.'
