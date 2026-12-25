@@ -1231,18 +1231,16 @@
 + <h2 id="ca-h">Nakdin</h2>
 - How much you have now<input
 + Şu anda ne kadar var<input
-- It counts in your total, but never as a gain or a loss. Leave it empty if you have none.
-+ Toplamına eklenir ama kazanç ya da kayıp sayılmaz. Yoksa boş bırak.
+- It counts in your total at the current exchange rate, but never as a gain or a loss. Leave it empty if you have none.
++ Güncel kurla toplamına eklenir ama kazanç ya da kayıp sayılmaz. Yoksa boş bırak.
 - >Save cash</button>
 + >Kaydet</button>
-- ['Turkish lira', '₺'
-+ ['Türk lirası', '₺'
-- ['US dollars', '$'
-+ ['ABD doları', '$'
-- el('span', {}, 'Cash')
-+ el('span', {}, 'Nakit')
-- 'Tap to add' : k === HOMEMONEY ? 'Tap to change' : each ? `About ${usd(v * each)}` : 'No exchange rate now, so the total leaves it out'
-+ 'Eklemek için dokun' : k === HOMEMONEY ? 'Değiştirmek için dokun' : each ? `Yaklaşık ${usd(v * each)}` : 'Şu anda kur yok, bu yüzden toplama girmiyor'
+- ['Lira cash', '₺'
++ ['Nakit lira', '₺'
+- ['Dollar cash', '$'
++ ['Nakit dolar', '$'
+- 'There is no exchange rate right now, so the total leaves out one of these.'
++ 'Şu anda kur yok, bu yüzden bunlardan biri toplama girmiyor.'
 - `Such as ${sign}100`
 + `Örneğin ${sign}100`
 - 'Enter the cash you have as an amount, or leave it empty.'
