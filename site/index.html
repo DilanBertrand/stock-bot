@@ -175,7 +175,7 @@ footer{margin:52px 0 10px}
 <details class="fold" id="f-soon"><summary><span>Earnings coming up</span><span class="soft" id="soon-hint"></span></summary><div id="soon"></div></details>
 <details class="fold" id="f-watch"><summary><span>Watchlist</span><span class="soft" id="watch-hint"></span></summary><div id="watched"></div>
 <form id="w-add"><div class="duoform"><label class="full">Company<input id="w-t" required maxlength="40" placeholder="Apple or AAPL" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false"></label><div class="guess" id="w-g"></div><label class="full">Price you'd buy at (optional)<input id="w-b" inputmode="decimal" autocomplete="off" placeholder="Such as $150"></label></div><div class="acts"><button>Add to watchlist</button></div></form></details>
-<details class="fold" id="f-own"><summary><span id="formtitle">Add a holding</span></summary><form id="add"><div class="duoform"><label class="full">Company<input id="h-t" required maxlength="40" placeholder="Apple or AAPL" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false"></label><div class="guess" id="h-g"></div><label>Shares you own<input id="h-s" required inputmode="decimal" autocomplete="off" placeholder="Such as 10"></label><label>Price you paid<input id="h-c" inputmode="decimal" autocomplete="off" placeholder="Such as $150"></label></div><p class="soft small" style="margin:8px 0 14px">The price you paid is per share, on average. You can leave it empty.</p><div class="acts"><button class="main" id="h-go">Save holding</button><button type="button" id="h-x" hidden>Cancel</button></div></form></details>
+<details class="fold" id="f-own"><summary><span id="formtitle">Add a holding</span></summary><form id="add"><div class="duoform"><label class="full">Company<input id="h-t" required maxlength="40" placeholder="Apple or AAPL" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false"></label><div class="guess" id="h-g"></div><div class="ranges full" id="h-m" role="group" aria-label="How to enter it"><button type="button" aria-pressed="true">Shares</button><button type="button" aria-pressed="false">Dollars</button></div><label><span id="h-sl">Shares you own</span><input id="h-s" required inputmode="decimal" autocomplete="off" placeholder="Such as 10"></label><label>Price you paid<input id="h-c" inputmode="decimal" autocomplete="off" placeholder="Such as $150"></label></div><p class="soft small" style="margin:8px 0 14px">The price you paid is per share, on average. You can leave it empty.</p><p id="h-out" aria-live="polite" hidden></p><div class="acts"><button class="main" id="h-go">Save holding</button><button type="button" id="h-x" hidden>Cancel</button></div></form></details>
 <details class="fold" id="f-back"><summary><span>Back up or restore</span></summary><p class="soft small">Your holdings and watchlist are saved only on this device. Copy this text somewhere safe, or paste a saved copy and tap Restore.</p><textarea id="b-t" rows="4" aria-label="Backup text" placeholder="Paste a saved copy here" spellcheck="false"></textarea><div class="acts"><button type="button" id="b-c">Copy</button><button type="button" id="b-r">Restore</button></div></details></section>
 <section id="v-crypto" hidden><div id="coinhome"></div></section>
 <footer class="small soft">Ratings come from fixed scoring rules, not a prediction, and the rules have not been tested against past results. The app never places trades. Data comes from Yahoo Finance and can be late or wrong.</footer>
@@ -752,7 +752,7 @@ function named(text, loose) {
 }
 for (const k of ['h', 'w']) $(k + '-t').oninput = () => {
   const input = $(k + '-t'), l = input.readOnly || !input.value.trim() || store[clean(input.value)] ? [] : findStocks(input.value).filter(f => f.t !== 'GOOG').slice(0, 4);
-  $(k + '-g').replaceChildren(...l.map(f => el('button', { type: 'button', onclick: () => { input.value = f.t; $(k + '-g').replaceChildren(); $(k === 'h' ? 'h-s' : 'w-b').focus(); } }, logo(f.t), brief(f.n, f.t) || f.t)));
+  $(k + '-g').replaceChildren(...l.map(f => el('button', { type: 'button', onclick: () => { input.value = f.t; $(k + '-g').replaceChildren(); $(k === 'h' ? 'h-s' : 'w-b').focus(); if (k === 'h') showShares(); } }, logo(f.t), brief(f.n, f.t) || f.t)));
 };
 $('w-add').onsubmit = ev => {
   ev.preventDefault(); const t = named($('w-t').value), buy = price($('w-b').value);
@@ -762,15 +762,34 @@ $('w-add').onsubmit = ev => {
   if (scan && !store[t]) return say(missing(t));
   if (keepWatch([...watch.filter(w => w.t !== t), { t, buy }])) { say(''); $('w-t').value = $('w-b').value = ''; $('w-g').replaceChildren(); document.activeElement?.blur(); }
 };
-function edit(h) { $('h-g').replaceChildren(); $('formtitle').textContent = h ? 'Change ' + h.t : 'Add a holding'; $('h-t').value = h?.t || ''; $('h-t').readOnly = !!h; $('h-s').value = typed(h?.shares); $('h-c').value = typed(h?.cost); $('h-x').hidden = !h; $('f-own').open = !!h || !holdings.length; if (h) { show('holdings'); setTimeout(() => { $('f-own').scrollIntoView({ block: 'center' }); $('h-s').focus({ preventScroll: true }); }, 60); } }
+// The amount can be typed as shares or as the money put in. Money becomes shares at the price paid, or at today's price when that box is empty
+let byMoney = false;
+function inShares(t) {
+  const money = byMoney || /[$₺]|TL/i.test($('h-s').value), n = amount($('h-s').value), cost = $('h-c').value.trim() ? amount($('h-c').value) : null;
+  if (!money) return { shares: n, cost }; const px = cost ?? store[t]?.f.px ?? null;
+  return { money: true, sum: n, shares: px > 0 && n > 0 ? Number((n / px).toPrecision(6)) : px ? NaN : null, cost: cost ?? px, guess: cost === null };
+}
+function showShares() {
+  const typedName = $('h-t').value, l = store[clean(typedName)] ? [store[clean(typedName)].f] : typedName.trim() ? findStocks(typedName).filter(f => f.t !== 'GOOG') : [], x = l.length === 1 ? inShares(l[0].t) : {}, out = $('h-out');
+  out.hidden = !(x.money && x.shares > 0 && x.cost > 0);
+  if (!out.hidden) out.replaceChildren(el('b', {}, `That is ${x.shares.toLocaleString(LANG, { maximumFractionDigits: 6 })} shares of ${l[0].t}`), x.guess ? ` at today's price of ${usd(x.cost)}. If you paid another price, type it in.` : ` at ${usd(x.cost)} each.`);
+}
+function enterBy(money) {
+  byMoney = money; [...$('h-m').children].forEach((b, i) => b.setAttribute('aria-pressed', String(!!i === money))); $('h-sl').textContent = money ? 'Dollars you put in' : 'Shares you own'; $('h-s').placeholder = money ? 'Such as $50' : 'Such as 10'; showShares();
+}
+[...$('h-m').children].forEach((b, i) => { b.onclick = () => { if (byMoney !== !!i) $('h-s').value = ''; enterBy(!!i); $('h-s').focus(); }; });
+$('add').addEventListener('input', showShares);
+function edit(h) { $('h-g').replaceChildren(); $('formtitle').textContent = h ? 'Change ' + h.t : 'Add a holding'; $('h-t').value = h?.t || ''; $('h-t').readOnly = !!h; $('h-s').value = typed(h?.shares); $('h-c').value = typed(h?.cost); enterBy(false); $('h-x').hidden = !h; $('f-own').open = !!h || !holdings.length; if (h) { show('holdings'); setTimeout(() => { $('f-own').scrollIntoView({ block: 'center' }); $('h-s').focus({ preventScroll: true }); }, 60); } }
 $('h-x').onclick = () => edit(null);
 $('add').onsubmit = ev => {
   ev.preventDefault();
-  const t = named($('h-t').value), shares = amount($('h-s').value), cost = $('h-c').value.trim() ? amount($('h-c').value) : null;
+  const t = named($('h-t').value), { money, shares, cost, sum } = inShares(t);
   if (t === null) return;
   if (!okTicker(t)) return say('No company matches that. Try its name, such as Apple, or its ticker, such as AAPL.');
-  if (!(shares > 0)) return say('Enter how many shares you own, above zero.');
   if (cost !== null && !(cost > 0)) return say('Enter the price you paid as a dollar amount, or leave it empty.');
+  if (money && !(sum > 0)) return say('Enter how much money you put in, above zero.');
+  if (shares === null) return say(`There is no price for ${t} here, so also enter the price you paid.`);
+  if (!(shares > 0)) return say('Enter how many shares you own, above zero.');
   if (!$('h-t').readOnly && holdings.some(h => h.t === t)) return say(`${t} is already in your list. Open it to change the shares or cost.`);
   if (keep([...holdings.filter(h => h.t !== t), { t, shares, cost }])) { say(scan && !store[t] ? missing(t) + ' It is saved, but it has no rating.' : `${t} saved.`); document.activeElement?.blur(); edit(null); scrollTo(0, 0); }
 };

@@ -76,8 +76,20 @@
 + >Listeye ekle</button>
 - <span id="formtitle">Add a holding</span>
 + <span id="formtitle">Hisse ekle</span>
-- <label>Shares you own<input
-+ <label>Kaç hissen var<input
+- <span id="h-sl">Shares you own</span>
++ <span id="h-sl">Kaç hissen var</span>
+- aria-label="How to enter it"><button type="button" aria-pressed="true">Shares</button><button type="button" aria-pressed="false">Dollars</button>
++ aria-label="Nasıl gireceksin"><button type="button" aria-pressed="true">Adet</button><button type="button" aria-pressed="false">Lira</button>
+- money ? 'Dollars you put in' : 'Shares you own'
++ money ? 'Kaç lira yatırdın' : 'Kaç hissen var'
+- money ? 'Such as $50' : 'Such as 10'
++ money ? 'Örneğin ₺5.000' : 'Örneğin 10'
+- `That is ${x.shares.toLocaleString(LANG, { maximumFractionDigits: 6 })} shares of ${l[0].t}`), x.guess ? ` at today's price of ${usd(x.cost)}. If you paid another price, type it in.` : ` at ${usd(x.cost)} each.`
++ `${x.shares.toLocaleString(LANG, { maximumFractionDigits: 6 })} adet ${l[0].t} ediyor`), x.guess ? `, bugünkü ${usd(x.cost)} fiyatıyla. Başka fiyattan aldıysan onu da yaz.` : `, tanesi ${usd(x.cost)}.`
+- 'Enter how much money you put in, above zero.'
++ 'Ne kadar para yatırdığını yaz, sıfırdan büyük olmalı.'
+- `There is no price for ${t} here, so also enter the price you paid.`
++ `Burada ${t} için fiyat yok, bu yüzden alış fiyatını da yaz.`
 - placeholder="Such as 10"
 + placeholder="Örneğin 10"
 - <label>Price you paid<input
