@@ -94,8 +94,20 @@
 + placeholder="Örneğin 10"
 - <label>Price you paid<input
 + <label>Alış fiyatın<input
-- The price you paid is per share, on average. You can leave it empty.
-+ Alış fiyatı hisse başına ortalamadır. Boş bırakabilirsin.
+- The price you paid is per share, on average. Fees are the total for this stock, on top of what you put in, and come off your profit. You can leave both empty.
++ Alış fiyatı hisse başına ortalamadır. Komisyon bu hisse için ödediğin toplamdır, yatırdığın paraya dahil değildir ve kârından düşülür. İkisini de boş bırakabilirsin.
+- <label class="full">Fees you paid<input
++ <label class="full">Ödediğin komisyon<input
+- placeholder="Such as $1.50"
++ placeholder="Örneğin ₺15"
+- `After ${usd(fees, 2)} in fees`
++ `${usd(fees, 2)} komisyon düşüldü`
+- ` after ${usd(h.fee, 2)} in fees`
++ ` (${usd(h.fee, 2)} komisyon düşüldü)`
+- 'Enter the fees you paid as a dollar amount, or leave the box empty.'
++ 'Ödediğin komisyonu lira olarak yaz ya da kutuyu boş bırak.'
+- 'Also enter the price you paid, so the fees can come off your profit.'
++ 'Komisyonun kârından düşülebilmesi için alış fiyatını da yaz.'
 - >Save holding</button>
 + >Kaydet</button>
 - id="h-x" hidden>Cancel</button>
