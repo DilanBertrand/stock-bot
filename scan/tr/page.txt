@@ -98,8 +98,8 @@
 + `${usd(fees, 2)} komisyon düşüldü`
 - 'Enter the fees you paid as a dollar amount, or leave the box empty.'
 + 'Ödediğin komisyonu lira olarak yaz ya da kutuyu boş bırak.'
-- 'Also enter the price you paid, so the fees can come off your profit.'
-+ 'Komisyonun kârından düşülebilmesi için alış fiyatını da yaz.'
+- 'Also enter the price you paid, so the fees can be counted.'
++ 'Komisyonun hesaba katılabilmesi için alış fiyatını da yaz.'
 - >Save holding</button>
 + >Kaydet</button>
 - id="h-x" hidden>Cancel</button>
@@ -1238,8 +1238,8 @@
 + <label>Aldığın gün<input
 - content:'Tap to choose'
 + content:'Seçmek için dokun'
-- The price you paid is per share, on average. Fees are the total for this stock, on top of what you put in, and come off your profit. Everything after the shares can stay empty.
-+ Alış fiyatı hisse başına ortalamadır. Komisyon bu hisse için ödediğin toplamdır, yatırdığın paraya dahil değildir ve kârından düşülür. Adetten sonraki kutular boş kalabilir.
+- The price you paid is per share, on average. Fees are the total for this stock, on top of what you put in, and come off your all-time total, not off each stock's gain. Everything after the shares can stay empty.
++ Alış fiyatı hisse başına ortalamadır. Komisyon bu hisse için ödediğin toplamdır, yatırdığın paraya dahil değildir. Hissenin kazancından değil, toplam kazancından düşülür. Adetten sonraki kutular boş kalabilir.
 - aria-label="A stock you sold"
 + aria-label="Sattığın hisse"
 - <h2 id="so-h">Sold</h2>
@@ -1270,8 +1270,8 @@
 + `Analistler bir yıl içinde hisse başına ${usd(h.f.tgt)} bekliyor. Sık sık yanılırlar.`
 - `${count(h.shares)} shares`
 + `${count(h.shares)} hisse`
-- h.fee ? 'Gain after fees' : 'Gain'
-+ h.fee ? 'Komisyon sonrası kazanç' : 'Kazanç'
+- h.fee ? 'Gain before fees' : 'Gain'
++ h.fee ? 'Komisyon hariç kazanç' : 'Kazanç'
 - fig('Break-even price'
 + fig('Başabaş fiyatı'
 - fig('Held for'
@@ -1370,8 +1370,8 @@
 + 'Aylık sonuçlar'
 - `Counted since ${dayYear(d.from)}, so the first month is not a full one. A stock with a buy date this month counts from the day you bought it. Moves while the app was closed count in the month you open it again.`
 + `${dayYear(d.from)} tarihinden beri sayılıyor, bu yüzden ilk ay tam değil. Bu ay aldığın bir hissenin alış günü varsa o günden itibaren sayılır. Uygulama kapalıyken olan değişimler, yeniden açtığın aya yazılır.`
-- v < 0 ? 'You lost ' : 'You made ', el('b', {}, signed(v, usd(Math.abs(v)))), ' on these, with fees counted.'
-+ v < 0 ? 'Bunlardan kaybın ' : 'Bunlardan kazancın ', el('b', {}, signed(v, usd(Math.abs(v)))), ', komisyon dahil.'
+- v < 0 ? 'You lost ' : 'You made ', el('b', {}, signed(v, usd(Math.abs(v)))), ' on these, before fees.'
++ v < 0 ? 'Bunlardan kaybın ' : 'Bunlardan kazancın ', el('b', {}, signed(v, usd(Math.abs(v)))), ', komisyon hariç.'
 - `Sold ${h.t}`
 + `${h.t} satışı`
 - `Enter how many shares you sold, up to ${count(h.shares)}.`
@@ -1392,8 +1392,8 @@
 + 'Alış fiyatı yok'
 - 'Undo'
 + 'Geri al'
-- 'Fees are counted. This profit is also part of your "All time" number at the top.'
-+ 'Komisyonlar dahildir. Bu kâr yukarıdaki "Tümü" sayısına da eklenir.'
+- 'Fees are left out here. They come off your "All time" number at the top, which this profit is also part of.'
++ 'Burada komisyon hariçtir. Komisyonlar, bu kârın da eklendiği yukarıdaki "Tümü" sayısından düşülür.'
 - `${cash(taken)} from sales`
 + `satışlardan ${cash(taken)}`
 - "What's next"

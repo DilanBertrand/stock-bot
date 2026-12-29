@@ -174,7 +174,7 @@ footer{margin:52px 0 10px}
 <section id="v-holdings" hidden><div id="folio"></div>
 <details class="fold" id="f-watch"><summary><span>Watchlist</span><span class="soft" id="watch-hint"></span></summary><div id="watched"></div>
 <form id="w-add"><div class="duoform"><label class="full">Company<input id="w-t" required maxlength="40" placeholder="Apple or AAPL" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false"></label><div class="guess" id="w-g"></div><label class="full">Price you'd buy at (optional)<input id="w-b" inputmode="decimal" autocomplete="off" placeholder="Such as $150"></label></div><div class="acts"><button>Add to watchlist</button></div></form></details>
-<details class="fold" id="f-own"><summary><span id="formtitle">Add a holding</span></summary><form id="add"><div class="duoform"><label class="full">Company<input id="h-t" required maxlength="40" placeholder="Apple or AAPL" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false"></label><div class="guess" id="h-g"></div><div class="ranges full" id="h-m" role="group" aria-label="How to enter it"><button type="button" aria-pressed="true">Shares</button><button type="button" aria-pressed="false">Dollars</button></div><label><span id="h-sl">Shares you own</span><input id="h-s" required inputmode="decimal" autocomplete="off" placeholder="Such as 10"></label><label>Price you paid<input id="h-c" inputmode="decimal" autocomplete="off" placeholder="Such as $150"></label><label>Fees you paid<input id="h-f" inputmode="decimal" autocomplete="off" placeholder="Such as $1.50"></label><label>Day you bought<input id="h-d" type="date"></label></div><p class="soft small" style="margin:8px 0 14px">The price you paid is per share, on average. Fees are the total for this stock, on top of what you put in, and come off your profit. Everything after the shares can stay empty.</p><p id="h-out" aria-live="polite" hidden></p><div class="acts"><button class="main" id="h-go">Save holding</button><button type="button" id="h-x" hidden>Cancel</button></div></form></details>
+<details class="fold" id="f-own"><summary><span id="formtitle">Add a holding</span></summary><form id="add"><div class="duoform"><label class="full">Company<input id="h-t" required maxlength="40" placeholder="Apple or AAPL" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false"></label><div class="guess" id="h-g"></div><div class="ranges full" id="h-m" role="group" aria-label="How to enter it"><button type="button" aria-pressed="true">Shares</button><button type="button" aria-pressed="false">Dollars</button></div><label><span id="h-sl">Shares you own</span><input id="h-s" required inputmode="decimal" autocomplete="off" placeholder="Such as 10"></label><label>Price you paid<input id="h-c" inputmode="decimal" autocomplete="off" placeholder="Such as $150"></label><label>Fees you paid<input id="h-f" inputmode="decimal" autocomplete="off" placeholder="Such as $1.50"></label><label>Day you bought<input id="h-d" type="date"></label></div><p class="soft small" style="margin:8px 0 14px">The price you paid is per share, on average. Fees are the total for this stock, on top of what you put in, and come off your all-time total, not off each stock's gain. Everything after the shares can stay empty.</p><p id="h-out" aria-live="polite" hidden></p><div class="acts"><button class="main" id="h-go">Save holding</button><button type="button" id="h-x" hidden>Cancel</button></div></form></details>
 <details class="fold" id="f-back"><summary><span>Back up or restore</span></summary><p class="soft small">Your holdings and watchlist are saved only on this device. Copy this text somewhere safe, or paste a saved copy and tap Restore.</p><textarea id="b-t" rows="4" aria-label="Backup text" placeholder="Paste a saved copy here" spellcheck="false"></textarea><div class="acts"><button type="button" id="b-c">Copy</button><button type="button" id="b-r">Restore</button></div></details></section>
 <section id="v-crypto" hidden><div id="coinhome"></div></section>
 <footer class="small soft">Ratings come from fixed scoring rules, not a prediction, and the rules have not been tested against past results. The app never places trades. Data comes from Yahoo Finance and can be late or wrong.</footer>
@@ -632,7 +632,7 @@ function watchBox(t) {  // redraws only itself, so the page around it stays put
 function position() {
   const l = holdings.map(h => { const e = store[h.t], px = quotes[h.t]?.px || e?.f.px || null; return { ...h, e, px, val: px ? px * h.shares : null }; });
   const total = l.reduce((a, h) => a + (h.val || 0), 0), whole = total > 0;
-  for (const h of l) { h.w = whole && h.val ? h.val / total : null; h.gain = h.cost && h.px ? h.px * h.shares / paid(h) - 1 : null; if (h.e) { h.f = live(h.e); h.s = rate(h.f); h.a = Engine.action(h.s.rating, l.length > 1 ? h.w : null); } }
+  for (const h of l) { h.w = whole && h.val ? h.val / total : null; h.gain = h.cost && h.px ? h.px * h.shares / put(h) - 1 : null; if (h.e) { h.f = live(h.e); h.s = rate(h.f); h.a = Engine.action(h.s.rating, l.length > 1 ? h.w : null); } }
   return { l, total, whole };
 }
 // ---- your total on each trading day the app was opened. Kept only on this device, like the holdings.
@@ -709,9 +709,10 @@ const arrows = () => { const s = canvas(''); s.setAttribute('viewBox', '0 0 15 1
 const gained = (v, text) => el('span', { class: !/[1-9]/.test(text) ? '' : v < 0 ? 'neg' : 'pos' }, text);  // green only on Holdings
 // How your stocks did since you bought them, in the last session or this week: money and share of what they were worth before
 let since = 'all';
-const paid = h => h.cost * h.shares + (h.fee || 0);  // the money put in, fees included
+// A stock's own gain leaves the fees out. They come off the all-time gain of everything together, and count in the break-even price
+const put = h => h.cost * h.shares, paid = h => put(h) + (h.fee || 0);
 const SINCE = {
-  all: ['All time', h => h.cost ? h.val - paid(h) : null],
+  all: ['All time', h => h.cost ? h.val - put(h) : null],
   day: ['Today', h => quotes[h.t] ? quotes[h.t].ch * h.shares : null],
   week: ['This week', h => typeof h.f?.wk === 'number' ? h.val - h.val / (1 + h.f.wk) : null],
 };
@@ -753,7 +754,7 @@ const toGo = h => h.px >= breakEven(h) ? 'In profit' : `${size(breakEven(h) / h.
 const target = h => h.val && h.f?.tgt > 0 && !h.f.fund ? h.shares * h.f.tgt : null;
 function held(h) {
   if (!isDay(h.d)) return null; const days = Math.max(0, Math.round((Date.parse(today()) - Date.parse(h.d)) / DAY)), months = days / 30.44;
-  return { text: days === 0 ? 'Since today' : days === 1 ? '1 day' : days < 61 ? `${days} days` : months < 23.5 ? `${Math.round(months)} months` : `${dec(months / 12)} years`, each: h.cost && h.val && days > 30 ? (h.val - paid(h)) / months : null };
+  return { text: days === 0 ? 'Since today' : days === 1 ? '1 day' : days < 61 ? `${days} days` : months < 23.5 ? `${Math.round(months)} months` : `${dec(months / 12)} years`, each: h.cost && h.val && days > 30 ? (h.val - put(h)) / months : null };
 }
 // The advice in a sentence, with the strongest reason behind it
 function whyOf(h) {
@@ -762,13 +763,13 @@ function whyOf(h) {
 }
 // Your part of a stock's own page
 function mine(h) {
-  const time = held(h), goal = target(h), gain = h.cost && h.val ? h.val - paid(h) : null, note = [];
-  if (gain !== null && gain < 0) note.push(`It has to rise ${size(breakEven(h) / h.px - 1, 1)} before you are in profit${h.fee ? ', with your fees counted' : ''}.`);
+  const time = held(h), goal = target(h), gain = h.cost && h.val ? h.val - put(h) : null, note = [];
+  if (gain !== null && h.px < breakEven(h)) note.push(`It has to rise ${size(breakEven(h) / h.px - 1, 1)} before you are in profit${h.fee ? ', with your fees counted' : ''}.`);
   if (time && time.each !== null) note.push(`So far it has made ${cash(time.each)} a month on average.`);
   if (goal) note.push(`Analysts expect ${usd(h.f.tgt)} a share within a year. They are often wrong.`);
   const fig = (name, ...v) => el('div', {}, name, el('b', {}, ...v));
   return el('div', {}, el('h3', {}, 'Your position'), el('p', {}, h.a ? tag(h.a.act) : '', ' ', whyOf(h)),
-    el('div', { class: 'figs' }, fig(`${count(h.shares)} shares`, usd(h.val)), gain === null ? '' : fig(h.fee ? 'Gain after fees' : 'Gain', el('span', { class: 'whole' }, signed(gain, `${cash(gain)}, `)), el('span', { class: 'whole' }, signed(gain, pct(h.gain)))), h.cost ? fig('Break-even price', usd(breakEven(h))) : '', time ? fig('Held for', time.text) : '', goal ? fig('If analysts are right', usd(goal)) : ''),
+    el('div', { class: 'figs' }, fig(`${count(h.shares)} shares`, usd(h.val)), gain === null ? '' : fig(h.fee ? 'Gain before fees' : 'Gain', el('span', { class: 'whole' }, signed(gain, `${cash(gain)}, `)), el('span', { class: 'whole' }, signed(gain, pct(h.gain)))), h.cost ? fig('Break-even price', usd(breakEven(h))) : '', time ? fig('Held for', time.text) : '', goal ? fig('If analysts are right', usd(goal)) : ''),
     note.length ? el('p', { class: 'soft small' }, note.join(' ')) : '',
     el('div', { class: 'acts' }, el('button', { onclick: () => edit(h) }, 'Change'), el('button', { onclick: () => { soldPick = h.t; show('sold'); } }, 'I sold some'), !time ? el('button', { onclick: () => { edit(h); setTimeout(() => $('h-d').focus({ preventScroll: true }), 90); } }, 'Add buy date') : '', removeButton(h.t)));
 }
@@ -873,12 +874,12 @@ function monthFold() {
 }
 // ---- stocks you sold
 const tidySold = l => (Array.isArray(l) ? l : []).filter(x => x && okTicker(x.t || '') && x.shares > 0 && x.price > 0 && isDay(x.on)).map(x => ({ t: x.t, shares: Number(x.shares), price: Number(x.price), on: x.on, cost: x.cost > 0 ? Number(x.cost) : null, fee: Number(x.fee) || 0, had: Number(x.had) || 0, ...(isDay(x.d) ? { d: x.d } : {}), ...(x.back > 0 ? { back: Number(x.back) } : {}) }));
-const readSold = () => tidySold(readBox('sold', [])), spentOn = x => x.cost * x.shares + x.had, took = x => x.cost ? x.shares * x.price - spentOn(x) - x.fee : null;  // had: the buying fees of these shares, fee: what selling cost
+const readSold = () => tidySold(readBox('sold', [])), took = x => x.cost ? x.shares * x.price - put(x) : null;  // had: the buying fees of these shares, fee: what selling cost
 let soldPick = null;
 const soldCash = () => { const h = holdings.find(h => h.t === soldPick), n = amount($('so-n').value, true), px = perShare($('so-p').value, store[soldPick]?.f.px), fee = $('so-f').value.trim() ? amount($('so-f').value) : 0; return { h, n, px, fee, fine: h && n > 0 && n <= h.shares * 1.000001 && px > 0 && fee >= 0 }; };
 function soldOut() {
   const { h, n, px, fee, fine } = soldCash(), out = $('so-out'); out.hidden = !(fine && h.cost); if (out.hidden) return;
-  const v = n * px - fee - paid(h) * n / h.shares; out.replaceChildren(v < 0 ? 'You lost ' : 'You made ', el('b', {}, signed(v, usd(Math.abs(v)))), ' on these, with fees counted.');
+  const v = n * (px - h.cost); out.replaceChildren(v < 0 ? 'You lost ' : 'You made ', el('b', {}, signed(v, usd(Math.abs(v)))), ' on these, before fees.');
 }
 function drawSold() {
   const h = holdings.find(h => h.t === soldPick); if (!h) return; const px = quotes[h.t]?.px || store[h.t]?.f.px;
@@ -907,8 +908,8 @@ function undoSale(i) {
 }
 function soldFold() {
   const l = readSold(); if (!l.length) return ''; const sum = l.reduce((a, x) => a + (took(x) || 0), 0);
-  return fold('sold', 'Stocks you sold', cash(sum), ...l.map((x, i) => { const v = took(x); return el('div', { class: 'sale' }, row(x.t, { sub: `${count(x.shares)} at ${usd(x.price)}, ${dated(x.on)}`, right: v === null ? 'No price paid' : gained(v, cash(v)), side: v === null ? '' : pct(v / spentOn(x)) }), el('button', { onclick: () => undoSale(i) }, 'Undo')); }),
-    el('p', { class: 'soft small' }, 'Fees are counted. This profit is also part of your "All time" number at the top.'));
+  return fold('sold', 'Stocks you sold', cash(sum), ...l.map((x, i) => { const v = took(x); return el('div', { class: 'sale' }, row(x.t, { sub: `${count(x.shares)} at ${usd(x.price)}, ${dated(x.on)}`, right: v === null ? 'No price paid' : gained(v, cash(v)), side: v === null ? '' : pct(v / put(x)) }), el('button', { onclick: () => undoSale(i) }, 'Undo')); }),
+    el('p', { class: 'soft small' }, 'Fees are left out here. They come off your "All time" number at the top, which this profit is also part of.'));
 }
 function drawFolio() {
   const box = $('folio'); drawWatch(); if (box.contains(document.activeElement?.closest('input'))) return;
@@ -917,7 +918,7 @@ function drawFolio() {
   if (!holdings.length && !inCash) { $('f-own').open = true; box.replaceChildren(el('h2', { style: 'margin-top:14px' }, 'Nothing here yet'), el('p', { class: 'soft', style: 'margin-bottom:22px' }, 'Add what you own below. Each stock gets a rating, a suggested action and its gain or loss for the day.'), cashBox(), el('div', { class: 'more', style: 'margin-top:12px' }, soonFold(), soldFold())); return; }
   const p = position(), l = p.l.sort((a, b) => (b.val || 0) - (a.val || 0)), made = (h, k) => h.val ? SINCE[k][1](h) : null, gone = readSold().filter(x => x.cost), spans = Object.keys(SINCE).filter(k => (k === 'all' && gone.length) || l.some(h => made(h, k) !== null)), k = spans.includes(since) ? since : spans[0];
   const today = l.some(h => quotes[h.t] && session(quotes[h.t]) === 'today'), label = k === 'day' && !today ? 'Last session' : k === 'week' && thisWeek() !== 'this week' ? 'Last week' : SINCE[k]?.[0];
-  const had = k ? l.filter(h => made(h, k) !== null) : [], taken = k === 'all' ? gone.reduce((a, x) => a + took(x), 0) : 0, still = had.reduce((a, h) => a + made(h, k), 0), move = still + taken, before = had.reduce((a, h) => a + h.val, 0) - still + (k === 'all' ? gone.reduce((a, x) => a + spentOn(x), 0) : 0), fees = had.reduce((a, h) => a + (h.fee || 0), 0) + (k === 'all' ? gone.reduce((a, x) => a + x.fee + x.had, 0) : 0), [, whole, rest] = /^(.*?)([.,]\d\d)?$/.exec(usd(p.total + inCash));
+  const had = k ? l.filter(h => made(h, k) !== null) : [], taken = k === 'all' ? gone.reduce((a, x) => a + took(x), 0) : 0, still = had.reduce((a, h) => a + made(h, k), 0), fees = k !== 'all' ? 0 : had.reduce((a, h) => a + (h.fee || 0), 0) + gone.reduce((a, x) => a + x.fee + x.had, 0), move = still + taken - fees, before = had.reduce((a, h) => a + h.val, 0) - still + (k === 'all' ? had.reduce((a, h) => a + (h.fee || 0), 0) + gone.reduce((a, x) => a + put(x) + x.had, 0) : 0), [, whole, rest] = /^(.*?)([.,]\d\d)?$/.exec(usd(p.total + inCash));
   const wild = swings(l);
   const add = () => { edit(null); $('f-own').open = true; $('f-own').scrollIntoView({ block: 'center' }); $('h-t').focus({ preventScroll: true }); };
   box.replaceChildren(
@@ -998,7 +999,7 @@ $('add').onsubmit = ev => {
   const d = $('h-d').value; if (d && d > today()) return say('That day has not come yet.');
   if (shares === null) return say(`There is no price for ${t} here, so also enter the price you paid.`);
   if (!(shares > 0)) return say('Enter how many shares you own, above zero.');
-  if (fee && !cost) return say('Also enter the price you paid, so the fees can come off your profit.');
+  if (fee && !cost) return say('Also enter the price you paid, so the fees can be counted.');
   if (!$('h-t').readOnly && holdings.some(h => h.t === t)) return say(`${t} is already in your list. Open it to change the shares or cost.`);
   if (cost && d.slice(0, 7) === today().slice(0, 7)) forget(t, true);  // bought this month: its result is worked out again from what you paid
   if (keep([...holdings.filter(h => h.t !== t), { t, shares, cost, ...(fee ? { fee } : {}), ...(d ? { d } : {}) }])) { say(scan && !store[t] ? missing(t) + ' It is saved, but it has no rating.' : `${t} saved.`); document.activeElement?.blur(); edit(null); scrollTo(0, 0); }
