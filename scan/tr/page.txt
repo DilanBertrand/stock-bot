@@ -172,9 +172,8 @@
 - const word = r => r, low = s => s.toLowerCase(), dec = (v, d = 1) => v.toFixed(d);
 + const WORDS = { 'Strong buy': 'Güçlü al', Buy: 'Al', Hold: 'Tut', Reduce: 'Azalt', Sell: 'Sat', 'No data': 'Veri yok', Uptrend: 'Yükseliş', Sideways: 'Yatay', Downtrend: 'Düşüş', 'Buy more': 'Ekle', Trim: 'Azalt', Review: 'İncele', High: 'Yüksek', Medium: 'Orta', Low: 'Düşük', Unknown: 'Bilinmeyen' };
 + const word = r => WORDS[r] || r, low = s => s.toLocaleLowerCase('tr'), dec = (v, d = 1) => v.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
-- const amount = text => ⋯ typed = v => v ?? '';
-+ // 1.234,56 and 1234.56 both work, because the phone's keypad may only have one of the two marks. A lone 1.234 is a thousand.
-+ const amount = text => { const s = text.replace(/₺|TL|\s/gi, ''); return Number(s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : /^\d{1,3}(\.\d{3})+$/.test(s) ? s.replace(/\./g, '') : s.replace(/,/g, '')); }, typed = v => v === null || v === undefined ? '' : String(v).replace('.', ',');
+- const typed = v => v ?? '';
++ const typed = v => v === null || v === undefined ? '' : String(v).replace('.', ',');
 - '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 + '₺' + dec(Math.abs(v), d);
 - return Number(s) ? (v > 0 ? '+' : '') + s + '%' : (0).toFixed(d) + '%'; };
@@ -1403,3 +1402,5 @@
 + 'Daha yakından'
 - 'Your risk'
 + 'Riskin'
+- `${count(x.shares)} shares of ${l[0].t}`), ` are worth ${usd(x.shares * px)} now.`
++ `${count(x.shares)} adet ${l[0].t}`), `, şu an ${usd(x.shares * px)} ediyor.`
