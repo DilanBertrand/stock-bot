@@ -1,0 +1,20 @@
+name: Collect past news
+on:
+  push:
+    branches: [backtest]
+    paths: ['backtest/news.py', '.github/workflows/news.yml']
+permissions:
+  contents: write
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.13' }
+      - run: python backtest/news.py probe | tee backtest/news-log.txt
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backtest && git commit -qm "Past news [skip ci]" && git pull -q --rebase && git push
