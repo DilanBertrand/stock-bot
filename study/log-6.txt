@@ -1,1 +1,1 @@
-66 of 66 180 s; parts lost: []
+21 of 21 29 s; parts lost: [('ANHYT', ["est: KeyError 'avg'"]), ('BRISA', ["est: KeyError 'avg'"]), ('DOCO', ["est: KeyError 'avg'"]), ('GESAN', ["est: KeyError 'avg'"]), ('ISGYO', ["est: KeyError 'avg'"]), ('KTLEV', ["est: KeyError 'avg'"]), ('PNSUT', ["est: KeyError 'avg'"]), ('SNGYO', ["est: KeyError 'avg'"])]
