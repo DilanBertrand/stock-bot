@@ -56,3 +56,29 @@ failed https://data.sec.gov/submissions/CIK0001996810.json HTTP Error 429: Too M
 failed https://data.sec.gov/api/xbrl/companyfacts/CIK0000104889.json HTTP Error 429: Too Many Requests
 failed https://data.sec.gov/api/xbrl/companyfacts/CIK0000882095.json HTTP Error 429: Too Many Requests
 639 with prices, 604 with reports
+827 tickers, 625 known to the SEC today
+SPY False
+FISV True
+FITB True
+FIX True
+FLEX True
+FLR True
+FLS True
+FMC True
+FOSL True
+FOX True
+FOXA True
+FRT True
+FSLR True
+FTI True
+FTNT True
+FTV True
+GD True
+GDDY True
+GE True
+GEHC True
+GEN True
+GEV True
+GHC True
+GILD True
+625 with reports
