@@ -1,1 +1,1 @@
-67 of 67 198 s; parts lost: []
+22 of 22 29 s; parts lost: [('BERA', ["est: KeyError 'avg'"]), ('BRYAT', ["est: KeyError 'avg'"]), ('CRFSA', ["est: KeyError 'avg'"]), ('GLYHO', ["est: KeyError 'avg'"]), ('HLGYO', ["est: KeyError 'avg'"]), ('KAREL', ["est: KeyError 'avg'"]), ('KLSER', ["est: KeyError 'avg'"]), ('LOGO', ["est: KeyError 'avg'"]), ('NTHOL', ["est: KeyError 'avg'"]), ('PASEU', ["est: KeyError 'avg'"]), ('QUAGR', ["est: KeyError 'avg'"]), ('SASA', ["est: KeyError 'avg'"])]
