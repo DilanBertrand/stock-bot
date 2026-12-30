@@ -1,0 +1,16 @@
+{'Date': '2020-06-05 06:30:54 UTC', 'Article_title': 'Stocks That Hit 52-Week Highs On Friday', 'Stock_symbol': 'A', 'Url': 'https://www.benzinga.com/news/20/06/16190091/stocks-that-hit', 'Publisher': 'Benzinga Insights', 'Author': '', 'Article': '', 'Lsa_summary': '', 'Luhn_summary': '', 'Textrank_summary': '', 'Lexrank_summary': ''}
+0 0.0 GB 0 s
+1000000 0.24 GB 9 s
+2000000 1.91 GB 28 s
+3000000 2.61 GB 39 s
+4000000 2.83 GB 46 s
+5000000 3.01 GB 51 s
+6000000 3.18 GB 55 s
+7000000 3.36 GB 60 s
+8000000 3.54 GB 64 s
+9000000 3.72 GB 69 s
+10000000 3.9 GB 73 s
+11000000 4.07 GB 77 s
+12000000 4.25 GB 82 s
+13000000 5.56 GB 102 s
+13057513 rows, 606 companies [('2009', 4710), ('2010', 34199), ('2011', 62714), ('2012', 79395), ('2013', 67894), ('2014', 71177), ('2015', 104380), ('2016', 100735), ('2017', 87819), ('2018', 130086), ('2019', 151097), ('2020', 74831)]
