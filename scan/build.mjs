@@ -59,7 +59,7 @@ for (const [t, bars] of Object.entries(raw.weekly)) {
 rows.sort((a, b) => a.t < b.t ? -1 : 1);
 // ---- the studies: what the list and the score need goes in the row, the text in deep/. A share split since then changes the prices in it
 const studies = read(`scan/studies/${TR ? 'tr' : 'us'}.json`) || {}, split = t => (falls[t]?.splits || falls[t]?.boss?.splits || []).filter(([d]) => d > studies[t].d).reduce((a, [, v]) => a * v, 1);
-for (const f of rows) if (studies[f.t] && !f.fund) { const s = studies[f.t], k = split(f.t); f.st = { d: s.d, g: s.g, c: s.c.map(([, a, b]) => short(a * b / k)), v: s.v, x: s.x[0][1] ? `${s.x[0][0]}. ${s.x[0][1][0].toLocaleUpperCase(TR ? 'tr' : 'en')}${s.x[0][1].slice(1)}` : s.x[0][0] }; if (k !== 1) f.st.k = k; }
+for (const f of rows) if (studies[f.t] && !f.fund) { const s = studies[f.t], k = split(f.t); f.st = { d: s.d, g: s.g, c: s.c.map(([, a, b]) => short(a * b / k)), v: s.v, x: s.x[0][1] ? `${s.x[0][0]}. ${s.x[0][1][0].toLocaleUpperCase(TR ? 'tr' : 'en')}${s.x[0][1].slice(1)}` : s.x[0][0] }; if (k !== 1) f.st.k = k; if (f.q && Date.parse(f.q) - Date.parse(s.f?.m || s.f?.q || s.d) > 20 * 864e5) f.st.o = 1; }  // o: a newer quarter is out than the study has read
 if (rows.filter(f => !f.fund).length < (TR ? 100 : 300)) throw new Error('Too few companies to publish');
 // ---- rivals: by hand from rivals.txt, otherwise the companies of the same industry closest in size
 const hand = JSON.parse(readFileSync(`${LISTS}/bosses.json`));

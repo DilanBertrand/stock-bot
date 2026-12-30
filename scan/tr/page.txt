@@ -1429,6 +1429,8 @@
 + `${new Date(f.st.d + 'T12:00').toLocaleDateString(LANG, { month: 'long', day: 'numeric', year: 'numeric' })} tarihinde yazıldı`
 - 'Little is known about this company, so this study is thin.'
 + 'Bu şirket hakkında az bilgi var, bu yüzden inceleme zayıf.'
+- 'New results have come out since this study. It will be written again.'
++ 'Bu incelemeden sonra yeni sonuçlar açıklandı. Yeniden yazılacak.'
 - 'This study is more than three months old.'
 + 'Bu inceleme üç aydan eski.'
 - part('results', 'Latest results', ''), part('news', 'What happened', ''), part('worth', 'What it could be worth', `${usd(low1, whole)} to ${usd(high1, whole)}`), part('risk', 'What could go wrong', ''), part('mind', 'What would change this', '')
