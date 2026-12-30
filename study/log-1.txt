@@ -1,1 +1,1 @@
-67 of 67 171 s; parts lost: []
+21 of 21 32 s; parts lost: [('AGESA', ["est: KeyError 'growth'"]), ('ARDYZ', ["est: KeyError 'avg'"]), ('BFREN', ["est: KeyError 'avg'"]), ('BSOKE', ["est: KeyError 'avg'"]), ('CVKMD', ["est: KeyError 'avg'"]), ('ECILC', ["est: KeyError 'avg'"]), ('EUPWR', ["est: KeyError 'avg'"]), ('GOODY', ["est: KeyError 'avg'"]), ('KARSN', ["est: KeyError 'avg'"]), ('KONTR', ["est: KeyError 'avg'"]), ('MACKO', ["est: KeyError 'avg'"]), ('NUHCM', ["est: KeyError 'avg'"])]
