@@ -1,1 +1,1 @@
-67 of 67 210 s; parts lost: [('L', ["est: KeyError 'avg'"])]
+21 of 21 40 s; parts lost: [('AHGAZ', ["est: KeyError 'avg'"]), ('ALBRK', ["est: KeyError 'avg'"]), ('BINBN', ["est: KeyError 'avg'"]), ('BUCIM', ["est: KeyError 'avg'"]), ('DESA', ["est: KeyError 'avg'"]), ('EKGYO', ["est: KeyError 'avg'"]), ('GSRAY', ["est: KeyError 'avg'"]), ('INDES', ["est: KeyError 'avg'"]), ('KATMR', ["est: KeyError 'avg'"]), ('KORDS', ["est: KeyError 'avg'"]), ('ODAS', ["est: KeyError 'avg'"]), ('RGYAS', ["est: KeyError 'avg'"])]
