@@ -58,5 +58,5 @@ for n, r in enumerate(rows):
     x[0] += 1; x[1] += good > bad; x[2] += bad > good
     years[day[:4]] += 1
 print(n, "rows,", len(out), "companies", sorted(years.items()), flush=True)
-with gzip.open("backtest/headlines.json.gz", "wt", compresslevel=9) as f:
+with gzip.open("backtest/headlines2.json.gz" if len(sys.argv) > 1 else "backtest/headlines.json.gz", "wt", compresslevel=9) as f:
     json.dump({t: [[d, *v] for d, v in sorted(x.items())] for t, x in out.items()}, f, separators=(",", ":"))
