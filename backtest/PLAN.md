@@ -19,3 +19,4 @@ News is measured in two ways, both fixed here:
 - headlines: good minus bad headlines divided by all headlines of the last 90 days, by the word lists in headlines.py. Fewer than five headlines don't count. The data ends in 2023.
 mixnews = average of strong, calm, quality, cheap and news, where news is the average rank of the two measures that exist, or the middle when there is none.
 Also shown: the mix with each news measure alone. Same pass mark. GDELT, the first idea for news tone, turned the requests away.
+The headline counts come from the set's larger file alone (headlines2), because it already holds the smaller one's stories. Decided before the later years were opened.

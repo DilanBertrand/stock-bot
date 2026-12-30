@@ -6,14 +6,14 @@ const at = (p, day) => { let lo = 0, hi = p.d.length - 1; while (lo < hi) { cons
 const months = F.filter(m => m.a < '2026-10-05'), T = months.map(m => m.a);
 const rank = (l, get, up = true) => { const v = l.map(f => [f.t, get(f)]).filter(x => x[1] !== null && x[1] !== undefined && Number.isFinite(x[1])).sort((a, b) => up ? a[1] - b[1] : b[1] - a[1]), o = {}; v.forEach(([t], i) => { o[t] = i / (v.length - 1); }); return o; };
 // ---- news, as fixed in PLAN.md
-const part = f => fs.existsSync(path.join(D, f)) ? JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(D, f)))) : {}, reports = part('earnings.json.gz'), heads = part('headlines.json.gz'), heads2 = part('headlines2.json.gz'), DAY = 864e5;
+const part = f => fs.existsSync(path.join(D, f)) ? JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(D, f)))) : {}, reports = part('earnings.json.gz'), heads = part('headlines2.json.gz'), DAY = 864e5;
 function reaction(t, day) {
   const l = reports[t], p = P[t]; if (!l) return null;
   for (let i = l.length - 1; i >= 0; i--) { const d = l[i].slice(0, 10); if (d >= day) continue; if (Date.parse(day) - Date.parse(d) > 100 * DAY) return null;
     let z = at(p, d); const from = p.d[z] === d ? z - 1 : z, to = p.d[z] === d ? z + 2 : z + 3; if (from < 0 || !p.d[to] || p.d[to] > day) continue; const m = (x, a, b) => price(x, b) / price(x, a) - 1; return m(t, p.d[from], p.d[to]) - m('SPY', p.d[from], p.d[to]); }
   return null;
 }
-function tone(t, day) { const l = [...heads[t] || [], ...heads2[t] || []]; if (!l.length) return null; const from = new Date(Date.parse(day) - 90 * DAY).toISOString().slice(0, 10); let n = 0, g = 0, b = 0; for (const x of l) if (x[0] > from && x[0] <= day) { n += x[1]; g += x[2]; b += x[3]; } return n >= 5 ? (g - b) / n : null; }
+function tone(t, day) { const l = heads[t]; if (!l) return null; const from = new Date(Date.parse(day) - 90 * DAY).toISOString().slice(0, 10); let n = 0, g = 0, b = 0; for (const x of l) if (x[0] > from && x[0] <= day) { n += x[1]; g += x[2]; b += x[3]; } return n >= 5 ? (g - b) / n : null; }
 const mean = (...r) => t => r.some(x => x[t] === undefined) ? undefined : r.reduce((a, x) => a + x[t], 0) / r.length;
 function scores(l, day) {
   const mom = rank(l, f => f.rm), low = rank(l, f => f.vol, false), roa = rank(l, f => f.roa), roe = rank(l, f => f.roe), ey = rank(l, f => f.ey), ev = rank(l, f => f.ev > 0 ? 1 / f.ev : null);
