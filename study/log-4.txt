@@ -1,1 +1,1 @@
-67 of 67 178 s; parts lost: []
+21 of 21 28 s; parts lost: [('ALFAS', ["est: KeyError 'avg'"]), ('ASUZU', ["est: KeyError 'avg'"]), ('BIOEN', ["est: KeyError 'avg'"]), ('CANTE', ["est: KeyError 'avg'"]), ('DEVA', ["est: KeyError 'avg'"]), ('ENERY', ["est: KeyError 'avg'"]), ('GUBRF', ["est: KeyError 'avg'"]), ('KOTON', ["est: KeyError 'avg'"]), ('ORGE', ["est: KeyError 'avg'"]), ('PETUN', ["est: KeyError 'avg'"]), ('RYGYO', ["est: KeyError 'avg'"]), ('SKBNK', ["est: KeyError 'avg'"])]
