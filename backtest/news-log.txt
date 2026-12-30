@@ -1,0 +1,6 @@
+"Apple" (shares OR earnings) sourcelang:english timelinetone 120 s HTTPError HTTP Error 429: Too Many Requests ''
+"Apple" (shares OR earnings) sourcelang:english timelinevolraw 119 s HTTPError HTTP Error 429: Too Many Requests ''
+"Micron Technology" sourcelang:english timelinetone 116 s HTTPError HTTP Error 429: Too Many Requests ''
+"Micron Technology" sourcelang:english timelinevolraw 129 s HTTPError HTTP Error 429: Too Many Requests 'Invalid query start date.\n'
+"Nucor" sourcelang:english timelinetone 131 s HTTPError HTTP Error 429: Too Many Requests ''
+"Nucor" sourcelang:english timelinevolraw 126 s JSONDecodeError Expecting value: line 1 column 1 (char 0) 'Invalid query start date.\n'
