@@ -1,0 +1,58 @@
+827 tickers, 625 known to the SEC today
+0 50
+60 94
+120 143
+180 183
+240 233
+300 278
+360 326
+420 374
+480 419
+540 467
+600 511
+660 556
+720 607
+780 639
+failed https://data.sec.gov/submissions/CIK0000798354.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/submissions/CIK0000035527.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/api/xbrl/companyfacts/CIK0001035983.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/submissions/CIK0001035983.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/api/xbrl/companyfacts/CIK0001124198.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/api/xbrl/companyfacts/CIK0000866374.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/submissions/CIK0001124198.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/submissions/CIK0000866374.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/api/xbrl/companyfacts/CIK0000030625.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/submissions/CIK0000030625.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/api/xbrl/companyfacts/CIK0000037785.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/api/xbrl/companyfacts/CIK0000883569.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/submissions/CIK0000883569.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/submissions/CIK0000037785.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/api/xbrl/companyfacts/CIK0001754301.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/submissions/CIK0001754301.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/api/xbrl/companyfacts/CIK0001754301.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/api/xbrl/companyfacts/CIK0000034903.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/submissions/CIK0000034903.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/submissions/CIK0001754301.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/api/xbrl/companyfacts/CIK0001274494.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/submissions/CIK0001274494.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/api/xbrl/companyfacts/CIK0001681459.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/submissions/CIK0001681459.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/submissions/CIK0001262039.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/api/xbrl/companyfacts/CIK0001659166.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/submissions/CIK0001659166.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/api/xbrl/companyfacts/CIK0001609711.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/api/xbrl/companyfacts/CIK0000040533.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/submissions/CIK0000040533.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/submissions/CIK0001609711.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/api/xbrl/companyfacts/CIK0000040545.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/submissions/CIK0000040545.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/api/xbrl/companyfacts/CIK0001932393.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/api/xbrl/companyfacts/CIK0000849399.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/api/xbrl/companyfacts/CIK0001996810.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/submissions/CIK0000849399.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/submissions/CIK0001932393.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/submissions/CIK0001996810.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/api/xbrl/companyfacts/CIK0000104889.json HTTP Error 429: Too Many Requests
+failed https://data.sec.gov/api/xbrl/companyfacts/CIK0000882095.json HTTP Error 429: Too Many Requests
+639 with prices, 604 with reports
