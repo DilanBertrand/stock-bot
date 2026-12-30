@@ -1,1 +1,1 @@
-67 of 67 198 s; parts lost: []
+21 of 21 33 s; parts lost: [('BTCIM', ["est: KeyError 'avg'"]), ('CWENE', ["est: KeyError 'avg'"]), ('EGEEN', ["est: KeyError 'avg'"]), ('FENER', ["est: KeyError 'avg'"]), ('HURGZ', ["est: KeyError 'avg'"]), ('KARTN', ["est: KeyError 'avg'"]), ('KONYA', ["est: KeyError 'avg'"]), ('MAGEN', ["est: KeyError 'avg'"]), ('OBAMS', ["est: KeyError 'avg'"]), ('PENTA', ["est: KeyError 'avg'"]), ('REEDR', ["est: KeyError 'avg'"]), ('TRALT', ["est: KeyError 'avg'"])]
