@@ -1,0 +1,103 @@
+companies, with a reaction, with headlines 2010-12-31 253 249 183
+companies, with a reaction, with headlines 2012-12-31 330 324 271
+companies, with a reaction, with headlines 2014-12-31 346 343 293
+companies, with a reaction, with headlines 2016-12-30 387 384 339
+companies, with a reaction, with headlines 2018-12-31 422 418 374
+companies, with a reaction, with headlines 2020-12-31 441 438 281
+companies, with a reaction, with headlines 2022-12-30 462 458 309
+companies, with a reaction, with headlines 2024-12-31 465 463 0
+
+choose 2011-01-03 to 2019-01-02
+strong   yearly 9.8 worst fall -31 IR vs equal -0.05 IR vs S&P 0.01 
+calm     yearly 12.9 worst fall -8 IR vs equal 0.07 IR vs S&P 0.15 
+quality  yearly 14.9 worst fall -16 IR vs equal 0.40 IR vs S&P 0.52 
+cheap    yearly 11.4 worst fall -25 IR vs equal 0.06 IR vs S&P 0.12 
+fair     yearly 9.0 worst fall -31 IR vs equal -0.19 IR vs S&P -0.11 
+mix      yearly 12.6 worst fall -16 IR vs equal 0.10 IR vs S&P 0.24 
+mixnews  yearly 12.6 worst fall -19 IR vs equal 0.13 IR vs S&P 0.27 IR vs mix 0.02
+mixreact yearly 12.3 worst fall -17 IR vs equal 0.08 IR vs S&P 0.22 IR vs mix -0.06
+mixheads yearly 13.9 worst fall -19 IR vs equal 0.28 IR vs S&P 0.44 IR vs mix 0.35
+equal    yearly 11.6 worst fall -21  IR vs S&P 0.22 
+spy      yearly 11.1 worst fall -18 IR vs equal -0.22  
+
+check 2019-01-02 to 2026-10-01
+strong   yearly 23.6 worst fall -26 IR vs equal 0.55 IR vs S&P 0.46 
+calm     yearly 7.2 worst fall -25 IR vs equal -0.57 IR vs S&P -0.70 
+quality  yearly 12.1 worst fall -33 IR vs equal -0.17 IR vs S&P -0.50 
+cheap    yearly 9.4 worst fall -55 IR vs equal -0.10 IR vs S&P -0.22 
+fair     yearly 7.1 worst fall -31 IR vs equal -0.63 IR vs S&P -0.72 
+mix      yearly 7.6 worst fall -30 IR vs equal -0.65 IR vs S&P -0.75 
+mixnews  yearly 10.5 worst fall -29 IR vs equal -0.40 IR vs S&P -0.55 IR vs mix 0.80
+mixreact yearly 10.2 worst fall -30 IR vs equal -0.43 IR vs S&P -0.58 IR vs mix 0.63
+mixheads yearly 9.3 worst fall -27 IR vs equal -0.50 IR vs S&P -0.63 IR vs mix 0.56
+equal    yearly 14.0 worst fall -31  IR vs S&P -0.35 
+spy      yearly 17.2 worst fall -24 IR vs equal 0.35  
+
+first 2019-01-02 to 2023-01-03
+strong   yearly 14.8 worst fall -26 IR vs equal 0.06 IR vs S&P 0.20 
+calm     yearly 9.1 worst fall -25 IR vs equal -0.45 IR vs S&P -0.35 
+quality  yearly 13.6 worst fall -33 IR vs equal -0.07 IR vs S&P 0.11 
+cheap    yearly 1.3 worst fall -55 IR vs equal -0.52 IR vs S&P -0.34 
+fair     yearly 4.3 worst fall -31 IR vs equal -0.91 IR vs S&P -0.75 
+mix      yearly 4.7 worst fall -30 IR vs equal -1.06 IR vs S&P -0.89 
+mixnews  yearly 5.7 worst fall -29 IR vs equal -1.00 IR vs S&P -0.81 IR vs mix 0.39
+mixreact yearly 5.6 worst fall -30 IR vs equal -1.00 IR vs S&P -0.82 IR vs mix 0.30
+mixheads yearly 6.8 worst fall -27 IR vs equal -0.88 IR vs S&P -0.73 IR vs mix 0.61
+equal    yearly 14.2 worst fall -31  IR vs S&P 0.30 
+spy      yearly 12.9 worst fall -24 IR vs equal -0.30  
+
+second 2023-01-03 to 2026-10-01
+strong   yearly 34.5 worst fall -13 IR vs equal 0.99 IR vs S&P 0.72 
+calm     yearly 5.1 worst fall -13 IR vs equal -0.73 IR vs S&P -1.03 
+quality  yearly 10.3 worst fall -11 IR vs equal -0.34 IR vs S&P -1.23 
+cheap    yearly 17.7 worst fall -21 IR vs equal 0.34 IR vs S&P -0.14 
+fair     yearly 11.3 worst fall -14 IR vs equal -0.17 IR vs S&P -0.61 
+mix      yearly 10.8 worst fall -9 IR vs equal -0.26 IR vs S&P -0.68 
+mixnews  yearly 16.8 worst fall -8 IR vs equal 0.35 IR vs S&P -0.31 IR vs mix 1.05
+mixreact yearly 16.1 worst fall -10 IR vs equal 0.27 IR vs S&P -0.37 IR vs mix 0.91
+mixheads yearly 12.3 worst fall -9 IR vs equal -0.14 IR vs S&P -0.61 IR vs mix 0.46
+equal    yearly 13.8 worst fall -11  IR vs S&P -0.86 
+spy      yearly 21.9 worst fall -7 IR vs equal 0.86  
+
+all 2011-01-03 to 2026-10-01
+strong   yearly 16.6 worst fall -31 IR vs equal 0.31 IR vs S&P 0.27 
+calm     yearly 10.1 worst fall -25 IR vs equal -0.26 IR vs S&P -0.34 
+quality  yearly 13.7 worst fall -32 IR vs equal 0.11 IR vs S&P 0.00 
+cheap    yearly 10.0 worst fall -56 IR vs equal -0.07 IR vs S&P -0.12 
+fair     yearly 8.0 worst fall -31 IR vs equal -0.42 IR vs S&P -0.44 
+mix      yearly 10.0 worst fall -30 IR vs equal -0.33 IR vs S&P -0.40 
+mixnews  yearly 11.6 worst fall -29 IR vs equal -0.17 IR vs S&P -0.25 IR vs mix 0.43
+mixreact yearly 11.1 worst fall -30 IR vs equal -0.24 IR vs S&P -0.31 IR vs mix 0.28
+mixheads yearly 11.7 worst fall -27 IR vs equal -0.15 IR vs S&P -0.23 IR vs mix 0.49
+equal    yearly 12.8 worst fall -31  IR vs S&P -0.17 
+spy      yearly 14.0 worst fall -24 IR vs equal 0.17  
+$100 strong ends with 0 trades 198
+$100 calm ends with 0 trades 185
+$100 quality ends with 31 trades 144
+$100 cheap ends with 0 trades 175
+$100 fair ends with 0 trades 167
+$100 mix ends with 0 trades 189
+$100 mixnews ends with 0 trades 190
+$100 mixreact ends with 0 trades 194
+$100 mixheads ends with 0 trades 189
+$100 spy ends with 337 trades 1
+$1000 strong ends with 4039 trades 255
+$1000 calm ends with 1316 trades 209
+$1000 quality ends with 2132 trades 135
+$1000 cheap ends with 1513 trades 188
+$1000 fair ends with 1368 trades 167
+$1000 mix ends with 1277 trades 238
+$1000 mixnews ends with 1570 trades 256
+$1000 mixreact ends with 1507 trades 267
+$1000 mixheads ends with 1476 trades 241
+$1000 spy ends with 3417 trades 1
+$10000 strong ends with 50454 trades 255
+$10000 calm ends with 16709 trades 209
+$10000 quality ends with 23978 trades 135
+$10000 cheap ends with 19603 trades 188
+$10000 fair ends with 16736 trades 167
+$10000 mix ends with 17150 trades 238
+$10000 mixnews ends with 21067 trades 256
+$10000 mixreact ends with 20587 trades 267
+$10000 mixheads ends with 19404 trades 241
+$10000 spy ends with 34216 trades 1
