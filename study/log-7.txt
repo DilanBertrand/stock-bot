@@ -1,1 +1,1 @@
-66 of 66 171 s; parts lost: []
+21 of 21 28 s; parts lost: [('BANVT', ["est: KeyError 'avg'"]), ('CLEBI', ["est: KeyError 'avg'"]), ('DOHOL', ["est: KeyError 'avg'"]), ('GLRMK', ["est: KeyError 'avg'"]), ('HEKTS', ["est: KeyError 'avg'"]), ('ISMEN', ["est: KeyError 'avg'"]), ('KLRHO', ["est: KeyError 'avg'"]), ('OZKGY', ["est: KeyError 'avg'"]), ('QNBTR', ["est: KeyError 'avg'"]), ('SARKY', ["est: KeyError 'avg'"]), ('TKNSA', ["est: KeyError 'avg'"]), ('TSPOR', ["est: KeyError 'avg'"])]
