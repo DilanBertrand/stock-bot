@@ -1,0 +1,18 @@
+{'Unnamed: 0': '0.0', 'Date': '2023-12-16 23:00:00 UTC', 'Article_title': 'Interesting A Put And Call Options For August 2024', 'Stock_symbol': 'A', 'Url': 'https://www.nasdaq.com/articles/interesting-a-put-and-call-o', 'Publisher': '', 'Author': '', 'Article': 'Investors in Agilent Technologies, Inc. (Symbol: A) saw new ', 'Lsa_summary': 'Because the $125.00 strike represents an approximate 10% dis', 'Luhn_summary': 'The current analytical data (including greeks and implied gr', 'Textrank_summary': 'Below is a chart showing the trailing twelve month trading h', 'Lexrank_summary': 'At Stock Options Channel, our YieldBoost formula has looked '}
+0 0.0 GB 1 s
+1000000 7.08 GB 62 s
+2000000 14.1 GB 123 s
+3000000 17.62 GB 154 s
+4000000 18.07 GB 161 s
+5000000 20.0 GB 179 s
+6000000 20.22 GB 184 s
+7000000 20.42 GB 189 s
+8000000 20.6 GB 192 s
+9000000 20.78 GB 196 s
+10000000 20.95 GB 199 s
+11000000 21.13 GB 203 s
+12000000 21.31 GB 206 s
+13000000 21.49 GB 209 s
+14000000 21.67 GB 213 s
+15000000 21.84 GB 216 s
+15549298 rows, 701 companies [('2009', 4840), ('2010', 38247), ('2011', 69002), ('2012', 92080), ('2013', 86985), ('2014', 100265), ('2015', 141876), ('2016', 156087), ('2017', 155098), ('2018', 194346), ('2019', 203281), ('2020', 143488), ('2021', 74101), ('2022', 126183), ('2023', 176616), ('2024', 70)]
