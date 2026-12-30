@@ -114,8 +114,8 @@
 + id="b-c">Kopyala</button>
 - id="b-r">Restore</button>
 + id="b-r">Geri yükle</button>
-- Ratings come from fixed scoring rules, not a prediction, and the rules have not been tested against past results. The app never places trades. Data comes from Yahoo Finance and can be late or wrong.
-+ Notlar sabit puanlama kurallarından gelir, tahmin değildir ve bu kurallar geçmiş sonuçlarla sınanmadı. Uygulama hiçbir zaman alım satım yapmaz. Veriler Yahoo Finance’ten gelir, gecikmeli ya da hatalı olabilir.
+- Each company is studied on its own by an AI, and its rating follows from that study. It is a judgement and can be wrong. The app never places trades. Data comes from Yahoo Finance and can be late or wrong.
++ Her şirketi bir yapay zekâ tek tek inceler, not da bu incelemeden çıkar. Bu bir yorumdur ve yanlış olabilir. Uygulama hiçbir zaman alım satım yapmaz. Veriler Yahoo Finance’ten gelir, gecikmeli ya da hatalı olabilir.
 - role="dialog" aria-label="Stock"
 + role="dialog" aria-label="Hisse"
 - aria-label="Close"
@@ -637,8 +637,8 @@
 + v >= 60 ? 'Yükseliyor' : v >= 35 ? 'Yatay' : 'Düşüyor'
 - 'The trend is on its side.' : k === 'down' ? 'Not by its trend.' : 'No clear sign either way.'
 + 'Eğilim ondan yana.' : k === 'down' ? 'Eğilimine göre hayır.' : 'Net bir işaret yok.'
-- 'It looks good, but you own a lot of it.' : soon ? 'It looks good, but earnings are close.' : way === 'Falling' ? 'It looks good, but the price is falling.' : cost === 'Expensive' ? "It looks good, but it isn't cheap." : 'By the numbers, yes.' : k === 'down' ? 'By the numbers, no.' : s.note ? 'Not yet.' : 'Not clearly.'
-+ 'İyi görünüyor ama sende zaten çok var.' : soon ? 'İyi görünüyor ama bilançosu yakın.' : way === 'Düşüyor' ? 'İyi görünüyor ama fiyatı düşüyor.' : cost === 'Pahalı' ? 'İyi görünüyor ama ucuz değil.' : 'Rakamlara göre evet.' : k === 'down' ? 'Rakamlara göre hayır.' : s.note ? 'Henüz değil.' : 'Net değil.'
+- 'It looks good, but you own a lot of it.' : soon ? 'It looks good, but earnings are close.' : way === 'Falling' ? 'It looks good, but the price is falling.' : cost === 'Expensive' ? "It looks good, but it isn't cheap." : s.study ? 'By its study, yes.' : 'By the numbers, yes.' : k === 'down' ? s.study ? 'By its study, no.' : 'By the numbers, no.' : s.note ? 'Not yet.' : 'Not clearly.'
++ 'İyi görünüyor ama sende zaten çok var.' : soon ? 'İyi görünüyor ama bilançosu yakın.' : way === 'Düşüyor' ? 'İyi görünüyor ama fiyatı düşüyor.' : cost === 'Pahalı' ? 'İyi görünüyor ama ucuz değil.' : s.study ? 'İncelemeye göre evet.' : 'Rakamlara göre evet.' : k === 'down' ? s.study ? 'İncelemeye göre hayır.' : 'Rakamlara göre hayır.' : s.note ? 'Henüz değil.' : 'Net değil.'
 - 'Funds are only judged on where their price is heading.' : `The app rates it ${low(word(s.rating))}, with ${Math.round(s.total)} out of 100.${s.note ? ' ' + s.note : k === '' ? ' There is no strong reason to buy or to sell.' : ''}`
 + 'Endeks ve fonlarda yalnızca fiyatın yönüne bakılır.' : `Uygulamanın notu “${low(word(s.rating))}”, puanı 100 üzerinden ${Math.round(s.total)}.${s.note ? ' ' + s.note : k === '' ? ' Almak ya da satmak için güçlü bir neden yok.' : ''}`
 - 'Is now a good time?'
@@ -782,8 +782,8 @@
 + (f.fund ? t[0] === 'X' ? 'Borsa endeksi' : 'Borsa yatırım fonu' : '')].filter
 - 'Funds are rated on price trend only.' : 'Score out of 100'
 + 'Endeks ve fonlarda not yalnızca fiyat eğilimine göredir.' : '100 üzerinden puan'
-- [['Sell', 0], ['Hold', 42], ['Buy', 60], ['Strong', 70]]
-+ [['Sat', 0], ['Tut', 42], ['Al', 60], ['Güçlü', 70]]
+- [['Sell', 0], ['Hold', steps(s)[1]], ['Buy', steps(s)[2]], ['Strong', steps(s)[3]]]
++ [['Sat', 0], ['Tut', steps(s)[1]], ['Al', steps(s)[2]], ['Güçlü', steps(s)[3]]]
 - `Rating changed from ${low(word(f.was[0]))} to ${low(word(s.rating))} since ${dated(scan.since)}.`
 + `Notu ${dated(scan.since)} tarihinde “${low(word(f.was[0]))}” idi, şimdi “${low(word(s.rating))}”.`
 - share(f, s, ev.currentTarget) }, 'Share')
@@ -835,8 +835,8 @@
 + `bir yılda ${pct(f.r12)}`
 - put('Stock bot', 72
 + put('Borsa botu', 72
-- `${when(quoteAt)}. Fixed scoring rules, not advice.`
-+ `${when(quoteAt)}. Sabit puanlama kuralları, yatırım tavsiyesi değildir.`
+- `${when(quoteAt)}. ${rate(f).study ? 'A judgement by an AI' : 'Fixed scoring rules'}, not advice.`
++ `${when(quoteAt)}. ${rate(f).study ? 'Yapay zekâ yorumu' : 'Sabit puanlama kuralları'}, yatırım tavsiyesi değildir.`
 - button.textContent = 'Saved'; setTimeout(() => { button.textContent = 'Share';
 + button.textContent = 'Kaydedildi'; setTimeout(() => { button.textContent = 'Paylaş';
 # ---- history, news, rivals
@@ -1404,3 +1404,58 @@
 + 'Riskin'
 - `${count(x.shares)} shares of ${l[0].t}`), ` are worth ${usd(x.shares * px)} now.`
 + `${count(x.shares)} adet ${l[0].t}`), `, şu an ${usd(x.shares * px)} ediyor.`
+# ---- the studies
+- `${med.studied} of ${scan.rows.length} US companies studied so far. Only those are ranked.`
++ `${scan.rows.length} şirketten ${med.studied} tanesi incelendi. Yalnızca onlar sıralanıyor.`
+- 'This follows the study above. It is a judgement, so treat it as a starting point.'
++ 'Bu, yukarıdaki incelemeye dayanır. Bir yorumdur, onu bir başlangıç noktası olarak gör.'
+- 'What the figures alone say'
++ 'Rakamlar tek başına ne diyor'
+- (cur && cur !== 'USD' ? cur + ' ' : '$') + (Math.abs(v) >= 1e12 ? dec(Math.abs(v) / 1e12, 2) + ' trillion' : Math.abs(v) >= 1e9 ? dec(Math.abs(v) / 1e9) + ' billion' : dec(Math.abs(v) / 1e6, 0) + ' million')
++ (Math.abs(v) >= 1e12 ? dec(Math.abs(v) / 1e12, 2) + ' trilyon' : Math.abs(v) >= 1e9 ? dec(Math.abs(v) / 1e9) + ' milyar' : dec(Math.abs(v) / 1e6, 0) + ' milyon') + ' ' + ({ TRY: 'TL', USD: 'dolar', EUR: 'euro' }[cur || 'TRY'] || cur)
+- { e: 'profit', s: 'sales', b: 'book value', c: 'cash earned' }
++ { e: 'kâr', s: 'satış', b: 'özkaynak', c: 'nakit' }
+- `counts ${share}`
++ `payı ${share}`
+- line('Business', '30%', g.business), line('Results', '20%', g.results), line('Price', '35%', g.price), line('Safety', '15%', g.safety)
++ line('İş', '%30', g.business), line('Sonuçlar', '%20', g.results), line('Fiyat', '%35', g.price), line('Güvenlik', '%15', g.safety)
+- 'The same four questions for every company. The price part moves with the share price, the others change with a new study.'
++ 'Her şirkete aynı dört soru sorulur. Fiyat bölümü hisse fiyatıyla değişir, ötekiler yeni bir incelemeyle.'
+- 'This company has not been studied yet, so it isn’t ranked. Its score comes from fixed rules.'
++ 'Bu şirket henüz incelenmedi, bu yüzden sıralamada yok. Puanı sabit kurallardan geliyor.'
+- 'The study'
++ 'İnceleme'
+- `Written ${new Date(f.st.d + 'T12:00').toLocaleDateString(LANG, { month: 'long', day: 'numeric', year: 'numeric' })}`
++ `${new Date(f.st.d + 'T12:00').toLocaleDateString(LANG, { month: 'long', day: 'numeric', year: 'numeric' })} tarihinde yazıldı`
+- 'Little is known about this company, so this study is thin.'
++ 'Bu şirket hakkında az bilgi var, bu yüzden inceleme zayıf.'
+- 'This study is more than three months old.'
++ 'Bu inceleme üç aydan eski.'
+- part('results', 'Latest results', ''), part('news', 'What happened', ''), part('worth', 'What it could be worth', `${usd(low1, whole)} to ${usd(high1, whole)}`), part('risk', 'What could go wrong', ''), part('mind', 'What would change this', '')
++ part('results', 'Son sonuçlar', ''), part('news', 'Neler oldu', ''), part('worth', 'Değeri ne olabilir', `${usd(low1, whole)} ile ${usd(high1, whole)} arası`), part('risk', 'Ne ters gidebilir', ''), part('mind', 'Bunu ne değiştirir', '')
+- 'About the same as a year ago' : a / b >= 3 ? `${dec(a / b)} times a year ago` : `${pct(a / b - 1, 0).replace(/^[+-]/, '')} ${a > b ? 'more' : 'less'} than a year ago` : b <= 0 && a > 0 ? 'A loss a year ago' : a <= 0 && b > 0 ? 'A profit a year ago' : a > b ? 'A smaller loss than a year ago' : 'A bigger loss than a year ago'
++ 'Bir yıl öncesiyle hemen hemen aynı' : a / b >= 3 ? `Bir yıl öncesinin ${dec(a / b)} katı` : `Bir yıl öncesine göre ${pct(a / b - 1, 0).replace(/[+-]/, '')} ${a > b ? 'fazla' : 'az'}` : b <= 0 && a > 0 ? 'Bir yıl önce zarar etmişti' : a <= 0 && b > 0 ? 'Bir yıl önce kâr etmişti' : a > b ? 'Zararı bir yıl öncesinden az' : 'Zararı bir yıl öncesinden fazla'
+- `Quarter to ${new Date(r.q + 'T12:00').toLocaleDateString(LANG, { month: 'long', day: 'numeric', year: 'numeric' })}` : 'No results yet.'
++ `${new Date(r.q + 'T12:00').toLocaleDateString(LANG, { month: 'long', day: 'numeric', year: 'numeric' })} tarihinde biten çeyrek` : 'Henüz sonuç yok.'
+- line('Sales', r.s, grew(r.s, r.s0)), line('Profit', r.p, grew(r.p, r.p0)), line('Cash left after spending', r.c, '')
++ line('Satışlar', r.s, grew(r.s, r.s0)), line('Kâr', r.p, grew(r.p, r.p0)), line('Harcamalardan sonra kalan nakit', r.c, '')
+- 'Its own forecast. '
++ 'Kendi beklentisi. '
+- `The company's report of ${dated(r.day)}`
++ `Şirketin ${dated(r.day)} tarihli raporu`
+- who || 'Source'
++ who || 'Kaynak'
+- 'No news worth telling when this was written.'
++ 'Yazıldığı sırada anlatmaya değer haber yoktu.'
+- `${usd(a / k)} of ${PER[per]} a share, times ${dec(b, b % 1 ? 1 : 0)}. ${Math.abs(move) < .005 ? 'About today’s price.' : `${pct(Math.abs(move), 0).replace('+', '')} ${move > 0 ? 'above' : 'below'} today.`}`
++ `Hisse başına ${usd(a / k)} ${PER[per]}, çarpı ${dec(b, b % 1 ? 1 : 0)}. ${Math.abs(move) < .005 ? 'Bugünkü fiyat kadar.' : `Bugünden ${pct(Math.abs(move), 0).replace('+', '')} ${move > 0 ? 'yüksek' : 'düşük'}.`}`
+- 'Three cases for about a year from now. This is a judgement, not a forecast.'
++ 'Yaklaşık bir yıl sonrası için üç durum. Bu bir yorumdur, tahmin değildir.'
+- case1('It goes badly', 0), case1('In between', 1), case1('It goes well', 2)
++ case1('Kötü giderse', 0), case1('Orta yol', 1), case1('İyi giderse', 2)
+- `Taken together, that is ${pct(Math.abs(rise), 0).replace('+', '')} ${rise >= 0 ? 'more' : 'less'} than today’s price.`
++ `Hepsi birlikte bugünkü fiyattan ${pct(Math.abs(rise), 0).replace('+', '')} ${rise >= 0 ? 'fazla' : 'az'} eder. Puanda bu kazançtan enflasyon düşülür.`
+- 'It would look better if'
++ 'Şu olursa daha iyi görünür'
+- 'It would look worse if'
++ 'Şu olursa daha kötü görünür'

@@ -113,3 +113,9 @@
 + `Yalnızca fiyat eğilimine bakılır: ${rating === 'Uptrend' ? 'yükseliş' : 'yatay'}.`
 - 'Not enough data to rate it.'
 + 'Not vermek için yeterli veri yok.'
+- 'It is a good company, but the price leaves too little to gain.'
++ 'İyi bir şirket ama bu fiyattan kazanç payı az.'
+- 'It would score as a buy, but a serious problem is still open.'
++ 'Puanı almaya yeterdi ama ciddi bir sorun hâlâ açık.'
+- 'It would score as a buy, but too little is known about it.'
++ 'Puanı almaya yeterdi ama hakkında çok az şey biliniyor.'

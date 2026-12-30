@@ -13,7 +13,7 @@ const Engine = (() => {
   const lender = f => /FINANC/i.test(f.sec || '');
   // Oil and gas profits come in booms. How far one has just jumped: 0 up to 50% more than a year ago, 1 from 150% more
   const boom = f => !f.fund && /^Oil & Gas/.test(f.ind || '') && f.eg !== null ? line(f.eg, .5, 1.5) / 100 : 0;
-  const RULES = 2;  // goes up when the scoring itself changes, so that a new rule is not shown as news about a company
+  const RULES = 3;  // goes up when the scoring itself changes, so that a new rule is not shown as news about a company
   const WEIGHTS = { value: 25, quality: 25, growth: 20, trend: 20, analysts: 10 };
 
   // Close on or before a date that many days before the newest bar. bars: [[yyyy-mm-dd, adjusted close]], newest first.
@@ -55,7 +55,7 @@ const Engine = (() => {
   function medians(list) {
     const by = {}, pick = l => ({ pe: median(l.map(f => pos(f.pe))), ev: median(l.map(f => pos(f.ev))), ps: median(l.map(f => pos(f.ps))), n: l.length });
     for (const f of list) if (f.sec) (by[f.sec] ||= []).push(f);
-    const out = { ALL: pick(list) };
+    const out = { ALL: pick(list), studied: list.filter(f => f.st).length };
     for (const s in by) if (by[s].length >= 4) out[s] = pick(by[s]);
     return out;
   }
@@ -90,8 +90,9 @@ const Engine = (() => {
       else if (r === 'Strong buy' && f.vol !== null && f.vol > .45) { r = 'Buy'; note = 'High scores, but held at Buy because the price swings so much.'; }
       else if (total >= 60 && p.value !== null && p.value < 15) { r = 'Hold'; note = 'Scores well overall, but the price already looks stretched.'; }
     }
+    const own = f.st && f.px ? judged(f) : null;
     const risk = f.vol === null ? null : f.vol > .45 ? 'High' : f.vol > .27 ? 'Medium' : 'Low';
-    return { parts: p, total, rating: r, note, up, mix, risk, eased };
+    return { parts: p, total, rating: r, note, up, mix, risk, eased, auto: !f.fund && !own, ...own };
   }
   const pct = (v, d = 0) => (v > 0 ? '+' : '') + (v * 100).toFixed(d) + '%';
   function reasons(f, s, med) {
@@ -116,6 +117,7 @@ const Engine = (() => {
   // The one thing most likely to go wrong, in plain words. Most serious first, then what usually hurts its line of business.
   const TYPICAL = { Energy: 'Its profit depends on oil and gas prices, which can fall quickly.', 'Financial Services': 'A recession or a sharp change in interest rates could cut its profit.', Technology: 'A rival product or a pullback in tech spending could slow it down.', Healthcare: 'A failed product, a lost patent or new price rules could hurt it.', 'Consumer Cyclical': 'People cut this kind of spending first when money is tight.', 'Consumer Defensive': 'Rising costs or shoppers switching to cheaper brands could squeeze it.', Industrials: 'Orders tend to drop when the economy slows.', 'Basic Materials': 'Its profit depends on raw material prices, which can fall quickly.', Utilities: 'Higher interest rates make its debt cost more and its dividend look less attractive.', 'Real Estate': 'Higher interest rates make its debt cost more and its buildings worth less.', 'Communication Services': 'Advertisers and subscribers can leave quickly when the economy slows.' };
   function danger(f, s, med) {
+    if (f.st) return f.st.x;
     const m = (med && (med[f.sec] || med.ALL)) || {}, n = v => Math.abs(v * 100).toFixed(0) + '%';
     if (f.fund) return s.risk === 'High' ? `It swings a lot: about ${n(f.vol)} in a typical year.` : 'It falls when the market it follows falls.';
     if (f.eps !== null && f.eps <= 0) return 'It is losing money, so it may need to borrow or sell more shares.';
@@ -128,6 +130,18 @@ const Engine = (() => {
     if (f.px && f.ma200 && f.px < f.ma200 * .98) return 'The price has been falling, and it may not be done.';
     if (f.nm !== null && f.nm < .05) return 'Profits are thin, so a small rise in costs could wipe them out.';
     return TYPICAL[f.sec] || 'A weak market would likely pull it down too.';
+  }
+  // ---- a company that has been studied (scan/studies) is judged by its study. st: { g: [business, results, safety, how sure], c: the price in a bad, middle and good case, v: the view, x: the main risk }
+  // The same yardstick for every company: 30% business, 20% results, 35% price, 15% safety. Only the price part moves between studies.
+  const STEPS = { study: [35, 45, 66, 78], rules: [32, 42, 60, 70] };
+  function judged(f) {
+    const [business, results, safety, sure] = f.st.g, [bad, middle, good] = f.st.c, gain = (bad + 2 * middle + good) / 4 / f.px - 1, left = real(gain), price = line(left, -.2, .4);
+    const total = Math.round(3 * business + 2 * results + .35 * price + 1.5 * safety), [weak, hold, buy, strong] = STEPS.study;
+    let rating = total >= strong && left >= .15 ? 'Strong buy' : total >= buy && left >= .08 ? 'Buy' : total >= hold ? 'Hold' : total >= weak ? 'Reduce' : 'Sell', note = null;
+    if (total >= buy && left < .08) note = 'It is a good company, but the price leaves too little to gain.';
+    if (safety <= 2 && total >= buy && left >= .08) { rating = 'Hold'; note = 'It would score as a buy, but a serious problem is still open.'; }
+    else if (sure < 2 && total >= buy && left >= .08) { rating = 'Hold'; note = 'It would score as a buy, but too little is known about it.'; }
+    return { total, rating, note, study: { gain, grades: { business: business * 10, results: results * 10, price, safety: safety * 10 } } };
   }
   // What to do with a position. weight: share of the portfolio, 0 to 1, or null when unknown.
   function action(rating, weight) {
@@ -142,6 +156,6 @@ const Engine = (() => {
   }
   // Facts plus a year of weekly closes, oldest first, for the small charts
   const pack = (f, bars) => ({ ...f, h: (bars || []).slice(0, 53).map(b => Number(b[1].toPrecision(5))).reverse() });
-  return { RULES, use, pack, facts, medians, score, reasons, danger, action, closeAgo, WEIGHTS, num };
+  return { RULES, use, pack, facts, medians, score, reasons, danger, action, closeAgo, WEIGHTS, STEPS, num };
 })();
 if (typeof module === 'object') module.exports = Engine;
