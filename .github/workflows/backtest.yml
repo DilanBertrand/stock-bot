@@ -1,0 +1,25 @@
+name: Collect past data
+on:
+  push:
+    branches: [backtest]
+    paths: ['backtest/collect.py', '.github/workflows/backtest.yml']
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.13' }
+      - run: pip install -q yfinance==1.9.0
+      - run: python backtest/collect.py | tee backtest/log.txt
+      - run: |
+          ls -la backtest
+          split -b 40m backtest/prices.json.gz backtest/prices.part.
+          split -b 40m backtest/facts.json.gz backtest/facts.part.
+          rm backtest/*.json.gz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backtest && git commit -qm "Past prices and reports [skip ci]" && git push

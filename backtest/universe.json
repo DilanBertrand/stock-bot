@@ -1,0 +1,9152 @@
+[
+{
+"ticker": "A",
+"company": "Agilent Technologies",
+"start": "2000-06-05",
+"end": null,
+"last": "A",
+"name": "Agilent Technologies",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AA",
+"company": "Alcoa Inc.",
+"start": "1996-01-02",
+"end": "2016-11-01",
+"last": "HWM",
+"name": "Howmet Aerospace",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AAL",
+"company": "American Airlines Group",
+"start": "2015-03-23",
+"end": "2024-09-23",
+"last": "AAL",
+"name": "American Airlines Group",
+"left": "2024-09-23",
+"why": "market cap"
+},
+{
+"ticker": "AAP",
+"company": "Advance Auto Parts",
+"start": "2015-07-09",
+"end": "2023-08-25",
+"last": "AAP",
+"name": "Advance Auto Parts",
+"left": "2023-08-25",
+"why": "acquired"
+},
+{
+"ticker": "AAPL",
+"company": "Apple Inc.",
+"start": "1996-01-02",
+"end": null,
+"last": "AAPL",
+"name": "Apple Inc.",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ABBV",
+"company": "AbbVie",
+"start": "2013-01-02",
+"end": null,
+"last": "ABBV",
+"name": "AbbVie",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ABC",
+"company": "AmerisourceBergen",
+"start": "2001-08-30",
+"end": "2023-08-30",
+"last": "COR",
+"name": "Cencora",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ABMD",
+"company": "Abiomed",
+"start": "2018-05-31",
+"end": "2022-12-22",
+"last": "ABMD",
+"name": "Abiomed",
+"left": "2022-12-22",
+"why": "acquired"
+},
+{
+"ticker": "ABNB",
+"company": "Airbnb",
+"start": "2023-09-18",
+"end": null,
+"last": "ABNB",
+"name": "Airbnb",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ABT",
+"company": "Abbott Laboratories",
+"start": "1996-01-02",
+"end": null,
+"last": "ABT",
+"name": "Abbott Laboratories",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ACE",
+"company": "ACE Limited",
+"start": "2010-07-15",
+"end": "2016-01-15",
+"last": "CB",
+"name": "ACE Limited",
+"left": "2016-01-15",
+"why": "rename to CB"
+},
+{
+"ticker": "ACGL",
+"company": "Arch Capital Group",
+"start": "2022-11-01",
+"end": null,
+"last": "ACGL",
+"name": "Arch Capital Group",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ACN",
+"company": "Accenture",
+"start": "2011-07-06",
+"end": null,
+"last": "ACN",
+"name": "Accenture",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ACS",
+"company": "Affiliated Computer Services",
+"start": "2004-04-02",
+"end": "2010-02-08",
+"last": "ACS",
+"name": "Affiliated Computer Services",
+"left": "2010-02-08",
+"why": "acquired"
+},
+{
+"ticker": "ACT",
+"company": "Actavis",
+"start": "2013-01-24",
+"end": "2015-06-15",
+"last": "AGN",
+"name": "Allergan plc",
+"left": "2020-05-12",
+"why": "acquired"
+},
+{
+"ticker": "ADBE",
+"company": "Adobe Systems",
+"start": "1997-05-06",
+"end": null,
+"last": "ADBE",
+"name": "Adobe Systems",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ADI",
+"company": "Analog Devices",
+"start": "1999-10-12",
+"end": null,
+"last": "ADI",
+"name": "Analog Devices",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ADM",
+"company": "Archer Daniels Midland",
+"start": "1996-01-02",
+"end": null,
+"last": "ADM",
+"name": "Archer Daniels Midland",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ADP",
+"company": "Automatic Data Processing",
+"start": "1996-01-02",
+"end": null,
+"last": "ADP",
+"name": "Automatic Data Processing",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ADS",
+"company": "Alliance Data Systems",
+"start": "2013-12-23",
+"end": "2020-06-22",
+"last": "ADS",
+"name": "Alliance Data Systems",
+"left": "2020-06-22",
+"why": "market cap"
+},
+{
+"ticker": "ADSK",
+"company": "Autodesk",
+"start": "1996-01-02",
+"end": null,
+"last": "ADSK",
+"name": "Autodesk",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ADT",
+"company": "The ADT Corporation",
+"start": "2012-10-01",
+"end": "2016-05-03",
+"last": "ADT",
+"name": "The ADT Corporation",
+"left": "2016-05-03",
+"why": "acquired"
+},
+{
+"ticker": "AEE",
+"company": "Ameren",
+"start": "1998-01-02",
+"end": null,
+"last": "AEE",
+"name": "Ameren",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AEP",
+"company": "American Electric Power",
+"start": "1996-01-02",
+"end": null,
+"last": "AEP",
+"name": "American Electric Power",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AES",
+"company": "AES Corporation",
+"start": "1998-10-02",
+"end": "2026-12-02",
+"last": "AES",
+"name": "AES Corporation",
+"left": "2026-12-02",
+"why": "acquired"
+},
+{
+"ticker": "AET",
+"company": "Aetna",
+"start": "1996-01-02",
+"end": "2018-12-03",
+"last": "AET",
+"name": "Aetna",
+"left": "2018-12-03",
+"why": "acquired"
+},
+{
+"ticker": "AFL",
+"company": "AFLAC",
+"start": "1999-05-28",
+"end": null,
+"last": "AFL",
+"name": "AFLAC",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AGL",
+"company": "AGL Resources",
+"start": "2011-12-13",
+"end": "2011-12-16",
+"last": "GAS",
+"name": "AGL Resources",
+"left": "2016-07-01",
+"why": "acquired"
+},
+{
+"ticker": "AGN",
+"company": "Allergan Inc.",
+"start": "1996-01-02",
+"end": "2015-03-23",
+"last": "AGN",
+"name": "Allergan Inc.",
+"left": "2015-03-23",
+"why": "acquired"
+},
+{
+"ticker": "AGN",
+"company": "Allergan plc",
+"start": "2015-06-15",
+"end": "2020-05-12",
+"last": "AGN",
+"name": "Allergan plc",
+"left": "2020-05-12",
+"why": "acquired"
+},
+{
+"ticker": "AIG",
+"company": "American International Group",
+"start": "1996-01-02",
+"end": null,
+"last": "AIG",
+"name": "American International Group",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AIV",
+"company": "Apartment Investment and Management",
+"start": "2003-03-14",
+"end": "2020-12-21",
+"last": "AIV",
+"name": "Apartment Investment and Management",
+"left": "2020-12-21",
+"why": "spin-off"
+},
+{
+"ticker": "AIZ",
+"company": "Assurant",
+"start": "2007-04-10",
+"end": null,
+"last": "AIZ",
+"name": "Assurant",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AJG",
+"company": "Arthur J. Gallagher & Co.",
+"start": "2016-05-31",
+"end": null,
+"last": "AJG",
+"name": "Arthur J. Gallagher & Co.",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AKAM",
+"company": "Akamai Technologies",
+"start": "2007-07-12",
+"end": null,
+"last": "AKAM",
+"name": "Akamai Technologies",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AKS",
+"company": "AK Steel",
+"start": "2008-07-01",
+"end": "2011-12-19",
+"last": "AKS",
+"name": "AK Steel",
+"left": "2011-12-19",
+"why": "market cap"
+},
+{
+"ticker": "ALB",
+"company": "Albemarle",
+"start": "2016-07-01",
+"end": null,
+"last": "ALB",
+"name": "Albemarle",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ALGN",
+"company": "Align Technology",
+"start": "2017-06-19",
+"end": null,
+"last": "ALGN",
+"name": "Align Technology",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ALK",
+"company": "Alaska Air Group",
+"start": "2016-05-13",
+"end": "2023-12-18",
+"last": "ALK",
+"name": "Alaska Air Group",
+"left": "2023-12-18",
+"why": "market cap"
+},
+{
+"ticker": "ALL",
+"company": "Allstate",
+"start": "1996-01-02",
+"end": null,
+"last": "ALL",
+"name": "Allstate",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ALLE",
+"company": "Allegion",
+"start": "2013-12-02",
+"end": null,
+"last": "ALLE",
+"name": "Allegion",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ALTR",
+"company": "Altera",
+"start": "2000-04-18",
+"end": "2015-12-29",
+"last": "ALTR",
+"name": "Altera",
+"left": "2015-12-29",
+"why": "acquired"
+},
+{
+"ticker": "ALXN",
+"company": "Alexion Pharmaceuticals",
+"start": "2012-05-25",
+"end": "2021-07-21",
+"last": "ALXN",
+"name": "Alexion Pharmaceuticals",
+"left": "2021-07-21",
+"why": "acquired"
+},
+{
+"ticker": "AMAT",
+"company": "Applied Materials",
+"start": "1996-01-02",
+"end": null,
+"last": "AMAT",
+"name": "Applied Materials",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AMCR",
+"company": "Amcor",
+"start": "2019-06-11",
+"end": null,
+"last": "AMCR",
+"name": "Amcor",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AMD",
+"company": "Advanced Micro Devices",
+"start": "1996-01-02",
+"end": "2013-09-23",
+"last": "AMD",
+"name": "Advanced Micro Devices",
+"left": "2013-09-23",
+"why": "market cap"
+},
+{
+"ticker": "AMD",
+"company": "Advanced Micro Devices",
+"start": "2017-03-20",
+"end": null,
+"last": "AMD",
+"name": "Advanced Micro Devices",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AME",
+"company": "Ametek",
+"start": "2013-09-23",
+"end": null,
+"last": "AME",
+"name": "Ametek",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AMG",
+"company": "Affiliated Managers Group",
+"start": "2014-07-01",
+"end": "2019-12-23",
+"last": "AMG",
+"name": "Affiliated Managers Group",
+"left": "2019-12-23",
+"why": "market cap"
+},
+{
+"ticker": "AMGN",
+"company": "Amgen",
+"start": "1996-01-02",
+"end": null,
+"last": "AMGN",
+"name": "Amgen",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AMP",
+"company": "Ameriprise Financial",
+"start": "2005-10-03",
+"end": null,
+"last": "AMP",
+"name": "Ameriprise Financial",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AMT",
+"company": "American Tower",
+"start": "2007-11-19",
+"end": null,
+"last": "AMT",
+"name": "American Tower",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AMTM",
+"company": "Amentum",
+"start": "2024-09-30",
+"end": "2024-12-23",
+"last": "AMTM",
+"name": "Amentum",
+"left": "2024-12-23",
+"why": "market cap"
+},
+{
+"ticker": "AMZN",
+"company": "Amazon.com",
+"start": "2005-11-21",
+"end": null,
+"last": "AMZN",
+"name": "Amazon.com",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AN",
+"company": "AutoNation",
+"start": "2003-02-24",
+"end": "2017-08-08",
+"last": "AN",
+"name": "AutoNation",
+"left": "2017-08-08",
+"why": "market cap"
+},
+{
+"ticker": "ANDV",
+"company": "Andeavor",
+"start": "2017-08-01",
+"end": "2018-10-01",
+"last": "ANDV",
+"name": "Andeavor",
+"left": "2018-10-01",
+"why": "acquired"
+},
+{
+"ticker": "ANET",
+"company": "Arista Networks",
+"start": "2018-08-28",
+"end": null,
+"last": "ANET",
+"name": "Arista Networks",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ANF",
+"company": "Abercrombie & Fitch",
+"start": "2007-03-29",
+"end": "2013-12-23",
+"last": "ANF",
+"name": "Abercrombie & Fitch",
+"left": "2013-12-23",
+"why": "market cap"
+},
+{
+"ticker": "ANR",
+"company": "Alpha Natural Resources",
+"start": "2011-06-02",
+"end": "2012-10-02",
+"last": "ANR",
+"name": "Alpha Natural Resources",
+"left": "2012-10-02",
+"why": "market cap"
+},
+{
+"ticker": "ANSS",
+"company": "ANSYS",
+"start": "2017-06-19",
+"end": "2025-07-18",
+"last": "ANSS",
+"name": "ANSYS",
+"left": "2025-07-18",
+"why": "acquired"
+},
+{
+"ticker": "ANTM",
+"company": "Anthem",
+"start": "2014-12-03",
+"end": "2022-06-28",
+"last": "ELV",
+"name": "Elevance Health",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AON",
+"company": "Aon Corporation",
+"start": "2009-12-01",
+"end": null,
+"last": "AON",
+"name": "Aon Corporation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AOS",
+"company": "A. O. Smith",
+"start": "2017-07-26",
+"end": null,
+"last": "AOS",
+"name": "A. O. Smith",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "APA",
+"company": "Apache",
+"start": "1997-07-28",
+"end": null,
+"last": "APA",
+"name": "Apache",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "APC",
+"company": "Anadarko Petroleum",
+"start": "1997-07-28",
+"end": "2019-08-09",
+"last": "APC",
+"name": "Anadarko Petroleum",
+"left": "2019-08-09",
+"why": "acquired"
+},
+{
+"ticker": "APD",
+"company": "Air Products",
+"start": "1996-01-02",
+"end": null,
+"last": "APD",
+"name": "Air Products",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "APH",
+"company": "Amphenol",
+"start": "2008-09-30",
+"end": null,
+"last": "APH",
+"name": "Amphenol",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "APO",
+"company": "Apollo Global Management",
+"start": "2024-12-23",
+"end": null,
+"last": "APO",
+"name": "Apollo Global Management",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "APOL",
+"company": "Apollo Group",
+"start": "2002-05-15",
+"end": "2013-07-01",
+"last": "APOL",
+"name": "Apollo Group",
+"left": "2013-07-01",
+"why": "market cap"
+},
+{
+"ticker": "APP",
+"company": "AppLovin",
+"start": "2025-09-22",
+"end": null,
+"last": "APP",
+"name": "AppLovin",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "APTV",
+"company": "Aptiv",
+"start": "2017-12-05",
+"end": null,
+"last": "APTV",
+"name": "Aptiv",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ARE",
+"company": "Alexandria Real Estate Equities",
+"start": "2017-03-20",
+"end": "2026-12-21",
+"last": "ARE",
+"name": "Alexandria Real Estate Equities",
+"left": "2026-12-21",
+"why": "market cap"
+},
+{
+"ticker": "ARES",
+"company": "Ares Management",
+"start": "2025-12-11",
+"end": null,
+"last": "ARES",
+"name": "Ares Management",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ARG",
+"company": "Airgas",
+"start": "2009-09-09",
+"end": "2016-05-23",
+"last": "ARG",
+"name": "Airgas",
+"left": "2016-05-23",
+"why": "acquired"
+},
+{
+"ticker": "ARNC",
+"company": "Arconic",
+"start": "2016-11-01",
+"end": "2020-04-01",
+"last": "HWM",
+"name": "Howmet Aerospace",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ATI",
+"company": "Allegheny Technologies",
+"start": "1999-11-29",
+"end": "2015-07-02",
+"last": "ATI",
+"name": "Allegheny Technologies",
+"left": "2015-07-02",
+"why": "market cap"
+},
+{
+"ticker": "ATO",
+"company": "Atmos Energy",
+"start": "2019-02-15",
+"end": null,
+"last": "ATO",
+"name": "Atmos Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ATVI",
+"company": "Activision Blizzard",
+"start": "2015-08-31",
+"end": "2023-10-18",
+"last": "ATVI",
+"name": "Activision Blizzard",
+"left": "2023-10-18",
+"why": "acquired"
+},
+{
+"ticker": "AVB",
+"company": "AvalonBay Communities",
+"start": "2007-01-10",
+"end": "2026-08-18",
+"last": "AVB",
+"name": "AvalonBay Communities",
+"left": "2026-08-18",
+"why": "acquired"
+},
+{
+"ticker": "AVGO",
+"company": "Avago Technologies",
+"start": "2014-05-08",
+"end": null,
+"last": "AVGO",
+"name": "Avago Technologies",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AVP",
+"company": "Avon Products",
+"start": "1996-01-02",
+"end": "2015-03-23",
+"last": "AVP",
+"name": "Avon Products",
+"left": "2015-03-23",
+"why": "market cap"
+},
+{
+"ticker": "AVY",
+"company": "Avery Dennison",
+"start": "1996-01-02",
+"end": null,
+"last": "AVY",
+"name": "Avery Dennison",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AWK",
+"company": "American Water Works",
+"start": "2016-03-04",
+"end": null,
+"last": "AWK",
+"name": "American Water Works",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AXON",
+"company": "Axon Enterprise",
+"start": "2023-05-04",
+"end": null,
+"last": "AXON",
+"name": "Axon Enterprise",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AXP",
+"company": "American Express",
+"start": "1996-01-02",
+"end": null,
+"last": "AXP",
+"name": "American Express",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "AYE",
+"company": "Allegheny Energy",
+"start": "2000-12-11",
+"end": "2011-02-28",
+"last": "AYE",
+"name": "Allegheny Energy",
+"left": "2011-02-28",
+"why": "acquired"
+},
+{
+"ticker": "AYI",
+"company": "Acuity Brands",
+"start": "2016-05-03",
+"end": "2018-06-18",
+"last": "AYI",
+"name": "Acuity Brands",
+"left": "2018-06-18",
+"why": "market cap"
+},
+{
+"ticker": "AZO",
+"company": "AutoZone",
+"start": "1997-01-02",
+"end": null,
+"last": "AZO",
+"name": "AutoZone",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BA",
+"company": "Boeing",
+"start": "1996-01-02",
+"end": null,
+"last": "BA",
+"name": "Boeing",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BAC",
+"company": "Bank of America",
+"start": "1996-01-02",
+"end": null,
+"last": "BAC",
+"name": "Bank of America",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BALL",
+"company": "Ball Corporation",
+"start": "2022-05-10",
+"end": null,
+"last": "BALL",
+"name": "Ball Corporation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BAX",
+"company": "Baxter International",
+"start": "1996-01-02",
+"end": null,
+"last": "BAX",
+"name": "Baxter International",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BBBY",
+"company": "Bed Bath & Beyond",
+"start": "1999-10-01",
+"end": "2017-07-26",
+"last": "BBBY",
+"name": "Bed Bath & Beyond",
+"left": "2017-07-26",
+"why": "market cap"
+},
+{
+"ticker": "BBT",
+"company": "BB&T Corporation",
+"start": "1999-01-13",
+"end": "2019-12-09",
+"last": "TFC",
+"name": "Truist Financial",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BBWI",
+"company": "Bath & Body Works",
+"start": "2021-08-03",
+"end": "2024-10-01",
+"last": "BBWI",
+"name": "Bath & Body Works",
+"left": "2024-10-01",
+"why": "market cap"
+},
+{
+"ticker": "BBY",
+"company": "Best Buy",
+"start": "1999-06-30",
+"end": null,
+"last": "BBY",
+"name": "Best Buy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BCR",
+"company": "CR Bard",
+"start": "1996-01-02",
+"end": "2018-01-03",
+"last": "BCR",
+"name": "CR Bard",
+"left": "2018-01-03",
+"why": "acquired"
+},
+{
+"ticker": "BDK",
+"company": "The Black & Decker Corporation",
+"start": "1996-01-02",
+"end": "2010-03-15",
+"last": "BDK",
+"name": "The Black & Decker Corporation",
+"left": "2010-03-15",
+"why": "acquired"
+},
+{
+"ticker": "BDX",
+"company": "Becton Dickinson",
+"start": "1996-01-02",
+"end": null,
+"last": "BDX",
+"name": "Becton Dickinson",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BE",
+"company": "Bloom Energy",
+"start": "2026-09-21",
+"end": null,
+"last": "BE",
+"name": "Bloom Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BEAM",
+"company": "Beam Inc.",
+"start": "2011-10-04",
+"end": "2014-05-01",
+"last": "BEAM",
+"name": "Beam Inc.",
+"left": "2014-05-01",
+"why": "acquired"
+},
+{
+"ticker": "BEN",
+"company": "Franklin Resources",
+"start": "1998-04-29",
+"end": null,
+"last": "BEN",
+"name": "Franklin Resources",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BF.B",
+"company": "Brown\u2013Forman",
+"start": "1996-01-02",
+"end": null,
+"last": "BF.B",
+"name": "Brown\u2013Forman",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BG",
+"company": "Bunge Global",
+"start": "2023-03-15",
+"end": null,
+"last": "BG",
+"name": "Bunge Global",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BHF",
+"company": "Brighthouse Financial",
+"start": "2017-08-07",
+"end": "2019-04-02",
+"last": "BHF",
+"name": "Brighthouse Financial",
+"left": "2019-04-02",
+"why": "market cap"
+},
+{
+"ticker": "BHGE",
+"company": "Baker Hughes a GE Company",
+"start": "2017-07-05",
+"end": "2019-10-18",
+"last": "BKR",
+"name": "Baker Hughes",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BHI",
+"company": "Baker Hughes",
+"start": "1996-01-02",
+"end": "2017-07-05",
+"last": "BKR",
+"name": "Baker Hughes",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BIG",
+"company": "Big Lots",
+"start": "2006-08-18",
+"end": "2013-02-14",
+"last": "BIG",
+"name": "Big Lots",
+"left": "2013-02-14",
+"why": "market cap"
+},
+{
+"ticker": "BIIB",
+"company": "Biogen Idec",
+"start": "2003-11-13",
+"end": null,
+"last": "BIIB",
+"name": "Biogen Idec",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BIO",
+"company": "Bio-Rad Laboratories",
+"start": "2020-06-22",
+"end": "2024-09-23",
+"last": "BIO",
+"name": "Bio-Rad Laboratories",
+"left": "2024-09-23",
+"why": "market cap"
+},
+{
+"ticker": "BJS",
+"company": "BJ Services",
+"start": "2002-05-15",
+"end": "2010-04-29",
+"last": "BJS",
+"name": "BJ Services",
+"left": "2010-04-29",
+"why": "acquired"
+},
+{
+"ticker": "BK",
+"company": "BNY",
+"start": "1996-01-02",
+"end": "2026-05-21",
+"last": "BNY",
+"name": "BNY",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BKNG",
+"company": "Booking Holdings",
+"start": "2018-02-27",
+"end": null,
+"last": "BKNG",
+"name": "Booking Holdings",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BKR",
+"company": "Baker Hughes",
+"start": "2019-10-18",
+"end": null,
+"last": "BKR",
+"name": "Baker Hughes",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BLDR",
+"company": "Builders FirstSource",
+"start": "2023-12-18",
+"end": "2026-09-21",
+"last": "BLDR",
+"name": "Builders FirstSource",
+"left": "2026-09-21",
+"why": "market cap"
+},
+{
+"ticker": "BLK",
+"company": "BlackRock",
+"start": "2011-04-04",
+"end": null,
+"last": "BLK",
+"name": "BlackRock",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BLL",
+"company": "Ball Corporation",
+"start": "1996-01-02",
+"end": "2022-05-10",
+"last": "BALL",
+"name": "Ball Corporation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BMC",
+"company": "BMC Software",
+"start": "2001-03-13",
+"end": "2013-09-11",
+"last": "BMC",
+"name": "BMC Software",
+"left": "2013-09-11",
+"why": "acquired"
+},
+{
+"ticker": "BMS",
+"company": "Bemis Company",
+"start": "1996-01-02",
+"end": "2014-12-05",
+"last": "BMS",
+"name": "Bemis Company",
+"left": "2014-12-05",
+"why": "market cap"
+},
+{
+"ticker": "BMS",
+"company": "Bemis",
+"start": "2019-06-07",
+"end": "2019-06-11",
+"last": "AMCR",
+"name": "Amcor",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BMY",
+"company": "Bristol Myers Squibb",
+"start": "1996-01-02",
+"end": null,
+"last": "BMY",
+"name": "Bristol Myers Squibb",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BNI",
+"company": "Burlington Northern Santa Fe",
+"start": "1996-01-02",
+"end": "2010-02-16",
+"last": "BNI",
+"name": "Burlington Northern Santa Fe",
+"left": "2010-02-16",
+"why": "acquired"
+},
+{
+"ticker": "BNY",
+"company": "BNY",
+"start": "2026-05-21",
+"end": null,
+"last": "BNY",
+"name": "BNY",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BR",
+"company": "Broadridge Financial Solutions",
+"start": "2018-06-18",
+"end": null,
+"last": "BR",
+"name": "Broadridge Financial Solutions",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BRCM",
+"company": "Broadcom",
+"start": "2000-07-03",
+"end": "2016-02-01",
+"last": "BRCM",
+"name": "Broadcom",
+"left": "2016-02-01",
+"why": "acquired"
+},
+{
+"ticker": "BRK.B",
+"company": "Berkshire Hathaway",
+"start": "2010-02-16",
+"end": null,
+"last": "BRK.B",
+"name": "Berkshire Hathaway",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BRO",
+"company": "Brown & Brown",
+"start": "2021-09-20",
+"end": null,
+"last": "BRO",
+"name": "Brown & Brown",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BSX",
+"company": "Boston Scientific",
+"start": "1996-01-02",
+"end": null,
+"last": "BSX",
+"name": "Boston Scientific",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BTU",
+"company": "Peabody Energy",
+"start": "2006-11-20",
+"end": "2014-09-22",
+"last": "BTU",
+"name": "Peabody Energy",
+"left": "2014-09-22",
+"why": "market cap"
+},
+{
+"ticker": "BWA",
+"company": "BorgWarner",
+"start": "2011-12-19",
+"end": "2025-03-24",
+"last": "BWA",
+"name": "BorgWarner",
+"left": "2025-03-24",
+"why": "market cap"
+},
+{
+"ticker": "BX",
+"company": "Blackstone",
+"start": "2023-09-18",
+"end": null,
+"last": "BX",
+"name": "Blackstone",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "BXLT",
+"company": "Baxalta",
+"start": "2015-07-01",
+"end": "2016-06-03",
+"last": "BXLT",
+"name": "Baxalta",
+"left": "2016-06-03",
+"why": "acquired"
+},
+{
+"ticker": "BXP",
+"company": "Boston Properties",
+"start": "2006-04-03",
+"end": null,
+"last": "BXP",
+"name": "Boston Properties",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "C",
+"company": "Citigroup",
+"start": "1998-12-04",
+"end": null,
+"last": "C",
+"name": "Citigroup",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CA",
+"company": "CA Technologies",
+"start": "1996-01-02",
+"end": "2018-11-06",
+"last": "CA",
+"name": "CA Technologies",
+"left": "2018-11-06",
+"why": "acquired"
+},
+{
+"ticker": "CAG",
+"company": "Conagra Brands",
+"start": "1996-01-02",
+"end": "2026-06-30",
+"last": "CAG",
+"name": "Conagra Brands",
+"left": "2026-06-30",
+"why": "market cap"
+},
+{
+"ticker": "CAH",
+"company": "Cardinal Health",
+"start": "1997-05-27",
+"end": null,
+"last": "CAH",
+"name": "Cardinal Health",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CAM",
+"company": "Cameron International",
+"start": "2008-01-29",
+"end": "2016-04-04",
+"last": "CAM",
+"name": "Cameron International",
+"left": "2016-04-04",
+"why": "acquired"
+},
+{
+"ticker": "CARR",
+"company": "Carrier",
+"start": "2020-04-03",
+"end": null,
+"last": "CARR",
+"name": "Carrier",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CASY",
+"company": "Casey's",
+"start": "2026-04-09",
+"end": null,
+"last": "CASY",
+"name": "Casey's",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CAT",
+"company": "Caterpillar Inc.",
+"start": "1996-01-02",
+"end": null,
+"last": "CAT",
+"name": "Caterpillar Inc.",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CB",
+"company": "Chubb Limited",
+"start": "1996-01-02",
+"end": null,
+"last": "CB",
+"name": "Chubb Limited",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CBE",
+"company": "Cooper Industries",
+"start": "2011-11-23",
+"end": "2012-12-03",
+"last": "CBE",
+"name": "Cooper Industries",
+"left": "2012-12-03",
+"why": "acquired"
+},
+{
+"ticker": "CBG",
+"company": "CB Richard Ellis Group",
+"start": "2006-11-10",
+"end": "2018-03-19",
+"last": "CBRE",
+"name": "CBRE Group",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CBOE",
+"company": "CBOE Holdings",
+"start": "2017-03-01",
+"end": null,
+"last": "CBOE",
+"name": "CBOE Holdings",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CBRE",
+"company": "CBRE Group",
+"start": "2018-03-19",
+"end": null,
+"last": "CBRE",
+"name": "CBRE Group",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CBS",
+"company": "CBS Corporation",
+"start": "2006-01-03",
+"end": "2019-12-05",
+"last": "SKYD",
+"name": "Skydance",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CCE",
+"company": "Coca-Cola Enterprises",
+"start": "1998-10-08",
+"end": "2016-05-31",
+"last": "CCE",
+"name": "Coca-Cola Enterprises",
+"left": "2016-05-31",
+"why": "acquired"
+},
+{
+"ticker": "CCI",
+"company": "Crown Castle International",
+"start": "2012-03-14",
+"end": null,
+"last": "CCI",
+"name": "Crown Castle International",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CCL",
+"company": "Carnival",
+"start": "1998-12-22",
+"end": null,
+"last": "CCL",
+"name": "Carnival",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CDAY",
+"company": "Ceridian",
+"start": "2021-09-20",
+"end": "2024-02-01",
+"last": "DAY",
+"name": "Dayforce",
+"left": "2026-02-09",
+"why": "acquired"
+},
+{
+"ticker": "CDNS",
+"company": "Cadence Design Systems",
+"start": "2017-09-18",
+"end": null,
+"last": "CDNS",
+"name": "Cadence Design Systems",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CDW",
+"company": "CDW",
+"start": "2019-09-23",
+"end": null,
+"last": "CDW",
+"name": "CDW",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CE",
+"company": "Celanese",
+"start": "2018-12-24",
+"end": "2025-03-24",
+"last": "CE",
+"name": "Celanese",
+"left": "2025-03-24",
+"why": "market cap"
+},
+{
+"ticker": "CEG",
+"company": "Constellation Energy Group",
+"start": "1999-04-30",
+"end": "2012-03-14",
+"last": "CEG",
+"name": "Constellation Energy Group",
+"left": "2012-03-14",
+"why": "acquired"
+},
+{
+"ticker": "CEG",
+"company": "Constellation Energy",
+"start": "2022-02-02",
+"end": null,
+"last": "CEG",
+"name": "Constellation Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CELG",
+"company": "Celgene",
+"start": "2006-11-06",
+"end": "2019-11-21",
+"last": "CELG",
+"name": "Celgene",
+"left": "2019-11-21",
+"why": "acquired"
+},
+{
+"ticker": "CEPH",
+"company": "Cephalon",
+"start": "2008-11-17",
+"end": "2011-10-14",
+"last": "CEPH",
+"name": "Cephalon",
+"left": "2011-10-14",
+"why": "acquired"
+},
+{
+"ticker": "CERN",
+"company": "Cerner",
+"start": "2010-04-30",
+"end": "2022-06-08",
+"last": "CERN",
+"name": "Cerner",
+"left": "2022-06-08",
+"why": "acquired"
+},
+{
+"ticker": "CF",
+"company": "CF Industries",
+"start": "2008-08-27",
+"end": null,
+"last": "CF",
+"name": "CF Industries",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CFG",
+"company": "Citizens Financial Group",
+"start": "2016-02-01",
+"end": null,
+"last": "CFG",
+"name": "Citizens Financial Group",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CFN",
+"company": "CareFusion",
+"start": "2009-09-01",
+"end": "2015-03-18",
+"last": "CFN",
+"name": "CareFusion",
+"left": "2015-03-18",
+"why": "acquired"
+},
+{
+"ticker": "CHD",
+"company": "Church & Dwight",
+"start": "2015-12-29",
+"end": null,
+"last": "CHD",
+"name": "Church & Dwight",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CHK",
+"company": "Chesapeake Energy",
+"start": "2006-03-03",
+"end": "2018-03-19",
+"last": "CHK",
+"name": "Chesapeake Energy",
+"left": "2018-03-19",
+"why": "market cap"
+},
+{
+"ticker": "CHRW",
+"company": "C.H. Robinson Worldwide",
+"start": "2007-03-02",
+"end": null,
+"last": "CHRW",
+"name": "C.H. Robinson Worldwide",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CHTR",
+"company": "Charter Communications",
+"start": "2016-09-08",
+"end": null,
+"last": "CHTR",
+"name": "Charter Communications",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CI",
+"company": "Cigna",
+"start": "1996-01-02",
+"end": null,
+"last": "CI",
+"name": "Cigna",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CIEN",
+"company": "Ciena",
+"start": "2026-02-09",
+"end": null,
+"last": "CIEN",
+"name": "Ciena",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CINF",
+"company": "Cincinnati Financial",
+"start": "1997-12-18",
+"end": null,
+"last": "CINF",
+"name": "Cincinnati Financial",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CL",
+"company": "Colgate-Palmolive",
+"start": "1996-01-02",
+"end": null,
+"last": "CL",
+"name": "Colgate-Palmolive",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CLF",
+"company": "Cliffs Natural Resources",
+"start": "2009-12-21",
+"end": "2014-04-02",
+"last": "CLF",
+"name": "Cliffs Natural Resources",
+"left": "2014-04-02",
+"why": "market cap"
+},
+{
+"ticker": "CLX",
+"company": "Clorox",
+"start": "1996-01-02",
+"end": null,
+"last": "CLX",
+"name": "Clorox",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CMA",
+"company": "Comerica",
+"start": "1996-01-02",
+"end": "2024-06-24",
+"last": "CMA",
+"name": "Comerica",
+"left": "2024-06-24",
+"why": "market cap"
+},
+{
+"ticker": "CMCSA",
+"company": "Comcast",
+"start": "2002-11-19",
+"end": null,
+"last": "CMCSA",
+"name": "Comcast",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CMCSK",
+"company": "Comcast (Class A Special)",
+"start": "2015-09-21",
+"end": "2015-12-14",
+"last": "CMCSA",
+"name": "Comcast (Class A Special)",
+"left": "2015-12-14",
+"why": "rename to CMCSA"
+},
+{
+"ticker": "CME",
+"company": "Chicago Mercantile Exchange Holdings",
+"start": "2006-08-11",
+"end": null,
+"last": "CME",
+"name": "Chicago Mercantile Exchange Holdings",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CMG",
+"company": "Chipotle Mexican Grill",
+"start": "2011-04-28",
+"end": null,
+"last": "CMG",
+"name": "Chipotle Mexican Grill",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CMI",
+"company": "Cummins",
+"start": "2003-12-11",
+"end": null,
+"last": "CMI",
+"name": "Cummins",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CMS",
+"company": "CMS Energy",
+"start": "1999-05-03",
+"end": null,
+"last": "CMS",
+"name": "CMS Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CNC",
+"company": "Centene",
+"start": "2016-03-30",
+"end": null,
+"last": "CNC",
+"name": "Centene",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CNP",
+"company": "CenterPoint Energy",
+"start": "2002-10-01",
+"end": null,
+"last": "CNP",
+"name": "CenterPoint Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CNX",
+"company": "CONSOL Energy",
+"start": "2006-06-28",
+"end": "2016-03-04",
+"last": "CNX",
+"name": "CONSOL Energy",
+"left": "2016-03-04",
+"why": "market cap"
+},
+{
+"ticker": "COF",
+"company": "Capital One Financial",
+"start": "1998-07-01",
+"end": null,
+"last": "COF",
+"name": "Capital One Financial",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "COG",
+"company": "Cabot Oil & Gas",
+"start": "2008-06-23",
+"end": "2021-10-04",
+"last": "CTRA",
+"name": "Coterra Energy",
+"left": "2026-05-07",
+"why": "acquired"
+},
+{
+"ticker": "COH",
+"company": "Coach",
+"start": "2004-09-01",
+"end": "2017-10-31",
+"last": "TPR",
+"name": "Tapestry",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "COHR",
+"company": "Coherent Corp.",
+"start": "2026-03-23",
+"end": null,
+"last": "COHR",
+"name": "Coherent Corp.",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "COIN",
+"company": "Coinbase",
+"start": "2025-05-19",
+"end": null,
+"last": "COIN",
+"name": "Coinbase",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "COL",
+"company": "Rockwell Collins",
+"start": "2001-07-02",
+"end": "2018-12-03",
+"last": "COL",
+"name": "Rockwell Collins",
+"left": "2018-12-03",
+"why": "acquired"
+},
+{
+"ticker": "COO",
+"company": "The Cooper Companies",
+"start": "2016-09-23",
+"end": null,
+"last": "COO",
+"name": "The Cooper Companies",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "COP",
+"company": "ConocoPhillips",
+"start": "2002-09-03",
+"end": null,
+"last": "COP",
+"name": "ConocoPhillips",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "COR",
+"company": "Cencora",
+"start": "2023-08-30",
+"end": null,
+"last": "COR",
+"name": "Cencora",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "COST",
+"company": "Costco Companies",
+"start": "1997-01-29",
+"end": null,
+"last": "COST",
+"name": "Costco Companies",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "COTY",
+"company": "Coty",
+"start": "2016-10-03",
+"end": "2020-09-21",
+"last": "COTY",
+"name": "Coty",
+"left": "2020-09-21",
+"why": "market cap"
+},
+{
+"ticker": "COV",
+"company": "Covidien",
+"start": "2011-03-01",
+"end": "2015-01-27",
+"last": "COV",
+"name": "Covidien",
+"left": "2015-01-27",
+"why": "acquired"
+},
+{
+"ticker": "CPAY",
+"company": "Corpay",
+"start": "2024-03-25",
+"end": null,
+"last": "CPAY",
+"name": "Corpay",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CPB",
+"company": "Campbell's",
+"start": "1996-01-02",
+"end": "2026-06-22",
+"last": "CPB",
+"name": "Campbell's",
+"left": "2026-06-22",
+"why": "market cap"
+},
+{
+"ticker": "CPGX",
+"company": "Columbia Pipeline Group",
+"start": "2015-07-02",
+"end": "2016-07-06",
+"last": "CPGX",
+"name": "Columbia Pipeline Group",
+"left": "2016-07-06",
+"why": "acquired"
+},
+{
+"ticker": "CPRI",
+"company": "Capri Holdings",
+"start": "2019-01-02",
+"end": "2020-05-12",
+"last": "CPRI",
+"name": "Capri Holdings",
+"left": "2020-05-12",
+"why": "market cap"
+},
+{
+"ticker": "CPRT",
+"company": "Copart",
+"start": "2018-07-02",
+"end": null,
+"last": "CPRT",
+"name": "Copart",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CPT",
+"company": "Camden Property Trust",
+"start": "2022-04-04",
+"end": null,
+"last": "CPT",
+"name": "Camden Property Trust",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CPWR",
+"company": "Compuware",
+"start": "1999-01-04",
+"end": "2012-01-03",
+"last": "CPWR",
+"name": "Compuware",
+"left": "2012-01-03",
+"why": "market cap"
+},
+{
+"ticker": "CRH",
+"company": "CRH",
+"start": "2025-12-22",
+"end": null,
+"last": "CRH",
+"name": "CRH",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CRL",
+"company": "Charles River Laboratories",
+"start": "2021-05-14",
+"end": null,
+"last": "CRL",
+"name": "Charles River Laboratories",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CRM",
+"company": "Salesforce",
+"start": "2008-09-15",
+"end": null,
+"last": "CRM",
+"name": "Salesforce",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CRWD",
+"company": "CrowdStrike",
+"start": "2024-06-24",
+"end": null,
+"last": "CRWD",
+"name": "CrowdStrike",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CSC",
+"company": "Computer Sciences",
+"start": "1996-01-02",
+"end": "2015-12-01",
+"last": "CSC",
+"name": "Computer Sciences",
+"left": "2015-12-01",
+"why": "market cap"
+},
+{
+"ticker": "CSCO",
+"company": "Cisco",
+"start": "1996-01-02",
+"end": null,
+"last": "CSCO",
+"name": "Cisco",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CSGP",
+"company": "CoStar Group",
+"start": "2022-09-19",
+"end": null,
+"last": "CSGP",
+"name": "CoStar Group",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CSRA",
+"company": "CSRA",
+"start": "2015-11-30",
+"end": "2018-04-04",
+"last": "CSRA",
+"name": "CSRA",
+"left": "2018-04-04",
+"why": "acquired"
+},
+{
+"ticker": "CSX",
+"company": "CSX Corporation",
+"start": "1996-01-02",
+"end": null,
+"last": "CSX",
+"name": "CSX Corporation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CTAS",
+"company": "Cintas",
+"start": "2001-03-01",
+"end": null,
+"last": "CTAS",
+"name": "Cintas",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CTL",
+"company": "CenturyTel",
+"start": "1999-03-25",
+"end": "2020-09-18",
+"last": "LUMN",
+"name": "Lumen Technologies",
+"left": "2023-03-20",
+"why": "market cap"
+},
+{
+"ticker": "CTLT",
+"company": "Catalent",
+"start": "2020-09-21",
+"end": "2024-12-23",
+"last": "CTLT",
+"name": "Catalent",
+"left": "2024-12-23",
+"why": "acquired"
+},
+{
+"ticker": "CTRA",
+"company": "Coterra Energy",
+"start": "2021-10-04",
+"end": "2026-05-07",
+"last": "CTRA",
+"name": "Coterra Energy",
+"left": "2026-05-07",
+"why": "acquired"
+},
+{
+"ticker": "CTSH",
+"company": "Cognizant Technology Solutions",
+"start": "2006-11-17",
+"end": null,
+"last": "CTSH",
+"name": "Cognizant Technology Solutions",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CTVA",
+"company": "Corteva",
+"start": "2019-06-03",
+"end": "2026-10-06",
+"last": "CTVA",
+"name": "Corteva",
+"left": "2026-10-06",
+"why": "market cap"
+},
+{
+"ticker": "CTXS",
+"company": "Citrix Systems",
+"start": "1999-12-01",
+"end": "2022-10-03",
+"last": "CTXS",
+"name": "Citrix Systems",
+"left": "2022-10-03",
+"why": "acquired"
+},
+{
+"ticker": "CVC",
+"company": "Cablevision Systems",
+"start": "2010-12-20",
+"end": "2016-06-24",
+"last": "CVC",
+"name": "Cablevision Systems",
+"left": "2016-06-24",
+"why": "acquired"
+},
+{
+"ticker": "CVH",
+"company": "Coventry Health Care",
+"start": "2005-08-30",
+"end": "2013-05-09",
+"last": "CVH",
+"name": "Coventry Health Care",
+"left": "2013-05-09",
+"why": "acquired"
+},
+{
+"ticker": "CVNA",
+"company": "Carvana",
+"start": "2025-12-22",
+"end": null,
+"last": "CVNA",
+"name": "Carvana",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CVS",
+"company": "CVS Corporation",
+"start": "1996-10-16",
+"end": null,
+"last": "CVS",
+"name": "CVS Corporation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CVX",
+"company": "ChevronTexaco",
+"start": "2001-10-10",
+"end": null,
+"last": "CVX",
+"name": "ChevronTexaco",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "CXO",
+"company": "Concho Resources",
+"start": "2016-02-22",
+"end": "2021-01-21",
+"last": "CXO",
+"name": "Concho Resources",
+"left": "2021-01-21",
+"why": "acquired"
+},
+{
+"ticker": "CZR",
+"company": "Caesars Entertainment",
+"start": "2021-03-22",
+"end": "2025-09-22",
+"last": "CZR",
+"name": "Caesars Entertainment",
+"left": "2025-09-22",
+"why": "market cap"
+},
+{
+"ticker": "D",
+"company": "Dominion Energy",
+"start": "1996-01-02",
+"end": null,
+"last": "D",
+"name": "Dominion Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DAL",
+"company": "Delta Air Lines",
+"start": "2013-09-11",
+"end": null,
+"last": "DAL",
+"name": "Delta Air Lines",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DASH",
+"company": "DoorDash",
+"start": "2025-03-24",
+"end": null,
+"last": "DASH",
+"name": "DoorDash",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DAY",
+"company": "Dayforce",
+"start": "2024-02-01",
+"end": "2026-02-09",
+"last": "DAY",
+"name": "Dayforce",
+"left": "2026-02-09",
+"why": "acquired"
+},
+{
+"ticker": "DD",
+"company": "DuPont",
+"start": "1996-01-02",
+"end": "2017-09-01",
+"last": "DD",
+"name": "DuPont",
+"left": "2017-09-01",
+"why": "acquired"
+},
+{
+"ticker": "DD",
+"company": "DuPont",
+"start": "2019-06-03",
+"end": null,
+"last": "DD",
+"name": "DuPont",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DDOG",
+"company": "Datadog",
+"start": "2025-07-09",
+"end": null,
+"last": "DDOG",
+"name": "Datadog",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DE",
+"company": "Deere & Company",
+"start": "1996-01-02",
+"end": null,
+"last": "DE",
+"name": "Deere & Company",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DECK",
+"company": "Deckers Brands",
+"start": "2024-03-18",
+"end": null,
+"last": "DECK",
+"name": "Deckers Brands",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DELL",
+"company": "Dell Computer",
+"start": "1996-09-06",
+"end": "2013-10-29",
+"last": "DELL",
+"name": "Dell Computer",
+"left": "2013-10-29",
+"why": "acquired"
+},
+{
+"ticker": "DELL",
+"company": "Dell Technologies",
+"start": "2024-09-23",
+"end": null,
+"last": "DELL",
+"name": "Dell Technologies",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DF",
+"company": "Dean Foods",
+"start": "2006-04-03",
+"end": "2013-05-24",
+"last": "DF",
+"name": "Dean Foods",
+"left": "2013-05-24",
+"why": "market cap"
+},
+{
+"ticker": "DFS",
+"company": "Discover Financial Services",
+"start": "2007-07-02",
+"end": "2025-05-19",
+"last": "DFS",
+"name": "Discover Financial Services",
+"left": "2025-05-19",
+"why": "acquired"
+},
+{
+"ticker": "DG",
+"company": "Dollar General",
+"start": "2012-12-03",
+"end": null,
+"last": "DG",
+"name": "Dollar General",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DGX",
+"company": "Quest Diagnostics",
+"start": "2002-12-12",
+"end": null,
+"last": "DGX",
+"name": "Quest Diagnostics",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DHI",
+"company": "D.R. Horton",
+"start": "2005-07-05",
+"end": null,
+"last": "DHI",
+"name": "D.R. Horton",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DHR",
+"company": "Danaher",
+"start": "1998-11-18",
+"end": null,
+"last": "DHR",
+"name": "Danaher",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DIS",
+"company": "Walt Disney Company (The)",
+"start": "1996-01-02",
+"end": null,
+"last": "DIS",
+"name": "Walt Disney Company (The)",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DISCA",
+"company": "Discovery Communications",
+"start": "2010-03-01",
+"end": "2022-04-11",
+"last": "DISCA",
+"name": "Discovery Communications",
+"left": "2022-04-11",
+"why": "acquired"
+},
+{
+"ticker": "DISCK",
+"company": "Discovery Communications (Class C)",
+"start": "2014-08-07",
+"end": "2022-04-11",
+"last": "DISCK",
+"name": "Discovery Communications (Class C)",
+"left": "2022-04-11",
+"why": "acquired"
+},
+{
+"ticker": "DISH",
+"company": "DISH Network",
+"start": "2017-03-13",
+"end": "2023-06-20",
+"last": "DISH",
+"name": "DISH Network",
+"left": "2023-06-20",
+"why": "market cap"
+},
+{
+"ticker": "DLPH",
+"company": "Delphi Automotive",
+"start": "2012-12-24",
+"end": "2017-12-05",
+"last": "APTV",
+"name": "Aptiv",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DLR",
+"company": "Digital Realty Trust",
+"start": "2016-05-18",
+"end": null,
+"last": "DLR",
+"name": "Digital Realty Trust",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DLTR",
+"company": "Dollar Tree",
+"start": "2011-12-19",
+"end": null,
+"last": "DLTR",
+"name": "Dollar Tree",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DNB",
+"company": "Dun & Bradstreet",
+"start": "2008-12-02",
+"end": "2017-04-05",
+"last": "DNB",
+"name": "Dun & Bradstreet",
+"left": "2017-04-05",
+"why": "market cap"
+},
+{
+"ticker": "DNR",
+"company": "Denbury Resources",
+"start": "2009-04-02",
+"end": "2015-03-23",
+"last": "DNR",
+"name": "Denbury Resources",
+"left": "2015-03-23",
+"why": "market cap"
+},
+{
+"ticker": "DO",
+"company": "Diamond Offshore Drilling",
+"start": "2009-02-26",
+"end": "2016-10-03",
+"last": "DO",
+"name": "Diamond Offshore Drilling",
+"left": "2016-10-03",
+"why": "market cap"
+},
+{
+"ticker": "DOC",
+"company": "Healthpeak Properties",
+"start": "2024-03-04",
+"end": null,
+"last": "DOC",
+"name": "Healthpeak Properties",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DOV",
+"company": "Dover Corporation",
+"start": "1996-01-02",
+"end": null,
+"last": "DOV",
+"name": "Dover Corporation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DOW",
+"company": "The Dow Chemical Company",
+"start": "1996-01-02",
+"end": "2017-09-01",
+"last": "DD",
+"name": "DuPont",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DOW",
+"company": "Dow",
+"start": "2019-04-02",
+"end": null,
+"last": "DOW",
+"name": "Dow",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DPS",
+"company": "Dr Pepper Snapple Group",
+"start": "2008-10-07",
+"end": "2018-07-02",
+"last": "DPS",
+"name": "Dr Pepper Snapple Group",
+"left": "2018-07-02",
+"why": "acquired"
+},
+{
+"ticker": "DPZ",
+"company": "Domino's Pizza",
+"start": "2020-05-12",
+"end": null,
+"last": "DPZ",
+"name": "Domino's Pizza",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DRE",
+"company": "Duke Realty",
+"start": "2017-07-26",
+"end": "2022-10-03",
+"last": "DRE",
+"name": "Duke Realty",
+"left": "2022-10-03",
+"why": "acquired"
+},
+{
+"ticker": "DRI",
+"company": "Darden Restaurants",
+"start": "1996-01-02",
+"end": null,
+"last": "DRI",
+"name": "Darden Restaurants",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DTE",
+"company": "DTE Energy",
+"start": "1996-01-02",
+"end": null,
+"last": "DTE",
+"name": "DTE Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DTV",
+"company": "The DIRECTV Group",
+"start": "2006-12-04",
+"end": "2015-07-29",
+"last": "DTV",
+"name": "The DIRECTV Group",
+"left": "2015-07-29",
+"why": "acquired"
+},
+{
+"ticker": "DUK",
+"company": "Duke Energy",
+"start": "1996-01-02",
+"end": null,
+"last": "DUK",
+"name": "Duke Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DV",
+"company": "DeVry",
+"start": "2009-06-09",
+"end": "2012-10-01",
+"last": "DV",
+"name": "DeVry",
+"left": "2012-10-01",
+"why": "market cap"
+},
+{
+"ticker": "DVA",
+"company": "DaVita",
+"start": "2008-07-31",
+"end": null,
+"last": "DVA",
+"name": "DaVita",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DVN",
+"company": "Devon Energy",
+"start": "2000-08-30",
+"end": null,
+"last": "DVN",
+"name": "Devon Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DWDP",
+"company": "DowDuPont",
+"start": "2017-09-01",
+"end": "2019-06-03",
+"last": "DD",
+"name": "DuPont",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "DXC",
+"company": "DXC Technology",
+"start": "2017-04-04",
+"end": "2023-10-03",
+"last": "DXC",
+"name": "DXC Technology",
+"left": "2023-10-03",
+"why": "market cap"
+},
+{
+"ticker": "DXCM",
+"company": "Dexcom",
+"start": "2020-05-12",
+"end": null,
+"last": "DXCM",
+"name": "Dexcom",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "EA",
+"company": "Electronic Arts",
+"start": "2011-12-20",
+"end": "2026-08-05",
+"last": "EA",
+"name": "Electronic Arts",
+"left": "2026-08-05",
+"why": "acquired"
+},
+{
+"ticker": "EBAY",
+"company": "eBay",
+"start": "2002-07-22",
+"end": null,
+"last": "EBAY",
+"name": "eBay",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ECHO",
+"company": "EchoStar",
+"start": "2026-06-24",
+"end": null,
+"last": "ECHO",
+"name": "EchoStar",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ECL",
+"company": "Ecolab",
+"start": "1996-01-02",
+"end": null,
+"last": "ECL",
+"name": "Ecolab",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ED",
+"company": "Consolidated Edison",
+"start": "1996-01-02",
+"end": null,
+"last": "ED",
+"name": "Consolidated Edison",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "EFX",
+"company": "Equifax",
+"start": "1997-06-19",
+"end": null,
+"last": "EFX",
+"name": "Equifax",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "EG",
+"company": "Everest Group",
+"start": "2023-07-10",
+"end": null,
+"last": "EG",
+"name": "Everest Group",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "EIX",
+"company": "Edison International",
+"start": "1996-02-05",
+"end": null,
+"last": "EIX",
+"name": "Edison International",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "EK",
+"company": "Eastman Kodak",
+"start": "1996-01-02",
+"end": "2010-12-20",
+"last": "EK",
+"name": "Eastman Kodak",
+"left": "2010-12-20",
+"why": "market cap"
+},
+{
+"ticker": "EL",
+"company": "The Estee Lauder Companies",
+"start": "2006-01-05",
+"end": null,
+"last": "EL",
+"name": "The Estee Lauder Companies",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ELV",
+"company": "Elevance Health",
+"start": "2022-06-28",
+"end": null,
+"last": "ELV",
+"name": "Elevance Health",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "EMC",
+"company": "EMC Corporation",
+"start": "1996-03-28",
+"end": "2016-09-08",
+"last": "EMC",
+"name": "EMC Corporation",
+"left": "2016-09-08",
+"why": "acquired"
+},
+{
+"ticker": "EME",
+"company": "Emcor",
+"start": "2025-09-22",
+"end": null,
+"last": "EME",
+"name": "Emcor",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "EMN",
+"company": "Eastman Chemical Co.",
+"start": "1996-01-02",
+"end": "2025-11-04",
+"last": "EMN",
+"name": "Eastman Chemical Co.",
+"left": "2025-11-04",
+"why": "market cap"
+},
+{
+"ticker": "EMR",
+"company": "Emerson Electric",
+"start": "1996-01-02",
+"end": null,
+"last": "EMR",
+"name": "Emerson Electric",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ENDP",
+"company": "Endo International",
+"start": "2015-01-27",
+"end": "2017-03-02",
+"last": "ENDP",
+"name": "Endo International",
+"left": "2017-03-02",
+"why": "market cap"
+},
+{
+"ticker": "ENPH",
+"company": "Enphase Energy",
+"start": "2021-01-07",
+"end": "2025-09-22",
+"last": "ENPH",
+"name": "Enphase Energy",
+"left": "2025-09-22",
+"why": "market cap"
+},
+{
+"ticker": "EOG",
+"company": "EOG Resources",
+"start": "2000-11-02",
+"end": null,
+"last": "EOG",
+"name": "EOG Resources",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "EP",
+"company": "El Paso Corporation",
+"start": "2001-12-31",
+"end": "2012-05-25",
+"last": "EP",
+"name": "El Paso Corporation",
+"left": "2012-05-25",
+"why": "acquired"
+},
+{
+"ticker": "EPAM",
+"company": "EPAM Systems",
+"start": "2021-12-14",
+"end": "2026-06-02",
+"last": "EPAM",
+"name": "EPAM Systems",
+"left": "2026-06-02",
+"why": "market cap"
+},
+{
+"ticker": "EQIX",
+"company": "Equinix",
+"start": "2015-03-23",
+"end": null,
+"last": "EQIX",
+"name": "Equinix",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "EQR",
+"company": "Equity Residential",
+"start": "2001-12-03",
+"end": "2026-08-18",
+"last": "VMRK",
+"name": "Vivmark Residential",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "EQT",
+"company": "EQT Corporation",
+"start": "2008-12-19",
+"end": "2018-11-13",
+"last": "EQT",
+"name": "EQT Corporation",
+"left": "2018-11-13",
+"why": "spin-off"
+},
+{
+"ticker": "EQT",
+"company": "EQT Corporation",
+"start": "2022-10-03",
+"end": null,
+"last": "EQT",
+"name": "EQT Corporation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ERIE",
+"company": "Erie Indemnity",
+"start": "2024-09-23",
+"end": null,
+"last": "ERIE",
+"name": "Erie Indemnity",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ERTS",
+"company": "Electronic Arts",
+"start": "2002-07-22",
+"end": "2011-12-20",
+"last": "EA",
+"name": "Electronic Arts",
+"left": "2026-08-05",
+"why": "acquired"
+},
+{
+"ticker": "ES",
+"company": "Eversource Energy",
+"start": "2015-02-19",
+"end": null,
+"last": "ES",
+"name": "Eversource Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ESRX",
+"company": "Express Scripts",
+"start": "2003-09-26",
+"end": "2018-12-24",
+"last": "ESRX",
+"name": "Express Scripts",
+"left": "2018-12-24",
+"why": "acquired"
+},
+{
+"ticker": "ESS",
+"company": "Essex Property Trust",
+"start": "2014-04-02",
+"end": null,
+"last": "ESS",
+"name": "Essex Property Trust",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ESV",
+"company": "Ensco",
+"start": "2012-07-31",
+"end": "2016-03-30",
+"last": "ESV",
+"name": "Ensco",
+"left": "2016-03-30",
+"why": "market cap"
+},
+{
+"ticker": "ETFC",
+"company": "E*TRADE Financial",
+"start": "2006-12-27",
+"end": "2020-10-07",
+"last": "ETFC",
+"name": "E*TRADE Financial",
+"left": "2020-10-07",
+"why": "acquired"
+},
+{
+"ticker": "ETN",
+"company": "Eaton Corporation",
+"start": "1996-01-02",
+"end": null,
+"last": "ETN",
+"name": "Eaton Corporation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ETR",
+"company": "Entergy",
+"start": "1996-01-02",
+"end": null,
+"last": "ETR",
+"name": "Entergy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ETSY",
+"company": "Etsy",
+"start": "2020-09-21",
+"end": "2024-09-23",
+"last": "ETSY",
+"name": "Etsy",
+"left": "2024-09-23",
+"why": "market cap"
+},
+{
+"ticker": "EVHC",
+"company": "Envision Healthcare",
+"start": "2016-12-02",
+"end": "2018-10-11",
+"last": "EVHC",
+"name": "Envision Healthcare",
+"left": "2018-10-11",
+"why": "acquired"
+},
+{
+"ticker": "EVRG",
+"company": "Evergy",
+"start": "2018-06-05",
+"end": null,
+"last": "EVRG",
+"name": "Evergy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "EW",
+"company": "Edwards Lifesciences",
+"start": "2011-04-01",
+"end": null,
+"last": "EW",
+"name": "Edwards Lifesciences",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "EXC",
+"company": "Exelon",
+"start": "2000-10-23",
+"end": null,
+"last": "EXC",
+"name": "Exelon",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "EXE",
+"company": "Expand Energy",
+"start": "2025-03-24",
+"end": null,
+"last": "EXE",
+"name": "Expand Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "EXPD",
+"company": "Expeditors International",
+"start": "2007-10-10",
+"end": null,
+"last": "EXPD",
+"name": "Expeditors International",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "EXPE",
+"company": "Expedia",
+"start": "2007-10-02",
+"end": null,
+"last": "EXPE",
+"name": "Expedia",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "EXR",
+"company": "Extra Space Storage",
+"start": "2016-01-19",
+"end": null,
+"last": "EXR",
+"name": "Extra Space Storage",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "F",
+"company": "Ford Motor Company",
+"start": "1996-01-02",
+"end": null,
+"last": "F",
+"name": "Ford Motor Company",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FANG",
+"company": "Diamondback Energy",
+"start": "2018-12-03",
+"end": null,
+"last": "FANG",
+"name": "Diamondback Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FAST",
+"company": "Fastenal",
+"start": "2008-09-15",
+"end": null,
+"last": "FAST",
+"name": "Fastenal",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FB",
+"company": "Facebook",
+"start": "2013-12-23",
+"end": "2022-06-09",
+"last": "META",
+"name": "Meta Platforms",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FBHS",
+"company": "Fortune Brands Home & Security",
+"start": "2016-06-24",
+"end": "2022-12-15",
+"last": "FBIN",
+"name": "Fortune Brands Innovations",
+"left": "2022-12-19",
+"why": "market cap"
+},
+{
+"ticker": "FBIN",
+"company": "Fortune Brands Innovations",
+"start": "2022-12-15",
+"end": "2022-12-19",
+"last": "FBIN",
+"name": "Fortune Brands Innovations",
+"left": "2022-12-19",
+"why": "market cap"
+},
+{
+"ticker": "FCPT",
+"company": "Four Corners Property Trust",
+"start": "2015-11-10",
+"end": "2015-11-11",
+"last": "FCPT",
+"name": "Four Corners Property Trust",
+"left": "2015-11-11",
+"why": "market cap"
+},
+{
+"ticker": "FCX",
+"company": "Freeport-McMoRan",
+"start": "1996-01-02",
+"end": null,
+"last": "FCX",
+"name": "Freeport-McMoRan",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FDO",
+"company": "Family Dollar Stores",
+"start": "2001-08-06",
+"end": "2015-07-09",
+"last": "FDO",
+"name": "Family Dollar Stores",
+"left": "2015-07-09",
+"why": "acquired"
+},
+{
+"ticker": "FDS",
+"company": "FactSet",
+"start": "2021-12-20",
+"end": null,
+"last": "FDS",
+"name": "FactSet",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FDX",
+"company": "FedEx",
+"start": "1996-01-02",
+"end": null,
+"last": "FDX",
+"name": "FedEx",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FDXF",
+"company": "FedEx Freight",
+"start": "2026-06-01",
+"end": null,
+"last": "FDXF",
+"name": "FedEx Freight",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FE",
+"company": "FirstEnergy",
+"start": "1997-11-10",
+"end": null,
+"last": "FE",
+"name": "FirstEnergy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FERG",
+"company": "Ferguson Enterprises",
+"start": "2026-08-05",
+"end": null,
+"last": "FERG",
+"name": "Ferguson Enterprises",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FFIV",
+"company": "F5 Networks",
+"start": "2010-12-20",
+"end": null,
+"last": "FFIV",
+"name": "F5 Networks",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FHN",
+"company": "First Horizon National",
+"start": "2004-04-21",
+"end": "2013-06-24",
+"last": "FHN",
+"name": "First Horizon National",
+"left": "2013-06-24",
+"why": "market cap"
+},
+{
+"ticker": "FI",
+"company": "Fiserv",
+"start": "2023-06-07",
+"end": "2025-11-11",
+"last": "FISV",
+"name": "Fiserv",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FICO",
+"company": "Fair Isaac",
+"start": "2023-03-20",
+"end": null,
+"last": "FICO",
+"name": "Fair Isaac",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FII",
+"company": "Federated Investors",
+"start": "2003-04-16",
+"end": "2013-01-02",
+"last": "FII",
+"name": "Federated Investors",
+"left": "2013-01-02",
+"why": "market cap"
+},
+{
+"ticker": "FIS",
+"company": "Fidelity National Information Services",
+"start": "2006-11-10",
+"end": null,
+"last": "FIS",
+"name": "Fidelity National Information Services",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FISV",
+"company": "Fiserv",
+"start": "2001-04-02",
+"end": "2023-06-07",
+"last": "FISV",
+"name": "Fiserv",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FISV",
+"company": "Fiserv",
+"start": "2025-11-11",
+"end": null,
+"last": "FISV",
+"name": "Fiserv",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FITB",
+"company": "Fifth Third Bancorp",
+"start": "1996-03-08",
+"end": null,
+"last": "FITB",
+"name": "Fifth Third Bancorp",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FIX",
+"company": "Comfort Systems USA",
+"start": "2025-12-22",
+"end": null,
+"last": "FIX",
+"name": "Comfort Systems USA",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FL",
+"company": "Foot Locker",
+"start": "2016-04-04",
+"end": "2019-08-09",
+"last": "FL",
+"name": "Foot Locker",
+"left": "2019-08-09",
+"why": "market cap"
+},
+{
+"ticker": "FLEX",
+"company": "Flex Ltd.",
+"start": "2026-06-22",
+"end": null,
+"last": "FLEX",
+"name": "Flex Ltd.",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FLIR",
+"company": "FLIR Systems",
+"start": "2009-01-02",
+"end": "2021-05-14",
+"last": "FLIR",
+"name": "FLIR Systems",
+"left": "2021-05-14",
+"why": "acquired"
+},
+{
+"ticker": "FLR",
+"company": "Fluor",
+"start": "2000-12-22",
+"end": "2019-06-03",
+"last": "FLR",
+"name": "Fluor",
+"left": "2019-06-03",
+"why": "market cap"
+},
+{
+"ticker": "FLS",
+"company": "Flowserve",
+"start": "2008-10-02",
+"end": "2021-03-22",
+"last": "FLS",
+"name": "Flowserve",
+"left": "2021-03-22",
+"why": "market cap"
+},
+{
+"ticker": "FLT",
+"company": "FleetCor Technologies",
+"start": "2018-06-20",
+"end": "2024-03-25",
+"last": "CPAY",
+"name": "Corpay",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FMC",
+"company": "FMC Corporation",
+"start": "2009-08-19",
+"end": "2025-03-24",
+"last": "FMC",
+"name": "FMC Corporation",
+"left": "2025-03-24",
+"why": "market cap"
+},
+{
+"ticker": "FO",
+"company": "Fortune Brands",
+"start": "1997-06-02",
+"end": "2011-10-04",
+"last": "BEAM",
+"name": "Beam Inc.",
+"left": "2014-05-01",
+"why": "acquired"
+},
+{
+"ticker": "FOSL",
+"company": "Fossil",
+"start": "2012-04-04",
+"end": "2016-01-05",
+"last": "FOSL",
+"name": "Fossil",
+"left": "2016-01-05",
+"why": "market cap"
+},
+{
+"ticker": "FOX",
+"company": "Twenty-First Century Fox (Class B)",
+"start": "2015-09-21",
+"end": null,
+"last": "FOX",
+"name": "Twenty-First Century Fox (Class B)",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FOXA",
+"company": "Twenty-First Century Fox",
+"start": "2013-07-01",
+"end": null,
+"last": "FOXA",
+"name": "Twenty-First Century Fox",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FPL",
+"company": "FPL Group",
+"start": "1996-01-02",
+"end": "2010-06-23",
+"last": "NEE",
+"name": "NextEra Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FRC",
+"company": "First Republic Bank",
+"start": "2019-01-02",
+"end": "2023-05-04",
+"last": "FRC",
+"name": "First Republic Bank",
+"left": "2023-05-04",
+"why": "bankruptcy"
+},
+{
+"ticker": "FRT",
+"company": "Federal Realty Investment Trust",
+"start": "2016-02-01",
+"end": null,
+"last": "FRT",
+"name": "Federal Realty Investment Trust",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FRX",
+"company": "Forest Laboratories",
+"start": "2000-11-22",
+"end": "2014-07-01",
+"last": "FRX",
+"name": "Forest Laboratories",
+"left": "2014-07-01",
+"why": "acquired"
+},
+{
+"ticker": "FSLR",
+"company": "First Solar",
+"start": "2009-10-16",
+"end": "2017-03-20",
+"last": "FSLR",
+"name": "First Solar",
+"left": "2017-03-20",
+"why": "market cap"
+},
+{
+"ticker": "FSLR",
+"company": "First Solar",
+"start": "2022-12-19",
+"end": null,
+"last": "FSLR",
+"name": "First Solar",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FTI",
+"company": "FMC Technologies",
+"start": "2009-06-05",
+"end": "2021-02-12",
+"last": "FTI",
+"name": "FMC Technologies",
+"left": "2021-02-12",
+"why": "spin-off"
+},
+{
+"ticker": "FTNT",
+"company": "Fortinet",
+"start": "2018-10-11",
+"end": null,
+"last": "FTNT",
+"name": "Fortinet",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "FTR",
+"company": "Frontier Communications",
+"start": "2008-07-31",
+"end": "2017-03-20",
+"last": "FTR",
+"name": "Frontier Communications",
+"left": "2017-03-20",
+"why": "market cap"
+},
+{
+"ticker": "FTV",
+"company": "Fortive",
+"start": "2016-07-05",
+"end": null,
+"last": "FTV",
+"name": "Fortive",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "GAS",
+"company": "Nicor",
+"start": "1996-01-02",
+"end": "2011-12-13",
+"last": "GAS",
+"name": "Nicor",
+"left": "2011-12-13",
+"why": "acquired"
+},
+{
+"ticker": "GAS",
+"company": "AGL Resources",
+"start": "2011-12-16",
+"end": "2016-07-01",
+"last": "GAS",
+"name": "AGL Resources",
+"left": "2016-07-01",
+"why": "acquired"
+},
+{
+"ticker": "GCI",
+"company": "Gannett",
+"start": "1996-01-02",
+"end": "2015-06-29",
+"last": "TGNA",
+"name": "TEGNA",
+"left": "2017-06-02",
+"why": "market cap"
+},
+{
+"ticker": "GD",
+"company": "General Dynamics",
+"start": "1996-01-02",
+"end": null,
+"last": "GD",
+"name": "General Dynamics",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "GDDY",
+"company": "GoDaddy",
+"start": "2024-06-24",
+"end": null,
+"last": "GDDY",
+"name": "GoDaddy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "GE",
+"company": "GE Aerospace",
+"start": "1996-01-02",
+"end": null,
+"last": "GE",
+"name": "GE Aerospace",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "GEHC",
+"company": "GE HealthCare",
+"start": "2023-01-04",
+"end": null,
+"last": "GEHC",
+"name": "GE HealthCare",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "GEN",
+"company": "Gen Digital",
+"start": "2022-11-08",
+"end": null,
+"last": "GEN",
+"name": "Gen Digital",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "GENZ",
+"company": "Genzyme",
+"start": "2001-12-14",
+"end": "2011-04-04",
+"last": "GENZ",
+"name": "Genzyme",
+"left": "2011-04-04",
+"why": "acquired"
+},
+{
+"ticker": "GEV",
+"company": "GE Vernova",
+"start": "2024-04-02",
+"end": null,
+"last": "GEV",
+"name": "GE Vernova",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "GGP",
+"company": "General Growth Properties",
+"start": "2013-12-10",
+"end": "2018-08-28",
+"last": "GGP",
+"name": "General Growth Properties",
+"left": "2018-08-28",
+"why": "acquired"
+},
+{
+"ticker": "GHC",
+"company": "Graham Holdings",
+"start": "2013-11-29",
+"end": "2014-09-22",
+"last": "GHC",
+"name": "Graham Holdings",
+"left": "2014-09-22",
+"why": "market cap"
+},
+{
+"ticker": "GILD",
+"company": "Gilead Sciences",
+"start": "2004-07-01",
+"end": null,
+"last": "GILD",
+"name": "Gilead Sciences",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "GIS",
+"company": "General Mills",
+"start": "1996-01-02",
+"end": null,
+"last": "GIS",
+"name": "General Mills",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "GL",
+"company": "Globe Life",
+"start": "2019-08-08",
+"end": null,
+"last": "GL",
+"name": "Globe Life",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "GLW",
+"company": "Corning Inc.",
+"start": "1996-01-02",
+"end": null,
+"last": "GLW",
+"name": "Corning Inc.",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "GM",
+"company": "General Motors",
+"start": "2013-06-07",
+"end": null,
+"last": "GM",
+"name": "General Motors",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "GMCR",
+"company": "Keurig Green Mountain",
+"start": "2014-03-24",
+"end": "2016-03-07",
+"last": "GMCR",
+"name": "Keurig Green Mountain",
+"left": "2016-03-07",
+"why": "acquired"
+},
+{
+"ticker": "GME",
+"company": "GameStop",
+"start": "2007-12-14",
+"end": "2016-04-25",
+"last": "GME",
+"name": "GameStop",
+"left": "2016-04-25",
+"why": "market cap"
+},
+{
+"ticker": "GNRC",
+"company": "Generac Holdings",
+"start": "2021-03-22",
+"end": null,
+"last": "GNRC",
+"name": "Generac Holdings",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "GNW",
+"company": "Genworth Financial",
+"start": "2005-12-02",
+"end": "2015-11-18",
+"last": "GNW",
+"name": "Genworth Financial",
+"left": "2015-11-18",
+"why": "market cap"
+},
+{
+"ticker": "GOOG",
+"company": "Google",
+"start": "2006-04-03",
+"end": null,
+"last": "GOOG",
+"name": "Google",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "GOOGL",
+"company": "Google (Class A)",
+"start": "2014-04-03",
+"end": null,
+"last": "GOOGL",
+"name": "Google (Class A)",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "GPC",
+"company": "Genuine Parts Company",
+"start": "1996-01-02",
+"end": null,
+"last": "GPC",
+"name": "Genuine Parts Company",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "GPN",
+"company": "Global Payments",
+"start": "2016-04-25",
+"end": null,
+"last": "GPN",
+"name": "Global Payments",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "GPS",
+"company": "Gap",
+"start": "1996-01-02",
+"end": "2022-02-03",
+"last": "GPS",
+"name": "Gap",
+"left": "2022-02-03",
+"why": "market cap"
+},
+{
+"ticker": "GR",
+"company": "Goodrich",
+"start": "1996-01-02",
+"end": "2012-07-31",
+"last": "GR",
+"name": "Goodrich",
+"left": "2012-07-31",
+"why": "acquired"
+},
+{
+"ticker": "GRMN",
+"company": "Garmin",
+"start": "2012-12-12",
+"end": null,
+"last": "GRMN",
+"name": "Garmin",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "GS",
+"company": "Goldman Sachs Group",
+"start": "2002-07-22",
+"end": null,
+"last": "GS",
+"name": "Goldman Sachs Group",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "GT",
+"company": "The Goodyear Tire & Rubber Company",
+"start": "1996-01-02",
+"end": "2019-02-27",
+"last": "GT",
+"name": "The Goodyear Tire & Rubber Company",
+"left": "2019-02-27",
+"why": "acquired"
+},
+{
+"ticker": "GWW",
+"company": "W. W. Grainger",
+"start": "1996-01-02",
+"end": null,
+"last": "GWW",
+"name": "W. W. Grainger",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HAL",
+"company": "Halliburton",
+"start": "1996-01-02",
+"end": null,
+"last": "HAL",
+"name": "Halliburton",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HAR",
+"company": "Harman International Industries",
+"start": "2006-02-01",
+"end": "2017-03-16",
+"last": "HAR",
+"name": "Harman International Industries",
+"left": "2017-03-16",
+"why": "acquired"
+},
+{
+"ticker": "HAS",
+"company": "Hasbro",
+"start": "1996-01-02",
+"end": null,
+"last": "HAS",
+"name": "Hasbro",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HBAN",
+"company": "Huntington Bancshares",
+"start": "1997-08-06",
+"end": null,
+"last": "HBAN",
+"name": "Huntington Bancshares",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HBI",
+"company": "Hanesbrands",
+"start": "2015-03-23",
+"end": "2021-12-20",
+"last": "HBI",
+"name": "Hanesbrands",
+"left": "2021-12-20",
+"why": "market cap"
+},
+{
+"ticker": "HCA",
+"company": "HCA Holdings",
+"start": "2015-01-27",
+"end": null,
+"last": "HCA",
+"name": "HCA Holdings",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HCBK",
+"company": "Hudson City Bancorp",
+"start": "2007-02-15",
+"end": "2015-11-03",
+"last": "HCBK",
+"name": "Hudson City Bancorp",
+"left": "2015-11-03",
+"why": "acquired"
+},
+{
+"ticker": "HCN",
+"company": "Health Care REIT",
+"start": "2009-01-30",
+"end": "2018-02-28",
+"last": "WELL",
+"name": "Welltower",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HCP",
+"company": "HCP Inc.",
+"start": "2008-03-31",
+"end": "2019-11-05",
+"last": "DOC",
+"name": "Healthpeak Properties",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HD",
+"company": "Home Depot (The)",
+"start": "1996-01-02",
+"end": null,
+"last": "HD",
+"name": "Home Depot (The)",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HES",
+"company": "Hess Corporation",
+"start": "2006-05-09",
+"end": "2025-07-23",
+"last": "HES",
+"name": "Hess Corporation",
+"left": "2025-07-23",
+"why": "acquired"
+},
+{
+"ticker": "HFC",
+"company": "HollyFrontier",
+"start": "2018-06-18",
+"end": "2021-06-04",
+"last": "HFC",
+"name": "HollyFrontier",
+"left": "2021-06-04",
+"why": "market cap"
+},
+{
+"ticker": "HIG",
+"company": "Hartford (The)",
+"start": "1996-01-02",
+"end": null,
+"last": "HIG",
+"name": "Hartford (The)",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HII",
+"company": "Huntington Ingalls Industries",
+"start": "2018-01-03",
+"end": null,
+"last": "HII",
+"name": "Huntington Ingalls Industries",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HLT",
+"company": "Hilton Worldwide Holdings",
+"start": "2017-06-19",
+"end": null,
+"last": "HLT",
+"name": "Hilton Worldwide Holdings",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HNZ",
+"company": "H. J. Heinz",
+"start": "1996-01-02",
+"end": "2013-06-07",
+"last": "HNZ",
+"name": "H. J. Heinz",
+"left": "2013-06-07",
+"why": "acquired"
+},
+{
+"ticker": "HOG",
+"company": "Harley-Davidson",
+"start": "2006-08-15",
+"end": "2020-06-22",
+"last": "HOG",
+"name": "Harley-Davidson",
+"left": "2020-06-22",
+"why": "market cap"
+},
+{
+"ticker": "HOLX",
+"company": "Hologic",
+"start": "2016-03-30",
+"end": "2026-04-09",
+"last": "HOLX",
+"name": "Hologic",
+"left": "2026-04-09",
+"why": "acquired"
+},
+{
+"ticker": "HON",
+"company": "Honeywell Technologies",
+"start": "1996-01-02",
+"end": null,
+"last": "HON",
+"name": "Honeywell Technologies",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HONA",
+"company": "Honeywell Aerospace",
+"start": "2026-06-29",
+"end": null,
+"last": "HONA",
+"name": "Honeywell Aerospace",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HOOD",
+"company": "Robinhood Markets",
+"start": "2025-09-22",
+"end": null,
+"last": "HOOD",
+"name": "Robinhood Markets",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HOT",
+"company": "Starwood Hotels & Resorts",
+"start": "2000-11-17",
+"end": "2016-09-23",
+"last": "HOT",
+"name": "Starwood Hotels & Resorts",
+"left": "2016-09-23",
+"why": "acquired"
+},
+{
+"ticker": "HP",
+"company": "Helmerich & Payne",
+"start": "2010-03-01",
+"end": "2020-05-22",
+"last": "HP",
+"name": "Helmerich & Payne",
+"left": "2020-05-22",
+"why": "market cap"
+},
+{
+"ticker": "HPE",
+"company": "Hewlett Packard Enterprise",
+"start": "2015-11-02",
+"end": null,
+"last": "HPE",
+"name": "Hewlett Packard Enterprise",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HPQ",
+"company": "Hewlett-Packard",
+"start": "2002-05-06",
+"end": null,
+"last": "HPQ",
+"name": "Hewlett-Packard",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HRB",
+"company": "H&R Block",
+"start": "1996-01-02",
+"end": "2020-09-21",
+"last": "HRB",
+"name": "H&R Block",
+"left": "2020-09-21",
+"why": "market cap"
+},
+{
+"ticker": "HRL",
+"company": "Hormel Foods",
+"start": "2009-03-04",
+"end": null,
+"last": "HRL",
+"name": "Hormel Foods",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HRS",
+"company": "Harris Corporation",
+"start": "2008-09-22",
+"end": "2019-07-01",
+"last": "LHX",
+"name": "L3Harris Technologies",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HSIC",
+"company": "Henry Schein",
+"start": "2015-03-18",
+"end": null,
+"last": "HSIC",
+"name": "Henry Schein",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HSP",
+"company": "Hospira",
+"start": "2004-05-03",
+"end": "2015-09-03",
+"last": "HSP",
+"name": "Hospira",
+"left": "2015-09-03",
+"why": "acquired"
+},
+{
+"ticker": "HST",
+"company": "Host Hotels & Resorts",
+"start": "2007-03-20",
+"end": null,
+"last": "HST",
+"name": "Host Hotels & Resorts",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HSY",
+"company": "Hershey Company (The)",
+"start": "1996-01-02",
+"end": null,
+"last": "HSY",
+"name": "Hershey Company (The)",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HUBB",
+"company": "Hubbell",
+"start": "2023-10-18",
+"end": null,
+"last": "HUBB",
+"name": "Hubbell",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HUM",
+"company": "Humana",
+"start": "1996-01-02",
+"end": null,
+"last": "HUM",
+"name": "Humana",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "HWM",
+"company": "Howmet Aerospace",
+"start": "2020-04-01",
+"end": null,
+"last": "HWM",
+"name": "Howmet Aerospace",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "IBKR",
+"company": "Interactive Brokers",
+"start": "2025-08-28",
+"end": null,
+"last": "IBKR",
+"name": "Interactive Brokers",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "IBM",
+"company": "IBM",
+"start": "1996-01-02",
+"end": null,
+"last": "IBM",
+"name": "IBM",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ICE",
+"company": "IntercontinentalExchange",
+"start": "2007-09-26",
+"end": null,
+"last": "ICE",
+"name": "IntercontinentalExchange",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "IDXX",
+"company": "IDEXX Laboratories",
+"start": "2017-01-05",
+"end": null,
+"last": "IDXX",
+"name": "IDEXX Laboratories",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "IEX",
+"company": "IDEX Corporation",
+"start": "2019-08-09",
+"end": null,
+"last": "IEX",
+"name": "IDEX Corporation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "IFF",
+"company": "International Flavors & Fragrances",
+"start": "1996-01-02",
+"end": null,
+"last": "IFF",
+"name": "International Flavors & Fragrances",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "IGT",
+"company": "International Game Technology",
+"start": "2001-09-04",
+"end": "2014-06-23",
+"last": "IGT",
+"name": "International Game Technology",
+"left": "2014-06-23",
+"why": "market cap"
+},
+{
+"ticker": "ILMN",
+"company": "Illumina",
+"start": "2015-11-19",
+"end": "2024-06-24",
+"last": "ILMN",
+"name": "Illumina",
+"left": "2024-06-24",
+"why": "market cap"
+},
+{
+"ticker": "ILMN",
+"company": "Illumina, Inc.",
+"start": "2026-09-21",
+"end": null,
+"last": "ILMN",
+"name": "Illumina, Inc.",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "INCY",
+"company": "Incyte",
+"start": "2017-02-28",
+"end": null,
+"last": "INCY",
+"name": "Incyte",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "INFO",
+"company": "IHS Markit",
+"start": "2017-06-02",
+"end": "2022-03-02",
+"last": "INFO",
+"name": "IHS Markit",
+"left": "2022-03-02",
+"why": "acquired"
+},
+{
+"ticker": "INTC",
+"company": "Intel",
+"start": "1996-01-02",
+"end": null,
+"last": "INTC",
+"name": "Intel",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "INTU",
+"company": "Intuit",
+"start": "2000-12-11",
+"end": null,
+"last": "INTU",
+"name": "Intuit",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "INVH",
+"company": "Invitation Homes",
+"start": "2022-09-19",
+"end": null,
+"last": "INVH",
+"name": "Invitation Homes",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "IP",
+"company": "International Paper",
+"start": "1996-01-02",
+"end": null,
+"last": "IP",
+"name": "International Paper",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "IPG",
+"company": "Interpublic Group",
+"start": "1996-01-02",
+"end": "2025-11-28",
+"last": "IPG",
+"name": "Interpublic Group",
+"left": "2025-11-28",
+"why": "acquired"
+},
+{
+"ticker": "IPGP",
+"company": "IPG Photonics",
+"start": "2018-03-07",
+"end": "2022-06-21",
+"last": "IPGP",
+"name": "IPG Photonics",
+"left": "2022-06-21",
+"why": "market cap"
+},
+{
+"ticker": "IQV",
+"company": "IQVIA Holdings",
+"start": "2017-11-15",
+"end": null,
+"last": "IQV",
+"name": "IQVIA Holdings",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "IR",
+"company": "Ingersoll-Rand",
+"start": "2010-11-17",
+"end": null,
+"last": "IR",
+"name": "Ingersoll-Rand",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "IRM",
+"company": "Iron Mountain",
+"start": "2009-01-06",
+"end": null,
+"last": "IRM",
+"name": "Iron Mountain",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ISRG",
+"company": "Intuitive Surgical",
+"start": "2008-06-02",
+"end": null,
+"last": "ISRG",
+"name": "Intuitive Surgical",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "IT",
+"company": "Gartner",
+"start": "2017-04-05",
+"end": null,
+"last": "IT",
+"name": "Gartner",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ITT",
+"company": "ITT Industries",
+"start": "2000-09-05",
+"end": "2011-11-01",
+"last": "ITT",
+"name": "ITT Industries",
+"left": "2011-11-01",
+"why": "market cap"
+},
+{
+"ticker": "ITW",
+"company": "Illinois Tool Works",
+"start": "1996-01-02",
+"end": null,
+"last": "ITW",
+"name": "Illinois Tool Works",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "IVZ",
+"company": "Invesco",
+"start": "2008-08-21",
+"end": null,
+"last": "IVZ",
+"name": "Invesco",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "J",
+"company": "Jacobs Engineering Group",
+"start": "2019-12-10",
+"end": null,
+"last": "J",
+"name": "Jacobs Engineering Group",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "JAVA",
+"company": "Sun Microsystems",
+"start": "2007-08-27",
+"end": "2010-01-29",
+"last": "JAVA",
+"name": "Sun Microsystems",
+"left": "2010-01-29",
+"why": "acquired"
+},
+{
+"ticker": "JBHT",
+"company": "J.B. Hunt Transport Services",
+"start": "2015-07-01",
+"end": null,
+"last": "JBHT",
+"name": "J.B. Hunt Transport Services",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "JBL",
+"company": "Jabil Circuit",
+"start": "2001-01-30",
+"end": "2014-11-05",
+"last": "JBL",
+"name": "Jabil Circuit",
+"left": "2014-11-05",
+"why": "market cap"
+},
+{
+"ticker": "JBL",
+"company": "Jabil",
+"start": "2023-12-18",
+"end": null,
+"last": "JBL",
+"name": "Jabil",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "JCI",
+"company": "Johnson Controls",
+"start": "1996-01-02",
+"end": null,
+"last": "JCI",
+"name": "Johnson Controls",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "JCP",
+"company": "J. C. Penney",
+"start": "1996-01-02",
+"end": "2013-12-02",
+"last": "JCP",
+"name": "J. C. Penney",
+"left": "2013-12-02",
+"why": "market cap"
+},
+{
+"ticker": "JDSU",
+"company": "JDS Uniphase",
+"start": "2000-07-27",
+"end": "2013-12-23",
+"last": "JDSU",
+"name": "JDS Uniphase",
+"left": "2013-12-23",
+"why": "market cap"
+},
+{
+"ticker": "JEC",
+"company": "Jacobs Engineering Group",
+"start": "2007-10-26",
+"end": "2019-12-10",
+"last": "J",
+"name": "Jacobs Engineering Group",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "JEF",
+"company": "Jefferies Financial Group",
+"start": "2018-05-24",
+"end": "2019-09-26",
+"last": "JEF",
+"name": "Jefferies Financial Group",
+"left": "2019-09-26",
+"why": "market cap"
+},
+{
+"ticker": "JKHY",
+"company": "Jack Henry & Associates",
+"start": "2018-11-13",
+"end": null,
+"last": "JKHY",
+"name": "Jack Henry & Associates",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "JNJ",
+"company": "Johnson & Johnson",
+"start": "1996-01-02",
+"end": null,
+"last": "JNJ",
+"name": "Johnson & Johnson",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "JNPR",
+"company": "Juniper Networks",
+"start": "2006-06-02",
+"end": "2025-07-09",
+"last": "JNPR",
+"name": "Juniper Networks",
+"left": "2025-07-09",
+"why": "acquired"
+},
+{
+"ticker": "JNS",
+"company": "Janus Capital Group",
+"start": "2003-01-02",
+"end": "2011-11-23",
+"last": "JNS",
+"name": "Janus Capital Group",
+"left": "2011-11-23",
+"why": "market cap"
+},
+{
+"ticker": "JOY",
+"company": "Joy Global",
+"start": "2011-12-06",
+"end": "2015-10-08",
+"last": "JOY",
+"name": "Joy Global",
+"left": "2015-10-08",
+"why": "market cap"
+},
+{
+"ticker": "JOYG",
+"company": "Joy Global",
+"start": "2011-02-28",
+"end": "2011-12-06",
+"last": "JOY",
+"name": "Joy Global",
+"left": "2015-10-08",
+"why": "market cap"
+},
+{
+"ticker": "JPM",
+"company": "JPMorgan Chase",
+"start": "1996-01-02",
+"end": null,
+"last": "JPM",
+"name": "JPMorgan Chase",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "JWN",
+"company": "Nordstrom",
+"start": "1999-06-10",
+"end": "2020-06-22",
+"last": "JWN",
+"name": "Nordstrom",
+"left": "2020-06-22",
+"why": "market cap"
+},
+{
+"ticker": "K",
+"company": "Kellanova",
+"start": "1996-01-02",
+"end": "2025-12-11",
+"last": "K",
+"name": "Kellanova",
+"left": "2025-12-11",
+"why": "acquired"
+},
+{
+"ticker": "KDP",
+"company": "Keurig Dr Pepper",
+"start": "2022-06-21",
+"end": null,
+"last": "KDP",
+"name": "Keurig Dr Pepper",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "KEY",
+"company": "KeyCorp",
+"start": "1996-01-02",
+"end": null,
+"last": "KEY",
+"name": "KeyCorp",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "KEYS",
+"company": "Keysight",
+"start": "2018-11-06",
+"end": null,
+"last": "KEYS",
+"name": "Keysight",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "KFT",
+"company": "Kraft Foods",
+"start": "2007-04-02",
+"end": "2012-10-02",
+"last": "MDLZ",
+"name": "Mondelez International",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "KG",
+"company": "King Pharmaceuticals",
+"start": "2000-10-03",
+"end": "2010-12-20",
+"last": "KG",
+"name": "King Pharmaceuticals",
+"left": "2010-12-20",
+"why": "acquired"
+},
+{
+"ticker": "KHC",
+"company": "Kraft Heinz",
+"start": "2015-07-06",
+"end": null,
+"last": "KHC",
+"name": "Kraft Heinz",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "KIM",
+"company": "Kimco Realty",
+"start": "2006-04-03",
+"end": null,
+"last": "KIM",
+"name": "Kimco Realty",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "KKR",
+"company": "KKR",
+"start": "2024-06-24",
+"end": null,
+"last": "KKR",
+"name": "KKR",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "KLAC",
+"company": "KLA-Tencor",
+"start": "1997-09-15",
+"end": null,
+"last": "KLAC",
+"name": "KLA-Tencor",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "KMB",
+"company": "Kimberly-Clark",
+"start": "1996-01-02",
+"end": null,
+"last": "KMB",
+"name": "Kimberly-Clark",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "KMI",
+"company": "Kinder Morgan",
+"start": "2012-05-25",
+"end": null,
+"last": "KMI",
+"name": "Kinder Morgan",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "KMX",
+"company": "CarMax",
+"start": "2010-06-28",
+"end": "2025-10-31",
+"last": "KMX",
+"name": "CarMax",
+"left": "2025-10-31",
+"why": "market cap"
+},
+{
+"ticker": "KO",
+"company": "Coca-Cola Company (The)",
+"start": "1996-01-02",
+"end": null,
+"last": "KO",
+"name": "Coca-Cola Company (The)",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "KORS",
+"company": "Michael Kors",
+"start": "2013-11-13",
+"end": "2019-01-02",
+"last": "CPRI",
+"name": "Capri Holdings",
+"left": "2020-05-12",
+"why": "market cap"
+},
+{
+"ticker": "KR",
+"company": "Kroger",
+"start": "1996-01-02",
+"end": null,
+"last": "KR",
+"name": "Kroger",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "KRFT",
+"company": "Kraft Foods Group",
+"start": "2012-10-02",
+"end": "2015-07-06",
+"last": "KRFT",
+"name": "Kraft Foods Group",
+"left": "2015-07-06",
+"why": "acquired"
+},
+{
+"ticker": "KSS",
+"company": "Kohl's",
+"start": "1998-08-14",
+"end": "2020-09-21",
+"last": "KSS",
+"name": "Kohl's",
+"left": "2020-09-21",
+"why": "market cap"
+},
+{
+"ticker": "KSU",
+"company": "Kansas City Southern",
+"start": "2013-05-24",
+"end": "2021-12-14",
+"last": "KSU",
+"name": "Kansas City Southern",
+"left": "2021-12-14",
+"why": "acquired"
+},
+{
+"ticker": "KVUE",
+"company": "Kenvue",
+"start": "2023-08-25",
+"end": "2026-11-04",
+"last": "KVUE",
+"name": "Kenvue",
+"left": "2026-11-04",
+"why": "acquired"
+},
+{
+"ticker": "L",
+"company": "Loews Corporation",
+"start": "2008-06-23",
+"end": null,
+"last": "L",
+"name": "Loews Corporation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "LB",
+"company": "L Brands",
+"start": "2013-12-02",
+"end": "2021-08-03",
+"last": "BBWI",
+"name": "Bath & Body Works",
+"left": "2024-10-01",
+"why": "market cap"
+},
+{
+"ticker": "LDOS",
+"company": "Leidos",
+"start": "2019-08-09",
+"end": null,
+"last": "LDOS",
+"name": "Leidos",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "LEG",
+"company": "Leggett & Platt",
+"start": "1999-10-18",
+"end": "2021-12-20",
+"last": "LEG",
+"name": "Leggett & Platt",
+"left": "2021-12-20",
+"why": "market cap"
+},
+{
+"ticker": "LEN",
+"company": "Lennar",
+"start": "2005-10-04",
+"end": null,
+"last": "LEN",
+"name": "Lennar",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "LH",
+"company": "Laboratory Corp. of America",
+"start": "2004-11-01",
+"end": null,
+"last": "LH",
+"name": "Laboratory Corp. of America",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "LHX",
+"company": "L3Harris Technologies",
+"start": "2019-07-01",
+"end": null,
+"last": "LHX",
+"name": "L3Harris Technologies",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "LIFE",
+"company": "Life Technologies",
+"start": "2008-11-24",
+"end": "2014-01-24",
+"last": "LIFE",
+"name": "Life Technologies",
+"left": "2014-01-24",
+"why": "acquired"
+},
+{
+"ticker": "LII",
+"company": "Lennox International",
+"start": "2024-12-23",
+"end": null,
+"last": "LII",
+"name": "Lennox International",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "LIN",
+"company": "Linde plc",
+"start": "2018-11-06",
+"end": null,
+"last": "LIN",
+"name": "Linde plc",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "LITE",
+"company": "Lumentum",
+"start": "2026-03-23",
+"end": null,
+"last": "LITE",
+"name": "Lumentum",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "LKQ",
+"company": "LKQ Corporation",
+"start": "2016-05-23",
+"end": "2025-12-22",
+"last": "LKQ",
+"name": "LKQ Corporation",
+"left": "2025-12-22",
+"why": "market cap"
+},
+{
+"ticker": "LLL",
+"company": "L-3 Communications",
+"start": "2004-12-01",
+"end": "2019-07-01",
+"last": "LLL",
+"name": "L-3 Communications",
+"left": "2019-07-01",
+"why": "acquired"
+},
+{
+"ticker": "LLTC",
+"company": "Linear Technology",
+"start": "2000-04-03",
+"end": "2017-03-13",
+"last": "LLTC",
+"name": "Linear Technology",
+"left": "2017-03-13",
+"why": "acquired"
+},
+{
+"ticker": "LLY",
+"company": "Lilly (Eli)",
+"start": "1996-01-02",
+"end": null,
+"last": "LLY",
+"name": "Lilly (Eli)",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "LM",
+"company": "Legg Mason",
+"start": "2006-04-24",
+"end": "2016-12-02",
+"last": "LM",
+"name": "Legg Mason",
+"left": "2016-12-02",
+"why": "market cap"
+},
+{
+"ticker": "LMT",
+"company": "Lockheed Martin",
+"start": "1996-01-02",
+"end": null,
+"last": "LMT",
+"name": "Lockheed Martin",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "LNC",
+"company": "Lincoln National Corporation",
+"start": "1996-01-02",
+"end": "2023-09-18",
+"last": "LNC",
+"name": "Lincoln National Corporation",
+"left": "2023-09-18",
+"why": "market cap"
+},
+{
+"ticker": "LNG",
+"company": "Cheniere Energy",
+"start": "2026-12-21",
+"end": null,
+"last": "LNG",
+"name": "Cheniere Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "LNT",
+"company": "Alliant Energy",
+"start": "2016-07-01",
+"end": null,
+"last": "LNT",
+"name": "Alliant Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "LO",
+"company": "Lorillard",
+"start": "2008-06-11",
+"end": "2015-06-12",
+"last": "LO",
+"name": "Lorillard",
+"left": "2015-06-12",
+"why": "acquired"
+},
+{
+"ticker": "LOW",
+"company": "Lowe's",
+"start": "1996-01-02",
+"end": null,
+"last": "LOW",
+"name": "Lowe's",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "LRCX",
+"company": "Lam Research",
+"start": "2012-06-05",
+"end": null,
+"last": "LRCX",
+"name": "Lam Research",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "LSI",
+"company": "LSI Corporation",
+"start": "1996-01-02",
+"end": "2014-05-08",
+"last": "LSI",
+"name": "LSI Corporation",
+"left": "2014-05-08",
+"why": "acquired"
+},
+{
+"ticker": "LTD",
+"company": "L Brands",
+"start": "1996-01-02",
+"end": "2013-12-02",
+"last": "BBWI",
+"name": "Bath & Body Works",
+"left": "2024-10-01",
+"why": "market cap"
+},
+{
+"ticker": "LUK",
+"company": "Leucadia National",
+"start": "2007-08-27",
+"end": "2018-05-24",
+"last": "JEF",
+"name": "Jefferies Financial Group",
+"left": "2019-09-26",
+"why": "market cap"
+},
+{
+"ticker": "LULU",
+"company": "Lululemon Athletica",
+"start": "2023-10-18",
+"end": null,
+"last": "LULU",
+"name": "Lululemon Athletica",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "LUMN",
+"company": "Lumen Technologies",
+"start": "2020-09-18",
+"end": "2023-03-20",
+"last": "LUMN",
+"name": "Lumen Technologies",
+"left": "2023-03-20",
+"why": "market cap"
+},
+{
+"ticker": "LUV",
+"company": "Southwest Airlines",
+"start": "1996-01-02",
+"end": null,
+"last": "LUV",
+"name": "Southwest Airlines",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "LVLT",
+"company": "Level 3 Communications",
+"start": "2014-11-05",
+"end": "2017-10-13",
+"last": "LVLT",
+"name": "Level 3 Communications",
+"left": "2017-10-13",
+"why": "acquired"
+},
+{
+"ticker": "LVS",
+"company": "Las Vegas Sands",
+"start": "2019-10-03",
+"end": null,
+"last": "LVS",
+"name": "Las Vegas Sands",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "LW",
+"company": "Lamb Weston",
+"start": "2018-12-03",
+"end": "2026-03-23",
+"last": "LW",
+"name": "Lamb Weston",
+"left": "2026-03-23",
+"why": "market cap"
+},
+{
+"ticker": "LXK",
+"company": "Lexmark International",
+"start": "1999-08-13",
+"end": "2012-10-01",
+"last": "LXK",
+"name": "Lexmark International",
+"left": "2012-10-01",
+"why": "market cap"
+},
+{
+"ticker": "LYB",
+"company": "LyondellBasell Industries",
+"start": "2012-09-05",
+"end": null,
+"last": "LYB",
+"name": "LyondellBasell Industries",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "LYV",
+"company": "Live Nation Entertainment",
+"start": "2019-12-23",
+"end": null,
+"last": "LYV",
+"name": "Live Nation Entertainment",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "M",
+"company": "Macy's",
+"start": "2007-06-01",
+"end": "2020-04-06",
+"last": "M",
+"name": "Macy's",
+"left": "2020-04-06",
+"why": "market cap"
+},
+{
+"ticker": "MA",
+"company": "Mastercard",
+"start": "2008-07-18",
+"end": null,
+"last": "MA",
+"name": "Mastercard",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MAA",
+"company": "Mid-America Apartment Communities",
+"start": "2016-12-02",
+"end": null,
+"last": "MAA",
+"name": "Mid-America Apartment Communities",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MAC",
+"company": "Macerich",
+"start": "2013-05-09",
+"end": "2019-12-23",
+"last": "MAC",
+"name": "Macerich",
+"left": "2019-12-23",
+"why": "market cap"
+},
+{
+"ticker": "MAR",
+"company": "Marriott International",
+"start": "1996-01-02",
+"end": null,
+"last": "MAR",
+"name": "Marriott International",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MAS",
+"company": "Masco",
+"start": "1996-01-02",
+"end": null,
+"last": "MAS",
+"name": "Masco",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MAT",
+"company": "Mattel",
+"start": "1996-01-02",
+"end": "2019-06-07",
+"last": "MAT",
+"name": "Mattel",
+"left": "2019-06-07",
+"why": "market cap"
+},
+{
+"ticker": "MBC",
+"company": "MasterBrand",
+"start": "2022-12-15",
+"end": "2022-12-19",
+"last": "MBC",
+"name": "MasterBrand",
+"left": "2022-12-19",
+"why": "market cap"
+},
+{
+"ticker": "MCD",
+"company": "McDonald's",
+"start": "1996-01-02",
+"end": null,
+"last": "MCD",
+"name": "McDonald's",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MCHP",
+"company": "Microchip Technology",
+"start": "2007-09-07",
+"end": null,
+"last": "MCHP",
+"name": "Microchip Technology",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MCK",
+"company": "McKesson HBOC",
+"start": "1999-01-13",
+"end": null,
+"last": "MCK",
+"name": "McKesson HBOC",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MCO",
+"company": "Moody's",
+"start": "2000-10-03",
+"end": null,
+"last": "MCO",
+"name": "Moody's",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MDLZ",
+"company": "Mondelez International",
+"start": "2012-10-02",
+"end": null,
+"last": "MDLZ",
+"name": "Mondelez International",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MDP",
+"company": "Meredith Corporation",
+"start": "1996-01-02",
+"end": "2011-01-04",
+"last": "MDP",
+"name": "Meredith Corporation",
+"left": "2011-01-04",
+"why": "market cap"
+},
+{
+"ticker": "MDT",
+"company": "Medtronic",
+"start": "1996-01-02",
+"end": null,
+"last": "MDT",
+"name": "Medtronic",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MEE",
+"company": "Massey Energy",
+"start": "2008-06-23",
+"end": "2011-06-02",
+"last": "MEE",
+"name": "Massey Energy",
+"left": "2011-06-02",
+"why": "acquired"
+},
+{
+"ticker": "MET",
+"company": "MetLife",
+"start": "2000-12-11",
+"end": null,
+"last": "MET",
+"name": "MetLife",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "META",
+"company": "Meta Platforms",
+"start": "2022-06-09",
+"end": null,
+"last": "META",
+"name": "Meta Platforms",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MFE",
+"company": "McAfee",
+"start": "2008-12-23",
+"end": "2011-03-01",
+"last": "MFE",
+"name": "McAfee",
+"left": "2011-03-01",
+"why": "acquired"
+},
+{
+"ticker": "MGM",
+"company": "MGM Resorts International",
+"start": "2017-07-26",
+"end": null,
+"last": "MGM",
+"name": "MGM Resorts International",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MHFI",
+"company": "McGraw Hill Financial",
+"start": "2013-05-14",
+"end": "2016-04-28",
+"last": "SPGI",
+"name": "S&P Global",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MHK",
+"company": "Mohawk Industries",
+"start": "2013-12-23",
+"end": "2025-12-22",
+"last": "MHK",
+"name": "Mohawk Industries",
+"left": "2025-12-22",
+"why": "market cap"
+},
+{
+"ticker": "MHP",
+"company": "McGraw-Hill",
+"start": "1996-01-02",
+"end": "2013-05-14",
+"last": "SPGI",
+"name": "S&P Global",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MHS",
+"company": "Medco Health Solutions",
+"start": "2003-08-20",
+"end": "2012-04-02",
+"last": "MHS",
+"name": "Medco Health Solutions",
+"left": "2012-04-02",
+"why": "acquired"
+},
+{
+"ticker": "MI",
+"company": "Marshall & Ilsley",
+"start": "2002-02-11",
+"end": "2011-07-06",
+"last": "MI",
+"name": "Marshall & Ilsley",
+"left": "2011-07-06",
+"why": "acquired"
+},
+{
+"ticker": "MIL",
+"company": "Millipore",
+"start": "1996-01-02",
+"end": "2010-07-15",
+"last": "MIL",
+"name": "Millipore",
+"left": "2010-07-15",
+"why": "acquired"
+},
+{
+"ticker": "MJN",
+"company": "Mead Johnson Nutrition",
+"start": "2009-12-21",
+"end": "2017-06-19",
+"last": "MJN",
+"name": "Mead Johnson Nutrition",
+"left": "2017-06-19",
+"why": "acquired"
+},
+{
+"ticker": "MKC",
+"company": "McCormick & Company",
+"start": "2003-03-21",
+"end": null,
+"last": "MKC",
+"name": "McCormick & Company",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MKTX",
+"company": "MarketAxess",
+"start": "2019-07-01",
+"end": "2025-09-22",
+"last": "MKTX",
+"name": "MarketAxess",
+"left": "2025-09-22",
+"why": "market cap"
+},
+{
+"ticker": "MLM",
+"company": "Martin Marietta Materials",
+"start": "2014-07-02",
+"end": null,
+"last": "MLM",
+"name": "Martin Marietta Materials",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MMC",
+"company": "Marsh McLennan",
+"start": "1996-01-02",
+"end": "2026-01-14",
+"last": "MRSH",
+"name": "Marsh McLennan",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MMI",
+"company": "Motorola Mobility",
+"start": "2011-01-04",
+"end": "2012-05-25",
+"last": "MMI",
+"name": "Motorola Mobility",
+"left": "2012-05-25",
+"why": "acquired"
+},
+{
+"ticker": "MMM",
+"company": "3M",
+"start": "1996-01-02",
+"end": null,
+"last": "MMM",
+"name": "3M",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MNK",
+"company": "Mallinckrodt",
+"start": "2014-08-19",
+"end": "2017-07-26",
+"last": "MNK",
+"name": "Mallinckrodt",
+"left": "2017-07-26",
+"why": "market cap"
+},
+{
+"ticker": "MNST",
+"company": "Monster Beverage",
+"start": "2012-06-29",
+"end": null,
+"last": "MNST",
+"name": "Monster Beverage",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MO",
+"company": "Altria",
+"start": "1996-01-02",
+"end": null,
+"last": "MO",
+"name": "Altria",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MOH",
+"company": "Molina Healthcare",
+"start": "2022-03-02",
+"end": "2026-03-23",
+"last": "MOH",
+"name": "Molina Healthcare",
+"left": "2026-03-23",
+"why": "market cap"
+},
+{
+"ticker": "MOLX",
+"company": "Molex",
+"start": "1999-12-01",
+"end": "2013-12-10",
+"last": "MOLX",
+"name": "Molex",
+"left": "2013-12-10",
+"why": "acquired"
+},
+{
+"ticker": "MON",
+"company": "Monsanto",
+"start": "2002-08-14",
+"end": "2018-06-07",
+"last": "MON",
+"name": "Monsanto",
+"left": "2018-06-07",
+"why": "acquired"
+},
+{
+"ticker": "MOS",
+"company": "The Mosaic Company",
+"start": "2011-09-26",
+"end": "2026-12-21",
+"last": "MOS",
+"name": "The Mosaic Company",
+"left": "2026-12-21",
+"why": "market cap"
+},
+{
+"ticker": "MOT",
+"company": "Motorola",
+"start": "1996-01-02",
+"end": "2011-01-04",
+"last": "MSI",
+"name": "Motorola Solutions",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MPC",
+"company": "Marathon Petroleum",
+"start": "2011-07-01",
+"end": null,
+"last": "MPC",
+"name": "Marathon Petroleum",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MPWR",
+"company": "Monolithic Power Systems",
+"start": "2021-02-12",
+"end": null,
+"last": "MPWR",
+"name": "Monolithic Power Systems",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MRK",
+"company": "Merck & Co.",
+"start": "1996-01-02",
+"end": null,
+"last": "MRK",
+"name": "Merck & Co.",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MRNA",
+"company": "Moderna",
+"start": "2021-07-21",
+"end": null,
+"last": "MRNA",
+"name": "Moderna",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MRO",
+"company": "Marathon Oil",
+"start": "1996-01-02",
+"end": "2024-11-26",
+"last": "MRO",
+"name": "Marathon Oil",
+"left": "2024-11-26",
+"why": "acquired"
+},
+{
+"ticker": "MRSH",
+"company": "Marsh McLennan",
+"start": "2026-01-14",
+"end": null,
+"last": "MRSH",
+"name": "Marsh McLennan",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MRVL",
+"company": "Marvell Technology",
+"start": "2026-06-22",
+"end": null,
+"last": "MRVL",
+"name": "Marvell Technology",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MS",
+"company": "Morgan Stanley",
+"start": "2006-01-17",
+"end": null,
+"last": "MS",
+"name": "Morgan Stanley",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MSCI",
+"company": "MSCI",
+"start": "2018-04-04",
+"end": null,
+"last": "MSCI",
+"name": "MSCI",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MSFT",
+"company": "Microsoft",
+"start": "1996-01-02",
+"end": null,
+"last": "MSFT",
+"name": "Microsoft",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MSI",
+"company": "Motorola Solutions",
+"start": "2011-01-04",
+"end": null,
+"last": "MSI",
+"name": "Motorola Solutions",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MTB",
+"company": "M&T Bank",
+"start": "2004-02-27",
+"end": null,
+"last": "MTB",
+"name": "M&T Bank",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MTCH",
+"company": "Match Group",
+"start": "2021-09-20",
+"end": "2026-03-23",
+"last": "MTCH",
+"name": "Match Group",
+"left": "2026-03-23",
+"why": "market cap"
+},
+{
+"ticker": "MTD",
+"company": "Mettler-Toledo International",
+"start": "2016-09-06",
+"end": null,
+"last": "MTD",
+"name": "Mettler-Toledo International",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MU",
+"company": "Micron Technology",
+"start": "1996-01-02",
+"end": null,
+"last": "MU",
+"name": "Micron Technology",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MUR",
+"company": "Murphy Oil",
+"start": "2005-08-15",
+"end": "2017-07-26",
+"last": "MUR",
+"name": "Murphy Oil",
+"left": "2017-07-26",
+"why": "market cap"
+},
+{
+"ticker": "MWV",
+"company": "MeadWestvaco",
+"start": "2002-01-30",
+"end": "2015-07-02",
+"last": "SW",
+"name": "Smurfit Westrock",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "MWW",
+"company": "Monster Worldwide",
+"start": "2008-11-10",
+"end": "2011-12-19",
+"last": "MWW",
+"name": "Monster Worldwide",
+"left": "2011-12-19",
+"why": "market cap"
+},
+{
+"ticker": "MXIM",
+"company": "Maxim Integrated",
+"start": "2018-12-03",
+"end": "2021-08-30",
+"last": "MXIM",
+"name": "Maxim Integrated",
+"left": "2021-08-30",
+"why": "acquired"
+},
+{
+"ticker": "MYL",
+"company": "Mylan Laboratories",
+"start": "2004-04-23",
+"end": "2020-11-17",
+"last": "VTRS",
+"name": "Viatris",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NAVI",
+"company": "Navient",
+"start": "2014-05-01",
+"end": "2018-06-05",
+"last": "NAVI",
+"name": "Navient",
+"left": "2018-06-05",
+"why": "market cap"
+},
+{
+"ticker": "NBL",
+"company": "Noble Energy",
+"start": "2007-10-08",
+"end": "2020-10-12",
+"last": "NBL",
+"name": "Noble Energy",
+"left": "2020-10-12",
+"why": "acquired"
+},
+{
+"ticker": "NBR",
+"company": "Nabors Industries",
+"start": "2000-10-18",
+"end": "2015-03-23",
+"last": "NBR",
+"name": "Nabors Industries",
+"left": "2015-03-23",
+"why": "market cap"
+},
+{
+"ticker": "NCLH",
+"company": "Norwegian Cruise Line Holdings",
+"start": "2017-10-13",
+"end": null,
+"last": "NCLH",
+"name": "Norwegian Cruise Line Holdings",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NDAQ",
+"company": "Nasdaq OMX Group",
+"start": "2008-10-22",
+"end": null,
+"last": "NDAQ",
+"name": "Nasdaq OMX Group",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NDSN",
+"company": "Nordson Corporation",
+"start": "2022-02-15",
+"end": null,
+"last": "NDSN",
+"name": "Nordson Corporation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NE",
+"company": "Noble Corporation",
+"start": "2011-01-18",
+"end": "2015-07-20",
+"last": "NE",
+"name": "Noble Corporation",
+"left": "2015-07-20",
+"why": "market cap"
+},
+{
+"ticker": "NEE",
+"company": "NextEra Energy",
+"start": "2010-06-23",
+"end": null,
+"last": "NEE",
+"name": "NextEra Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NEM",
+"company": "Newmont",
+"start": "1996-01-02",
+"end": null,
+"last": "NEM",
+"name": "Newmont",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NFLX",
+"company": "Netflix",
+"start": "2010-12-20",
+"end": null,
+"last": "NFLX",
+"name": "Netflix",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NFX",
+"company": "Newfield Exploration",
+"start": "2010-12-20",
+"end": "2019-02-15",
+"last": "NFX",
+"name": "Newfield Exploration",
+"left": "2019-02-15",
+"why": "acquired"
+},
+{
+"ticker": "NI",
+"company": "NiSource",
+"start": "2000-11-02",
+"end": null,
+"last": "NI",
+"name": "NiSource",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NKE",
+"company": "Nike, Inc.",
+"start": "1996-01-02",
+"end": null,
+"last": "NKE",
+"name": "Nike, Inc.",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NKTR",
+"company": "Nektar Therapeutics",
+"start": "2018-03-19",
+"end": "2019-10-03",
+"last": "NKTR",
+"name": "Nektar Therapeutics",
+"left": "2019-10-03",
+"why": "market cap"
+},
+{
+"ticker": "NLOK",
+"company": "NortonLifeLock",
+"start": "2019-11-05",
+"end": "2022-11-08",
+"last": "GEN",
+"name": "Gen Digital",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NLSN",
+"company": "Nielsen Holdings",
+"start": "2013-07-09",
+"end": "2022-10-12",
+"last": "NLSN",
+"name": "Nielsen Holdings",
+"left": "2022-10-12",
+"why": "acquired"
+},
+{
+"ticker": "NOC",
+"company": "Northrop Grumman",
+"start": "1996-01-02",
+"end": null,
+"last": "NOC",
+"name": "Northrop Grumman",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NOV",
+"company": "National Oilwell Varco",
+"start": "2005-03-14",
+"end": "2021-09-20",
+"last": "NOV",
+"name": "National Oilwell Varco",
+"left": "2021-09-20",
+"why": "market cap"
+},
+{
+"ticker": "NOVL",
+"company": "Novell",
+"start": "1996-01-02",
+"end": "2011-04-28",
+"last": "NOVL",
+"name": "Novell",
+"left": "2011-04-28",
+"why": "acquired"
+},
+{
+"ticker": "NOW",
+"company": "ServiceNow",
+"start": "2019-11-21",
+"end": null,
+"last": "NOW",
+"name": "ServiceNow",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NRG",
+"company": "NRG Energy",
+"start": "2010-01-29",
+"end": null,
+"last": "NRG",
+"name": "NRG Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NSC",
+"company": "Norfolk Southern",
+"start": "1996-01-02",
+"end": null,
+"last": "NSC",
+"name": "Norfolk Southern",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NSM",
+"company": "National Semiconductor",
+"start": "1996-01-02",
+"end": "2011-09-26",
+"last": "NSM",
+"name": "National Semiconductor",
+"left": "2011-09-26",
+"why": "acquired"
+},
+{
+"ticker": "NTAP",
+"company": "Network Appliance",
+"start": "1999-06-25",
+"end": null,
+"last": "NTAP",
+"name": "Network Appliance",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NTRS",
+"company": "Northern Trust",
+"start": "1998-01-30",
+"end": null,
+"last": "NTRS",
+"name": "Northern Trust",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NU",
+"company": "Northeast Utilities",
+"start": "2009-03-17",
+"end": "2015-02-19",
+"last": "ES",
+"name": "Eversource Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NUE",
+"company": "Nucor",
+"start": "1996-01-02",
+"end": null,
+"last": "NUE",
+"name": "Nucor",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NVDA",
+"company": "Nvidia",
+"start": "2001-11-30",
+"end": null,
+"last": "NVDA",
+"name": "Nvidia",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NVLS",
+"company": "Novellus Systems",
+"start": "2000-06-19",
+"end": "2012-06-05",
+"last": "NVLS",
+"name": "Novellus Systems",
+"left": "2012-06-05",
+"why": "acquired"
+},
+{
+"ticker": "NVR",
+"company": "NVR",
+"start": "2019-09-26",
+"end": null,
+"last": "NVR",
+"name": "NVR",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NWL",
+"company": "Newell Brands",
+"start": "1996-01-02",
+"end": "2023-09-18",
+"last": "NWL",
+"name": "Newell Brands",
+"left": "2023-09-18",
+"why": "market cap"
+},
+{
+"ticker": "NWS",
+"company": "News Corp (Class B)",
+"start": "2015-09-21",
+"end": null,
+"last": "NWS",
+"name": "News Corp (Class B)",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NWSA",
+"company": "News Corporation",
+"start": "2008-12-29",
+"end": null,
+"last": "NWSA",
+"name": "News Corporation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NXPI",
+"company": "NXP",
+"start": "2021-03-22",
+"end": null,
+"last": "NXPI",
+"name": "NXP",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "NYT",
+"company": "The New York Times Company",
+"start": "1996-01-02",
+"end": "2010-12-20",
+"last": "NYT",
+"name": "The New York Times Company",
+"left": "2010-12-20",
+"why": "market cap"
+},
+{
+"ticker": "NYX",
+"company": "NYSE Euronext",
+"start": "2007-10-25",
+"end": "2013-11-13",
+"last": "NYX",
+"name": "NYSE Euronext",
+"left": "2013-11-13",
+"why": "acquired"
+},
+{
+"ticker": "O",
+"company": "Realty Income",
+"start": "2015-04-07",
+"end": null,
+"last": "O",
+"name": "Realty Income",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ODFL",
+"company": "Old Dominion Freight Line",
+"start": "2019-12-09",
+"end": null,
+"last": "ODFL",
+"name": "Old Dominion Freight Line",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ODP",
+"company": "Office Depot",
+"start": "1999-06-24",
+"end": "2010-12-20",
+"last": "ODP",
+"name": "Office Depot",
+"left": "2010-12-20",
+"why": "market cap"
+},
+{
+"ticker": "OGN",
+"company": "Organon & Co.",
+"start": "2021-06-03",
+"end": "2023-10-18",
+"last": "OGN",
+"name": "Organon & Co.",
+"left": "2023-10-18",
+"why": "market cap"
+},
+{
+"ticker": "OI",
+"company": "Owens-Illinois",
+"start": "2009-01-02",
+"end": "2016-12-02",
+"last": "OI",
+"name": "Owens-Illinois",
+"left": "2016-12-02",
+"why": "market cap"
+},
+{
+"ticker": "OKE",
+"company": "ONEOK",
+"start": "2010-03-15",
+"end": null,
+"last": "OKE",
+"name": "ONEOK",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "OKTA",
+"company": "Okta, Inc.",
+"start": "2026-11-04",
+"end": null,
+"last": "OKTA",
+"name": "Okta, Inc.",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "OMC",
+"company": "Omnicom Group",
+"start": "1997-12-24",
+"end": null,
+"last": "OMC",
+"name": "Omnicom Group",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ON",
+"company": "ON Semiconductor",
+"start": "2022-06-21",
+"end": null,
+"last": "ON",
+"name": "ON Semiconductor",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ORCL",
+"company": "Oracle Corporation",
+"start": "1996-01-02",
+"end": null,
+"last": "ORCL",
+"name": "Oracle Corporation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ORLY",
+"company": "O'Reilly Automotive",
+"start": "2009-03-27",
+"end": null,
+"last": "ORLY",
+"name": "O'Reilly Automotive",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "OTIS",
+"company": "Otis Worldwide",
+"start": "2020-04-03",
+"end": null,
+"last": "OTIS",
+"name": "Otis Worldwide",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "OXY",
+"company": "Occidental Petroleum",
+"start": "1996-01-02",
+"end": null,
+"last": "OXY",
+"name": "Occidental Petroleum",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "P",
+"company": "Everpure",
+"start": "2026-09-21",
+"end": null,
+"last": "P",
+"name": "Everpure",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PANW",
+"company": "Palo Alto Networks",
+"start": "2023-06-20",
+"end": null,
+"last": "PANW",
+"name": "Palo Alto Networks",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PARA",
+"company": "Paramount Global",
+"start": "2022-02-17",
+"end": "2025-08-08",
+"last": "SKYD",
+"name": "Skydance",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PAYC",
+"company": "Paycom",
+"start": "2020-01-28",
+"end": "2026-03-23",
+"last": "PAYC",
+"name": "Paycom",
+"left": "2026-03-23",
+"why": "market cap"
+},
+{
+"ticker": "PAYX",
+"company": "Paychex",
+"start": "1998-10-01",
+"end": null,
+"last": "PAYX",
+"name": "Paychex",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PBCT",
+"company": "People's United Financial",
+"start": "2008-11-13",
+"end": "2022-04-04",
+"last": "PBCT",
+"name": "People's United Financial",
+"left": "2022-04-04",
+"why": "acquired"
+},
+{
+"ticker": "PBG",
+"company": "Pepsi Bottling Group",
+"start": "2001-05-14",
+"end": "2010-03-01",
+"last": "PBG",
+"name": "Pepsi Bottling Group",
+"left": "2010-03-01",
+"why": "acquired"
+},
+{
+"ticker": "PBI",
+"company": "Pitney Bowes",
+"start": "1996-01-02",
+"end": "2017-03-01",
+"last": "PBI",
+"name": "Pitney Bowes",
+"left": "2017-03-01",
+"why": "market cap"
+},
+{
+"ticker": "PCAR",
+"company": "Paccar",
+"start": "1996-01-02",
+"end": null,
+"last": "PCAR",
+"name": "Paccar",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PCG",
+"company": "Pacific Gas & Electric Company",
+"start": "1996-01-02",
+"end": "2019-01-18",
+"last": "PCG",
+"name": "Pacific Gas & Electric Company",
+"left": "2019-01-18",
+"why": "bankruptcy"
+},
+{
+"ticker": "PCG",
+"company": "PG&E",
+"start": "2022-10-03",
+"end": null,
+"last": "PCG",
+"name": "PG&E",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PCL",
+"company": "Plum Creek Timber",
+"start": "2002-01-17",
+"end": "2016-02-22",
+"last": "PCL",
+"name": "Plum Creek Timber",
+"left": "2016-02-22",
+"why": "acquired"
+},
+{
+"ticker": "PCLN",
+"company": "Priceline.com",
+"start": "2009-11-06",
+"end": "2018-02-27",
+"last": "BKNG",
+"name": "Booking Holdings",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PCP",
+"company": "Precision Castparts",
+"start": "2007-06-01",
+"end": "2016-02-01",
+"last": "PCP",
+"name": "Precision Castparts",
+"left": "2016-02-01",
+"why": "acquired"
+},
+{
+"ticker": "PCS",
+"company": "MetroPCS Communications",
+"start": "2009-06-30",
+"end": "2013-05-01",
+"last": "PCS",
+"name": "MetroPCS Communications",
+"left": "2013-05-01",
+"why": "acquired"
+},
+{
+"ticker": "PDCO",
+"company": "Patterson Companies",
+"start": "2005-10-11",
+"end": "2018-03-19",
+"last": "PDCO",
+"name": "Patterson Companies",
+"left": "2018-03-19",
+"why": "market cap"
+},
+{
+"ticker": "PEAK",
+"company": "Healthpeak Properties",
+"start": "2019-11-05",
+"end": "2024-03-04",
+"last": "DOC",
+"name": "Healthpeak Properties",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PEG",
+"company": "Public Service Enterprise Group",
+"start": "1996-01-02",
+"end": null,
+"last": "PEG",
+"name": "Public Service Enterprise Group",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PENN",
+"company": "Penn National Gaming",
+"start": "2021-03-22",
+"end": "2022-09-19",
+"last": "PENN",
+"name": "Penn National Gaming",
+"left": "2022-09-19",
+"why": "market cap"
+},
+{
+"ticker": "PEP",
+"company": "PepsiCo",
+"start": "1996-01-02",
+"end": null,
+"last": "PEP",
+"name": "PepsiCo",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PETM",
+"company": "PetSmart",
+"start": "2012-10-05",
+"end": "2015-03-12",
+"last": "PETM",
+"name": "PetSmart",
+"left": "2015-03-12",
+"why": "acquired"
+},
+{
+"ticker": "PFE",
+"company": "Pfizer",
+"start": "1996-01-02",
+"end": null,
+"last": "PFE",
+"name": "Pfizer",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PFG",
+"company": "Principal Financial Group",
+"start": "2002-07-22",
+"end": null,
+"last": "PFG",
+"name": "Principal Financial Group",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PG",
+"company": "Procter & Gamble",
+"start": "1996-01-02",
+"end": null,
+"last": "PG",
+"name": "Procter & Gamble",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PGN",
+"company": "Progress Energy",
+"start": "2000-12-11",
+"end": "2012-07-02",
+"last": "PGN",
+"name": "Progress Energy",
+"left": "2012-07-02",
+"why": "acquired"
+},
+{
+"ticker": "PGR",
+"company": "Progressive Corporation",
+"start": "1997-08-04",
+"end": null,
+"last": "PGR",
+"name": "Progressive Corporation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PH",
+"company": "Parker Hannifin",
+"start": "1996-01-02",
+"end": null,
+"last": "PH",
+"name": "Parker Hannifin",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PHM",
+"company": "PulteGroup",
+"start": "1996-01-02",
+"end": null,
+"last": "PHM",
+"name": "PulteGroup",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PKG",
+"company": "Packaging Corporation of America",
+"start": "2017-07-26",
+"end": null,
+"last": "PKG",
+"name": "Packaging Corporation of America",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PKI",
+"company": "PerkinElmer",
+"start": "1999-10-26",
+"end": "2023-05-16",
+"last": "RVTY",
+"name": "Revvity",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PLD",
+"company": "ProLogis",
+"start": "2003-07-17",
+"end": null,
+"last": "PLD",
+"name": "ProLogis",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PLL",
+"company": "Pall Corporation",
+"start": "1996-01-02",
+"end": "2015-08-31",
+"last": "PLL",
+"name": "Pall Corporation",
+"left": "2015-08-31",
+"why": "acquired"
+},
+{
+"ticker": "PLTR",
+"company": "Palantir Technologies",
+"start": "2024-09-23",
+"end": null,
+"last": "PLTR",
+"name": "Palantir Technologies",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PM",
+"company": "Philip Morris International",
+"start": "2008-03-31",
+"end": null,
+"last": "PM",
+"name": "Philip Morris International",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PNC",
+"company": "PNC Financial Services",
+"start": "1996-01-02",
+"end": null,
+"last": "PNC",
+"name": "PNC Financial Services",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PNR",
+"company": "Pentair",
+"start": "2012-10-01",
+"end": null,
+"last": "PNR",
+"name": "Pentair",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PNW",
+"company": "Pinnacle West Capital",
+"start": "1999-10-04",
+"end": null,
+"last": "PNW",
+"name": "Pinnacle West Capital",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PODD",
+"company": "Insulet",
+"start": "2023-03-15",
+"end": null,
+"last": "PODD",
+"name": "Insulet",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "POM",
+"company": "Pepco Holdings",
+"start": "2007-11-09",
+"end": "2016-03-30",
+"last": "POM",
+"name": "Pepco Holdings",
+"left": "2016-03-30",
+"why": "acquired"
+},
+{
+"ticker": "POOL",
+"company": "Pool Corporation",
+"start": "2020-10-07",
+"end": "2026-06-22",
+"last": "POOL",
+"name": "Pool Corporation",
+"left": "2026-06-22",
+"why": "market cap"
+},
+{
+"ticker": "PPG",
+"company": "PPG Industries",
+"start": "1996-01-02",
+"end": null,
+"last": "PPG",
+"name": "PPG Industries",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PPL",
+"company": "PPL Corporation",
+"start": "1996-01-02",
+"end": null,
+"last": "PPL",
+"name": "PPL Corporation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PRGO",
+"company": "Perrigo",
+"start": "2011-12-19",
+"end": "2021-09-20",
+"last": "PRGO",
+"name": "Perrigo",
+"left": "2021-09-20",
+"why": "market cap"
+},
+{
+"ticker": "PRU",
+"company": "Prudential Financial",
+"start": "2002-07-22",
+"end": null,
+"last": "PRU",
+"name": "Prudential Financial",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PSA",
+"company": "Public Storage",
+"start": "2005-08-19",
+"end": null,
+"last": "PSA",
+"name": "Public Storage",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PSKY",
+"company": "Paramount Skydance",
+"start": "2025-08-08",
+"end": "2026-10-06",
+"last": "SKYD",
+"name": "Skydance",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PSX",
+"company": "Phillips 66",
+"start": "2012-05-01",
+"end": null,
+"last": "PSX",
+"name": "Phillips 66",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PTC",
+"company": "PTC",
+"start": "2021-04-20",
+"end": null,
+"last": "PTC",
+"name": "PTC",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PTV",
+"company": "Pactiv",
+"start": "1999-11-05",
+"end": "2010-11-17",
+"last": "PTV",
+"name": "Pactiv",
+"left": "2010-11-17",
+"why": "acquired"
+},
+{
+"ticker": "PVH",
+"company": "PVH",
+"start": "2013-02-14",
+"end": "2022-09-19",
+"last": "PVH",
+"name": "PVH",
+"left": "2022-09-19",
+"why": "market cap"
+},
+{
+"ticker": "PWR",
+"company": "Quanta Services",
+"start": "2009-07-01",
+"end": null,
+"last": "PWR",
+"name": "Quanta Services",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "PX",
+"company": "Praxair",
+"start": "1996-01-02",
+"end": "2018-10-31",
+"last": "PX",
+"name": "Praxair",
+"left": "2018-10-31",
+"why": "acquired"
+},
+{
+"ticker": "PXD",
+"company": "Pioneer Natural Resources",
+"start": "2008-09-24",
+"end": "2024-05-08",
+"last": "PXD",
+"name": "Pioneer Natural Resources",
+"left": "2024-05-08",
+"why": "acquired"
+},
+{
+"ticker": "PYPL",
+"company": "PayPal Holdings",
+"start": "2015-07-20",
+"end": null,
+"last": "PYPL",
+"name": "PayPal Holdings",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "Q",
+"company": "Qwest Communications",
+"start": "2000-07-06",
+"end": "2011-04-01",
+"last": "Q",
+"name": "Qwest Communications",
+"left": "2011-04-01",
+"why": "acquired"
+},
+{
+"ticker": "Q",
+"company": "Quintiles IMS Holdings",
+"start": "2017-08-29",
+"end": "2017-11-15",
+"last": "IQV",
+"name": "IQVIA Holdings",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "Q",
+"company": "Qnity Electronics",
+"start": "2025-11-03",
+"end": null,
+"last": "Q",
+"name": "Qnity Electronics",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "QCOM",
+"company": "Qualcomm",
+"start": "1999-07-22",
+"end": null,
+"last": "QCOM",
+"name": "Qualcomm",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "QEP",
+"company": "QEP Resources",
+"start": "2010-07-01",
+"end": "2015-07-01",
+"last": "QEP",
+"name": "QEP Resources",
+"left": "2015-07-01",
+"why": "market cap"
+},
+{
+"ticker": "QLGC",
+"company": "QLogic",
+"start": "2000-12-12",
+"end": "2011-01-18",
+"last": "QLGC",
+"name": "QLogic",
+"left": "2011-01-18",
+"why": "market cap"
+},
+{
+"ticker": "QRVO",
+"company": "Qorvo",
+"start": "2015-06-12",
+"end": "2024-12-23",
+"last": "QRVO",
+"name": "Qorvo",
+"left": "2024-12-23",
+"why": "market cap"
+},
+{
+"ticker": "R",
+"company": "Ryder System",
+"start": "1996-01-02",
+"end": "2017-06-19",
+"last": "R",
+"name": "Ryder System",
+"left": "2017-06-19",
+"why": "market cap"
+},
+{
+"ticker": "RAI",
+"company": "Reynolds American",
+"start": "2004-08-02",
+"end": "2017-07-26",
+"last": "RAI",
+"name": "Reynolds American",
+"left": "2017-07-26",
+"why": "acquired"
+},
+{
+"ticker": "RCL",
+"company": "Royal Caribbean Cruises",
+"start": "2014-12-05",
+"end": null,
+"last": "RCL",
+"name": "Royal Caribbean Cruises",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "RDC",
+"company": "Rowan Companies",
+"start": "1996-01-02",
+"end": "2014-08-19",
+"last": "RDC",
+"name": "Rowan Companies",
+"left": "2014-08-19",
+"why": "market cap"
+},
+{
+"ticker": "RDDT",
+"company": "Reddit",
+"start": "2026-08-18",
+"end": null,
+"last": "RDDT",
+"name": "Reddit",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "RE",
+"company": "Everest Re Group",
+"start": "2017-06-19",
+"end": "2023-07-10",
+"last": "EG",
+"name": "Everest Group",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "REG",
+"company": "Regency Centers",
+"start": "2017-03-02",
+"end": null,
+"last": "REG",
+"name": "Regency Centers",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "REGN",
+"company": "Regeneron Pharmaceuticals",
+"start": "2013-05-01",
+"end": null,
+"last": "REGN",
+"name": "Regeneron Pharmaceuticals",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "RF",
+"company": "Regions Financial",
+"start": "2002-05-03",
+"end": null,
+"last": "RF",
+"name": "Regions Financial",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "RHI",
+"company": "Robert Half International",
+"start": "2000-12-05",
+"end": "2024-06-24",
+"last": "RHI",
+"name": "Robert Half International",
+"left": "2024-06-24",
+"why": "market cap"
+},
+{
+"ticker": "RHT",
+"company": "Red Hat",
+"start": "2009-07-27",
+"end": "2019-07-15",
+"last": "RHT",
+"name": "Red Hat",
+"left": "2019-07-15",
+"why": "acquired"
+},
+{
+"ticker": "RIG",
+"company": "Transocean",
+"start": "2013-10-29",
+"end": "2017-07-26",
+"last": "RIG",
+"name": "Transocean",
+"left": "2017-07-26",
+"why": "market cap"
+},
+{
+"ticker": "RJF",
+"company": "Raymond James Financial",
+"start": "2017-03-20",
+"end": null,
+"last": "RJF",
+"name": "Raymond James Financial",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "RKT",
+"company": "Rocket Companies",
+"start": "2026-12-04",
+"end": null,
+"last": "RKT",
+"name": "Rocket Companies",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "RL",
+"company": "Polo Ralph Lauren",
+"start": "2007-02-02",
+"end": null,
+"last": "RL",
+"name": "Polo Ralph Lauren",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "RMD",
+"company": "ResMed",
+"start": "2017-07-26",
+"end": null,
+"last": "RMD",
+"name": "ResMed",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ROIV",
+"company": "Roivant Sciences",
+"start": "2026-12-21",
+"end": null,
+"last": "ROIV",
+"name": "Roivant Sciences",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ROK",
+"company": "Rockwell Automation",
+"start": "1996-01-02",
+"end": null,
+"last": "ROK",
+"name": "Rockwell Automation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ROL",
+"company": "Rollins",
+"start": "2018-10-01",
+"end": null,
+"last": "ROL",
+"name": "Rollins",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ROP",
+"company": "Roper Industries",
+"start": "2009-12-23",
+"end": null,
+"last": "ROP",
+"name": "Roper Industries",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ROST",
+"company": "Ross Stores",
+"start": "2009-12-21",
+"end": null,
+"last": "ROST",
+"name": "Ross Stores",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "RRC",
+"company": "Range Resources",
+"start": "2007-12-21",
+"end": "2018-06-18",
+"last": "RRC",
+"name": "Range Resources",
+"left": "2018-06-18",
+"why": "market cap"
+},
+{
+"ticker": "RRD",
+"company": "R. R. Donnelley",
+"start": "1996-01-02",
+"end": "2012-12-12",
+"last": "RRD",
+"name": "R. R. Donnelley",
+"left": "2012-12-12",
+"why": "market cap"
+},
+{
+"ticker": "RSG",
+"company": "Republic Services",
+"start": "2008-12-05",
+"end": null,
+"last": "RSG",
+"name": "Republic Services",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "RSH",
+"company": "RadioShack",
+"start": "2000-05-31",
+"end": "2011-07-01",
+"last": "RSH",
+"name": "RadioShack",
+"left": "2011-07-01",
+"why": "market cap"
+},
+{
+"ticker": "RTN",
+"company": "Raytheon Company",
+"start": "2001-05-15",
+"end": "2020-04-06",
+"last": "RTN",
+"name": "Raytheon Company",
+"left": "2020-04-06",
+"why": "acquired"
+},
+{
+"ticker": "RTX",
+"company": "Raytheon Technologies",
+"start": "2020-04-03",
+"end": null,
+"last": "RTX",
+"name": "Raytheon Technologies",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "RVTY",
+"company": "Revvity",
+"start": "2023-05-16",
+"end": null,
+"last": "RVTY",
+"name": "Revvity",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "RX",
+"company": "IMS Health",
+"start": "1998-07-01",
+"end": "2010-03-01",
+"last": "RX",
+"name": "IMS Health",
+"left": "2010-03-01",
+"why": "acquired"
+},
+{
+"ticker": "S",
+"company": "Sprint Nextel",
+"start": "2005-08-15",
+"end": "2013-07-09",
+"last": "S",
+"name": "Sprint Nextel",
+"left": "2013-07-09",
+"why": "acquired"
+},
+{
+"ticker": "SAI",
+"company": "SAIC",
+"start": "2009-12-21",
+"end": "2013-09-23",
+"last": "SAI",
+"name": "SAIC",
+"left": "2013-09-23",
+"why": "market cap"
+},
+{
+"ticker": "SATS",
+"company": "EchoStar",
+"start": "2026-03-23",
+"end": "2026-06-24",
+"last": "ECHO",
+"name": "EchoStar",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SBAC",
+"company": "SBA Communications",
+"start": "2017-09-01",
+"end": null,
+"last": "SBAC",
+"name": "SBA Communications",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SBNY",
+"company": "Signature Bank",
+"start": "2021-12-20",
+"end": "2023-03-15",
+"last": "SBNY",
+"name": "Signature Bank",
+"left": "2023-03-15",
+"why": "bankruptcy"
+},
+{
+"ticker": "SBUX",
+"company": "Starbucks",
+"start": "2000-06-08",
+"end": null,
+"last": "SBUX",
+"name": "Starbucks",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SCG",
+"company": "SCANA",
+"start": "2009-01-02",
+"end": "2019-01-02",
+"last": "SCG",
+"name": "SCANA",
+"left": "2019-01-02",
+"why": "acquired"
+},
+{
+"ticker": "SCHW",
+"company": "The Charles Schwab Corporation",
+"start": "2005-12-20",
+"end": null,
+"last": "SCHW",
+"name": "The Charles Schwab Corporation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SE",
+"company": "Spectra Energy",
+"start": "2007-01-03",
+"end": "2017-02-28",
+"last": "SE",
+"name": "Spectra Energy",
+"left": "2017-02-28",
+"why": "acquired"
+},
+{
+"ticker": "SEDG",
+"company": "SolarEdge",
+"start": "2021-12-20",
+"end": "2023-12-18",
+"last": "SEDG",
+"name": "SolarEdge",
+"left": "2023-12-18",
+"why": "market cap"
+},
+{
+"ticker": "SEE",
+"company": "Sealed Air",
+"start": "1998-04-01",
+"end": "2023-12-18",
+"last": "SEE",
+"name": "Sealed Air",
+"left": "2023-12-18",
+"why": "market cap"
+},
+{
+"ticker": "SHLD",
+"company": "Sears Holdings",
+"start": "2005-03-28",
+"end": "2012-09-05",
+"last": "SHLD",
+"name": "Sears Holdings",
+"left": "2012-09-05",
+"why": "market cap"
+},
+{
+"ticker": "SHW",
+"company": "Sherwin-Williams",
+"start": "1996-01-02",
+"end": null,
+"last": "SHW",
+"name": "Sherwin-Williams",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SIAL",
+"company": "Sigma-Aldrich",
+"start": "1996-01-02",
+"end": "2015-11-19",
+"last": "SIAL",
+"name": "Sigma-Aldrich",
+"left": "2015-11-19",
+"why": "acquired"
+},
+{
+"ticker": "SIG",
+"company": "Signet Jewelers",
+"start": "2015-07-29",
+"end": "2018-03-19",
+"last": "SIG",
+"name": "Signet Jewelers",
+"left": "2018-03-19",
+"why": "market cap"
+},
+{
+"ticker": "SII",
+"company": "Smith International",
+"start": "2006-10-02",
+"end": "2010-08-27",
+"last": "SII",
+"name": "Smith International",
+"left": "2010-08-27",
+"why": "acquired"
+},
+{
+"ticker": "SIVB",
+"company": "SVB Financial Group",
+"start": "2018-03-19",
+"end": "2023-03-15",
+"last": "SIVB",
+"name": "SVB Financial Group",
+"left": "2023-03-15",
+"why": "bankruptcy"
+},
+{
+"ticker": "SJM",
+"company": "The J.M. Smucker Company",
+"start": "2008-11-06",
+"end": null,
+"last": "SJM",
+"name": "The J.M. Smucker Company",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SKYD",
+"company": "Skydance",
+"start": "2026-10-06",
+"end": null,
+"last": "SKYD",
+"name": "Skydance",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SLB",
+"company": "Schlumberger",
+"start": "1996-01-02",
+"end": null,
+"last": "SLB",
+"name": "Schlumberger",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SLE",
+"company": "Sara Lee",
+"start": "1996-01-02",
+"end": "2012-06-29",
+"last": "SLE",
+"name": "Sara Lee",
+"left": "2012-06-29",
+"why": "market cap"
+},
+{
+"ticker": "SLG",
+"company": "SL Green Realty",
+"start": "2015-03-23",
+"end": "2021-03-22",
+"last": "SLG",
+"name": "SL Green Realty",
+"left": "2021-03-22",
+"why": "market cap"
+},
+{
+"ticker": "SLM",
+"company": "SLM Holding",
+"start": "1998-07-01",
+"end": "2014-05-01",
+"last": "SLM",
+"name": "SLM Holding",
+"left": "2014-05-01",
+"why": "market cap"
+},
+{
+"ticker": "SMCI",
+"company": "Supermicro",
+"start": "2024-03-18",
+"end": null,
+"last": "SMCI",
+"name": "Supermicro",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SN",
+"company": "SharkNinja",
+"start": "2026-12-02",
+"end": null,
+"last": "SN",
+"name": "SharkNinja",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SNA",
+"company": "Snap-on",
+"start": "1996-01-02",
+"end": null,
+"last": "SNA",
+"name": "Snap-on",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SNDK",
+"company": "SanDisk",
+"start": "2006-04-20",
+"end": "2016-05-13",
+"last": "SNDK",
+"name": "SanDisk",
+"left": "2016-05-13",
+"why": "acquired"
+},
+{
+"ticker": "SNDK",
+"company": "Sandisk",
+"start": "2025-11-28",
+"end": null,
+"last": "SNDK",
+"name": "Sandisk",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SNI",
+"company": "Scripps Networks Interactive",
+"start": "2008-07-01",
+"end": "2018-03-07",
+"last": "SNI",
+"name": "Scripps Networks Interactive",
+"left": "2018-03-07",
+"why": "acquired"
+},
+{
+"ticker": "SNPS",
+"company": "Synopsys",
+"start": "2017-03-16",
+"end": null,
+"last": "SNPS",
+"name": "Synopsys",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SO",
+"company": "Southern Company",
+"start": "1996-01-02",
+"end": null,
+"last": "SO",
+"name": "Southern Company",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SOLS",
+"company": "Solstice Advanced Materials",
+"start": "2025-10-30",
+"end": "2025-12-22",
+"last": "SOLS",
+"name": "Solstice Advanced Materials",
+"left": "2025-12-22",
+"why": "market cap"
+},
+{
+"ticker": "SOLV",
+"company": "Solventum",
+"start": "2024-04-01",
+"end": null,
+"last": "SOLV",
+"name": "Solventum",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SPG",
+"company": "Simon Property Group",
+"start": "2002-06-26",
+"end": null,
+"last": "SPG",
+"name": "Simon Property Group",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SPGI",
+"company": "S&P Global",
+"start": "2016-04-28",
+"end": null,
+"last": "SPGI",
+"name": "S&P Global",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SPLS",
+"company": "Staples",
+"start": "1998-10-07",
+"end": "2017-09-18",
+"last": "SPLS",
+"name": "Staples",
+"left": "2017-09-18",
+"why": "acquired"
+},
+{
+"ticker": "SRCL",
+"company": "Stericycle",
+"start": "2008-11-19",
+"end": "2018-12-03",
+"last": "SRCL",
+"name": "Stericycle",
+"left": "2018-12-03",
+"why": "market cap"
+},
+{
+"ticker": "SRE",
+"company": "Sempra Energy",
+"start": "1998-06-29",
+"end": null,
+"last": "SRE",
+"name": "Sempra Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "STE",
+"company": "Steris",
+"start": "2019-12-23",
+"end": null,
+"last": "STE",
+"name": "Steris",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "STI",
+"company": "SunTrust Banks",
+"start": "1996-01-02",
+"end": "2019-12-09",
+"last": "STI",
+"name": "SunTrust Banks",
+"left": "2019-12-09",
+"why": "acquired"
+},
+{
+"ticker": "STJ",
+"company": "St. Jude Medical",
+"start": "1996-01-02",
+"end": "2017-01-05",
+"last": "STJ",
+"name": "St. Jude Medical",
+"left": "2017-01-05",
+"why": "acquired"
+},
+{
+"ticker": "STLD",
+"company": "Steel Dynamics",
+"start": "2022-12-22",
+"end": null,
+"last": "STLD",
+"name": "Steel Dynamics",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "STR",
+"company": "Questar",
+"start": "2006-12-01",
+"end": "2010-07-01",
+"last": "STR",
+"name": "Questar",
+"left": "2010-07-01",
+"why": "market cap"
+},
+{
+"ticker": "STT",
+"company": "State Street",
+"start": "1997-08-18",
+"end": null,
+"last": "STT",
+"name": "State Street",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "STX",
+"company": "Seagate Technology",
+"start": "2012-07-02",
+"end": null,
+"last": "STX",
+"name": "Seagate Technology",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "STZ",
+"company": "Constellation Brands",
+"start": "2005-07-05",
+"end": null,
+"last": "STZ",
+"name": "Constellation Brands",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SUN",
+"company": "Sunoco",
+"start": "1996-01-02",
+"end": "2012-10-05",
+"last": "SUN",
+"name": "Sunoco",
+"left": "2012-10-05",
+"why": "acquired"
+},
+{
+"ticker": "SVU",
+"company": "Supervalu",
+"start": "1996-01-02",
+"end": "2012-05-01",
+"last": "SVU",
+"name": "Supervalu",
+"left": "2012-05-01",
+"why": "market cap"
+},
+{
+"ticker": "SW",
+"company": "Smurfit Westrock",
+"start": "2024-07-08",
+"end": null,
+"last": "SW",
+"name": "Smurfit Westrock",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SWK",
+"company": "Stanley Black & Decker",
+"start": "1996-01-02",
+"end": null,
+"last": "SWK",
+"name": "Stanley Black & Decker",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SWKS",
+"company": "Skyworks Solutions",
+"start": "2015-03-12",
+"end": null,
+"last": "SWKS",
+"name": "Skyworks Solutions",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SWN",
+"company": "Southwestern Energy",
+"start": "2008-06-06",
+"end": "2017-04-04",
+"last": "SWN",
+"name": "Southwestern Energy",
+"left": "2017-04-04",
+"why": "market cap"
+},
+{
+"ticker": "SWY",
+"company": "Safeway",
+"start": "1998-11-13",
+"end": "2015-01-27",
+"last": "SWY",
+"name": "Safeway",
+"left": "2015-01-27",
+"why": "acquired"
+},
+{
+"ticker": "SYF",
+"company": "Synchrony Financial",
+"start": "2015-11-18",
+"end": null,
+"last": "SYF",
+"name": "Synchrony Financial",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SYK",
+"company": "Stryker",
+"start": "2000-12-12",
+"end": null,
+"last": "SYK",
+"name": "Stryker",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SYMC",
+"company": "Symantec",
+"start": "2003-03-31",
+"end": "2019-11-05",
+"last": "GEN",
+"name": "Gen Digital",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "SYY",
+"company": "Sysco",
+"start": "1996-01-02",
+"end": null,
+"last": "SYY",
+"name": "Sysco",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "T",
+"company": "AT&T Inc.",
+"start": "2005-12-01",
+"end": null,
+"last": "T",
+"name": "AT&T Inc.",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TAP",
+"company": "Molson Coors Brewing Company",
+"start": "2005-02-09",
+"end": "2026-09-21",
+"last": "TAP",
+"name": "Molson Coors Brewing Company",
+"left": "2026-09-21",
+"why": "market cap"
+},
+{
+"ticker": "TDC",
+"company": "Teradata",
+"start": "2007-10-01",
+"end": "2017-06-19",
+"last": "TDC",
+"name": "Teradata",
+"left": "2017-06-19",
+"why": "market cap"
+},
+{
+"ticker": "TDG",
+"company": "TransDigm Group",
+"start": "2016-06-03",
+"end": null,
+"last": "TDG",
+"name": "TransDigm Group",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TDY",
+"company": "Teledyne",
+"start": "2020-06-22",
+"end": null,
+"last": "TDY",
+"name": "Teledyne",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TE",
+"company": "TECO Energy",
+"start": "2001-10-10",
+"end": "2016-07-01",
+"last": "TE",
+"name": "TECO Energy",
+"left": "2016-07-01",
+"why": "acquired"
+},
+{
+"ticker": "TECH",
+"company": "Bio-Techne",
+"start": "2021-08-30",
+"end": "2026-12-04",
+"last": "TECH",
+"name": "Bio-Techne",
+"left": "2026-12-04",
+"why": "acquired"
+},
+{
+"ticker": "TEG",
+"company": "Integrys Energy Group",
+"start": "2007-02-22",
+"end": "2015-07-01",
+"last": "TEG",
+"name": "Integrys Energy Group",
+"left": "2015-07-01",
+"why": "acquired"
+},
+{
+"ticker": "TEL",
+"company": "TE Connectivity",
+"start": "2011-10-17",
+"end": null,
+"last": "TEL",
+"name": "TE Connectivity",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TER",
+"company": "Teradyne",
+"start": "1999-11-15",
+"end": "2013-12-23",
+"last": "TER",
+"name": "Teradyne",
+"left": "2013-12-23",
+"why": "market cap"
+},
+{
+"ticker": "TER",
+"company": "Teradyne",
+"start": "2020-09-21",
+"end": null,
+"last": "TER",
+"name": "Teradyne",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TFC",
+"company": "Truist Financial",
+"start": "2019-12-09",
+"end": null,
+"last": "TFC",
+"name": "Truist Financial",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TFCF",
+"company": "Twenty-First Century Fox (Class B)",
+"start": "2019-03-19",
+"end": "2019-03-20",
+"last": "TFCF",
+"name": "Twenty-First Century Fox (Class B)",
+"left": "2019-03-20",
+"why": "acquired"
+},
+{
+"ticker": "TFCFA",
+"company": "Twenty-First Century Fox (Class A)",
+"start": "2019-03-19",
+"end": "2019-03-20",
+"last": "TFCFA",
+"name": "Twenty-First Century Fox (Class A)",
+"left": "2019-03-20",
+"why": "acquired"
+},
+{
+"ticker": "TFX",
+"company": "Teleflex",
+"start": "2019-01-18",
+"end": "2025-03-24",
+"last": "TFX",
+"name": "Teleflex",
+"left": "2025-03-24",
+"why": "market cap"
+},
+{
+"ticker": "TGNA",
+"company": "TEGNA",
+"start": "2015-06-29",
+"end": "2017-06-02",
+"last": "TGNA",
+"name": "TEGNA",
+"left": "2017-06-02",
+"why": "market cap"
+},
+{
+"ticker": "TGT",
+"company": "Target Corporation",
+"start": "2000-01-31",
+"end": null,
+"last": "TGT",
+"name": "Target Corporation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "THC",
+"company": "Tenet Healthcare",
+"start": "1996-01-02",
+"end": "2016-04-18",
+"last": "THC",
+"name": "Tenet Healthcare",
+"left": "2016-04-18",
+"why": "market cap"
+},
+{
+"ticker": "TIE",
+"company": "Titanium Metals",
+"start": "2007-10-29",
+"end": "2012-12-24",
+"last": "TIE",
+"name": "Titanium Metals",
+"left": "2012-12-24",
+"why": "acquired"
+},
+{
+"ticker": "TIF",
+"company": "Tiffany & Co.",
+"start": "2000-06-21",
+"end": "2021-01-07",
+"last": "TIF",
+"name": "Tiffany & Co.",
+"left": "2021-01-07",
+"why": "acquired"
+},
+{
+"ticker": "TJX",
+"company": "TJX Companies",
+"start": "1996-01-02",
+"end": null,
+"last": "TJX",
+"name": "TJX Companies",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TKO",
+"company": "TKO Group Holdings",
+"start": "2025-03-24",
+"end": null,
+"last": "TKO",
+"name": "TKO Group Holdings",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TLAB",
+"company": "Tellabs",
+"start": "1996-01-02",
+"end": "2011-12-21",
+"last": "TLAB",
+"name": "Tellabs",
+"left": "2011-12-21",
+"why": "market cap"
+},
+{
+"ticker": "TMK",
+"company": "Torchmark",
+"start": "1996-01-02",
+"end": "2019-08-08",
+"last": "GL",
+"name": "Globe Life",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TMO",
+"company": "Thermo Electron",
+"start": "1997-01-02",
+"end": null,
+"last": "TMO",
+"name": "Thermo Electron",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TMUS",
+"company": "T-Mobile US",
+"start": "2019-07-15",
+"end": null,
+"last": "TMUS",
+"name": "T-Mobile US",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TPL",
+"company": "Texas Pacific Land Corporation",
+"start": "2024-11-26",
+"end": null,
+"last": "TPL",
+"name": "Texas Pacific Land Corporation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TPR",
+"company": "Tapestry",
+"start": "2017-10-31",
+"end": null,
+"last": "TPR",
+"name": "Tapestry",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TRGP",
+"company": "Targa Resources",
+"start": "2022-10-12",
+"end": null,
+"last": "TRGP",
+"name": "Targa Resources",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TRIP",
+"company": "TripAdvisor",
+"start": "2011-12-21",
+"end": "2019-12-23",
+"last": "TRIP",
+"name": "TripAdvisor",
+"left": "2019-12-23",
+"why": "market cap"
+},
+{
+"ticker": "TRMB",
+"company": "Trimble",
+"start": "2021-01-21",
+"end": null,
+"last": "TRMB",
+"name": "Trimble",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TROW",
+"company": "T. Rowe Price Associates",
+"start": "1999-10-13",
+"end": null,
+"last": "TROW",
+"name": "T. Rowe Price Associates",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TRV",
+"company": "The Travelers Companies",
+"start": "2007-02-27",
+"end": null,
+"last": "TRV",
+"name": "The Travelers Companies",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TSCO",
+"company": "Tractor Supply",
+"start": "2014-01-24",
+"end": null,
+"last": "TSCO",
+"name": "Tractor Supply",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TSLA",
+"company": "Tesla",
+"start": "2020-12-21",
+"end": null,
+"last": "TSLA",
+"name": "Tesla",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TSN",
+"company": "Tyson Foods",
+"start": "2005-08-11",
+"end": null,
+"last": "TSN",
+"name": "Tyson Foods",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TSO",
+"company": "Tesoro",
+"start": "2007-09-27",
+"end": "2017-08-01",
+"last": "ANDV",
+"name": "Andeavor",
+"left": "2018-10-01",
+"why": "acquired"
+},
+{
+"ticker": "TSS",
+"company": "Total System Services",
+"start": "2008-01-02",
+"end": "2019-09-23",
+"last": "TSS",
+"name": "Total System Services",
+"left": "2019-09-23",
+"why": "acquired"
+},
+{
+"ticker": "TT",
+"company": "Trane Technologies",
+"start": "2020-03-03",
+"end": null,
+"last": "TT",
+"name": "Trane Technologies",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TTD",
+"company": "The Trade Desk",
+"start": "2025-07-18",
+"end": "2026-09-21",
+"last": "TTD",
+"name": "The Trade Desk",
+"left": "2026-09-21",
+"why": "market cap"
+},
+{
+"ticker": "TTWO",
+"company": "Take-Two Interactive",
+"start": "2018-03-19",
+"end": null,
+"last": "TTWO",
+"name": "Take-Two Interactive",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TWC",
+"company": "Time Warner Cable",
+"start": "2009-03-30",
+"end": "2016-05-18",
+"last": "TWC",
+"name": "Time Warner Cable",
+"left": "2016-05-18",
+"why": "acquired"
+},
+{
+"ticker": "TWLO",
+"company": "Twilio",
+"start": "2026-10-06",
+"end": null,
+"last": "TWLO",
+"name": "Twilio",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TWTR",
+"company": "Twitter",
+"start": "2018-06-07",
+"end": "2022-11-01",
+"last": "TWTR",
+"name": "Twitter",
+"left": "2022-11-01",
+"why": "acquired"
+},
+{
+"ticker": "TWX",
+"company": "Time Warner",
+"start": "2003-10-16",
+"end": "2018-06-20",
+"last": "TWX",
+"name": "Time Warner",
+"left": "2018-06-20",
+"why": "acquired"
+},
+{
+"ticker": "TXN",
+"company": "Texas Instruments",
+"start": "1996-01-02",
+"end": null,
+"last": "TXN",
+"name": "Texas Instruments",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TXT",
+"company": "Textron",
+"start": "1996-01-02",
+"end": null,
+"last": "TXT",
+"name": "Textron",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "TYC",
+"company": "Tyco International",
+"start": "2010-08-27",
+"end": "2016-09-06",
+"last": "JCI",
+"name": "Tyco International",
+"left": "2016-09-06",
+"why": "rename to JCI"
+},
+{
+"ticker": "TYL",
+"company": "Tyler Technologies",
+"start": "2020-06-22",
+"end": null,
+"last": "TYL",
+"name": "Tyler Technologies",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "UA",
+"company": "Under Armour",
+"start": "2014-05-01",
+"end": "2022-06-21",
+"last": "UA",
+"name": "Under Armour",
+"left": "2022-06-21",
+"why": "market cap"
+},
+{
+"ticker": "UA.C",
+"company": "Under Armour (Class C)",
+"start": "2016-04-08",
+"end": "2016-12-07",
+"last": "UA",
+"name": "Under Armour (Class C)",
+"left": "2016-12-07",
+"why": "rename to UA"
+},
+{
+"ticker": "UAA",
+"company": "Under Armour (Class A)",
+"start": "2016-12-07",
+"end": "2022-06-21",
+"last": "UAA",
+"name": "Under Armour (Class A)",
+"left": "2022-06-21",
+"why": "market cap"
+},
+{
+"ticker": "UAL",
+"company": "United Continental Holdings",
+"start": "2015-09-03",
+"end": null,
+"last": "UAL",
+"name": "United Continental Holdings",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "UBER",
+"company": "Uber",
+"start": "2023-12-18",
+"end": null,
+"last": "UBER",
+"name": "Uber",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "UDR",
+"company": "UDR",
+"start": "2016-03-07",
+"end": null,
+"last": "UDR",
+"name": "UDR",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "UHS",
+"company": "Universal Health Services",
+"start": "2014-09-22",
+"end": null,
+"last": "UHS",
+"name": "Universal Health Services",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ULTA",
+"company": "Ulta Salon Cosmetics & Fragrance",
+"start": "2016-04-18",
+"end": null,
+"last": "ULTA",
+"name": "Ulta Salon Cosmetics & Fragrance",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "UNH",
+"company": "UnitedHealth Group",
+"start": "1996-01-02",
+"end": null,
+"last": "UNH",
+"name": "UnitedHealth Group",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "UNM",
+"company": "Unum",
+"start": "1996-01-02",
+"end": "2021-09-20",
+"last": "UNM",
+"name": "Unum",
+"left": "2021-09-20",
+"why": "market cap"
+},
+{
+"ticker": "UNP",
+"company": "Union Pacific Corporation",
+"start": "1996-01-02",
+"end": null,
+"last": "UNP",
+"name": "Union Pacific Corporation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "UPS",
+"company": "United Parcel Service",
+"start": "2002-07-22",
+"end": null,
+"last": "UPS",
+"name": "United Parcel Service",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "URBN",
+"company": "Urban Outfitters",
+"start": "2010-02-08",
+"end": "2017-03-20",
+"last": "URBN",
+"name": "Urban Outfitters",
+"left": "2017-03-20",
+"why": "market cap"
+},
+{
+"ticker": "URI",
+"company": "United Rentals",
+"start": "2014-09-22",
+"end": null,
+"last": "URI",
+"name": "United Rentals",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "USB",
+"company": "U.S. Bancorp",
+"start": "2001-02-27",
+"end": null,
+"last": "USB",
+"name": "U.S. Bancorp",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "UTX",
+"company": "United Technologies",
+"start": "1996-01-02",
+"end": "2020-04-03",
+"last": "RTX",
+"name": "Raytheon Technologies",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "V",
+"company": "Visa",
+"start": "2009-12-21",
+"end": null,
+"last": "V",
+"name": "Visa",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "VAR",
+"company": "Varian Medical Systems",
+"start": "2007-02-12",
+"end": "2021-04-20",
+"last": "VAR",
+"name": "Varian Medical Systems",
+"left": "2021-04-20",
+"why": "acquired"
+},
+{
+"ticker": "VEEV",
+"company": "Veeva Systems",
+"start": "2026-05-07",
+"end": null,
+"last": "VEEV",
+"name": "Veeva Systems",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "VFC",
+"company": "VF Corporation",
+"start": "1996-01-02",
+"end": "2024-04-03",
+"last": "VFC",
+"name": "VF Corporation",
+"left": "2024-04-03",
+"why": "market cap"
+},
+{
+"ticker": "VIA.B",
+"company": "Viacom",
+"start": "1996-01-02",
+"end": "2011-12-01",
+"last": "VIAB",
+"name": "Viacom",
+"left": "2019-12-05",
+"why": "acquired"
+},
+{
+"ticker": "VIAB",
+"company": "Viacom",
+"start": "2011-12-01",
+"end": "2019-12-05",
+"last": "VIAB",
+"name": "Viacom",
+"left": "2019-12-05",
+"why": "acquired"
+},
+{
+"ticker": "VIAC",
+"company": "ViacomCBS",
+"start": "2019-12-05",
+"end": "2022-02-17",
+"last": "SKYD",
+"name": "Skydance",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "VICI",
+"company": "Vici Properties",
+"start": "2022-06-08",
+"end": null,
+"last": "VICI",
+"name": "Vici Properties",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "VLO",
+"company": "Valero Energy",
+"start": "2004-04-29",
+"end": null,
+"last": "VLO",
+"name": "Valero Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "VLTO",
+"company": "Veralto",
+"start": "2023-10-02",
+"end": null,
+"last": "VLTO",
+"name": "Veralto",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "VMC",
+"company": "Vulcan Materials",
+"start": "1999-07-01",
+"end": null,
+"last": "VMC",
+"name": "Vulcan Materials",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "VMRK",
+"company": "Vivmark Residential",
+"start": "2026-08-18",
+"end": null,
+"last": "VMRK",
+"name": "Vivmark Residential",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "VNO",
+"company": "Vornado Realty Trust",
+"start": "2005-08-12",
+"end": "2023-01-05",
+"last": "VNO",
+"name": "Vornado Realty Trust",
+"left": "2023-01-05",
+"why": "market cap"
+},
+{
+"ticker": "VNT",
+"company": "Vontier",
+"start": "2020-10-09",
+"end": "2021-03-22",
+"last": "VNT",
+"name": "Vontier",
+"left": "2021-03-22",
+"why": "market cap"
+},
+{
+"ticker": "VRSK",
+"company": "Verisk Analytics",
+"start": "2015-10-08",
+"end": null,
+"last": "VRSK",
+"name": "Verisk Analytics",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "VRSN",
+"company": "VeriSign",
+"start": "2006-02-01",
+"end": null,
+"last": "VRSN",
+"name": "VeriSign",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "VRT",
+"company": "Vertiv",
+"start": "2026-03-23",
+"end": null,
+"last": "VRT",
+"name": "Vertiv",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "VRTX",
+"company": "Vertex Pharmaceuticals",
+"start": "2013-09-23",
+"end": null,
+"last": "VRTX",
+"name": "Vertex Pharmaceuticals",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "VST",
+"company": "Vistra",
+"start": "2024-05-08",
+"end": null,
+"last": "VST",
+"name": "Vistra",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "VTR",
+"company": "Ventas",
+"start": "2009-03-04",
+"end": null,
+"last": "VTR",
+"name": "Ventas",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "VTRS",
+"company": "Viatris",
+"start": "2020-11-17",
+"end": null,
+"last": "VTRS",
+"name": "Viatris",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "VYLR",
+"company": "Vylor",
+"start": "2026-10-01",
+"end": null,
+"last": "VYLR",
+"name": "Vylor",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "VZ",
+"company": "Verizon Communications",
+"start": "2000-07-03",
+"end": null,
+"last": "VZ",
+"name": "Verizon Communications",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "WAB",
+"company": "Wabtec",
+"start": "2019-02-27",
+"end": null,
+"last": "WAB",
+"name": "Wabtec",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "WAG",
+"company": "Walgreen Co.",
+"start": "1996-01-02",
+"end": "2014-12-31",
+"last": "WBA",
+"name": "Walgreens Boots Alliance",
+"left": "2025-08-28",
+"why": "acquired"
+},
+{
+"ticker": "WAT",
+"company": "Waters Corporation",
+"start": "2002-01-02",
+"end": null,
+"last": "WAT",
+"name": "Waters Corporation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "WBA",
+"company": "Walgreens Boots Alliance",
+"start": "2014-12-31",
+"end": "2025-08-28",
+"last": "WBA",
+"name": "Walgreens Boots Alliance",
+"left": "2025-08-28",
+"why": "acquired"
+},
+{
+"ticker": "WBD",
+"company": "Warner Bros. Discovery",
+"start": "2022-04-11",
+"end": "2026-10-06",
+"last": "WBD",
+"name": "Warner Bros. Discovery",
+"left": "2026-10-06",
+"why": "acquired"
+},
+{
+"ticker": "WCG",
+"company": "WellCare",
+"start": "2018-09-17",
+"end": "2020-01-28",
+"last": "WCG",
+"name": "WellCare",
+"left": "2020-01-28",
+"why": "acquired"
+},
+{
+"ticker": "WDAY",
+"company": "Workday, Inc.",
+"start": "2024-12-23",
+"end": null,
+"last": "WDAY",
+"name": "Workday, Inc.",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "WDC",
+"company": "Western Digital",
+"start": "2009-07-01",
+"end": null,
+"last": "WDC",
+"name": "Western Digital",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "WEC",
+"company": "Wisconsin Energy",
+"start": "2008-10-31",
+"end": null,
+"last": "WEC",
+"name": "Wisconsin Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "WELL",
+"company": "Welltower",
+"start": "2018-02-28",
+"end": null,
+"last": "WELL",
+"name": "Welltower",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "WFC",
+"company": "Wells Fargo",
+"start": "1996-01-02",
+"end": null,
+"last": "WFC",
+"name": "Wells Fargo",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "WFM",
+"company": "Whole Foods Market",
+"start": "2011-05-06",
+"end": "2017-08-29",
+"last": "WFM",
+"name": "Whole Foods Market",
+"left": "2017-08-29",
+"why": "acquired"
+},
+{
+"ticker": "WFMI",
+"company": "Whole Foods Market",
+"start": "2006-01-03",
+"end": "2011-05-06",
+"last": "WFM",
+"name": "Whole Foods Market",
+"left": "2017-08-29",
+"why": "acquired"
+},
+{
+"ticker": "WFR",
+"company": "MEMC Electronic Materials",
+"start": "2007-05-31",
+"end": "2011-12-19",
+"last": "WFR",
+"name": "MEMC Electronic Materials",
+"left": "2011-12-19",
+"why": "market cap"
+},
+{
+"ticker": "WHR",
+"company": "Whirlpool Corporation",
+"start": "1996-01-02",
+"end": "2024-03-18",
+"last": "WHR",
+"name": "Whirlpool Corporation",
+"left": "2024-03-18",
+"why": "market cap"
+},
+{
+"ticker": "WIN",
+"company": "Windstream",
+"start": "2006-07-18",
+"end": "2015-04-07",
+"last": "WIN",
+"name": "Windstream",
+"left": "2015-04-07",
+"why": "market cap"
+},
+{
+"ticker": "WLP",
+"company": "WellPoint Health Networks",
+"start": "1999-06-09",
+"end": "2014-12-03",
+"last": "ELV",
+"name": "Elevance Health",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "WLTW",
+"company": "Willis Towers Watson",
+"start": "2016-01-05",
+"end": "2022-01-10",
+"last": "WLTW",
+"name": "Willis Towers Watson",
+"left": "2022-01-10",
+"why": "acquired"
+},
+{
+"ticker": "WM",
+"company": "Waste Management",
+"start": "2009-08-05",
+"end": null,
+"last": "WM",
+"name": "Waste Management",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "WMB",
+"company": "Williams Companies",
+"start": "1996-01-02",
+"end": null,
+"last": "WMB",
+"name": "Williams Companies",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "WMT",
+"company": "Walmart",
+"start": "1996-01-02",
+"end": null,
+"last": "WMT",
+"name": "Walmart",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "WPI",
+"company": "Watson Pharmaceuticals",
+"start": "1999-04-12",
+"end": "2013-01-24",
+"last": "AGN",
+"name": "Allergan plc",
+"left": "2020-05-12",
+"why": "acquired"
+},
+{
+"ticker": "WPO",
+"company": "The Washington Post Company",
+"start": "2007-12-31",
+"end": "2013-11-29",
+"last": "GHC",
+"name": "Graham Holdings",
+"left": "2014-09-22",
+"why": "market cap"
+},
+{
+"ticker": "WPX",
+"company": "WPX Energy",
+"start": "2012-01-03",
+"end": "2014-03-24",
+"last": "WPX",
+"name": "WPX Energy",
+"left": "2014-03-24",
+"why": "market cap"
+},
+{
+"ticker": "WRB",
+"company": "W. R. Berkley Corporation",
+"start": "2019-12-05",
+"end": null,
+"last": "WRB",
+"name": "W. R. Berkley Corporation",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "WRK",
+"company": "WestRock",
+"start": "2015-07-02",
+"end": "2024-07-08",
+"last": "SW",
+"name": "Smurfit Westrock",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "WSM",
+"company": "Williams-Sonoma, Inc.",
+"start": "2025-03-24",
+"end": null,
+"last": "WSM",
+"name": "Williams-Sonoma, Inc.",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "WST",
+"company": "West Pharmaceutical Services",
+"start": "2020-05-22",
+"end": null,
+"last": "WST",
+"name": "West Pharmaceutical Services",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "WTW",
+"company": "Willis Towers Watson",
+"start": "2022-01-10",
+"end": null,
+"last": "WTW",
+"name": "Willis Towers Watson",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "WU",
+"company": "Western Union",
+"start": "2006-10-02",
+"end": "2021-12-20",
+"last": "WU",
+"name": "Western Union",
+"left": "2021-12-20",
+"why": "market cap"
+},
+{
+"ticker": "WY",
+"company": "Weyerhaeuser",
+"start": "1996-01-02",
+"end": null,
+"last": "WY",
+"name": "Weyerhaeuser",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "WYN",
+"company": "Wyndham Worldwide",
+"start": "2006-08-01",
+"end": "2018-05-31",
+"last": "WYN",
+"name": "Wyndham Worldwide",
+"left": "2018-05-31",
+"why": "market cap"
+},
+{
+"ticker": "WYNN",
+"company": "Wynn Resorts",
+"start": "2008-11-14",
+"end": null,
+"last": "WYNN",
+"name": "Wynn Resorts",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "X",
+"company": "United States Steel",
+"start": "1996-01-02",
+"end": "2014-07-02",
+"last": "X",
+"name": "United States Steel",
+"left": "2014-07-02",
+"why": "market cap"
+},
+{
+"ticker": "XEC",
+"company": "Cimarex Energy",
+"start": "2014-06-23",
+"end": "2020-03-03",
+"last": "XEC",
+"name": "Cimarex Energy",
+"left": "2020-03-03",
+"why": "acquired"
+},
+{
+"ticker": "XEL",
+"company": "Xcel Energy",
+"start": "2000-08-21",
+"end": null,
+"last": "XEL",
+"name": "Xcel Energy",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "XL",
+"company": "XL Capital",
+"start": "2001-09-04",
+"end": "2018-09-17",
+"last": "XL",
+"name": "XL Capital",
+"left": "2018-09-17",
+"why": "acquired"
+},
+{
+"ticker": "XLNX",
+"company": "Xilinx",
+"start": "1999-11-08",
+"end": "2022-02-15",
+"last": "XLNX",
+"name": "Xilinx",
+"left": "2022-02-15",
+"why": "acquired"
+},
+{
+"ticker": "XOM",
+"company": "Exxon Mobil",
+"start": "1999-12-01",
+"end": null,
+"last": "XOM",
+"name": "Exxon Mobil",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "XRAY",
+"company": "Dentsply International",
+"start": "2008-11-14",
+"end": "2024-04-03",
+"last": "XRAY",
+"name": "Dentsply International",
+"left": "2024-04-03",
+"why": "market cap"
+},
+{
+"ticker": "XRX",
+"company": "Xerox",
+"start": "1996-01-02",
+"end": "2021-03-22",
+"last": "XRX",
+"name": "Xerox",
+"left": "2021-03-22",
+"why": "market cap"
+},
+{
+"ticker": "XTO",
+"company": "XTO Energy",
+"start": "2004-12-29",
+"end": "2010-06-28",
+"last": "XTO",
+"name": "XTO Energy",
+"left": "2010-06-28",
+"why": "acquired"
+},
+{
+"ticker": "XYL",
+"company": "Xylem",
+"start": "2011-11-01",
+"end": null,
+"last": "XYL",
+"name": "Xylem",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "XYZ",
+"company": "Block, Inc.",
+"start": "2025-07-23",
+"end": null,
+"last": "XYZ",
+"name": "Block, Inc.",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "YHOO",
+"company": "Yahoo!",
+"start": "1999-12-08",
+"end": "2017-06-19",
+"last": "YHOO",
+"name": "Yahoo!",
+"left": "2017-06-19",
+"why": "acquired"
+},
+{
+"ticker": "YUM",
+"company": "Tricon Global Restaurants",
+"start": "1997-10-07",
+"end": null,
+"last": "YUM",
+"name": "Tricon Global Restaurants",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ZBH",
+"company": "Zimmer Biomet Holdings",
+"start": "2015-06-29",
+"end": null,
+"last": "ZBH",
+"name": "Zimmer Biomet Holdings",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ZBRA",
+"company": "Zebra Technologies",
+"start": "2019-12-23",
+"end": null,
+"last": "ZBRA",
+"name": "Zebra Technologies",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ZION",
+"company": "Zions Bancorporation",
+"start": "2001-06-25",
+"end": "2024-03-18",
+"last": "ZION",
+"name": "Zions Bancorporation",
+"left": "2024-03-18",
+"why": "market cap"
+},
+{
+"ticker": "ZMH",
+"company": "Zimmer Holdings",
+"start": "2001-08-07",
+"end": "2015-06-29",
+"last": "ZBH",
+"name": "Zimmer Biomet Holdings",
+"left": null,
+"why": "member"
+},
+{
+"ticker": "ZTS",
+"company": "Zoetis",
+"start": "2013-06-24",
+"end": null,
+"last": "ZTS",
+"name": "Zoetis",
+"left": null,
+"why": "member"
+}
+]
