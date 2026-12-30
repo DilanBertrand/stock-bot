@@ -2,6 +2,7 @@
 @TICKER b9 r8 s7 k3 e20x17 e24.3x23 e24.3x30     grades, then the bad, middle and good case (e profit, s sales, b book value, c cash earned, a share, times a multiple)
 V the view    W what it does    G its own forecast    N y1 what happened (y Yahoo, g Google, s the results release)    X Risk: why    U what makes it better    D what makes it worse"""
 import glob, json, re, sys
+from datetime import datetime, timezone
 from pathlib import Path
 market, batch = sys.argv[1], sys.argv[2]
 TR = market == "tr"
@@ -91,6 +92,9 @@ for head, body in items:
     q, cq, i, sec = list(x.get("q", {}).items()), x.get("cq", {}), x["i"], x.get("sec") or {}
     ago = q[4][1] if len(q) > 4 else [None] * 5
     f = {"q": q[0][0], "cur": i["financialCurrency"], "s": q[0][1][0], "s0": ago[0], "p": q[0][1][3], "p0": ago[3], "c": (cq.get(q[0][0]) or [None])[0], "day": sec.get("day"), "u": sec.get("url")} if q else {}
+    m = i.get("mostRecentQuarter")
+    if m: f["m"] = datetime.fromtimestamp(m, timezone.utc).date().isoformat() if isinstance(m, (int, float)) else str(m)[:10]   # the newest quarter known on the day of writing
+    if done.get(t, {}).get("f", {}).get("m") == f.get("m") and f.get("m"): f["a"] = 1   # read again and still no newer figures: due.py stops asking
     done[t] = {"d": sys.argv[3] if len(sys.argv) > 3 else x["at"], "px": px, "g": [g["b"], g["r"], g["s"], int(g["k"])], "c": cases, "v": one["V"][0], "w": one["W"][0], "h": (one["G"] or [None])[0], "n": sorted(news, reverse=True), "x": [a.split(": ", 1) for a in one["X"]], "up": one["U"][0], "dn": one["D"][0], "f": f}
 home.write_text("{\n" + ",\n".join(f"{json.dumps(t)}:{json.dumps(done[t], ensure_ascii=False, separators=(',', ':'))}" for t in sorted(done)) + "\n}\n")
 print(len(items) - bad, "filed,", bad, "not,", len(done), "in all")
