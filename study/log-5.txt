@@ -1,1 +1,1 @@
-67 of 67 202 s; parts lost: []
+21 of 21 35 s; parts lost: [('ALTNY', ["est: KeyError 'avg'"]), ('AYDEM', ["est: KeyError 'avg'"]), ('BJKAS', ["est: KeyError 'avg'"]), ('GENIL', ["est: KeyError 'avg'"]), ('ISDMR', ["est: KeyError 'avg'"]), ('MIATK', ["est: KeyError 'avg'"]), ('RYSAS', ["est: KeyError 'avg'"]), ('SMRTG', ["est: KeyError 'avg'"]), ('TRMET', ["est: KeyError 'avg'"]), ('YGGYO', ["est: KeyError 'avg'"])]
