@@ -14,10 +14,10 @@ jobs:
       - uses: actions/setup-python@v7
         with: { python-version: '3.13' }
       - run: pip install -q yfinance==1.9.0
-      - run: python backtest/collect.py | tee backtest/log.txt
+      - run: python backtest/collect.py | tee -a backtest/log.txt
       - run: |
           ls -la backtest
-          split -b 40m backtest/prices.json.gz backtest/prices.part.
+          if [ -f backtest/prices.json.gz ]; then split -b 40m backtest/prices.json.gz backtest/prices.part.; fi
           split -b 40m backtest/facts.json.gz backtest/facts.part.
           rm backtest/*.json.gz
           git config user.name "github-actions[bot]"

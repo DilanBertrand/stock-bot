@@ -1,5 +1,5 @@
 """Past prices and past company reports for testing the scoring rules. Every reported number keeps the day it was filed."""
-import gzip, json, re, sys, time, urllib.request
+import glob, gzip, json, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import yfinance as yf
 
@@ -60,6 +60,21 @@ universe = json.load(open("backtest/universe.json"))
 tickers = sorted({u["last"].replace(".", "-") for u in universe})
 listed = {x["ticker"]: x["cik_str"] for x in get("https://www.sec.gov/files/company_tickers.json").values()}
 print(len(tickers), "tickers,", sum(t in listed for t in tickers), "known to the SEC today")
+
+# A second pass for the reports the SEC turned away the first time: one at a time, with a pause
+if glob.glob("backtest/facts.part.*"):
+    old = json.loads(gzip.decompress(b"".join(open(f, "rb").read() for f in sorted(glob.glob("backtest/facts.part.*")))))
+    have = json.loads(gzip.decompress(b"".join(open(f, "rb").read() for f in sorted(glob.glob("backtest/prices.part.*")))))
+    for t in [t for t in have if t in listed and (t not in old or not old[t]["sic"])]:
+        time.sleep(2)
+        f = company((t, listed[t]))[1]
+        print(t, bool(f), flush=True)
+        if f:
+            old[t] = f
+    print(len(old), "with reports")
+    with gzip.open("backtest/facts.json.gz", "wt", compresslevel=9) as f:
+        json.dump(old, f, separators=(",", ":"))
+    sys.exit()
 
 prices = {}
 for i in range(0, len(tickers), 60):
