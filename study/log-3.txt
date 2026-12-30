@@ -1,1 +1,1 @@
-2 of 2 5 s; parts lost: []
+67 of 67 210 s; parts lost: [('L', ["est: KeyError 'avg'"])]
