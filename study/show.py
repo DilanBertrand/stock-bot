@@ -33,7 +33,7 @@ if __name__ == "__main__":
         print("  q s/op/ni/fcf", " ".join(f"{k[2:7]}:{m(v[0])}/{m(v[2])}/{m(v[3])}/{m((cq.get(k) or [None])[0])}" for k, v in x.get("q", {}).items()), "| y", " ".join(f"{k[2:4]}:{m(v[0])}/{m(v[3])}/{m((x.get('cy', {}).get(k) or [None])[0])}" for k, v in x.get("y", {}).items()))
         s = x.get("sec") or {}
         if s.get("notices"): print("  8-K", "; ".join(f"{a[5:]} {b} {c}" for a, b, c in s["notices"]))
-        if s.get("ahead"): print(f"  ahead({s['day']}):", s["ahead"][:380])
+        if s.get("ahead"): print(f"  ahead({s['day']}):", s["ahead"][:300])
         elif s.get("lead"): print(f"  lead({s['day']}):", s["lead"][:160])
         seen = []
         NOISE = __import__("re").compile(r"^(Prediction|Is |Should|Could|Can |Will |Where |What to|Here|How |\\$|If You|\\d+ )|vs\\.|better buy|price target|undervalued|overvalued|fair value|bullish or bearish|should you|buy now|a buy|forecast|by the end of|worth this|attracting investor|trending stock|what you should know|bigger fall|outpaced|stock market today|hedge fund|years ago|valuation|stock price and data|investor letter|outperforms? competitors|underperforms?|for 2027\\?|retire|\\$1,000|\\$10,000", __import__("re").I)
@@ -44,7 +44,7 @@ if __name__ == "__main__":
             seen.append(w); return True
         k = 0
         for n, a in enumerate(x.get("yn", [])):
-            if new(a[1]) and k < 3: k += 1; print(f"  y{n} {a[0][5:]} {a[2][:12]}: {a[1][:120]} // {a[4][:120]}")
+            if new(a[1]) and k < 3: k += 1; print(f"  y{n} {a[0][5:]} {a[2][:12]}: {a[1][:110]} // {a[4][:90]}")
         k = 0
         for n, a in enumerate(x.get("gn", [])):
-            if new(a[1]) and k < (14 if market == "tr" else 6): k += 1; print(f"  g{n} {a[0][5:]} {a[2][:12]}: {a[1][:115]}")
+            if new(a[1]) and k < (14 if market == "tr" else 5): k += 1; print(f"  g{n} {a[0][5:]} {a[2][:12]}: {a[1][:115]}")
