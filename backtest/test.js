@@ -68,7 +68,7 @@ function look(u, day) {
     roe: eq && eq[2] > 0 ? ni.ttm / eq[2] : null, bv: eq ? eq[2] : null, roa: as ? ni.ttm / as[2] : null, om: r && op.ttm !== null ? op.ttm / r : null, nm: r ? ni.ttm / r : null, rg: rev.q > 0 && rev.qa > 0 ? rev.q / rev.qa - 1 : null, eg: ni.q !== null && ni.qa > 0 ? ni.q / ni.qa - 1 : null,
     ma50: mean(50), ma200: mean(200), tgt: null, an: [0, 0, 0, 0, 0], mix: null, rm: me.rm != null ? me.rm - spy.rm : null, rh: me.rh != null ? me.rh - spy.rh : null, vol: vol(p, day) };
 }
-const RULES = { old: [OLD, () => true], new: [JUMP, x => !(x.f.vol > .45) && x.s.parts.trend >= 40], jump: [JUMP, () => true], calm: [OLD, x => !(x.f.vol > .45)], rising: [OLD, x => x.s.parts.trend >= 40] };
+const feats = [], RULES = { old: [OLD, () => true], new: [JUMP, x => !(x.f.vol > .45) && x.s.parts.trend >= 40], jump: [JUMP, () => true], calm: [OLD, x => !(x.f.vol > .45)], rising: [OLD, x => x.s.parts.trend >= 40] };
 const top = l => { const n = {}, o = []; for (const x of l) if (o.length < 10 && (n[x.f.sec] = (n[x.f.sec] || 0) + 1) <= 2) o.push(x); return o; };
 const ret = (t, a, b) => { const p = P[t], i = at(p, a); return p.a[at(p, b)] / p.a[i] - 1; };  // a stock that stops trading keeps its last price
 const LATER = Number(process.env.LATER || 0), months = SPY.d.filter((d, i) => i + 1 < SPY.d.length && d.slice(0, 7) !== SPY.d[i + 1].slice(0, 7) && d >= '2010-12-31').map(d => SPY.d[at(SPY, d) + LATER]).filter(Boolean), next = d => SPY.d[at(SPY, d) + 1], log = [], cover = {};
@@ -76,8 +76,10 @@ if (process.argv[2]) { for (const x of process.argv.slice(2)) { const [t, day] =
 months.forEach((day, m) => {
   if (!months[m + 1]) return; const a = next(day), b = next(months[m + 1]) || SPY.d.at(-1), c = months[m + 3] ? next(months[m + 3]) : null, seen = new Set(), l = [], y = cover[day.slice(0, 4)] ||= { all: 0, ok: 0 };
   for (const u of universe) if (u.start <= day && (!u.end || u.end > day)) { y.all++; const t = u.last.replace('.', '-'); if (seen.has(t)) continue; seen.add(t); if (facts[t] && u.why !== 'member' && !alike(u.name, [facts[t].name, ...facts[t].former].join(' '))) { y.name = (y.name || 0) + 1; continue; } const f = look(u, day); if (typeof f === 'string') { y[f] = (y[f] || 0) + 1; continue; } y.ok++; l.push(f); }
+  if (process.env.FEATURES) feats.push({ day, a, l: l.map(f => ({ t: f.t, sec: f.sec, rm: f.rm ?? null, vol: f.vol, roa: f.roa, roe: f.roe, ey: f.eps / f.cap, ev: f.ev, neg: f.eps <= 0 })) });
   const med = OLD.medians(l), row = { day, a, b, spy: ret('SPY', a, b), all: l.reduce((s, f) => s + ret(f.t, a, b), 0) / l.length, picks: {} };
   for (const k in RULES) { const [E, ok] = RULES[k], o = top(l.map(f => ({ f, s: E.score(f, med) })).filter(x => /uy$/.test(x.s.rating) && ok(x)).sort((x, z) => z.s.total - x.s.total)); row[k] = o.length ? o.reduce((s, x) => s + ret(x.f.t, a, b), 0) / o.length : 0; row.picks[k] = o.map(x => ({ t: x.f.t, total: x.s.total, pe: x.f.pe, eg: x.f.eg, rg: x.f.rg, vol: x.f.vol, trend: x.s.parts.trend, r1: ret(x.f.t, a, b), r3: c ? ret(x.f.t, a, c) : null, s3: c ? ret('SPY', a, c) : null })); }
   log.push(row);
 });
 fs.writeFileSync(process.env.OUT || path.join(D, 'result.json'), JSON.stringify({ cover, odd, log }));
+if (process.env.FEATURES) fs.writeFileSync(process.env.FEATURES, JSON.stringify(feats));
