@@ -1,0 +1,20 @@
+name: Collect earnings days
+on:
+  push:
+    branches: [backtest]
+    paths: ['backtest/earnings.py', '.github/workflows/earnings.yml']
+permissions:
+  contents: write
+jobs:
+  earnings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.13' }
+      - run: python backtest/earnings.py | tee backtest/earnings-log.txt
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backtest && git commit -qm "Earnings days [skip ci]" && git pull -q --rebase && git push
